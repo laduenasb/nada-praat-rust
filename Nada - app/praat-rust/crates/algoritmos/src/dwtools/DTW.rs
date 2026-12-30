@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! dwtools/DTW.cpp (David Weenink 1993-2023). Sin los dibujos ni la barra de progreso.
+//! dwtools/DTW.cpp (David Weenink 1993-2023). Sin los dibujos.
 use crate::comun::*;
 use crate::dwtools::Polygon_extensions::*;
 use crate::fon::*;
 use crate::fon2::*;
 use crate::fon3::*;
+use praat_melder::progreso::{self, Progreso};
 use praat_numeros::*;
 use praat_objetos::clases::{DTW_Path, Matrix, Pitch, Polygon, RealTier, Spectrogram, DTW};
 
@@ -177,6 +178,7 @@ pub fn Matrices_to_DTW(me: &Matrix, thee: &Matrix, matchStart: bool, matchEnd: b
     (|| {
         require(thee.ny == me.ny, || "Column sizes should be equal.".into())?;
         let mut him = DTW_create(me.xmin, me.xmax, me.nx, me.dx, me.x1, thee.xmin, thee.xmax, thee.nx, thee.dx, thee.x1);
+        let _progreso = Progreso::nuevo("Matrices to DTW: Calculate distances...")?;
         for i in 1..=me.nx as usize {
             for j in 1..=thee.nx as usize {
                 let dif = |k: usize| fabs(me.z[(k, i)] - thee.z[(k, j)]);
@@ -185,6 +187,10 @@ pub fn Matrices_to_DTW(me: &Matrix, thee: &Matrix, matchStart: bool, matchEnd: b
                 if dmax > 0.0 { for k in 1..=me.ny as usize { d += pow(dif(k) / dmax, metric) } }
                 d = dmax * pow(d, 1.0 / metric);
                 him.z[(i, j)] = d / me.ny as f64;
+            }
+            if i % 10 == 1 {
+                progreso::avisa(0.999 * i as f64 / me.nx as f64,
+                    &format!("Calculate distances: column {i} from {}.", me.nx))?;
             }
         }
         DTW_findPath(&mut him, matchStart, matchEnd, slope)?;
@@ -318,6 +324,7 @@ pub fn DTW_Polygon_findPathInside(me: &mut DTW, thee: &Polygon, localSlope: inte
         for iy in 2..=hasta.min(ny) { psi[iy][1] = if localSlope != 1 { delta[(iy, 1)] = delta[(iy - 1, 1)] + z[(iy, 1)]; DTW_Y } else { START } }
         for ix in 2..=hasta.min(nx) { psi[1][ix] = if localSlope != 1 { delta[(1, ix)] = delta[(1, ix - 1)] + z[(1, ix)]; DTW_X } else { START } }
         DTW_Polygon_setUnreachableParts(me, thee, &mut psi)?;
+        let _progreso = Progreso::nuevo("DTW & Polygon: Find path...")?;
         for j in 2..=nx {
             for i in 2..=ny {
                 let ok = |y: usize, x: usize| psi[y][x] != UNREACHABLE && psi[y][x] != FORBIDDEN;
@@ -343,6 +350,10 @@ pub fn DTW_Polygon_findPathInside(me: &mut DTW, thee: &Polygon, localSlope: inte
                 }
                 psi[i][j] = dir;
                 delta[(i, j)] = gmin;
+            }
+            if j % 10 == 2 {
+                progreso::avisa(0.999 * j as f64 / nx as f64,
+                    &format!("Calculate time warp: frame {j} from {nx}."))?;
             }
         }
         let mut iy = ny;

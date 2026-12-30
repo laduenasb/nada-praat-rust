@@ -2,6 +2,7 @@
 //! dwtools/CCs_to_DTW.cpp y Sounds_to_DTW.cpp (David Weenink 1993-2023).
 use crate::comun::*;
 use crate::dwtools::{CC::*, DTW::*, MFCC::*};
+use praat_melder::progreso::{self, Progreso};
 use praat_numeros::*;
 use praat_objetos::clases::{Sound, CC, DTW};
 
@@ -33,6 +34,7 @@ pub fn CCs_to_DTW(me: &CC, thee: &CC, coefficientWeight: f64, logEnergyWeight: f
         let mut ri = vec![0.0; me.maximumNumberOfCoefficients as usize + 1];
         let mut rj = ri.clone();
         let L = |x: f64| Largo::from(x);
+        let _progreso = Progreso::nuevo("CCs to DTW")?;
         for i in 1..=me.nx {
             let fi = &me.frame[i as usize - 1];
             if coefficientRegressionWeight != 0.0 || logEnergyRegressionWeight != 0.0 { regression(&mut ri, me, i, n) }
@@ -59,6 +61,10 @@ pub fn CCs_to_DTW(me: &CC, thee: &CC, coefficientWeight: f64, logEnergyWeight: f
                 }
                 dist /= L(coefficientWeight + logEnergyWeight + coefficientRegressionWeight + logEnergyRegressionWeight);
                 him.z[(i as usize, j as usize)] = sqrt(dist.f64());
+            }
+            if i % 10 == 1 {
+                progreso::avisa(0.999 * i as f64 / me.nx as f64,
+                    &format!("Calculate distances: frame {i} from {}.", me.nx))?;
             }
         }
         Ok(him)

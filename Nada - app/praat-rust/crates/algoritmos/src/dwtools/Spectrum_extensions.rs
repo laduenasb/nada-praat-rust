@@ -89,6 +89,7 @@ pub fn Spectrum_unwrap(me: &Spectrum) -> R<(Matrix, integer, integer)> {
             tbs.dvtmn2 += pdvt;
         }
         tbs.dvtmn2 = (fma(2.0, tbs.dvtmn2, -snx.z[(2, 1)]) - snx.z[(2, n)]) / (n - 1) as f64;
+        let _progreso = praat_melder::progreso::Progreso::nuevo("Spectrum: Unwrap phase...")?;
         let (mut pphase, mut phase, mut ppdvt) = (0.0, 0.0, snx.z[(2, 1)]);
         thee.z[(2, 1)] = PPVPHA(me.z[(1, 1)], me.z[(2, 1)], tbs.reverse_sign);
         for i in 2..=n {
@@ -99,6 +100,7 @@ pub fn Spectrum_unwrap(me: &Spectrum) -> R<(Matrix, integer, integer)> {
             ppdvt = pdvt;
             pphase = phase;
             thee.z[(2, i)] = phase;
+            praat_melder::progreso::avisa(i as f64 / n as f64, &format!("{i} unwrapped phases from {n}."))?;
         }
         let iphase = ifloor(phase / NUMpi + 0.1)?;
         phase /= (n - 1) as f64;

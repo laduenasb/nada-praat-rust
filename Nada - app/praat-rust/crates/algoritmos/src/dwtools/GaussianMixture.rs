@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! dwtools/GaussianMixture.cpp (David Weenink 2011-2024). Sin los dibujos ni GaussianMixture_initialGuess2, que nadie llama.
-//! Las barras de progreso y lo que `info` escribe en la ventana no están.
+//! Falta lo que `info` escribe en la ventana.
 use crate::comun::*;
 use crate::dwtools::{ClassificationTable::*, Covariance::*, SSCP::*, TableOfReal_extensions::*};
 use crate::fon::Matrix_create;
 use crate::stat::*;
 use crate::tabla::*;
+use praat_melder::progreso::{avisa, Progreso};
 use praat_numeros::*;
 use praat_objetos::clases::{ClassificationTable, Correlation, Covariance, CovarianceList, GaussianMixture, Matrix, Table, TableOfReal, PCA};
 use praat_objetos::enums::{kGaussianMixtureCriterion, kGaussianMixtureStorage};
@@ -357,6 +358,10 @@ pub fn GaussianMixture_TableOfReal_improveLikelihood(me: &mut GaussianMixture, t
         GaussianMixture_TableOfReal_getComponentProbabilities(me, thee, 0, &mut probabilities)?;
         let mut lnp = GaussianMixture_getLikelihoodValue(me, &probabilities, criterion)?;
         let mut iter = 0;
+        let _progress = Progreso::nuevo("Improve likelihood...")?;
+        let filas = thee.numberOfRows as f64;
+        let lnp_start = lnp / filas;
+        let criterionText = GaussianMixture_criterionText(criterion);
         // Un error dentro del bucle lo termina sin más.
         let mut vuelta = |me: &mut GaussianMixture| -> R<bool> {
             iter += 1;
@@ -370,6 +375,8 @@ pub fn GaussianMixture_TableOfReal_improveLikelihood(me: &mut GaussianMixture, t
             for m in &mut me.mixingProbabilities { *m *= 1.0 / responsibilities.nrow as f64 }
             GaussianMixture_TableOfReal_getComponentProbabilities(me, thee, 0, &mut probabilities)?;
             lnp = GaussianMixture_getLikelihoodValue(me, &probabilities, criterion)?;
+            avisa(iter as f64 / maxNumberOfIterations as f64,
+                &format!("{criterionText}: {}, L0: {}", d(lnp / filas), d(lnp_start)))?;
             let x = fabs(delta_lnp * previo);
             Ok(fabs(lnp - previo) > if x < NUMeps { NUMeps } else { x } && iter < maxNumberOfIterations)
         };
@@ -408,6 +415,7 @@ pub fn GaussianMixture_TableOfReal_to_GaussianMixture_CEMM(me: &GaussianMixture,
         GaussianMixture_TableOfReal_getComponentProbabilities(&mut him, thee, 0, &mut probabilities)?;
         GaussianMixture_getResponsibilities(me, &probabilities, 0, &mut responsibilities)?;
         let mut lnew = GaussianMixture_getLikelihoodValue(&him, &probabilities, criterion)?;
+        let _progress = Progreso::nuevo("Gaussian mixture...")?;
         let mut best = me.clone();
         let (mut iter, mut vivas, mut lmax) = (0, him.numberOfComponents, -1e308);
         let quita = |p: &mut MAT, r: &mut MAT, c: usize| { for i in 1..=p.nrow { p[(i, c)] = 0.0; r[(i, c)] = 0.0 } MATnormalizeRows_inplace(r, 1.0, 1.0) };

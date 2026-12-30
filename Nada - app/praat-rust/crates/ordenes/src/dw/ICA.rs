@@ -7,6 +7,7 @@ use crate::comun::{kMelder_number, kMelder_string, Melder_numberMatchesCriterion
 use super::*;
 use praat_objetos::{clases::*, enums::*};
 use praat_numeros::*;
+use praat_melder::progreso::{avisa, Progreso};
 fn cruz(me: &CrossCorrelationTableList, i: i64) -> &SSCP { SSCP::de(&*me.items[u(i)]).expect("SSCP") }
 fn cruz_mut(me: &mut CrossCorrelationTableList, i: i64) -> &mut SSCP { SSCP::de_mut(&mut *me.items[u(i)]).expect("SSCP") }
 use crate::clases::Clase;
@@ -73,6 +74,7 @@ pub fn Diagonalizer_CrossCorrelationTableList_ffdiag(me: &mut Diagonalizer, thee
         for i in 1..=dimension {
             w[p(i, i)] = 1.0;
         }
+        let _progress = Progreso::nuevo("Simultaneous diagonalization of many CrossCorrelationTables...")?;
         let mut dm_new = CrossCorrelationTableList_getDiagonalityMeasure(&ccts, None, 0, 0);
         let mut iter = 0;
         let _ = (|| -> R<()> {
@@ -142,6 +144,8 @@ pub fn Diagonalizer_CrossCorrelationTableList_ffdiag(me: &mut Diagonalizer, thee
                 }
                 dm_new = CrossCorrelationTableList_getDiagonalityMeasure(&ccts, None, 0, 0);
                 iter += 1;
+                avisa(iter as f64 / maxNumberOfIterations as f64,
+                    &format!("Iteration: {iter}, measure: {}\n fractional measure: {}", d(dm_new), d(dm_new / dm_start)))?;
                 if !(fabs(dm_old - dm_new) > max(fabs(delta * dm_new), NUMeps) && iter < maxNumberOfIterations) { break }
             }
             Ok(())
@@ -197,6 +201,7 @@ pub fn Diagonalizer_CrossCorrelationTable_qdiag(me: &mut Diagonalizer, thee: &Cr
         }
         let mut iter = 0;
         let mut delta_w = 0.0;
+        let _progress = Progreso::nuevo("Simultaneous diagonalization of many CrossCorrelationTables...")?;
         let _ = (|| -> R<()> {
             loop {
                 delta_w = 0.0;
@@ -220,6 +225,8 @@ pub fn Diagonalizer_CrossCorrelationTable_qdiag(me: &mut Diagonalizer, thee: &Cr
                     delta_w = max(normp, delta_w);
                 }
                 iter += 1;
+                avisa(iter as f64 / (maxNumberOfIterations as f64 + 1.0),
+                    &format!("Iteration: {iter}, norm: {}", crate::comun::d(delta_w)))?;
                 if !(delta_w > delta && iter < maxNumberOfIterations) { break }
             }
             Ok(())

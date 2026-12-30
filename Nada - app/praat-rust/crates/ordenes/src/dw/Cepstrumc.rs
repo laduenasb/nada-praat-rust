@@ -5,6 +5,7 @@ use crate::fon::*;
 use crate::stat::*;
 use crate::comun::{kMelder_number, kMelder_string, Melder_numberMatchesCriterion, Melder_stringMatchesCriterion, Melder_warning, MelderInfo_writeLine, u, p, d, s};
 use super::*;
+use praat_melder::progreso::{self, Progreso};
 use praat_objetos::{clases::*, enums::*};
 use praat_numeros::*;
 /// En Praat `c` empieza en 1 y c [0] se lee fuera del vector (la energía está en c0): su valor no es reproducible. Aquí 0.
@@ -42,6 +43,7 @@ pub fn Cepstrumc_to_DTW(me: &Cepstrumc, thee: &Cepstrumc, wc: f64, wle: f64, wr:
         let mut him = alg::DTW_create(me.xmin, me.xmax, me.nx, me.dx, me.x1, thee.xmin, thee.xmax, thee.nx, thee.dx, thee.x1);
         let mut ri = vec![0.0; (me.maxnCoefficients as i64 + 1) as usize];
         let mut rj = vec![0.0; (me.maxnCoefficients as i64 + 1) as usize];
+        let _progreso = Progreso::nuevo("")?;
         for iframe in 1..=me.nx {
             let fi = &me.frame[u(iframe)];
             regression(&mut ri, me, iframe, numberOfRegressionFrames);
@@ -76,6 +78,8 @@ pub fn Cepstrumc_to_DTW(me: &Cepstrumc, thee: &Cepstrumc, wc: f64, wle: f64, wr:
                 dist /= Largo::from(wc + wle + wr + wer);
                 him.z[p(iframe, jframe)] = sqrt(dist.f64());
             }
+            progreso::avisa(iframe as f64 / me.nx as f64,
+                &format!("Calculate distances: frame {iframe} from {}.", me.nx))?;
         }
         alg::DTW_findPath(&mut him, matchStart != 0, matchEnd != 0, constraint)?;
         Ok(him)

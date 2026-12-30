@@ -35,10 +35,13 @@ pub fn Sound_deepenBandModulation(me: &Sound, enhancement_dB: f64, flow: f64, fh
             for i in 1..=n {
                 amp[u(i)] = filtered.z[p(1, i)];
             }
+            let _progreso = praat_melder::progreso::Progreso::nuevo("Sound: Deepen band modulation...")?;
             let mut fmin = flow;
             while fmin < fhigh {
                 let fmid_bark = NUMhertzToBark(fmin) + 0.5;
                 let fmax = Melder_clippedRight(NUMbarkToHertz(NUMhertzToBark(fmin) + 1.0), fhigh);
+                praat_melder::progreso::avisa(fmin / fhigh, &format!("Band: {} ... {} Hz",
+                    praat_melder::ftoa::fixed(fmin, 0), praat_melder::ftoa::fixed(fmax, 0)))?;
                 spec.z = orgspec.z.clone();
                 Spectrum_passHannBand(&mut spec, fmin, fmax, bandSmoothing);
                 let band = Spectrum_to_Sound(&spec)?;

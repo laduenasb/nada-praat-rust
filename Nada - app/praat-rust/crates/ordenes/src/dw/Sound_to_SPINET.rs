@@ -39,6 +39,7 @@ pub fn Sound_to_SPINET(me: &Sound, mut timeStep: f64, windowDuration: f64, minim
             f[u(i)] = NUMerbToHertz(fma((i - 1) as f64, thee.dy, thee.y1));
             bw[u(i)] = NUM2pi * b * fma(f[u(i)], fma(6.23e-6, f[u(i)], 93.39e-3), 28.52);
         }
+        let _progreso = praat_melder::progreso::Progreso::nuevo("Sound to SPINET...")?;
         for i in 1..=numberOfGammaFilters {
             let bb = (f[u(i)] / 1000.0) * exp(-f[u(i)] / 1000.0);
             let tgammaMax = (thee.gamma - 1) as f64 / bw[u(i)];
@@ -51,6 +52,8 @@ pub fn Sound_to_SPINET(me: &Sound, mut timeStep: f64, windowDuration: f64, minim
                 praat_algoritmos::fon3::Sounds_multiply(&mut frame, &window);
                 thee.y[p(i, j)] = alg::Sound_power(&frame) * bb / gammaMaxAmplitude;
             }
+            praat_melder::progreso::avisa(i as f64 / numberOfGammaFilters as f64,
+                &format!("SPINET: filter {i} from {numberOfGammaFilters}."))?;
         }
         for i in 1..=numberOfGammaFilters {
             for k in 1..=numberOfGammaFilters {
