@@ -174,7 +174,7 @@ pub fn apunta(t: &mut Tabla) {
     t.insert("MODIFY_EACH_WEAK__MultiSampledSpectrogram_formula_part", |c| formulas::cada::<MultiSampledSpectrogram>(c, multi_formula_part));
     t.insert("CONVERT_EACH_TO_ONE__MultiSampledSpectrogram_to_Sound", |c| { for (o, n) in c.todos::<MultiSampledSpectrogram>() { let r = MultiSampledSpectrogram_to_Sound(&ver::<MultiSampledSpectrogram>(&o), es_log(&o))?; c.nuevo(r, &n)? } Ok(()) });
     t.insert("CONVERT_EACH_TO_ONE__MultiSampledSpectrogram_to_Spectrum", |c| { for (o, n) in c.todos::<MultiSampledSpectrogram>() { let r = MultiSampledSpectrogram_to_Spectrum(&ver::<MultiSampledSpectrogram>(&o), es_log(&o))?; c.nuevo(r, &n)? } Ok(()) });
-    t.insert("MODIFY_ERP_formula", |c| formulas::cada::<Matrix>(c, formulas::matriz));
+    t.insert("MODIFY_ERP_formula", |c| formulas::cada::<ERP>(c, formulas::matriz));
     t.insert("MODIFY_ERP_formula_part", |c| { let (a, b, k, l) = (c.a.r("fromTime"), c.a.r("toTime"), c.a.i("fromChannel"), c.a.i("toChannel")); formulas::cada::<ERP>(c, |c, o, f| formulas::Matrix_formula_part(c, o, a, b, k as f64 - 0.5, l as f64 + 0.5, f)) });
     t.insert("MODIFY_DTW_formula_distances", |c| formulas::cada::<DTW>(c, |c, o, f| {
         formulas::matriz(c, o, f)?;
@@ -217,13 +217,11 @@ pub fn apunta(t: &mut Tabla) {
         Ok(())
     });
     t.insert("MODIFY_EEG_TextGrid_replaceTextGrid", |c| {
-        let (textgrid, _) = c.n_esimo::<TextGrid>(0);
-        let mut anterior = None;
-        c.modifica_cada::<EEG>(|_, o| {
-            anterior = EEG_replaceTextGrid(&mut cambia::<EEG>(o), &ver::<TextGrid>(&textgrid))?;
-            Ok(())
-        })?;
+        let (eeg, _) = c.uno::<EEG>();
+        let (textgrid, _) = c.uno::<TextGrid>();
+        let anterior = EEG_replaceTextGrid(&mut cambia::<EEG>(&eeg), &ver::<TextGrid>(&textgrid))?;
         // Las subventanas del inspector pueden apuntar al TextGrid hasta recibir el aviso.
+        avisa_cambio(c, &eeg);
         drop(anterior);
         Ok(())
     });

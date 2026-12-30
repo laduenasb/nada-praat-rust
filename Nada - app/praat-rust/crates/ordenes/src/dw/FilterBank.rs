@@ -304,7 +304,7 @@ pub fn Sound_into_BarkFilter_frame(me: &Sound, thee: &mut BarkFilter, frame: i64
     }
     Ok(1)
 }
-// REVISAR: función Melder_progress; nombre FilterBank_DBFAC; nombre FilterBank_DBFLOOR; nombre FilterBank_DBREF
+// REVISAR: nombre FilterBank_DBFAC; nombre FilterBank_DBFLOOR; nombre FilterBank_DBREF
 pub fn Sound_to_BarkFilter(me: &Sound, analysisWidth: f64, dt: f64, mut f1_bark: f64, mut fmax_bark: f64, mut df_bark: f64) -> R<BarkFilter> {
     (|| -> R<BarkFilter> {
         let nyquist = 0.5 / me.dx;
@@ -331,12 +331,17 @@ pub fn Sound_to_BarkFilter(me: &Sound, analysisWidth: f64, dt: f64, mut f1_bark:
         let mut sframe = Sound_createSimple(1, windowDuration, samplingFrequency)?;
         let window = praat_algoritmos::fon3::Sound_createGaussian(windowDuration, samplingFrequency)?;
         let mut thee = BarkFilter_create(me.xmin, me.xmax, numberOfFrames, dt, t1, fmin_bark, fmax_bark, nf, df_bark, f1_bark)?;
+        let _progreso = praat_melder::progreso::Progreso::nuevo("Sound to BarkFilter...")?;
         for iframe in 1..=numberOfFrames {
             let t = Sampled_indexToX(&thee, iframe);
             praat_algoritmos::fon3::Sound_into_Sound(me, &mut sframe, t - windowDuration / 2.0)?;
             praat_algoritmos::fon3::Sounds_multiply(&mut sframe, &window);
             if !(Sound_into_BarkFilter_frame(&sframe, &mut thee, iframe)? != 0) {
                 frameErrorCount += 1;
+            }
+            if iframe % 10 == 1 {
+                praat_melder::progreso::avisa(iframe as f64 / numberOfFrames as f64,
+                    &format!("BarkFilter analysis: frame {iframe} from {numberOfFrames}."))?;
             }
         }
         if frameErrorCount > 0 {
@@ -370,7 +375,7 @@ pub fn Sound_into_MelFilter_frame(me: &Sound, thee: &mut MelFilter, frame: i64) 
     }
     Ok(1)
 }
-// REVISAR: función HZTOMEL; función Melder_progress; nombre FilterBank_DBFAC; nombre FilterBank_DBFLOOR; nombre FilterBank_DBREF
+// REVISAR: función HZTOMEL; nombre FilterBank_DBFAC; nombre FilterBank_DBFLOOR; nombre FilterBank_DBREF
 pub fn Sound_to_MelFilter(me: &Sound, analysisWidth: f64, dt: f64, mut f1_mel: f64, mut fmax_mel: f64, mut df_mel: f64) -> R<MelFilter> {
     (|| -> R<MelFilter> {
         let samplingFrequency = 1.0 / me.dx;
@@ -401,12 +406,17 @@ pub fn Sound_to_MelFilter(me: &Sound, analysisWidth: f64, dt: f64, mut f1_mel: f
         let mut sframe = Sound_createSimple(1, windowDuration, samplingFrequency)?;
         let window = praat_algoritmos::fon3::Sound_createGaussian(windowDuration, samplingFrequency)?;
         let mut thee = MelFilter_create(me.xmin, me.xmax, numberOfFrames, dt, t1, fmin_mel, fmax_mel, nf, df_mel, f1_mel)?;
+        let _progreso = praat_melder::progreso::Progreso::nuevo("Sound to MelFilter...")?;
         for iframe in 1..=numberOfFrames {
             let t = Sampled_indexToX(&thee, iframe);
             praat_algoritmos::fon3::Sound_into_Sound(me, &mut sframe, t - windowDuration / 2.0)?;
             praat_algoritmos::fon3::Sounds_multiply(&mut sframe, &window);
             if !(Sound_into_MelFilter_frame(&sframe, &mut thee, iframe)? != 0) {
                 frameErrorCount += 1;
+            }
+            if iframe % 10 == 1 {
+                praat_melder::progreso::avisa(iframe as f64 / numberOfFrames as f64,
+                    &format!("Frame {iframe} out of {numberOfFrames}."))?;
             }
         }
         if frameErrorCount != 0 {
@@ -441,7 +451,7 @@ pub fn Sound_to_FormantFilter(me: &Sound, analysisWidth: f64, dt: f64, f1_hz: f6
         Ok(Sound_Pitch_to_FormantFilter(me, &thee, analysisWidth, dt, f1_hz, fmax_hz, df_hz, relative_bw)?)
     })().context(|| format!("{}: no FormantFilter created.", messageName(me)))
 }
-// REVISAR: función Melder_progress; nombre FilterBank_DBFAC; nombre FilterBank_DBFLOOR; nombre FilterBank_DBREF
+// REVISAR: nombre FilterBank_DBFAC; nombre FilterBank_DBFLOOR; nombre FilterBank_DBREF
 pub fn Sound_Pitch_to_FormantFilter(me: &Sound, thee: &Pitch, analysisWidth: f64, dt: f64, mut f1_hz: f64, mut fmax_hz: f64, mut df_hz: f64, mut relative_bw: f64) -> R<FormantFilter> {
     (|| -> R<FormantFilter> {
         let windowDuration = 2.0 * analysisWidth;
@@ -474,6 +484,7 @@ pub fn Sound_Pitch_to_FormantFilter(me: &Sound, thee: &Pitch, analysisWidth: f64
         let mut him = FormantFilter_create(me.xmin, me.xmax, numberOfFrames, dt, t1, fmin_hz, fmax_hz, nf, df_hz, f1_hz)?;
         let mut sframe = Sound_createSimple(1, windowDuration, samplingFrequency)?;
         let window = praat_algoritmos::fon3::Sound_createGaussian(windowDuration, samplingFrequency)?;
+        let _progreso = praat_melder::progreso::Progreso::nuevo("Sound & Pitch: To FormantFilter...")?;
         let mut numberOfUndefinedPitches = 0;
         for iframe in 1..=numberOfFrames {
             let t = Sampled_indexToX(&him, iframe);
@@ -487,6 +498,10 @@ pub fn Sound_Pitch_to_FormantFilter(me: &Sound, thee: &Pitch, analysisWidth: f64
             praat_algoritmos::fon3::Sound_into_Sound(me, &mut sframe, t - windowDuration / 2.0)?;
             praat_algoritmos::fon3::Sounds_multiply(&mut sframe, &window);
             Sound_into_FormantFilter_frame(&sframe, &mut him, iframe, bandwidth)?;
+            if iframe % 10 == 1 {
+                praat_melder::progreso::avisa(iframe as f64 / numberOfFrames as f64,
+                    &format!("Frame {iframe} out of {numberOfFrames}."))?;
+            }
         }
         let ref_ = FilterBank_DBREF * gaussian_window_squared_correction(window.nx);
         NUMdmatrix_to_dBs(&mut him.z, ref_, FilterBank_DBFAC, FilterBank_DBFLOOR)?;

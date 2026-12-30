@@ -5,6 +5,7 @@ use crate::dwtools::Spectrogram_extensions::*;
 use crate::fon::*;
 use crate::fon3::*;
 use crate::lpc::LPC_to_Spectrogram::Spectrogram_create;
+use praat_melder::progreso;
 use praat_numeros::*;
 use praat_objetos::clases::{BandFilterSpectrogram, BarkSpectrogram, Matrix, MelSpectrogram, Pitch, Sound, Spectrogram, Spectrum};
 use praat_objetos::enums::{kSounds_convolve_scaling, kSounds_convolve_signalOutsideTimeDomain};
@@ -35,15 +36,24 @@ fn Sound_to_Spectrum_power(me: &Sound) -> R<Spectrum> {
     Ok(thee)
 }
 /// Recorre los marcos con ventana gaussiana y llama a `f(espectro, marco)`.
-fn marcos(me: &Sound, thee: &mut Matrix, windowDuration: f64, mut f: impl FnMut(&Spectrum, &mut Matrix, integer) -> R<()>) -> R<()> {
+fn marcos(
+    me: &Sound, thee: &mut Matrix, windowDuration: f64, titulo: &str,
+    texto: impl Fn(integer, integer) -> String,
+    mut f: impl FnMut(&Spectrum, &mut Matrix, integer) -> R<()>,
+) -> R<()> {
     let samplingFrequency = 1.0 / me.dx;
     let mut sframe = Sound_createSimple(1, windowDuration, samplingFrequency)?;
     let window = Sound_createGaussian(windowDuration, samplingFrequency)?;
-    for iframe in 1..=thee.nx {
+    let _progreso = progreso::Progreso::nuevo(titulo)?;
+    let numberOfFrames = thee.nx;
+    for iframe in 1..=numberOfFrames {
         let t = Sampled_indexToX(thee, iframe);
         Sound_into_Sound(me, &mut sframe, t - windowDuration / 2.0)?;
         Sounds_multiply(&mut sframe, &window);
         f(&Sound_to_Spectrum_power(&sframe)?, thee, iframe)?;
+        if iframe % 10 == 1 {
+            progreso::avisa(iframe as f64 / numberOfFrames as f64, &texto(iframe, numberOfFrames))?;
+        }
     }
     _Spectrogram_windowCorrection(thee, window.nx);
     Ok(())
@@ -62,7 +72,8 @@ pub fn Sound_to_BarkSpectrogram(me: &Sound, analysisWidth: f64, dt: f64, mut f1_
         let (numberOfFrames, t1) = Sampled_shortTermAnalysis(me, &messageName(me), windowDuration, dt)?;
         let mut thee = BarkSpectrogram_create(me.xmin, me.xmax, numberOfFrames, dt, t1, 0.0, fmax_bark, numberOfFilters, df_bark, f1_bark);
         let mut a: Vec<Vec<f64>> = vec![];   // las amplitudes de los filtros son las mismas en todos los marcos
-        marcos(me, &mut thee, windowDuration, |him, thee, frame| {
+        marcos(me, &mut thee, windowDuration, "Sound to BarkSpectrogram...",
+            |frame, n| format!("BarkSpectrogram analysis: frame {frame} from {n}."), |him, thee, frame| {
             if a.is_empty() {
                 let z: Vec<f64> = (0..him.nx).map(|i| NUMhertzToBark(fma(i as f64, him.dx, him.x1))).collect();
                 a = (0..thee.ny).map(|i| { let z0 = fma(i as f64, thee.dy, thee.y1); z.iter().map(|z| NUMsekeyhansonfilter_amplitude(z0, *z)).collect() }).collect();
@@ -90,7 +101,8 @@ pub fn Sound_to_MelSpectrogram(me: &Sound, analysisWidth: f64, dt: f64, mut f1_m
         let numberOfFilters = iround((fmax_mel - f1_mel) / df_mel)?;
         let (numberOfFrames, t1) = Sampled_shortTermAnalysis(me, &messageName(me), windowDuration, dt)?;
         let mut thee = MelSpectrogram_create(me.xmin, me.xmax, numberOfFrames, dt, t1, 0.0, fmax_mel, numberOfFilters, df_mel, f1_mel);
-        marcos(me, &mut thee, windowDuration, |him, thee, frame| {
+        marcos(me, &mut thee, windowDuration, "Sound to MelSpectrogram...",
+            |frame, n| format!("Frame {frame} out of {n}."), |him, thee, frame| {
             for i in 1..=thee.ny {
                 let fc_mel = fma((i - 1) as f64, thee.dy, thee.y1);
                 let fc = NUMmelToHertz2(fc_mel);
@@ -121,7 +133,8 @@ pub fn Sound_Pitch_to_Spectrogram(me: &Sound, thee: &Pitch, analysisWidth: f64, 
         let numberOfFilters = iround((fmax_hz - f1_hz) / df_hz)?;
         let (numberOfFrames, t1) = Sampled_shortTermAnalysis(me, &messageName(me), windowDuration, dt)?;
         let mut him = Spectrogram_create(me.xmin, me.xmax, numberOfFrames, dt, t1, 0.0, fmax_hz, numberOfFilters, df_hz, f1_hz);
-        marcos(me, &mut him, windowDuration, |s, him, frame| {
+        marcos(me, &mut him, windowDuration, "Sound & Pitch: To Spectrogram...",
+            |frame, n| format!("Frame {frame} out of {n}."), |s, him, frame| {
             let t = Sampled_indexToX(him, frame);
             let mut f0 = Sampled_getValueAtX(thee, t, &|i| Pitch_getValueInFrame(thee, i), false)?;
             if isundef(f0) || f0 == 0.0 { f0 = f0_median }

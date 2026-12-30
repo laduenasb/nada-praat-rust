@@ -2,7 +2,7 @@
 use praat_interprete::{anfitrion::Anfitrion, ejecucion::Stackel, Obj, Praat};
 use praat_algoritmos::fon::Sound_create;
 use praat_algoritmos::dwsys::Eigen::Eigen_create;
-use praat_objetos::clases::{EEG, FileInMemory, FileInMemorySet, Network, NetworkNode, OTGrammar, PCA, PitchTier, Strings, TextGrid};
+use praat_objetos::clases::{EEG, ERP, FileInMemory, FileInMemorySet, Network, NetworkNode, OTGrammar, PCA, PitchTier, Strings, TextGrid};
 use praat_ordenes::anfitrion::Ventana;
 use std::{cell::RefCell, rc::Rc};
 
@@ -20,6 +20,8 @@ fn tamano(o: &Obj) -> usize {
         me.points.at.len()
     } else if let Some(me) = datos.downcast_ref::<EEG>() {
         me.numberOfChannels as usize
+    } else if let Some(me) = datos.downcast_ref::<ERP>() {
+        me.z[(1, 1)] as usize
     } else if let Some(me) = datos.downcast_ref::<FileInMemorySet>() {
         me.items.len()
     } else if let Some(me) = datos.downcast_ref::<praat_objetos::clases::ExcitationList>() {
@@ -249,6 +251,33 @@ fn reemplazar_textgrid_avisa_solo_por_el_eeg() {
     let copia = eeg.textgrid.as_deref().unwrap();
     assert_eq!(copia.tiers.as_ref().unwrap().items.len(), 2);
     assert!(!std::ptr::eq(copia, original));
+    OBJETOS.with(|o| o.take());
+}
+
+#[test]
+fn formula_de_erp_avisa_despues_de_cada_cambio_y_en_el_primer_error() {
+    let v = Rc::new(Ventana::new());
+    let mut p = Praat::new(v.clone());
+    for (nombre, valor) in [("primero", 2.0), ("segundo", 4.0)] {
+        let mut base = Sound_create(1, 0.0, 1.0, 1, 1.0, 0.5);
+        base.z[(1, 1)] = valor;
+        let erp = ERP { base, channelNames: vec![Some("Cz".into())] };
+        v.nuevo(Box::new(erp), None, nombre).unwrap();
+    }
+    let objetos = seleccion_y_avisos(&v);
+
+    let aplica = |p: &mut Praat, formula: &str| {
+        v.ejecuta_de_ventana(
+            p, true, "MODIFY_ERP_formula", "Formula...", &[Stackel::Texto(formula.into())],
+        )
+    };
+    aplica(&mut p, "self + 1").unwrap();
+    assert_eq!(AVISOS.with(|a| a.take()), [(objetos[0].0, 3), (objetos[1].0, 5)]);
+
+    let error = aplica(&mut p, "(").unwrap_err();
+    assert!(error.0.contains("formula not completed"));
+    assert_eq!(AVISOS.with(|a| a.take()), [(objetos[0].0, 3)]);
+    assert_eq!(tamano(&objetos[1].1), 5);
     OBJETOS.with(|o| o.take());
 }
 

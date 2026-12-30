@@ -550,7 +550,6 @@ pub fn Sound_changeGender_old(me: &Sound, fmin: f64, fmax: f64, formantRatio: f6
         Ok(thee)
     })().context(|| "Sound not created for gender change.".into())
 }
-// REVISAR: función Melder_progress
 pub fn Sound_reduceNoiseBySpectralSubtraction_mono(me: &Sound, noise: &Sound, windowLength: f64, noiseReduction_dB: f64) -> R<Sound> {
     (|| -> R<Sound> {
         if !(me.dx == noise.dx) { return throw("The sound and the noise should have the same sampling frequency."); }
@@ -560,6 +559,8 @@ pub fn Sound_reduceNoiseBySpectralSubtraction_mono(me: &Sound, noise: &Sound, wi
         let mut denoised = Sound_create(1, me.xmin, me.xmax, me.nx, me.dx, me.x1)?;
         let mut analysisWindow = Sound_createSimple(1, windowLength, samplingFrequency)?;
         let windowSamples = analysisWindow.nx;
+        // La división entera por cuatro que define el paso no puede dar cero.
+        if windowSamples < 4 { return throw("The analysis window should contain at least four samples."); }
         let wantedNumberOfFrequencyBins = windowSamples / 2 + 1;
         let mut noise_copy = copia(noise);
         Sound_multiplyByWindow(&mut noise_copy, kSound_windowShape::HANNING);
@@ -570,6 +571,7 @@ pub fn Sound_reduceNoiseBySpectralSubtraction_mono(me: &Sound, noise: &Sound, wi
             let powerDensity = 4e-10 * pow(10.0, noiseLtas.z[p(1, iband)] / 10.0);
             noiseAmplitudes[u(iband)] = sqrt(0.5 * powerDensity);
         }
+        let _progreso = praat_melder::progreso::Progreso::nuevo("Remove noise")?;
         let noiseAmplitudeSubtractionScaleFactor = 1.0 - pow(10.0, noiseReduction_dB / 20.0);
         let stepSizeSamples = windowSamples / 4;
         let numberOfSteps = me.nx / stepSizeSamples;
@@ -595,6 +597,10 @@ pub fn Sound_reduceNoiseBySpectralSubtraction_mono(me: &Sound, noise: &Sound, wi
             let mut suppressed = Spectrum_to_Sound(&analysisSpectrum)?;
             Sound_multiplyByWindow(&mut suppressed, kSound_windowShape::HANNING);
             for (a, b) in part_mut(denoised.z.row_mut(1), istart, istart + nsamples - 1).iter_mut().zip(part(suppressed.z.row(1), 1, nsamples)) { *a += 0.5 * b }
+            if istep % 10 == 1 {
+                praat_melder::progreso::avisa(istep as f64 / numberOfSteps as f64,
+                    &format!("Remove noise: frame {istep} out of {numberOfSteps}."))?;
+            }
         }
         Ok(denoised)
     })().context(|| format!("{}: noise not subtracted.", messageName(me)))

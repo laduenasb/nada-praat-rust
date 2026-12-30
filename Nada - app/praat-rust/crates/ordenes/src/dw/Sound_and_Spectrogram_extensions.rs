@@ -13,4 +13,3 @@ pub fn Sound_to_Spectrogram_pitchDependent(me: &Sound, analysisWidth: f64, dt: f
         Ok(alg::Sound_Pitch_to_Spectrogram(me, &thee, analysisWidth, dt, f1_hz, fmax_hz, df_hz, relative_bw)?)
     })().context(|| format!("{}: no Spectrogram created.", messageName(me)))
 }
-// REVISAR: función Melder_progress
