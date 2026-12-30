@@ -154,9 +154,40 @@ pub fn gui_trust(quien: Peticionario, action: &str) -> R<bool> {
     Ok(boton != 2 && quien != Peticionario::SinTitulo)
 }
 /// Desde aquí, errores y avisos salen en cuadros. Progreso, monitor y permiso los llama quien los necesite.
+// artsynth/Artword_Speaker_to_Sound.cpp, Paul Boersma. Los índices de
+// los tubos del original empiezan en 1. Los rangos de Rust empiezan en 0.
+fn dibuja_tracto(minimo: &[f64; 78], maximo: &[f64; 78], area: &[f64; 78]) {
+    let g = MONITOR.get().graphics;
+    if !g.si() { return }
+    Graphics_beginMovieFrame(g, Some(Melder_WHITE));
+    for (r, x, y, bajo, alto, inicio, fin) in [
+        (0..35, 0.0, 0.5, 0.0, 0.05, 0.0, 0.9),
+        (35..37, 0.0, 0.0, -0.000003, 0.00001, 0.2, 0.8),
+        (37..64, 0.5, 0.5, 0.0, 0.001, 0.0, 1.0),
+        (64..78, 0.5, 0.0, 0.001, 0.0, 0.5, 1.0),
+    ] {
+        let vp = Graphics_insetViewport(g, x, x + 0.5, y, y + 0.5);
+        Graphics_setWindow(g, 0.0, 1.0, bajo, alto);
+        Graphics_setColour(g, Melder_RED);
+        Graphics_function(g, &minimo[r.clone()], inicio, fin);
+        Graphics_function(g, &maximo[r.clone()], inicio, fin);
+        Graphics_setColour(g, Melder_BLACK);
+        Graphics_function(g, &area[r.clone()], inicio, fin);
+        if r.end != 78 {
+            Graphics_setLineType(g, Graphics_DOTTED);
+            Graphics_line(g, 0.0, 0.0, 1.0, 0.0);
+        }
+        Graphics_setLineType(g, Graphics_DRAWN);
+        Graphics_resetViewport(g, vp);
+    }
+    Graphics_endMovieFrame(g, 0.0);
+}
+
 pub fn Gui_injectMessageProcs(parent: GuiWindow) {
     topShell.set(parent);
     praat_melder::progreso::instala(Some(gui_progress));
+    praat_melder::progreso::instala_monitor(Some(|p, mensaje| gui_monitor(p, mensaje).map(|_| ())));
+    praat_ordenes::alg::instala_dibujo_tracto(Some(dibuja_tracto));
     ERROR.with(|x| *x.borrow_mut() = Some(Rc::new(gui_error)));
     AVISO.with(|x| *x.borrow_mut() = Some(Rc::new(gui_warning)));
     praat_numeros::pon_salida_avisos(gui_warning);

@@ -3,6 +3,7 @@
 //! Copyright (C) 1992-2005,2007-2022 Paul Boersma (TextGridArea.h), 1992-2026 Paul Boersma (TextGridArea.cpp).
 use crate::*;
 use praat_escucha::{SpeechRecognizer::{theCurrentSpeechRecognizerModelNames, theSpeechRecognizerLanguageNames}, TextGrid_Sound::{Hablantes, TextGrid_Sound_diarizeInterval, TextGrid_Sound_transcribeInterval}};
+use praat_melder::progreso::sin_progreso;
 use praat_numeros::nummath::NUMscale;
 use praat_objetos::clases::{IntervalTier, SpellingChecker, TextGrid, TextInterval, TextPoint, TextTier};
 use praat_ordenes::fon::{agrega, AnyTier_hasPoint, AnyTier_timeToHighIndex, AnyTier_timeToLowIndex, AnyTier_timeToNearestIndex, Function_convertStandardToSpecialUnit, Function_convertToNonlogarithmic, IntervalTier_create, IntervalTier_hasBoundary, IntervalTier_hasTime, IntervalTier_removeLeftBoundary, IntervalTier_removeText, IntervalTier_timeToIndex, Sound_extractPart, Sound_getNearestZeroCrossing, SpellingChecker_addNewWord, SpellingChecker_nextNotAllowedWord, TextGrid_addTier_copy, TextGrid_convertToBackslashTrigraphs, TextGrid_convertToUnicode, TextGrid_createWithoutTiers, TextGrid_extractPart, TextInterval_create, TextInterval_setText, TextPoint_create, TextTier_create, TextTier_removeText, Pitch_LEVEL_FREQUENCY};
@@ -730,12 +731,13 @@ fn menu_cb_AlignInterval(mut me: TextGridArea, cmd: EditorCommand, e: Envio) -> 
     if !me.iB("align_includeWords") && !me.iB("align_includePhonemes") {
         return throw("Nothing to be done.\nPlease switch on \"Include words\" and/or \"Include phonemes\" in the \"Alignment settings\".");
     }
-    FunctionArea_save(me, "Align interval");
-    let idioma = me.iS("align_language").to_string();
-    // Praat lee de un LongSound solo el intervalo; aquí se lee entero, así que un archivo muy largo gasta más memoria. Sin comparar todavía.
-    let (largo, corto) = (me.borrowedSoundArea.longSound(), me.borrowedSoundArea.sound());
-    let entero = if largo.si() { let mut s = praat_ordenes::fon::LongSound_extractPart(&largo, largo.xmin, largo.xmax, true)?; s.name = largo.name.clone(); Some(s) } else { None };
-    praat_ordenes::fon::TextGrid_anySound_alignInterval(&mut me.textGrid(), match &entero { Some(s) => s, None => &corto }, me.selectedTier, intervalNumber, &idioma, me.iB("align_includeWords"), me.iB("align_includePhonemes"))?;
+    sin_progreso(|| {
+        FunctionArea_save(me, "Align interval");
+        praat_ordenes::fon::TextGrid_anySound_alignInterval(
+            &mut me.textGrid(), &*me.borrowedSoundArea.data(), me.selectedTier, intervalNumber,
+            &me.iS("align_language"), me.iB("align_includeWords"), me.iB("align_includePhonemes"),
+        )
+    })?;
     FunctionArea_broadcastDataChanged(me);
     Ok(())
 }
@@ -780,12 +782,12 @@ fn menu_cb_TranscribeInterval(mut me: TextGridArea, cmd: EditorCommand, e: Envio
     }
     let intervalNumber: i64 = getSelectedInterval(me);
     if intervalNumber == 0 { return throw("Select an interval first"); }
-    {
+    sin_progreso(|| {
         FunctionArea_save(me, "Transcribe interval");
         let mut textGrid = me.textGrid();
         TextGrid_Sound_transcribeInterval(&mut textGrid, &me.borrowedSoundArea.sound(), me.selectedTier, intervalNumber, &me.iS("transcribe_model"), &me.iS("transcribe_language"), me.iB("transcribe_includeWords"), me.iB("transcribe_useVad"), (me.iR("vad_speechThreshold"), me.iR("vad_minNonSpeech"), me.iR("vad_minSpeech"), me.iR("vad_speechPadding")), me.iB("transcribe_diarize"),
-            Hablantes { maxNumSpeakers: me.iI("diarize_maxNumSpeakers"), allowSpeakersOverlap: me.iB("diarize_allowOverlap"), clusterThreshold: me.iR("diarize_clusterThreshold"), segmentationStep: me.iR("diarize_segmentationStep") })?;
-    }
+            Hablantes { maxNumSpeakers: me.iI("diarize_maxNumSpeakers"), allowSpeakersOverlap: me.iB("diarize_allowOverlap"), clusterThreshold: me.iR("diarize_clusterThreshold"), segmentationStep: me.iR("diarize_segmentationStep") })
+    })?;
     FunctionArea_broadcastDataChanged(me);
     Ok(())
 }
@@ -873,11 +875,11 @@ fn menu_cb_DiarizeInterval(mut me: TextGridArea, cmd: EditorCommand, e: Envio) -
     }
     let intervalNumber: i64 = getSelectedInterval(me);
     if intervalNumber == 0 { return throw("Select an interval first"); }
-    {
+    sin_progreso(|| {
         FunctionArea_save(me, "Diarize interval");
         let mut textGrid = me.textGrid();
-        TextGrid_Sound_diarizeInterval(&mut textGrid, &me.borrowedSoundArea.sound(), me.selectedTier, intervalNumber, me.iI("diarize_maxNumSpeakers"), me.iB("diarize_allowOverlap"), &me.iS("diarize_nonSpeechLabel"), &me.iS("diarize_speechLabel"), me.iR("diarize_clusterThreshold"), me.iR("diarize_segmentationStep"))?;
-    }
+        TextGrid_Sound_diarizeInterval(&mut textGrid, &me.borrowedSoundArea.sound(), me.selectedTier, intervalNumber, me.iI("diarize_maxNumSpeakers"), me.iB("diarize_allowOverlap"), &me.iS("diarize_nonSpeechLabel"), &me.iS("diarize_speechLabel"), me.iR("diarize_clusterThreshold"), me.iR("diarize_segmentationStep"))
+    })?;
     FunctionArea_broadcastDataChanged(me);
     Ok(())
 }

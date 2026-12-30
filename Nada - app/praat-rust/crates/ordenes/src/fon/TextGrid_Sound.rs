@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! fon/TextGrid_Sound.cpp (Paul Boersma), sin los dibujos.
 use super::*;
+use praat_objetos::longsound::LongSound;
 pub fn IntervalTier_check(me: &IntervalTier) -> bool {
     for iinterval in 1..=me.intervals.at.len() as i64 {
         let interval = &me.intervals.at[u(iinterval)];
@@ -146,10 +147,9 @@ pub fn TextGrid_Sound_extractIntervalsWhere(me: &TextGrid, sound: &Sound, tierNu
         Ok(list)
     })().context(|| format!("{} & {}: intervals not extracted.", messageName(me), messageName(sound)))
 }
-/// Con un Sound; el LongSound sólo llega desde el editor.
-pub fn TextGrid_anySound_alignInterval(me: &mut TextGrid, sonido: &Sound, tierNumber: i64, intervalNumber: i64, languageName: &str, includeWords: bool, includePhonemes: bool) -> R<()> {
+pub fn TextGrid_anySound_alignInterval(me: &mut TextGrid, sonido: &dyn Data, tierNumber: i64, intervalNumber: i64, languageName: &str, includeWords: bool, includePhonemes: bool) -> R<()> {
+    use crate::clases::Clase;
     use crate::dw::{inserta_tramo, tramo, tramos, SpeechSynthesizer_Sound_TextInterval_align};
-    use praat_objetos::thing::Data;
     let nombres = (messageName(me), messageName(sonido));
     (|| -> R<()> {
         let headTier = TextGrid_checkSpecifiedTierIsIntervalTier(me, tierNumber)?;
@@ -158,9 +158,14 @@ pub fn TextGrid_anySound_alignInterval(me: &mut TextGrid, sonido: &Sound, tierNu
         let nombre = s(&headTier.name).to_string();
         if !includeWords && !includePhonemes { return throw("Nothing to be done, because you asked neither for word alignment nor for phoneme alignment."); }
         if nombre.contains('/') { return throw("The current tier already has a slash (\"/\") in its name. Cannot create a word or phoneme tier from it."); }
-        let part = Sound_extractPart(sonido, interval.xmin, interval.xmax, kSound_windowShape::RECTANGULAR, 1.0, true)?;
+        let (part, sampleRate) = if let Some(largo) = sonido.as_any().downcast_ref::<LongSound>() {
+            (LongSound_extractPart(largo, interval.xmin, interval.xmax, true)?, largo.sampleRate)
+        } else {
+            let Some(corto) = Sound::de(sonido) else { return throw("The audio object must be a Sound or LongSound."); };
+            (Sound_extractPart(corto, interval.xmin, interval.xmax, kSound_windowShape::RECTANGULAR, 1.0, true)?, 1.0 / corto.dx)
+        };
         let mut synthesizer = crate::a_mano::voz::SpeechSynthesizer_create(languageName, "Female1")?;
-        synthesizer.d_samplingFrequency = (1.0 / sonido.dx).round();
+        synthesizer.d_samplingFrequency = sampleRate.round();
         let mut analysis = None; let mut tries = 0; const maxTries: i32 = 5;
         let fallo = |tries: i32| {
             Melder_casual(&format!("TRY {tries} FAILED (SpeechSynthesizer & Sound & TextInterval: align):\n    Tier {tierNumber}\n    Interval {intervalNumber}: {} .. {} “{}”", d(interval.xmin), d(interval.xmax), s(&interval.text)));

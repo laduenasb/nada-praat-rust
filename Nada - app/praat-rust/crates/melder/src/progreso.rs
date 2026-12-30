@@ -8,11 +8,34 @@ thread_local! {
     // Solo se instala en el hilo de la ventana. Ni los trabajadores ni
     // el ejecutable por lotes deben intentar despachar mensajes de Windows.
     static SALIDA: Cell<Option<Salida>> = const { Cell::new(None) };
+    static MONITOR: Cell<Option<Salida>> = const { Cell::new(None) };
     static PAUSA: Cell<bool> = const { Cell::new(false) };
     static FRACCION: Cell<Option<f64>> = const { Cell::new(None) };
 }
 
 pub fn instala(salida: Option<Salida>) { SALIDA.set(salida); }
+
+pub fn instala_monitor(salida: Option<Salida>) { MONITOR.set(salida); }
+
+/// autoMelderMonitor usa una ventana distinta de autoMelderProgress.
+/// Las tareas sin dibujo solo necesitan la fracción y el mensaje.
+pub struct Monitor(());
+impl Monitor {
+    pub fn activo() -> bool { !PAUSA.get() && MONITOR.get().is_some() }
+    pub fn nuevo(texto: &str) -> R<Self> {
+        Self::avisa(0.0, texto)?;
+        Ok(Self(()))
+    }
+    pub fn avisa(fraccion: f64, texto: &str) -> R<()> {
+        if Self::activo() {
+            if let Some(f) = MONITOR.get() { return f(fraccion, texto) }
+        }
+        Ok(())
+    }
+}
+impl Drop for Monitor {
+    fn drop(&mut self) { let _ = Self::avisa(1.0, ""); }
+}
 
 pub fn avisa(fraccion: f64, texto: &str) -> R<()> {
     if !PAUSA.get() {

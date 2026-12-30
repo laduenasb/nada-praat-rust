@@ -167,7 +167,7 @@ pub fn apunta(t: &mut Tabla) {
     });
     t.insert("MODIFY_TextGrid_Sound_alignInterval", |c| {
         let (me, you) = (c.uno::<TextGrid>(), c.uno::<Sound>());
-        TextGrid_anySound_alignInterval(&mut cambia::<TextGrid>(&me.0), &ver::<Sound>(&you.0), c.a.i("tierNumber"), c.a.i("intervalNumber"), c.a.s("language"), c.a.b("includeWords"), c.a.b("includePhonemes"))?;
+        TextGrid_anySound_alignInterval(&mut cambia::<TextGrid>(&me.0), &*ver::<Sound>(&you.0), c.a.i("tierNumber"), c.a.i("intervalNumber"), c.a.s("language"), c.a.b("includeWords"), c.a.b("includePhonemes"))?;
         avisa_cambio(c, &me.0);
         Ok(())
     });

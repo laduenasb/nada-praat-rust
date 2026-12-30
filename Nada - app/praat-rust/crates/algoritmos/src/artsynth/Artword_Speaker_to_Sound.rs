@@ -2,6 +2,14 @@
 //! artsynth/Artword_Speaker_to_Sound.cpp. Copyright (C) 1992-2005,2007,2008,2011,2012,2015-2017,2019,2021 Paul Boersma
 use super::*;
 use praat_objetos::clases::{Artword, Speaker};
+use praat_melder::progreso::Monitor;
+
+type DibujaTracto = fn(&[f64; 78], &[f64; 78], &[f64; 78]);
+thread_local! {
+    static TRACTO: std::cell::Cell<Option<DibujaTracto>> = const { std::cell::Cell::new(None) };
+}
+pub fn instala_dibujo_tracto(dibuja: Option<DibujaTracto>) { TRACTO.set(dibuja); }
+
 /// Devuelve el sonido y, por cada tubo pedido que exista, su anchura, presión o velocidad.
 fn sintetiza(artword: &mut Artword, speaker: &Speaker, fsamp: f64, oversampling: i64, pedidos: [i64; 9]) -> R<(Sound, Vec<Option<Sound>>)> {
     let nombre = messageName(artword);
@@ -24,6 +32,10 @@ fn sintetiza(artword: &mut Artword, speaker: &Speaker, fsamp: f64, oversampling:
         let mut onebygrad = 0.0;
         let mut art = Art_create();
         let mut T = Speaker_to_Delta(speaker);
+        let _monitor = Monitor::nuevo("Articulatory synthesis")?;
+        let dibuja = TRACTO.get().filter(|_| Monitor::activo());
+        let mut minimo = [100.0; 78];
+        let mut maximo = [-100.0; 78];
         Artword_intoArt(artword, &mut art, 0.0);
         Art_Speaker_intoDelta(&art, speaker, &mut T);
         let M = 89;
@@ -54,6 +66,19 @@ fn sintetiza(artword: &mut Artword, speaker: &Speaker, fsamp: f64, oversampling:
             let time = (sample - 1) as f64 / fsamp;
             Artword_intoArt(artword, &mut art, time);
             Art_Speaker_intoDelta(&art, speaker, &mut T);
+            if sample % 100 == 0 {
+                if let Some(dibuja) = dibuja {
+                    let mut area = [0.0; 78];
+                    for i in 0..78 {
+                        area[i] = T[i + 1].A;
+                        if area[i] < minimo[i] { minimo[i] = area[i]; }
+                        if area[i] > maximo[i] { maximo[i] = area[i]; }
+                    }
+                    dibuja(&minimo, &maximo, &area);
+                    Monitor::avisa(sample as f64 / numberOfSamples as f64,
+                        &format!("Articulatory synthesis: {} seconds", praat_melder::ftoa::half(time)))?;
+                }
+            }
             for n in 1..=oversampling {
                 for m in 1..=M {
                     let t = (m) as usize;

@@ -19,12 +19,11 @@ pub fn bandFilter(me: &mut Spectrum, fmid: f64, bandwidth: f64) {
         }
     }
 }
-// REVISAR: función Melder_monitor; instrucción: esperaba ; y hay: integer ienvelope = 1 ; autoMelderMonitor monitor ( U"Computing Hilbert envelopes..." ) ; while ( fmid; nombre autoMelderMonitor
+use praat_melder::progreso::Monitor;
 pub fn Sound_to_Harmonicity_GNE(me: &Sound, fmin: f64, fmax: f64, bandwidth: f64, step: f64) -> R<Matrix> {
     (|| -> R<Matrix> {
         let mut envelope: Vec<Sound> = vec![Default::default(); (1 + 100) as usize];
         let mut nenvelopes = Melder_ifloor((fmax - fmin) / step)?;
-        for ienvelope in 1..=100 {}
         let mut original10k = Sound_resample(me, 10000.0, 500)?;
         Vector_subtractMean(&mut original10k);
         let duration = me.xmax - me.xmin;
@@ -38,6 +37,7 @@ pub fn Sound_to_Harmonicity_GNE(me: &Sound, fmin: f64, fmax: f64, bandwidth: f64
         }
         let mut fmid = fmin;
         let mut ienvelope = 1;
+        let _monitor = Monitor::nuevo("Computing Hilbert envelopes...")?;
         while fmid <= fmax {
             // Con más de 100 bandas, Praat escribe fuera de la tabla y se cae.
             if ienvelope > 100 { return throw("Too many frequency bands (more than 100).") }
@@ -46,6 +46,8 @@ pub fn Sound_to_Harmonicity_GNE(me: &Sound, fmin: f64, fmax: f64, bandwidth: f64
             bandFilter(&mut bandSpectrum, fmid, bandwidth);
             bandFilter(&mut hilbertBandSpectrum, fmid, bandwidth);
             let band = Spectrum_to_Sound(&bandSpectrum)?;
+            Monitor::avisa(ienvelope as f64 / (nenvelopes as f64 + 1.0),
+                &format!("Computing Hilbert envelope {ienvelope}..."))?;
             let hilbertBand = Spectrum_to_Sound(&hilbertBandSpectrum)?;
             envelope[u(ienvelope)] = Sound_extractPart(&band, 0.0, duration, kSound_windowShape::RECTANGULAR, 1.0, true)?;
             for col in 1..=envelope[u(ienvelope)].nx {
