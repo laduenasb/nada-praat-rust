@@ -1,0 +1,51 @@
+# clases	orden	Rust	prueba
+Sound	To Pitch (raw autocorrelation)	pitch::raw_ac	pruebas/todo.py
+Sound	To Pitch (raw cross-correlation)	pitch::raw_cc	pruebas/todo.py
+Sound	To Pitch (filtered autocorrelation)	pitch::filtered_ac	pruebas/todo.py
+Sound	To Pitch (filtered cross-correlation)	pitch::filtered_cc	pruebas/todo.py
+Sound	To Pitch (shs)	pitch2::sound_to_pitch_shs	pruebas/todo.py
+Sound	To Pitch (SPINET)	pitch2::sound_to_pitch_spinet	pruebas/todo.py
+Sound	To Formant (burg)	formant::sound_to_formant_burg	pruebas/todo.py
+Sound	To Harmonicity (cc)	pitch::harmonicity_cc	pruebas/todo.py
+Sound	To Harmonicity (ac)	pitch::harmonicity_ac	pruebas/todo.py
+Sound	To Spectrum	num::sound_to_spectrum	pruebas/todo.py
+Sound	To PowerCepstrogram	cepstrum::sound_to_power_cepstrogram	pruebas/todo.py
+Sound	To Intensity	sound_to_intensity	pruebas/contraste.py
+Sound	To Spectrogram	spectrogram::sound_to_spectrogram_e	pruebas/espectro.py
+Pitch+Sound	To PointProcess (cc)	periodic::sound_pitch_to_point_process_cc	pruebas/todo.py
+PowerCepstrogram	Get CPPS	cepstrum::PowerCepstrogram::cpps	pruebas/todo.py
+Spectrum	Get centre of gravity	spectrum::centre_of_gravity	pruebas/todo.py
+Spectrum	Get standard deviation	spectrum::standard_deviation	pruebas/todo.py
+Spectrum	Get skewness	spectrum::skewness	pruebas/todo.py
+Spectrum	Get kurtosis	spectrum::kurtosis	pruebas/todo.py
+PointProcess	Get jitter (local)	point_process::jitter_local	pruebas/jitter.py
+PointProcess	Get jitter (local, absolute)	point_process::jitter_local_absolute	pruebas/jitter.py
+PointProcess	Get jitter (rap)	point_process::jitter_rap	pruebas/jitter.py
+PointProcess	Get jitter (ppq5)	point_process::jitter_ppq5	pruebas/jitter.py
+PointProcess	Get jitter (ddp)	point_process::jitter_ddp	pruebas/jitter.py
+PointProcess+Sound	Get shimmer (local)	shimmer::shimmer_local	pruebas/todo.py
+PointProcess+Sound	Get shimmer (local_dB)	shimmer::shimmer_local_db	pruebas/todo.py
+PointProcess+Sound	Get shimmer (apq3)	shimmer::shimmer_apq3	pruebas/todo.py
+PointProcess+Sound	Get shimmer (apq5)	shimmer::shimmer_apq5	pruebas/todo.py
+PointProcess+Sound	Get shimmer (apq11)	shimmer::shimmer_apq11	pruebas/todo.py
+PointProcess+Sound	Get shimmer (dda)	shimmer::shimmer_dda	pruebas/todo.py
+PitchTier	To PointProcess	pitchtier	pruebas/pitchtier.py
+PointProcess	To PitchTier	pulsos	pruebas/pulsos.py
+[Objects/ApplicationHelp]	Go to manual page	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+[Objects/ApplicationHelp]	Search	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+# Apertura de editores. Escena sonido en Windows.
+Sound	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+# Apertura de editores. Escena texto en Windows.
+Sound+TextGrid	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+# Apertura de editores. Escena analisis en Windows.
+Pitch	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+PointProcess	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+Spectrum	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+Spectrogram	View	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+FormantGrid	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+# Apertura de editores. Escena puntos en Windows.
+PitchTier	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+IntensityTier	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+DurationTier	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+AmplitudeTier	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py
+RealTier	View & Edit	crates/editores/src/ordenes.rs	crates/editores/pruebas/ventanas_editores.py

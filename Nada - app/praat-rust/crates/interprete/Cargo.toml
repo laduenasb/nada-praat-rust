@@ -1,0 +1,18 @@
+[package]
+name = "praat-interprete"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "El lenguaje de guiones de Praat en Rust"
+
+[dependencies]
+praat-melder = { path = "../melder" }
+praat-objetos = { path = "../objetos" }
+praat-numeros = { path = "../numeros", features = ["x87"] }
+
+[[bin]]
+name = "praat-script"
+path = "src/main.rs"
+
+# Independiente del espacio de trabajo hasta que quien coordina la añada a él.
+[workspace]

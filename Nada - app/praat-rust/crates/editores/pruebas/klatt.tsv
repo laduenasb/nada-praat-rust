@@ -1,0 +1,25 @@
+clases	orden	escena	comparaciones
+KlattGrid	Edit pitch tier	klatt1	6
+KlattGrid	Edit voicing amplitude tier	klatt1	6
+KlattGrid	Edit flutter tier	klatt1	6
+KlattGrid	Edit power1 tier	klatt1	6
+KlattGrid	Edit power2 tier	klatt1	6
+KlattGrid	Edit open phase tier	klatt1	6
+KlattGrid	Edit collision phase tier	klatt2	6
+KlattGrid	Edit double pulsing tier	klatt2	6
+KlattGrid	Edit spectral tilt tier	klatt2	6
+KlattGrid	Edit aspiration amplitude tier	klatt2	6
+KlattGrid	Edit breathiness amplitude tier	klatt2	6
+KlattGrid	Edit oral formant grid	klatt3	6
+KlattGrid	Edit nasal antiformant grid	klatt3	6
+KlattGrid	Edit oral formant amplitude tier	klatt3	6
+KlattGrid	Edit delta formant grid	klatt3	6
+KlattGrid	Edit tracheal formant grid	klatt3	6
+KlattGrid	Edit nasal formant amplitude tier	klatt4	6
+KlattGrid	Edit frication formant grid	klatt4	6
+KlattGrid	Edit frication formant amplitude tier	klatt4	6
+KlattGrid	Edit frication bypass tier	klatt4	6
+KlattGrid	Edit nasal formant grid	klatt5	6
+KlattGrid	Edit tracheal antiformant grid	klatt5	6
+KlattGrid	Edit tracheal formant amplitude tier	klatt5	6
+KlattGrid	Edit frication amplitude tier	klatt5	6

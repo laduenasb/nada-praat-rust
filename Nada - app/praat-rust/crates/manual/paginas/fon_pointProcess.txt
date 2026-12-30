@@ -1,0 +1,523 @@
+# paginas/fon_pointProcess.txt, sacado de fon/manual_pointProcess.cpp de Praat 7.0.04 por generar/genera.py. No editar a mano.
+#
+# manual_pointProcess.cpp
+#
+# Copyright (C) 1992-2008,2010,2011,2014-2017,2019-2023,2025,2026 Paul Boersma
+#
+# This code is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or (at
+# your option) any later version.
+#
+# This code is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this work. If not, see <http://www.gnu.org/licenses/>.
+Q	139
+################################################################################
+"Create empty PointProcess..."
+© Paul Boersma 2002-12-04
+
+A command in the @@New menu@ to create an empty @PointProcess. The newly created object is put in the list of objects.
+
+################################################################################
+"Create Poisson process..."
+© Paul Boersma 2004-10-05, 2023-05-31
+
+A command to create a @PointProcess object that represents a Poisson process.
+A Poisson process is a stationary point process with a fixed density %λ,
+which means that there are, on the average, %λ events per second.
+
+Settings
+========
+
+##Start time (s)
+:	%t__%min_, the beginning of the time domain, in seconds.
+
+##End time (s)
+:	%t__%max_, the end of the time domain, in seconds.
+
+##Density (Hz)
+:	the average number of points per second (%\la).
+
+Algorithm
+=========
+
+First, the number of points %N in the time domain is determined. Its expectation value is
+~	%Λ = (%t__%max_ – %t__%min_) · %density
+
+but its actual value is taken from the Poisson distribution:
+~	%P(\# points=%N) = (%Λ^%N / %N!) %e^^–%Λ
+
+Then, %N points are computed throughout the time domain, according to a uniform distribution:
+~	%p(%t) = 1 / (%t__%max_ – %t__%min_)   for %t ∈ [%t__%min_, %t__%max_]
+~	%p(%t) = 0   outside [%t__%min_, %t__%max_]
+
+Example
+=======
+
+Suppose that it rains between %t__%min_ = 2.0 seconds and %t__%max_ = 5.0 seconds,
+with an average of 4.0 drops per second expected to fall on my head.
+To simulate this process, you can click (or script) the following commands:
+{
+	\#{Create Poisson process:} "rain", 2.0, 5.0, 4.0
+	\@{PointProcess: ||Draw:} 0.0, 6.0, "no"
+	\@{Draw inner box}
+	\@{Marks bottom every:} 1, 1, "yes", "yes", "no"
+	\@{Text bottom:} "yes", "Time (s)"
+	\@{Text top:} "no", "##Three seconds of rain"
+}
+When you refresh this picture, e.g. by clicking on the “> 1” button and then on the “1 <” button,
+you will see that the points lie at different time points each time.
+This variation is due to the %stochasticity of the Poisson process:
+the points occur at random places.
+
+Also, the %number of points varies: on average, there will be 12 points,
+but there can just as easily be 10 or 15 points.
+As the rain shower lasts 3.0 seconds, the expected total number of drops on my head
+is %λ = 3.0 seconds · 4.0 drops/second = 12.0 drops, but the actual number
+of points is just as stochastic as their locations in time are.
+
+Fast implementation
+===================
+
+One can simulate the number of points and their times as follows.
+To show that our fast implementation does exactly the same as ##Create Poisson process...# does,
+we first make sure that the points lie at reproducible time points:
+{
+	\#`{random_initializeWithSeedUnsafelyButPredictably} (1234567654321)
+	\#{Create Poisson process:} "rain", 2.0, 5.0, 4.0
+	\@{PointProcess: ||Draw:} 0.0, 6.0, "yes"
+	\@{Text top:} "no", "##Three reproducible seconds of rain"
+	\#`{random_initializeSafelyAndUnpredictably} ()
+}
+These are only 8 points, and their times will not change when you click “> 1” followed by “1 <”,
+because Praat’s random generator is initialized to a fixed state,
+determined by the arbitrary number 1234567654321 (you can use any number you like,
+with different results depending on that number) in the first line of the script.
+
+To replicate how these 8 numbers were created, we first replicate their count:
+{
+	\`{random_initializeWithSeedUnsafelyButPredictably} (1234567654321)
+	n = \#`{randomPoisson} (12.0)
+	\`{writeInfoLine}: n
+}
+We then replicate the actual times according to the algorithm above:
+{
+	times# = \#`{randomUniform#} (n, 2.0, 5.0)
+	\`{writeInfoLine}: times#
+}
+In a PointProcess, these 8 points will be in sorted order:
+{
+	times# = \#`{sort#} (times#)
+	\`{writeInfoLine}: times#
+}
+Here you can see, as in the picture, that the interval between the 4th and 5th point
+is the largest, and the interval between the 5th and 6th point is the smallest.
+
+We can add these eight points at one stroke to an empty PointProcess:
+{
+	\#@{Create empty PointProcess:} "rain3", 2.0, 5.0
+	\#@{PointProcess: ||Add points:} times#
+	\@{PointProcess: ||Draw:} 0.0, 6.0, "yes"
+	\@{Text top:} "no", "##Three reproducible seconds of rain,
+	... fast implementation"
+}
+
+Slow implementation
+===================
+
+We could also have generated the eight points one by one,
+and added them immediately to an empty PointProcess:
+{
+	\`{random_initializeWithSeedUnsafelyButPredictably} (1234567654321)
+	n = \`{randomPoisson} (12.0)
+	\@{Create empty PointProcess:} "rain4", 2.0, 5.0
+	for i to n
+		time = \#`{randomUniform} (2.0, 5.0)
+		\#@{PointProcess: ||Add point:} time
+	endfor
+	\`{random_initializeSafelyAndUnpredictably} ()
+	\@{PointProcess: ||Draw:} 0.0, 6.0, "yes"
+	\@{Text top:} "no", "##Three reproducible seconds of rain,
+	... slow implementation"
+}
+This is slower than the fast implementation, because of two causes:
+(1) the for-loop shown in the Praat script above
+is slower than the for-loop in the C++ implementation of ##Add points...#.
+(2) every call to ##Add point...# causes the new point to be inserted
+into an existing array of points, so the complexity of the whole procedure
+is %O(%N^2) (as the complexity of insertion is %O(%N)), while ##Add points...#
+adds all new points to the end of the existing array (%O(%N · log %N)),
+then sorts the new array just once, which is again %O(%N · log %N).
+
+################################################################################
+
+P	PointEditor	© ppgb 20230608
+p	INTRO	0.0	0.0	-	One of the @Editors in Praat, for viewing and manipulating a @PointProcess object, which is optionally shown together with a @Sound object.
+p	ENTRY	0.0	0.0	-	Objects
+p	NORMAL	0.0	0.0	-	The editor shows:
+p	LIST_ITEM	0.0	0.0	-	• The @Sound, if you selected a Sound object together with the PointProcess object before you clicked ##View & Edit#.
+p	LIST_ITEM	0.0	0.0	-	• The @PointProcess; vertical blue lines represent the points.
+p	ENTRY	0.0	0.0	-	Playing
+p	NORMAL	0.0	0.0	-	To play (a part of) the %resynthesized sound (pulse train): @click any of the 8 buttons below and above the drawing area, or choose a command from the Play menu.
+p	NORMAL	0.0	0.0	-	To play the %original sound instead, use @@Shift-click@.
+p	ENTRY	0.0	0.0	-	Adding a point
+p	NORMAL	0.0	0.0	-	@Click at the desired time location, and choose "Add point at cursor" or type @@Keyboard shortcuts|Command-P@.
+p	ENTRY	0.0	0.0	-	Removing points
+p	NORMAL	0.0	0.0	-	To remove one or more points, make a @@time selection@ and choose ##Remove point(s)# from the ##Point# menu. If there is no selection, the point nearest to the cursor is removed.
+P	PointProcess	© ppgb 20110128
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	A PointProcess object represents a %%point process%, which is a sequence of %points %t__%i_ in time, defined on a domain [%t__%min_, %t__%max_]. The index %i runs from 1 to the number of points. The points are sorted by time, i.e. %t__%i+1_ > %t__%i_.
+p	ENTRY	0.0	0.0	-	PointProcess commands
+p	NORMAL	0.0	0.0	-	Creation from scratch:
+p	LIST_ITEM	0.0	0.0	-	• @@Create empty PointProcess...@
+p	LIST_ITEM	0.0	0.0	-	• @@Create Poisson process...@
+p	NORMAL	0.0	0.0	-	Creation of a pulse train from a pitch contour:
+p	LIST_ITEM	0.0	0.0	-	• @@PitchTier: To PointProcess@: area-1 along entire time domain.
+p	LIST_ITEM	0.0	0.0	-	• @@Pitch: To PointProcess@: same, but excludes voiceless intervals.
+p	LIST_ITEM	0.0	0.0	-	• @@Sound & Pitch: To PointProcess (cc)@: "pitch-synchronous": near locations of high amplitude.
+p	LIST_ITEM	0.0	0.0	-	• @@Sound & Pitch: To PointProcess (peaks)...@: "pitch-synchronous": near locations of high amplitude.
+p	LIST_ITEM	0.0	0.0	-	• @@Sound: To PointProcess (periodic, cc)...@: near locations of high amplitude.
+p	LIST_ITEM	0.0	0.0	-	• @@Sound: To PointProcess (periodic, peaks)...@: near locations of high amplitude.
+p	NORMAL	0.0	0.0	-	Creation from converting another object:
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: To PointProcess
+p	LIST_ITEM	0.0	0.0	-	• @@PitchTier: Down to PointProcess@
+p	LIST_ITEM	0.0	0.0	-	• @@IntensityTier: Down to PointProcess@
+p	NORMAL	0.0	0.0	-	Hearing:
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Play@: pulse train.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Hum@: pulse train with formants.
+p	NORMAL	0.0	0.0	-	Drawing:
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Draw...@
+p	NORMAL	0.0	0.0	-	Editing:
+p	LIST_ITEM	0.0	0.0	-	• ##PointProcess: View & Edit#: invokes a @PointEditor.
+p	LIST_ITEM	0.0	0.0	-	• ##PointProcess & Sound: View & Edit#: invokes a @PointEditor.
+p	LIST_ITEM	0.0	0.0	-	• Inside a @ManipulationEditor.
+p	NORMAL	0.0	0.0	-	Queries:
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get jitter (local)...@: periodic jitter.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get jitter (local, absolute)...@: periodic jitter.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get jitter (rap)...@: periodic jitter.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get jitter (ppq5)...@: periodic jitter.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get jitter (ddp)...@: periodic jitter.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get low index...@: index of nearest point not after specified time.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get high index...@: index of nearest point not before specified time.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get nearest index...@: index of point nearest to specified time.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Get interval...@: duration of interval around specified time.
+p	NORMAL	0.0	0.0	-	Set calculations:
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcesses: Union@: the union of two point processes.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcesses: Intersection@: the intersection of two point processes.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcesses: Difference@: the difference of two point processes.
+p	NORMAL	0.0	0.0	-	Modification:
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Add point...@: at a specified time.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Add points...@: at specified times.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Remove point...@: at specified index.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Remove point near...@: near specified time.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Remove points...@: between specified indices.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Remove points between...@: between specified times.
+p	NORMAL	0.0	0.0	-	Analysis:
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: To PitchTier...@: pitch values in interval centres.
+p	LIST_ITEM	0.0	0.0	-	• ##PointProcess & Sound: To Manipulation
+p	NORMAL	0.0	0.0	-	Synthesis:
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: To Sound (pulse train)...@
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: To Sound (hum)...@
+p	NORMAL	0.0	0.0	-	Conversion:
+p	LIST_ITEM	0.0	0.0	-	• ##PointProcess: To Matrix
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Up to TextGrid...
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Up to PitchTier...
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Up to IntensityTier...
+P	PointProcess: Add point...	© ppgb 20010410
+p	INTRO	0.0	0.0	-	A command to add a point to each selected @PointProcess.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time at which a point is to be added.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The point process is modified so that it contains the new point. If a point at the specified time was already present in the point process, nothing happens.
+P	PointProcess: Add points...	© ppgb 20230531
+p	INTRO	0.0	0.0	-	A command to add multiple points to each selected @PointProcess.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Times (s)
+p	DEFINITION	0.0	0.0	-	the times at which points are to be added.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The point process is modified so that it contains the new points. If a point at any specified time was already present in the point process, that point is still added.
+P	PointProcesses: Difference	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to compute the difference of two selected @PointProcess objects.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The resulting #PointProcess will contain only those points of the first selected original point process that do not occur in the second.
+p	NORMAL	0.0	0.0	-	The time domain of the resulting point process is equal to the time domain of the first original point process.
+P	PointProcess: Draw...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to draw every selected @PointProcess into the @@Picture window@.
+P	PointProcess: Get high index...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @PointProcess object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the index of the nearest point at or after the specified time, 0 if the point process contains no points, or a number higher than the number of points if the specified time is after the last point.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time from which a point is looked for, in seconds.
+P	PointProcess: Get interval...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @PointProcess object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the duration of the interval around a specified time. if the point process contains no points or if the specified time falls before the first point or not before the last point, the value is @undefined. Otherwise, the result is the distance between the nearest points to the left and to the right of the specified time. If the point process happens to contain a point at exactly the specified time, the duration of the interval following this point is returned.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time around which a point is looked for, in seconds.
+P	PointProcess: Get jitter (local)...	© ppgb 20221202
+p	INTRO	0.0	0.0	-	A command that becomes available in the @@Query submenu@ when you select a @PointProcess object.
+p	NORMAL	0.0	0.0	-	This command will write into the Info window the %%local jitter%, which is the average absolute difference between consecutive intervals, divided by the average interval (an interval is the time between two consecutive points).
+p	NORMAL	0.0	0.0	-	As %jitter is often used as a measure of voice quality (see @@Voice 2. Jitter@), the intervals are often considered to be %%glottal periods%. For this reason, the command has settings that can limit the possible duration of the interval (or period) or the possible difference in the durations of consecutive intervals (periods).
+p	ENTRY	0.0	0.0	-	1. The command window
+p	SCRIPT	5.4	3.0	-	Select inner viewport... 0.1 5.3 0.2 1.2+4*0.4\nheight = 100*(1+4*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PointProcess: Get jitter (local)\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0 (= all)\nHelvetica\ny += 40\nText... 255 right y half Period floor (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0001\nHelvetica\ny += 40\nText... 255 right y half Period ceiling (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.02\nHelvetica\ny += 40\nText... 255 right y half Maximum period factor:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 1.3\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the start time and end time of the part of the PointProcess that will be measured. Points outside this range will be ignored.
+p	TERM	0.0	0.0	-	##Period floor (s)
+p	DEFINITION	0.0	0.0	-	the shortest possible interval that will be used in the computation of jitter, in seconds. If an interval is shorter than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). This setting will normally be very small, say 0.1 ms.
+p	TERM	0.0	0.0	-	##Period ceiling (s)
+p	DEFINITION	0.0	0.0	-	the longest possible interval that will be used in the computation of jitter, in seconds. If an interval is longer than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). For example, if the minimum frequency of periodicity is 50 Hz, set this setting to 0.02 seconds; intervals longer than that could be regarded as voiceless stretches and will be ignored in the computation.
+p	TERM	0.0	0.0	-	##Maximum period factor
+p	DEFINITION	0.0	0.0	-	the largest possible difference between consecutive intervals that will be used in the computation of jitter. If the ratio of the durations of two consecutive intervals is greater than this, this pair of intervals will be ignored in the computation of jitter (each of the intervals could still take part in the computation of jitter in a comparison with its neighbour on the other side).
+p	ENTRY	0.0	0.0	-	2. Usage
+p	NORMAL	0.0	0.0	-	The local jitter can be used as a measure of voice quality; it is the most common jitter measurement and is usually expressed as a percentage. See @@Voice 2. Jitter@.
+p	ENTRY	0.0	0.0	-	3. Algorithm
+p	NORMAL	0.0	0.0	-	(In the following the term %absolute means two different things: (1) the absolute (i.e. non-negative) value of a real number, and (2) the opposite of %relative.)
+p	NORMAL	0.0	0.0	-	The local jitter is defined as the relative mean absolute second-order difference of the point process (= the first-order difference of the interval process), as follows.
+p	NORMAL	0.0	0.0	-	First, we define the absolute (non-relative) local jitter (in seconds) as the mean absolute (non-negative) difference of consecutive intervals:
+p	EQUATION	0.0	0.0	-	%jitter(seconds) = ∑__%i=2_^^%N^ |%T__%i_ - %T__%i-1_| / (%N - 1)
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i-1_ or %T__%i_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ is greater than ##Maximum period factor#, the term |%T__%i_ - %T__%i-1_| is not counted in the sum, and %N is lowered by 1 (if %N ends up being less than 2, the result of the command is @undefined).
+p	NORMAL	0.0	0.0	-	Second, we define the mean period as
+p	EQUATION	0.0	0.0	-	%meanPeriod(seconds) = ∑__%i=1_^^%N^ %T__%i_ / %N
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ is greater than ##Maximum period factor# %and %T__%i+1_/%T__%i_ or %T__%i_/%T__%i+1_ is greater than ##Maximum period factor#, the term %T__%i_ is not counted in the sum, and %N is lowered by 1; this procedure ensures that in the computation of the mean period we use at least all the intervals that had taken part in the computation of the absolute local jitter.
+p	NORMAL	0.0	0.0	-	Finally, we compute the (relative) local jitter as
+p	EQUATION	0.0	0.0	-	%jitter = %jitter(seconds) / %meanPeriod(seconds)
+p	NORMAL	0.0	0.0	-	The result is a value between 0 and 2, or between 0 and 200 percent.
+P	PointProcess: Get jitter (local, absolute)...	© ppgb 20221202
+p	INTRO	0.0	0.0	-	A command that becomes available in the @@Query submenu@ when you select a @PointProcess object.
+p	NORMAL	0.0	0.0	-	This command will write into the Info window the %%absolute local jitter%, which is the average absolute difference between consecutive intervals, in seconds (an interval is the time between two consecutive points).
+p	NORMAL	0.0	0.0	-	As %jitter is often used as a measure of voice quality (see @@Voice 2. Jitter@), the intervals are often considered to be %%glottal periods%. For this reason, the command has settings that can limit the possible duration of the interval (or period) or the possible difference in the durations of consecutive intervals (periods).
+p	ENTRY	0.0	0.0	-	1. The command window
+p	SCRIPT	5.4	3.0	-	Select inner viewport... 0.1 5.3 0.2 1.2+4*0.4\nheight = 100*(1+4*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PointProcess: Get jitter (local, absolute)\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0 (= all)\nHelvetica\ny += 40\nText... 255 right y half Period floor (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0001\nHelvetica\ny += 40\nText... 255 right y half Period ceiling (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.02\nHelvetica\ny += 40\nText... 255 right y half Maximum period factor:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 1.3\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the start time and end time of the part of the PointProcess that will be measured. Points outside this range will be ignored.
+p	TERM	0.0	0.0	-	##Period floor (s)
+p	DEFINITION	0.0	0.0	-	the shortest possible interval that will be used in the computation of jitter, in seconds. If an interval is shorter than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). This setting will normally be very small, say 0.1 ms.
+p	TERM	0.0	0.0	-	##Period ceiling (s)
+p	DEFINITION	0.0	0.0	-	the longest possible interval that will be used in the computation of jitter, in seconds. If an interval is longer than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). For example, if the minimum frequency of periodicity is 50 Hz, set this argument to 0.02 seconds; intervals longer than that could be regarded as voiceless stretches and will be ignored in the computation.
+p	TERM	0.0	0.0	-	##Maximum period factor
+p	DEFINITION	0.0	0.0	-	the largest possible difference between consecutive intervals that will be used in the computation of jitter. If the ratio of the durations of two consecutive intervals is greater than this, this pair of intervals will be ignored in the computation of jitter (each of the intervals could still take part in the computation of jitter in a comparison with its neighbour on the other side).
+p	ENTRY	0.0	0.0	-	2. Usage
+p	NORMAL	0.0	0.0	-	The local jitter can be used as a measure of voice quality. See @@Voice 2. Jitter@.
+p	ENTRY	0.0	0.0	-	3. Algorithm
+p	NORMAL	0.0	0.0	-	The absolute local jitter is defined as the absolute (i.e. non-relative) mean absolute (i.e. non-negative) second-order difference of the point process (= the first-order difference of the interval process), as follows.
+p	NORMAL	0.0	0.0	-	The absolute local jitter (in seconds) is the mean absolute (non-negative) difference of consecutive intervals:
+p	EQUATION	0.0	0.0	-	%jitter(seconds) = ∑__%i=2_^^%N^ |%T__%i_ - %T__%i-1_| / (%N - 1)
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i-1_ or %T__%i_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ is greater than ##Maximum period factor#, the term |%T__%i_ - %T__%i-1_| is not counted in the sum, and %N is lowered by 1 (if %N ends up being less than 2, the result of the command is @undefined).
+P	PointProcess: Get jitter (rap)...	© ppgb 20221202
+p	INTRO	0.0	0.0	-	A command that becomes available in the @@Query submenu@ when you select a @PointProcess object.
+p	NORMAL	0.0	0.0	-	This command will write into the Info window the %%Relative Average Perturbation% (RAP), a jitter measure defined as the average absolute difference between an interval and the average of it and its two neighbours, divided by the average interval (an interval is the time between two consecutive points).
+p	NORMAL	0.0	0.0	-	As jitter is often used as a measure of voice quality (see @@Voice 2. Jitter@), the intervals are often considered to be %%glottal periods%. For this reason, the command has settings that can limit the possible duration of the interval (or period) or the possible difference in the durations of consecutive intervals (periods).
+p	ENTRY	0.0	0.0	-	1. The command window
+p	SCRIPT	5.4	3.0	-	Select inner viewport... 0.1 5.3 0.2 1.2+4*0.4\nheight = 100*(1+4*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PointProcess: Get jitter (rap)\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0 (= all)\nHelvetica\ny += 40\nText... 255 right y half Period floor (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0001\nHelvetica\ny += 40\nText... 255 right y half Period ceiling (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.02\nHelvetica\ny += 40\nText... 255 right y half Maximum period factor:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 1.3\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the start time and end time of the part of the PointProcess that will be measured. Points outside this range will be ignored.
+p	TERM	0.0	0.0	-	##Period floor (s)
+p	DEFINITION	0.0	0.0	-	the shortest possible interval that will be used in the computation of jitter, in seconds. If an interval is shorter than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). This setting will normally be very small, say 0.1 ms.
+p	TERM	0.0	0.0	-	##Period ceiling (s)
+p	DEFINITION	0.0	0.0	-	the longest possible interval that will be used in the computation of jitter, in seconds. If an interval is longer than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). For example, if the minimum frequency of periodicity is 50 Hz, set this argument to 0.02 seconds; intervals longer than that could be regarded as voiceless stretches and will be ignored in the computation.
+p	TERM	0.0	0.0	-	##Maximum period factor
+p	DEFINITION	0.0	0.0	-	the largest possible difference between consecutive intervals that will be used in the computation of jitter. If the ratio of the durations of two consecutive intervals is greater than this, this pair of intervals will be ignored in the computation of jitter (each of the intervals could still take part in the computation of jitter in a comparison with its neighbour on the other side).
+p	ENTRY	0.0	0.0	-	2. Usage
+p	NORMAL	0.0	0.0	-	The RAP can be used as a measure of voice quality; it is the second most common jitter measurement (after @@PointProcess: Get jitter (local)...|local jitter@). See @@Voice 2. Jitter@.
+p	ENTRY	0.0	0.0	-	3. Algorithm
+p	NORMAL	0.0	0.0	-	Relative Average Perturbation is defined in terms of three consecutive intervals, as follows.
+p	NORMAL	0.0	0.0	-	First, we define the absolute (i.e. non-relative) Average Perturbation (in seconds):
+p	EQUATION	0.0	0.0	-	%absAP(seconds) = ∑__%i=2_^^%N-1^ |%T__%i_ - (%T__%i-1_ + %T__%i_ + %T__%i+1_) / 3| / (%N - 2)
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i-1_ or %T__%i_ or %T__%i+1_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ or %T__%i+1_/%T__%i_ or %T__%i_/%T__%i+1_ is greater than ##Maximum period factor#, the term |%T__%i_ - (%T__%i-1_ + %T__%i_ + %T__%i+1_) / 3| is not counted in the sum, and %N is lowered by 1 (if %N ends up being less than 3, the result of the command is @undefined).
+p	NORMAL	0.0	0.0	-	Second, we define the mean period as
+p	EQUATION	0.0	0.0	-	%meanPeriod(seconds) = ∑__%i=1_^^%N^ %T__%i_ / %N
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ is greater than ##Maximum period factor# %and %T__%i+1_/%T__%i_ or %T__%i_/%T__%i+1_ is greater than ##Maximum period factor#, the term %T__%i_ is not counted in the sum, and %N is lowered by 1; this procedure ensures that in the computation of the mean period we use at least all the intervals that had taken part in the computation of the absolute average perturbation.
+p	NORMAL	0.0	0.0	-	Finally, we compute the Relative Average Perturbation as
+p	EQUATION	0.0	0.0	-	%RAP = %absAP(seconds) / %meanPeriod(seconds)
+p	NORMAL	0.0	0.0	-	The result is a value between 0 and 2, or between 0 and 200 percent.
+P	PointProcess: Get jitter (ppq5)...	© ppgb 20221202
+p	INTRO	0.0	0.0	-	A command that becomes available in the @@Query submenu@ when you select a @PointProcess object.
+p	NORMAL	0.0	0.0	-	This command will write into the Info window the %%five-point Period Perturbation Quotient%, a jitter measure defined as the average absolute difference between an interval and the average of it and its four closest neighbours, divided by the average interval (an interval is the time between two consecutive points).
+p	NORMAL	0.0	0.0	-	As jitter is often used as a measure of voice quality (see @@Voice 2. Jitter@), the intervals are often considered to be %%glottal periods%. For this reason, the command has settings that can limit the possible duration of the interval (or period) or the possible difference in the durations of consecutive intervals (periods).
+p	ENTRY	0.0	0.0	-	1. The command window
+p	SCRIPT	5.4	3.0	-	Select inner viewport... 0.1 5.3 0.2 1.2+4*0.4\nheight = 100*(1+4*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PointProcess: Get jitter (ppq5)\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0 (= all)\nHelvetica\ny += 40\nText... 255 right y half Period floor (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0001\nHelvetica\ny += 40\nText... 255 right y half Period ceiling (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.02\nHelvetica\ny += 40\nText... 255 right y half Maximum period factor:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 1.3\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the start time and end time of the part of the PointProcess that will be measured. Points outside this range will be ignored.
+p	TERM	0.0	0.0	-	##Period floor (s)
+p	DEFINITION	0.0	0.0	-	the shortest possible interval that will be used in the computation of jitter, in seconds. If an interval is shorter than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). This setting will normally be very small, say 0.1 ms.
+p	TERM	0.0	0.0	-	##Period ceiling (s)
+p	DEFINITION	0.0	0.0	-	the longest possible interval that will be used in the computation of jitter, in seconds. If an interval is longer than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). For example, if the minimum frequency of periodicity is 50 Hz, set this argument to 0.02 seconds; intervals longer than that could be regarded as voiceless stretches and will be ignored in the computation.
+p	TERM	0.0	0.0	-	##Maximum period factor
+p	DEFINITION	0.0	0.0	-	the largest possible difference between consecutive intervals that will be used in the computation of jitter. If the ratio of the durations of two consecutive intervals is greater than this, this pair of intervals will be ignored in the computation of jitter (each of the intervals could still take part in the computation of jitter in a comparison with its neighbour on the other side).
+p	ENTRY	0.0	0.0	-	2. Usage
+p	NORMAL	0.0	0.0	-	The jitter can be used as a measure of voice quality. See @@Voice 2. Jitter@.
+p	ENTRY	0.0	0.0	-	3. Algorithm
+p	NORMAL	0.0	0.0	-	The five-point Period Perturbation Quotient (PPQ5) is defined in terms of five consecutive intervals, as follows.
+p	NORMAL	0.0	0.0	-	First, we define the absolute (i.e. non-relative) PPQ5 (in seconds):
+p	EQUATION	0.0	0.0	-	%absPPQ5(seconds) = ∑__%i=3_^^%N-2^ |%T__%i_ - (%T__%i-2_ + %T__%i-1_ + %T__%i_ + %T__%i+1_ + %T__%i+2_) / 5| / (%N - 4)
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i-2_ or %T__%i-1_ or %T__%i_ or %T__%i+1_ or %T__%i+2_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-2_/%T__%i-1_ or %T__%i-1_/%T__%i-2_ or %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ or %T__%i+1_/%T__%i_ or %T__%i_/%T__%i+1_ or %T__%i+2_/%T__%i+1_ or %T__%i+1_/%T__%i+2_ is greater than ##Maximum period factor#, the term |%T__%i_ - (%T__%i-2_ + %T__%i-1_ + %T__%i_ + %T__%i+1_ + %T__%i+2_) / 5| is not counted in the sum, and %N is lowered by 1 (if %N ends up being less than 5, the result of the command is @undefined).
+p	NORMAL	0.0	0.0	-	Second, we define the mean period as
+p	EQUATION	0.0	0.0	-	%meanPeriod(seconds) = ∑__%i=1_^^%N^ %T__%i_ / %N
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ is greater than ##Maximum period factor# %and %T__%i+1_/%T__%i_ or %T__%i_/%T__%i+1_ is greater than ##Maximum period factor#, the term %T__%i_ is not counted in the sum, and %N is lowered by 1; this procedure ensures that in the computation of the mean period we use at least all the intervals that had taken part in the computation of the absolute PPQ5.
+p	NORMAL	0.0	0.0	-	Finally, we compute the five-point Period Perturbation Quotient as
+p	EQUATION	0.0	0.0	-	%PPQ5 = %PPQ5(seconds) / %meanPeriod(seconds)
+p	NORMAL	0.0	0.0	-	The result is a value between 0 and 4, or between 0 and 400 percent.
+P	PointProcess: Get jitter (ddp)...	© ppgb 20221202
+p	INTRO	0.0	0.0	-	A command that becomes available in the @@Query submenu@ when you select a @PointProcess object.
+p	NORMAL	0.0	0.0	-	This command will write into the Info window the %%Difference of Differences of Periods%, a jitter measure defined as the average absolute difference between the consecutives differences between consecutive intervals, divided by the average interval (an interval is the time between two consecutive points).
+p	NORMAL	0.0	0.0	-	As jitter is often used as a measure of voice quality (see @@Voice 2. Jitter@), the intervals are often considered to be %%glottal periods%. For this reason, the command has settings that can limit the possible duration of the interval (or period) or the possible difference in the durations of consecutive intervals (periods).
+p	ENTRY	0.0	0.0	-	1. The command window
+p	SCRIPT	5.4	3.0	-	Select inner viewport... 0.1 5.3 0.2 1.2+4*0.4\nheight = 100*(1+4*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PointProcess: Get jitter (ddp)\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0 (= all)\nHelvetica\ny += 40\nText... 255 right y half Period floor (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0001\nHelvetica\ny += 40\nText... 255 right y half Period ceiling (s):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.02\nHelvetica\ny += 40\nText... 255 right y half Maximum period factor:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 1.3\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the start time and end time of the part of the PointProcess that will be measured. Points outside this range will be ignored.
+p	TERM	0.0	0.0	-	##Period floor (s)
+p	DEFINITION	0.0	0.0	-	the shortest possible interval that will be used in the computation of jitter, in seconds. If an interval is shorter than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). This setting will normally be very small, say 0.1 ms.
+p	TERM	0.0	0.0	-	##Period ceiling (s)
+p	DEFINITION	0.0	0.0	-	the longest possible interval that will be used in the computation of jitter, in seconds. If an interval is longer than this, it will be ignored in the computation of jitter (and the previous and next intervals will not be regarded as consecutive). For example, if the minimum frequency of periodicity is 50 Hz, set this argument to 0.02 seconds; intervals longer than that could be regarded as voiceless stretches and will be ignored in the computation.
+p	TERM	0.0	0.0	-	##Maximum period factor
+p	DEFINITION	0.0	0.0	-	the largest possible difference between consecutive intervals that will be used in the computation of jitter. If the ratio of the durations of two consecutive intervals is greater than this, this pair of intervals will be ignored in the computation of jitter (each of the intervals could still take part in the computation of jitter in a comparison with its neighbour on the other side).
+p	ENTRY	0.0	0.0	-	2. Usage
+p	NORMAL	0.0	0.0	-	The jitter can be used as a measure of voice quality. See @@Voice 2. Jitter@.
+p	ENTRY	0.0	0.0	-	3. Algorithm
+p	NORMAL	0.0	0.0	-	(In the following the term %absolute means two different things: (1) the absolute (i.e. non-negative) value of a real number, and (2) the opposite of %relative.)
+p	NORMAL	0.0	0.0	-	DDP is defined as the relative mean absolute (i.e. non-negative) third-order difference of the point process (= the second-order difference of the interval process), as follows.
+p	NORMAL	0.0	0.0	-	First, we define the absolute (i.e. non-relative) Average Perturbation (in seconds) as one third of the mean absolute (non-negative) difference of difference of consecutive intervals:
+p	EQUATION	0.0	0.0	-	%absDDP(seconds) = ∑__%i=2_^^%N-1^ |(%T__%i+1_ - %T__%i_) - (%T__%i_ - %T__%i-1_)| / (%N - 2)
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i-1_ or %T__%i_ or %T__%i+1_ is not between ###Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ or %T__%i+1_/%T__%i_ or %T__%i_/%T__%i+1_ is greater than ##Maximum period factor#, the term |2%T__%i_ - %T__%i-1_ - %T__%i+1_| is not counted in the sum, and %N is lowered by 1 (if %N ends up being less than 3, the result of the command is @undefined).
+p	NORMAL	0.0	0.0	-	Second, we define the mean period as
+p	EQUATION	0.0	0.0	-	%meanPeriod(seconds) = ∑__%i=1_^^%N^ %T__%i_ / %N
+p	NORMAL	0.0	0.0	-	where %T__%i_ is the duration of the %%i%th interval and %N is the number of intervals. If an interval %T__%i_ is not between ##Period floor# and ##Period ceiling#, or if %T__%i-1_/%T__%i_ or %T__%i_/%T__%i-1_ is greater than ##Maximum period factor# %and %T__%i+1_/%T__%i_ or %T__%i_/%T__%i+1_ is greater than ##Maximum period factor#, the term %T__%i_ is not counted in the sum, and %N is lowered by 1; this procedure ensures that in the computation of the mean period we use at least all the intervals that had taken part in the computation of DDP.
+p	NORMAL	0.0	0.0	-	Finally, we compute DDP as
+p	EQUATION	0.0	0.0	-	%DDP = %absDDP(seconds) / %meanPeriod(seconds)
+p	NORMAL	0.0	0.0	-	The result is exactly 3 times the @@PointProcess: Get jitter (rap)...|RAP@ jitter measurement: a value between 0 and 6, or between 0 and 600 percent.
+P	PointProcess: Get low index...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @PointProcess object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the index of the nearest point before or at the specified time, or 0 if the point process contains no points or the specified time is before the first point.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time from which a point is looked for, in seconds.
+P	PointProcess: Get nearest index...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @PointProcess object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the index of the point nearest to the specified time, or 0 if the point process contains no points.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time around which a point is looked for, in seconds.
+P	PointProcess: Hum	© ppgb 19970330
+p	INTRO	0.0	0.0	-	A command to hear a @PointProcess.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	A @Sound is created with the algorithm described at @@PointProcess: To Sound (hum)...@.
+p	NORMAL	0.0	0.0	-	This sound is then played.
+P	PointProcesses: Intersection	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to merge two selected @PointProcess objects into one.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The resulting #PointProcess will contain only those points that occur in both original point processes.
+p	NORMAL	0.0	0.0	-	The time domain of the resulting point process is the intersection of the time domains of the original point processes.
+P	PointProcess: Play	© ppgb 19970330
+p	INTRO	0.0	0.0	-	A command to hear a @PointProcess.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	A @Sound is created with the algorithm described at @@PointProcess: To Sound (pulse train)...@.
+p	NORMAL	0.0	0.0	-	This sound is then played.
+P	PointProcess: Remove point...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to remove a point from every selected @PointProcess.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Index
+p	DEFINITION	0.0	0.0	-	the index of the point that is to be removed.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Does nothing if %index is less than 1 or greater than the number of points %nt in the point process. Otherwise, one point is removed (e.g., if %index is 3, the third point is removed), and the other points stay the same.
+P	PointProcess: Remove point near...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to remove a point from every selected @PointProcess.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time (in seconds) around which a point is to be removed.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Does nothing if there are no points in the point process. Otherwise, the point nearest to %time is removed, and the other points stay the same.
+P	PointProcess: Remove points...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to remove a range of points from every selected @PointProcess.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From index (≥ 1)
+p	DEFINITION	0.0	0.0	-	the first index of the range of points that are to be removed.
+p	TERM	0.0	0.0	-	##To index
+p	DEFINITION	0.0	0.0	-	the last index of the range of points that are to be removed.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	All points that originally fell in the range [%fromIndex, %toIndex] are removed, and the other points stay the same.
+P	PointProcess: Remove points between...	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to remove a range of points from every selected @PointProcess.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From time (s)
+p	DEFINITION	0.0	0.0	-	the start of the domain from which all points are to be removed.
+p	TERM	0.0	0.0	-	##To time (s)
+p	DEFINITION	0.0	0.0	-	the end of the domain from which all points are to be removed.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	All points that originally fell in the domain [%fromTime, %toTime], including the edges, are removed, and the other points stay the same.
+P	PointProcess: To Sound (hum)...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	A command to convert every selected @PointProcess into a @Sound.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	A @Sound is created with the algorithm described at @@PointProcess: To Sound (pulse train)...@. This sound is then run through a sequence of second-order filters that represent five formants.
+P	PointProcess: To Sound (phonation)...	© ppgb 20070225
+p	INTRO	0.0	0.0	-	A command to convert every selected @PointProcess into a @Sound.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	A glottal waveform is generated at every point in the point process. Its shape depends on the settings %power1 and %power2 according to the formula
+p	EQUATION	0.0	0.0	-	%U(%x) = %x^^%power1^ - %x^^%power2^
+p	NORMAL	0.0	0.0	-	where %x is a normalized time that runs from 0 to 1 and %U(%x) is the normalized glottal flow in arbitrary units (the real unit is m^3/s). If %power1 = 2.0 and %power2 = 3.0, the glottal flow shape is that proposed by @@Rosenberg (1971)@, upon which for instance the Klatt synthesizer is based (@@Klatt & Klatt (1990)@):
+p	SCRIPT	4.5	3.0	-	Select outer viewport... 0 4.5 -0.4 3\nAxes... 0 1 -0.1 1\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes no\nDraw inner box\nDraw function... 0 1 1000 (x^2-x^3)*6\nText bottom... yes Time (normalized)\nText left... yes Glottal flow\n
+p	NORMAL	0.0	0.0	-	If %power1 = 3.0 and %power2 = 4.0, the glottal flow shape starts somewhat smoother, reflecting the idea that the glottis opens like a zipper:
+p	SCRIPT	4.5	3.0	-	Axes... 0 1 -0.1 1\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes no\nDraw inner box\nDraw function... 0 1 1000 (x^3-x^4)*8\nText bottom... yes Time (normalized)\nText left... yes Glottal flow\n
+p	NORMAL	0.0	0.0	-	For the generation of speech sounds, we do not take the glottal flow itself, but rather its derivative (this takes into account the influence of radiation at the lips). The glottal flow derivative is given by
+p	EQUATION	0.0	0.0	-	%dU(%x)/%dx = %power1 %x^^(%power1-1)^ - %power2 %x^^(%power2-1)^
+p	NORMAL	0.0	0.0	-	The flow derivative clearly shows the influence of the smoothing mentioned above. The unsmoothed curve, with %power1 = 2.0 and %power2 = 3.0, looks like:
+p	SCRIPT	4.5	4.0	-	Axes... 0 1 -9 3\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes no\nDraw inner box\nDraw function... 0 1 1000 (2*x-3*x^2)*6\nText bottom... yes Time (normalized)\nText left... yes Glottal flow derivative\n
+p	NORMAL	0.0	0.0	-	Unlike the unsmoothed curve, the smoothed curve, with %power1 = 3.0 and %power2 = 4.0, starts out horizontally:
+p	SCRIPT	4.5	4.0	-	Axes... 0 1 -9 3\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes no\nDraw inner box\nDraw function... 0 1 1000 (3*x^2-4*x^3)*8\nText bottom... yes Time (normalized)\nText left... yes Glottal flow derivative\n
+p	NORMAL	0.0	0.0	-	Another setting is the %%open phase%. If it is 0.70, the glottis will be open during 70 percent of a period. Suppose that the PointProcess has a pulse at time 0, at time 1, at time 2, and so on. The pulses at times 1 and 2 will then be turned into glottal flows starting at times 0.30 and 1.30:
+p	SCRIPT	4.5	2.5	-	Axes... 0 2 -0.1 1\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes yes\nOne mark bottom... 2 yes yes no\nDraw inner box\nDraw function... 0 0.3 2 0\nDraw function... 0.3 1.3 300 if x<1 then (((x-0.3)/0.7)^3-((x-0.3)/0.7)^4)*8 else 0 fi\nDraw function... 1.3 2 300 (((x-1.3)/0.7)^3-((x-1.3)/0.7)^4)*8\nText bottom... yes Time (normalized)\nText left... yes Glottal flow\n
+p	SCRIPT	4.5	2.5	-	Axes... 0 2 -9 3\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes yes\nOne mark bottom... 2 yes yes no\nDraw inner box\nDraw function... 0 0.3 2 0\nDraw function... 0.3 1.3 300 if x<1 then (3*((x-0.3)/0.7)^2-4*((x-0.3)/0.7)^3)*8 else 0 fi\nDraw function... 1.3 2 300 (3*((x-1.3)/0.7)^2-4*((x-1.3)/0.7)^3)*8\nText bottom... yes Time (normalized)\nText left... yes Glottal flow derivative\n
+p	NORMAL	0.0	0.0	-	The final setting that influences the shape of the glottal flow is the %%collision phase%. If it is 0.03, for instance, the glottal flow derivative will not go abruptly to 0 at a pulse, but will instead decay by a factor of %e (≈ 2.7183) every 3 percent of a period. In order to keep the glottal flow curve smooth (and the derivative continuous), the basic shape discussed above has to be shifted slightly to the right and truncated at the time of the pulse, to be replaced there with the exponential decay curve; this also makes sure that the average of the derivative stays zero, as it was above (i.e. the area under the positive part of the curve equals the area above the negative part). This is what the curves look like if %power1 = 3.0, %power2 = 4.0, %openPhase = 0.70 and %collisionPhase = 0.03:
+p	SCRIPT	4.5	2.5	-	Axes... 0 2 -0.1 1\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes yes\nOne mark bottom... 2 yes yes no\nDraw inner box\nxo = 0.32646\ng1 = 0.269422\nDraw function... 0 xo 300 g1 * exp(-x/0.03)\nDraw function... xo 1 300 (((x-xo)/0.7)^3-((x-xo)/0.7)^4)*8 + g1 * exp(-x/0.03)\nDraw function... 1 1+xo 300 g1 * exp(-(x-1)/0.03)\nDraw function... 1+xo 2 300 (((x-1-xo)/0.7)^3-((x-1-xo)/0.7)^4)*8 + g1 * exp(-(x-1)/0.03)\nText bottom... yes Time (normalized)\nText left... yes Glottal flow\n
+p	SCRIPT	4.5	2.5	-	Axes... 0 2 -9 3\nOne mark left... 0 yes yes yes\nOne mark bottom... 0 yes yes no\nOne mark bottom... 1 yes yes yes\nOne mark bottom... 2 yes yes no\nDraw inner box\nxo = 0.32646\ng1 = -8.980736 * 0.7\nDraw function... 0 xo 300 g1 * exp(-x/0.03)\nDraw function... xo 1 300 (3*((x-xo)/0.7)^2-4*((x-xo)/0.7)^3)*8 + g1 * exp(-x/0.03)\nDraw function... 1 1+xo 300 g1 * exp(-(x-1)/0.03)\nDraw function... 1+xo 2 300 (3*((x-1-xo)/0.7)^2-4*((x-1-xo)/0.7)^3)*8 + g1 * exp(-(x-1)/0.03)\nText bottom... yes Time (normalized)\nText left... yes Glottal flow derivative\n
+p	NORMAL	0.0	0.0	-	These curves have moved 2.646 percent of a period to the right. At time 1, the glottal flow curve turns from a convex polynomial into a concave exponential, and the derivative still has its minimum there.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Sampling frequency (Hz)
+p	DEFINITION	0.0	0.0	-	the sampling frequency of the resulting Sound object, e.g. 44100 hertz.
+p	TERM	0.0	0.0	-	##Adaptation factor
+p	DEFINITION	0.0	0.0	-	the factor by which a pulse height will be multiplied if the pulse time is not within ##Maximum period# from the previous pulse, and by which a pulse height will again be multiplied if the previous pulse time is not within ##Maximum period# from the pre-previous pulse. This factor is against abrupt starts of the pulse train after silences, and is 1.0 if you do want abrupt starts after silences.
+p	TERM	0.0	0.0	-	##Maximum period (s)
+p	DEFINITION	0.0	0.0	-	the minimal period that will be considered a silence, e.g. 0.05 seconds. Example: if ##Adaptation factor# is 0.6, and ##Adaptation time# is 0.02 s, then the heights of the first two pulses after silences of at least 20 ms will be multiplied by 0.36 and 0.6, respectively.
+P	PointProcess: To Sound (pulse train)...	© ppgb 20070225
+p	INTRO	0.0	0.0	-	A command to convert every selected @PointProcess into a @Sound.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	A pulse is generated at every point in the point process. This pulse is filtered at the Nyquist frequency of the resulting #Sound by converting it into a sampled #sinc function.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Sampling frequency (Hz)
+p	DEFINITION	0.0	0.0	-	the sampling frequency of the resulting Sound object, e.g. 44100 hertz.
+p	TERM	0.0	0.0	-	##Adaptation factor
+p	DEFINITION	0.0	0.0	-	the factor by which a pulse height will be multiplied if the pulse time is not within ##Adaptation time# from the pre-previous pulse, and by which a pulse height will again be multiplied if the pulse time is not within ##Adaptation time# from the previous pulse. This factor is against abrupt starts of the pulse train after silences, and is 1.0 if you do want abrupt starts after silences.
+p	TERM	0.0	0.0	-	##Adaptation time (s)
+p	DEFINITION	0.0	0.0	-	the minimal period that will be considered a silence, e.g. 0.05 seconds.
+p	TERM	0.0	0.0	-	##Interpolation depth
+p	DEFINITION	0.0	0.0	-	the extent of the sinc function to the left and to the right of the peak, e.g. 2000 samples.
+p	NORMAL	0.0	0.0	-	Example: if ##Adaptation factor# is 0.6, and ##Adaptation time# is 0.02 s, then the heights of the first two pulses after silences of at least 20 ms will be multiplied by 0.36 and 0.6, respectively.
+P	PointProcesses: Union	© ppgb 20021212
+p	INTRO	0.0	0.0	-	A command to merge two selected @PointProcess objects into one.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The resulting #PointProcess will contain all the points of the two original point processes, sorted by time. Points that occur in both original point processes, will occur only once in the resulting point process.
+p	NORMAL	0.0	0.0	-	The time domain of the resulting point process is the union of the time domains of the original point processes.
+P	PointProcess: Up to IntensityTier...	© ppgb 19970329
+p	INTRO	0.0	0.0	-	A command to promote every selected @PointProcess to an @IntensityTier.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Intensity (dB)
+p	DEFINITION	0.0	0.0	-	the intensity that will be associated with every point.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The times of all the points are trivially copied, and so is the time domain. The intensity information will be the same for every point.
+P	PointProcess: Up to PitchTier...	© ppgb 19970329
+p	INTRO	0.0	0.0	-	A command to promote every selected @PointProcess to a @PitchTier.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Frequency (Hz)
+p	DEFINITION	0.0	0.0	-	the pitch frequency that will be associated with every point.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The times of all the points are trivially copied, and so is the time domain. The pitch information will be the same for every point.

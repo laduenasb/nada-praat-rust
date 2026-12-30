@@ -1,0 +1,22 @@
+File type = "ooTextFile"
+Object class = "NavigationContext"
+
+<exists>
+2
+"a"
+"e"
+<is equal to>
+<OR>
+<exists>
+2
+"p"
+"t"
+<is equal to>
+<OR>
+<exists>
+1
+"m"
+<contains>
+<AND>
+<before or after or both>
+<false>

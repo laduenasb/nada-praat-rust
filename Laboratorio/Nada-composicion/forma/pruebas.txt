@@ -1,0 +1,23 @@
+== forma
+contemplativa  Sa agudo al 37 %  vaivén medio 0.8 st  grave antes 89 %  suena 0.71
+instrumental   Sa agudo al 19 %  vaivén medio 0.8 st  grave antes 89 %  suena 0.73
+dhrupad        Sa agudo al 29 %  vaivén medio 0.3 st  grave antes 89 %  suena 0.81
+khayal         Sa agudo al 8 %  vaivén medio 1.6 st  grave antes 86 %  suena 0.75
+ok la forma se abre poco a poco
+== causal
+4172 gestos antes de un sam sin llegada: 0 alteran lo ya sonado; 3961 tienen efecto
+== intensidad
+contemplativa  giros/s 1.1 1.2 1.3 1.2 1.3 1.4 1.4 1.4 1.9 2.1 1.3 1.1  pico 3.5  suena 0.70 0.74 0.74 0.74 0.73 0.75 0.72 0.73 0.75 0.79 0.74 0.48
+instrumental   giros/s 1.0 1.2 1.3 2.3 4.3 3.6 2.5 2.8 3.7 3.9 3.6 1.0  pico 6.0  suena 0.71 0.73 0.71 0.73 0.80 0.91 0.76 0.79 0.70 0.64 0.71 0.52
+dhrupad        giros/s 0.7 0.8 0.8 0.8 0.9 2.0 2.6 2.1 1.7 1.8 1.5 0.7  pico 3.6  suena 0.78 0.84 0.83 0.82 0.83 0.79 0.83 0.93 0.80 0.80 0.81 0.59
+khayal         giros/s 1.2 2.1 2.3 2.8 2.8 3.3 3.4 2.7 2.9 3.3 3.1 1.1  pico 6.1  suena 0.70 0.78 0.80 0.80 0.78 0.78 0.78 0.77 0.77 0.75 0.72 0.52
+== musica Bhairav,Deshkar
+{ piezas: 72, conError: 0, msMax: 108, avisos: { 'repite contemplativa': 5, 'evoluciona contemplativa': 7, 'repite instrumental': 1, 'repite dhrupad': 7, 'evoluciona dhrupad': 2, 'repite khayal': 3, 'evoluciona khayal': 1 } } cruzada Bhoopali/Deshkar: 24/24 distinguidas gestos: pasado intacto 120/120; con efecto 111/120 reproducible true 
+== musica Bhimpalasi,Marwa
+{ piezas: 72, conError: 0, msMax: 129, avisos: { 'repite contemplativa': 8, 'evoluciona contemplativa': 4, 'evoluciona instrumental': 1, 'repite dhrupad': 11, 'evoluciona dhrupad': 3, 'repite khayal': 11, 'repite instrumental': 1, 'evoluciona khayal': 2 } } cruzada Bhoopali/Deshkar: 24/24 distinguidas gestos: pasado intacto 120/120; con efecto 113/120 reproducible true 
+== musica Yaman,Bhoopali
+{ piezas: 72, conError: 0, msMax: 152, avisos: { 'repite contemplativa': 3, 'evoluciona contemplativa': 1, 'evoluciona instrumental': 1, 'repite dhrupad': 9, 'evoluciona dhrupad': 4, 'evoluciona khayal': 5, 'repite instrumental': 1, 'repite khayal': 2 } } cruzada Bhoopali/Deshkar: 24/24 distinguidas gestos: pasado intacto 120/120; con efecto 110/120 reproducible true 
+== musica Kamod,Malkauns
+{ piezas: 72, conError: 1, msMax: 156, avisos: { 'evoluciona contemplativa': 4, 'repite contemplativa': 7, 'repite instrumental': 1, 'evoluciona instrumental': 1, 'repite dhrupad': 7, 'evoluciona dhrupad': 4, 'evoluciona khayal': 6, 'repite khayal': 3 } } [ 'Malkauns contemplativa peso:Al revés: M>d', 1 ] cruzada Bhoopali/Deshkar: 24/24 distinguidas gestos: pasado intacto 120/120; con efecto 109/120 reproducible true 
+== musica Todi
+{ piezas: 36, conError: 0, msMax: 171, avisos: { 'evoluciona contemplativa': 3, 'repite contemplativa': 1 } } cruzada Bhoopali/Deshkar: 24/24 distinguidas gestos: pasado intacto 60/60; con efecto 55/60 reproducible true 

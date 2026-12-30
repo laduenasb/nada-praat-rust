@@ -1,0 +1,22 @@
+File type = "ooTextFile"
+Object class = "NoulliGrid"
+
+0
+1
+2
+"uno"
+"dos"
+1
+0
+1
+2
+0
+0.5
+2
+0.1
+0.9
+0.5
+1
+2
+0.6
+0.4

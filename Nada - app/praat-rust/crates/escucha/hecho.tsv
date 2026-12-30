@@ -1,0 +1,87 @@
+fuente	función	Rust	estado	comprobación
+external/whispercpp/whisper.cpp	whisper_vad_init_with_params	silero.rs	idéntico	comparar.py silero
+external/whispercpp/whisper.cpp	whisper_vad_build_graph	silero.rs	idéntico	comparar.py silero
+external/whispercpp/whisper.cpp	whisper_vad_detect_speech	silero.rs	idéntico	comparar.py silero
+external/whispercpp/whisper.cpp	whisper_vad_segments_from_probs	silero.rs	idéntico	comparar.py silero
+external/whispercpp/whisper.cpp	whisper_vad_segments_from_samples	silero.rs	idéntico	comparar.py silero
+external/whispercpp/diarize.cpp	diarize_init_from_memory	diarize.rs	idéntico	comparar.py hablantes
+external/whispercpp/diarize.cpp	diarize_full	diarize.rs	idéntico	comparar.py hablantes
+external/whispercpp/whisper.cpp	whisper_model_load	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_init_state	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	aheads_masks_init	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_kv_cache_find_slot	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_kv_cache_cell_max	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_kv_cache_clear	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_kv_cache_seq_rm	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_kv_cache_seq_cp	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_batch_prep_legacy	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_lang_id	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	whisper_lang_str	whisper/mod.rs	idéntico	comparar.py whisper, cuantos, rotos
+external/whispercpp/whisper.cpp	dft	whisper/mel.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	fft	whisper/mel.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	log_mel_spectrogram	whisper/mel.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_build_graph_conv	whisper/grafos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_build_graph_encoder	whisper/grafos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_build_graph_cross	whisper/grafos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_build_graph_decoder	whisper/grafos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_encode_internal	whisper/grafos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_decode_internal	whisper/grafos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_compute_logprobs	whisper/muestreo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_compute_probs	whisper/muestreo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_process_logits	whisper/muestreo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_sample_token	whisper/muestreo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_sample_token_topk	whisper/muestreo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_sequence_score	whisper/muestreo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	voice_length	whisper/tiempos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	get_signal_energy	whisper/tiempos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_exp_compute_token_level_timestamps	whisper/tiempos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	median_filter	whisper/tiempos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	dtw_and_backtrace	whisper/tiempos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_exp_compute_token_level_timestamps_dtw	whisper/tiempos.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_vad	whisper/todo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_lang_auto_detect_with_state	whisper/todo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_full	whisper/todo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/whisper.cpp	whisper_full_with_state	whisper/todo.rs	idéntico	comparar.py whisper, cuantos
+external/whispercpp/ops.cpp	add	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	mul	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	scale	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	norm	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	soft_max	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	gelu	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	relu	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	leaky_relu	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	sigmoid	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	tanh	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	sqrt	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	mul_mat	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	im2col	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	conv_1d	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	conv_2d	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	pool_1d	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	pad_reflect_1d	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	mean	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	concat	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	get_rows	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/ops.cpp	cpy	ggml/ops.rs	idéntico	comparar.py silero, hablantes, whisper
+external/whispercpp/quants.c, ggml-quants.cpp	q4_0	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q4_1	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q5_0	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q5_1	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q8_0	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q2_K	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q3_K	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q4_K	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q5_K	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+external/whispercpp/quants.c, ggml-quants.cpp	q6_K	ggml/cuantizados.rs	idéntico	comparar.py cuantos
+fon/SpeechRecognizer.cpp	SpeechRecognizer_create	SpeechRecognizer.rs	idéntico	comparar.py whisper, cuantos, rotos
+fon/SpeechRecognizer.cpp	SpeechRecognizer_recognize	SpeechRecognizer.rs	idéntico	comparar.py whisper, cuantos, rotos
+fon/SpeechRecognizer.cpp	SpeechRecognizer_runWhisper	SpeechRecognizer.rs	idéntico	comparar.py whisper, cuantos, rotos
+fon/SpeechRecognizer.cpp	resampleForWhisper	SpeechRecognizer.rs	idéntico	comparar.py silero
+fon/SpeechRecognizer.cpp	doSileroVad	SpeechRecognizer.rs	idéntico	comparar.py silero
+fon/SpeechRecognizer.cpp	doDiarization	SpeechRecognizer.rs	idéntico	comparar.py hablantes
+dwtools/Sound_and_TextGrid_extensions.cpp	Sound_to_TextGrid_speechActivity_silero	TextGrid_Sound.rs	idéntico	comparar.py silero
+fon/TextGrid_Sound.cpp	TextGrid_Sound_diarizeInterval	TextGrid_Sound.rs	idéntico	comparar.py hablantes
+fon/TextGrid_Sound.cpp	TextGrid_Sound_transcribeInterval	TextGrid_Sound.rs	idéntico	comparar.py intervalo
+fon/TextGrid_Sound.cpp	splitIntervalIntoWhisperSegments	TextGrid_Sound.rs	idéntico	comparar.py intervalo
+fon/SpeechRecognizer.cpp	theCurrentSpeechRecognizerModelNames	SpeechRecognizer.rs	sin comparar	salen solo en un menú; el orden sigue la fuente
+fon/SpeechRecognizer.cpp	theSpeechRecognizerLanguageNames	SpeechRecognizer.rs	sin comparar	salen solo en un menú; el orden sigue la fuente

@@ -1,0 +1,16 @@
+File type = "ooTextFile"
+Object class = "ResultsMFC 2"
+
+3
+"uno"
+"x"
+3
+0.5
+"cuatro"
+"y"
+2
+0.75
+"dos"
+"y"
+1
+1.25

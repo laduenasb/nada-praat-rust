@@ -1,0 +1,150 @@
+// aritmética y orden de operaciones
+1 + 2 * 3 ^ 2 ^ 2 - 4 / 3
+-2 ^ 2
+(-8) ^ (1/3)
+2 ^ -1
+7 div 2, " ", -7 div 2, " ", 7 mod 3, " ", -7 mod 3, " ", 7.5 mod 2
+7 div 0, " ", 7 mod 0, " ", 1 / 0, " ", 0 / 0
+1 < 2, 1 <= 1, 2 > 3, 2 >= 2, 1 = 1, 1 <> 1, 1 == 1, 1 != 2
+undefined = undefined, undefined < 1, undefined <> 1
+"a" < "b", "a" = "a", "a" <> "b", "B" < "a", "a" >= "a", "a" <= "a", "a" > "b"
+not 1, not 0, 1 and 0, 1 or 0, 0 or 0, undefined and 1
+not 1 = 2, " ", 1 = 1 and 2 = 2 or foo
+if 1 then "a" else "b" fi, if 0 then 1 else 2 endif, if 1 > 2 then 3 else if 1 then 4 else 5 fi fi
+1e300 * 1e300, " ", 1e-320, " ", 123456789012345678, " ", 0.1 + 0.2, " ", 1e15, " ", 1e16, " ", 1.0e-5
+50%, " ", 3.5%
+pi, " ", e, " ", undefined
+"abc" + "def", "abcdef" - "def", "abcdef" - "x"
+"a" + string$ (3)
+{ 1, 2, 3 } + 1, " ", 1 + { 1, 2, 3 }, " ", { 1, 2 } + { 3, 4 }, " ", { 1, 2 } - 1, " ", 5 - { 1, 2 }, " ", { 1, 2 } * { 3, 4 }, " ", { 1, 2 } / 4, " ", { 1, 2 } / { 4, 8 }, " ", 3 / { 1, 2 }, " ", - { 1, 2 }
+{{ 1, 2 }, { 3, 4 }} + 1, " ", 2 * {{ 1, 2 }, { 3, 4 }}, " ", {{ 1, 2 }} - {{ 3, 4 }}, " ", {{ 1, 2 }} / 3, " ", - {{ 1, 2 }}, " ", 1 / {{ 1, 2 }}
+{{ 1, 2 }, { 3, 4 }} + { 1, 2 }
+{ 1, 2 } + {{ 1, 2 }, { 3, 4 }}
+{ 1, 2 } ^ 2
+{{ 1, 2 }} ^ 2
+{ 1, 2 } + { 1, 2, 3 }
+{ 1, 2 } * { 1, 2, 3 }
+{ 1, 2 } / { 1, 2, 3 }
+{ 1, 2 } = { 1, 2 }, { 1, 2 } <> { 1, 2 }, {{ 1 }} = {{ 1 }}, { "a" } = { "a" }, { "a" } <> { "b" }
+{ 1, 2 } < { 1, 2 }
+{ { 1, 2 }, { 3, 4 } }
+{ 1 + 1, 2 * 2, size ({ 1, 2 }) }
+// matemáticas
+abs (-3), " ", round (2.5), " ", round (-2.5), " ", floor (-1.5), " ", ceiling (-1.5), " ", rectify (-1), " ", sqrt (2), " ", sqrt (-1)
+sin (1), " ", cos (1), " ", tan (1), " ", arcsin (0.5), " ", arccos (0.5), " ", arctan (0.5), " ", arcsin (2), " ", arctan2 (1, 2)
+exp (1), " ", sinh (1), " ", cosh (1), " ", tanh (1), " ", arcsinh (1), " ", arccosh (2), " ", arctanh (0.5), " ", sigmoid (0.3), " ", invSigmoid (0.3)
+log2 (10), " ", ln (10), " ", log10 (1000), " ", ln (0), " ", ln (-1), " ", log2 (0), " ", log10 (-1), " ", arccosh (0.5)
+sinc (0.7), " ", sincpi (0.7), " ", erf (0.7), " ", erfc (0.7), " ", gaussP (1), " ", gaussQ (1), " ", invGaussQ (0.1), " ", lnGamma (5.5)
+hertzToBark (1000), " ", barkToHertz (8), " ", phonToDifferenceLimens (40), " ", differenceLimensToPhon (30), " ", hertzToMel (1000), " ", melToHertz (900), " ", hertzToSemitones (200), " ", semitonesToHertz (12), " ", erb (1000), " ", hertzToErb (1000), " ", erbToHertz (15)
+chiSquareP (3, 2), " ", chiSquareQ (3, 2), " ", studentP (1.5, 10), " ", studentQ (1.5, 10), " ", invStudentQ (0.05, 10), " ", invChiSquareQ (0.05, 3), " ", incompleteGammaP (2, 3)
+fisherP (3, 2, 10), " ", fisherQ (3, 2, 10), " ", invFisherQ (0.05, 2, 10), " ", binomialP (0.3, 4, 10), " ", binomialQ (0.3, 4, 10), " ", invBinomialP (0.05, 4, 10), " ", invBinomialQ (0.05, 4, 10), " ", incompleteBeta (2, 3, 0.4)
+beta (2, 3), " ", beta2 (2, 3), " ", besselI (1, 2), " ", besselK (1, 2), " ", lnBeta (2, 3), " ", soundPressureToPhon (0.02, 5)
+min (3, 1, 2), " ", max (3, 1, 2), " ", imin (3, 1, 2), " ", imax (3, 1, 2), " ", min (1, undefined), " ", max ({ 4, 5 }), " ", min_e ({ 4, 5 }), " ", imax ({ 4, 5 }), " ", max_removeUndefined ({ 4, undefined })
+min ("b", "a"), max ("b", "a")
+norm ({ 3, 4 }), " ", norm ({ 3, 4 }, 1), " ", norm ({ 3, 4 }, undefined), " ", norm ({{ 3, 4 }, { 1, 2 }})
+sum (1, 2, 3)
+sum ({ 1, 2, 3 }), " ", sum ({{ 1, 2 }, { 3, 4 }}), " ", mean ({ 1, 2, 4 }), " ", mean ({{ 1, 2 }, { 3, 5 }}), " ", stdev ({ 1, 2, 4 }), " ", center ({ 1, 2, 4 }), " ", stdev ({ 1 }), " ", mean (zero# (0))
+inner ({ 1, 2 }, { 3, 4 }), " ", correlation ({ 1, 2, 4 }, { 3, 4, 1 }), " ", quantile ({ 3, 1, 2 }, 0.5), " ", size ({ 1, 2 }), " ", numberOfRows ({{ 1, 2 }}), " ", numberOfColumns ({{ 1, 2 }}), " ", size ({ "a" })
+inner ({ 1, 2 }, { 3 })
+length ("abc"), " ", length ("ñandú"), " ", number ("3.5abc"), " ", number ("abc"), " ", number (" 7"), " ", number ("50%"), " ", number ("--undefined--")
+index ("abcabc", "c"), rindex ("abcabc", "c"), index ("abc", "z"), rindex ("abc", "z"), index ("ñac", "c"), index ("abc", ""), rindex ("abc", "")
+index_caseInsensitive ("aBC", "bc"), index_regex ("abc123", "[0-9]+"), rindex_regex ("abc123", "[0-9]"), startsWith ("abc", "ab"), endsWith ("abc", "bc"), startsWith ("abc", ""), index_regex ("a", "(")
+startsWith_caseInsensitive ("aBC", "ab"), endsWith_caseInsensitive ("abC", "Bc")
+extractNumber ("a = 3.5 x", "a ="), " ", extractNumber ("a = b", "a ="), " ", extractWord$ ("nombre: pepe luis", "nombre:"), "|", extractLine$ ("nombre: pepe luis", "nombre: "), "|", extractWord$ ("a", "z"), "|", extractNumber ("x 5%", "x")
+left$ ("abc"), left$ ("abc", 2), right$ ("abc"), right$ ("abc", 2), mid$ ("abcde", 2), mid$ ("abcde", 2, 3), left$ ("abc", 9), left$ ("abc", -1), mid$ ("abc", 0, 2), mid$ ("abc", 5, 2)
+padLeft$ ("ab", 5), "|", padRight$ ("ab", 5), "|", padLeft$ ("ab", 5, "."), "|", truncateLeft$ ("abcdef", 4), "|", truncateRight$ ("abcdef", 4), "|", padOrTruncateLeft$ ("abcdef", 4), "|", padOrTruncateRight$ ("abc", 5, "-"), "|"
+padLeft$ ("ab", 5, "xy")
+fixed$ (3.14159, 2), " ", fixed$ (0.0000123, 2), " ", fixed$ (undefined, 2), " ", percent$ (0.123, 1), " ", fixed$ (-1234.5, 0), " ", fixed$ (1e20, 3), " ", half$ (1/3), " ", single$ (1/3), " ", string$ (1/3)
+hexadecimal$ (255), " ", hexadecimal$ (255, 8), " ", hexadecimal$ (-1), " ", bigInteger$ (1234567), " ", bigInteger$ (-12345)
+replace$ ("banana", "an", "o", 0), " ", replace$ ("banana", "a", "e", 1), " ", replace_regex$ ("banana", "[an]+", "<&>", 0), " ", replace_regex$ ("banana", "(b)(a)", "\2\1", 1), " ", replace_regex$ ("ab", "^", "x", 0)
+replace_regex$ ("a", "(", "x", 0)
+replace$ ("a", "", "x", 0)
+unicodeToBackslashTrigraphs$ ("áñŋ"), " ", backslashTrigraphsToUnicode$ ("\a'\ng"), " ", unicode$ (241), " ", unicode ("ñ")
+date$ () <> "", " ", size (date# ()), " ", length (date_iso$ ()), " ", length (date_utc$ ()) > 10
+lowerCase$ ("ÁbC dE"), " ", upperCase$ ("áßc"), " ", lowerCaseAppleOrSnake$ ("a")
+camelCase$ ("Hola Mundo cruel"), " ", upperCamelCase$ ("hola mundo cruel"), " ", lowerCamelCase$ ("Hola Mundo cruel"), " ", lowerSnakeCase$ ("Hola Mundo cruel"), " ", upperSnakeCase$ ("Hola Mundo cruel")
+hex$ ("abc", 5), " ", unhex$ (hex$ ("abc", 5), 5), " ", hash ("abc")
+unhex$ ("zz", 5)
+fileName$ ("a/b.c"), folderName$ ("a/b.c"), fileName$ ("b.c")
+fileReadable ("noexiste"), folderExists ("noexiste")
+// vectores y matrices
+zero# (3), "|", linear# (0, 1, 5), "|", linear# (0, 1, 5, 1), "|", zero## (2, 3), "|", to# (4), "|", from_to# (2, 5), "|", from_to_by# (1, 2, 0.3), "|", from_to_count# (0, 1, 3), "|", between_by# (0, 1, 0.3), "|", between_count# (0, 1, 4)
+to# (0), "|", from_to# (5, 2), "|"
+to# (-1)
+zero# (-1)
+linear# (0, 1, 0)
+sort# ({ 3, 1, 2 }), "|", sort# ({ 3, undefined, 2 })
+sort_removeUndefined# ({ 3, undefined, 2 }), "|", sort$# ({ "b", "B", "a", "á" }), "|", sort_numberAware$# ({ "a10", "a9", "a1" }), "|", softmax# ({ 1, 2, 3 })
+row# ({{ 1, 2 }, { 3, 4 }}, 2), "|", col# ({{ 1, 2 }, { 3, 4 }}, 2), "|", part# ({ 1, 2, 3, 4 }, 2, 3), "|", part## ({{ 1, 2, 3 }, { 4, 5, 6 }}, 1, 2, 2, 3), "|", part# ({ 1, 2, 3 }, 3, 2), "|"
+row# ({{ 1, 2 }}, 2)
+col# ({{ 1, 2 }}, 0)
+part# ({ 1, 2 }, 0, 2)
+part# ({ 1, 2 }, 1, 3)
+part## ({{ 1, 2 }}, 1, 2, 1, 1)
+mul# ({ 1, 2 }, {{ 1, 2 }, { 3, 4 }}), "|", mul# ({{ 1, 2 }, { 3, 4 }}, { 1, 2 }), "|", mul## ({{ 1, 2 }, { 3, 4 }}, {{ 1, 2 }, { 3, 4 }}), "|", mul_tn## ({{ 1, 2 }}, {{ 1, 2 }}), "|", mul_nt## ({{ 1, 2 }}, {{ 1, 2 }}), "|", mul_tt## ({{ 1, 2 }}, {{ 1 }, { 2 }}), "|", mul_fast## ({{ 1, 2 }}, {{ 1 }, { 2 }})
+mul## ({{ 1, 2 }}, {{ 1, 2 }})
+mul# ({ 1, 2 }, { 1, 2 })
+outer## ({ 1, 2 }, { 3, 4 }), "|", transpose## ({{ 1, 2 }, { 3, 4 }}), "|", rowSums# ({{ 1, 2 }, { 3, 4 }}), "|", columnSums# ({{ 1, 2 }, { 3, 4 }}), "|", rowInners# ({{ 1, 2 }}, {{ 3, 4 }}), "|", identity## (2)
+solve# ({{ 2, 1 }, { 1, 3 }}, { 1, 2 })
+solve## ({{ 2, 1 }, { 1, 3 }}, {{ 1 }, { 2 }})
+solveNonnegative# ({{ 2, 1 }, { 1, 3 }}, { 1, 2 }, 100, 1e-7, 0)
+peaks## ({ 1, 3, 2, 5, 1 }, 0, 0, 0), "|", peaks## ({ 1, 3, 2, 5, 1 }, 1, 1, 1)
+combine# ({ 1, 2 }, 3, { 4 }), "|", combine$# ({ "a" }, "b"), "|", reverse# ({ 1, 2 }), "|", repeat# ({ 1, 2 }, 2)
+sin# ({ 1, 2 }), "|", sin## ({{ 1, 2 }}), "|", abs# ({ -1, 2 }), "|", round# ({ 1.5, 2.4 }), "|", exp## ({{ 1, 2 }}), "|", rectify# ({ -1, 1 }), "|", sigmoid# ({ 1 }), "|", ln# ({ 1, 2 })
+blake3# ("abc"), "|", blake3# ({ 1, 2 }), "|", blake3# ({{ 1, 2 }})
+splitByWhitespace$# (" a b  c "), "|", splitBy$# ("a,b,,c", ","), "|", splitByWhitespace# ("1 2 x"), "|", size (splitBy$# ("", ","))
+horizontal$ ({ "a", "b" }), "|", vertical$ ({ "a", "b" })
+number# ({ "1", "2" }), "|", string$# ({ 1, 2 })
+fixed$# ({ 1.234, 2 }, 1), "|", empty$# (2), "|"
+index ({ "a", "b", "b" }, "b"), index ({ 1, 2 }, 2), rindex ({ "a", "b", "b" }, "b"), index_caseInsensitive ({ "a", "B" }, "b")
+extractElement (3)
+boolean (3), " ", integer (2.6), " ", stringMatchesCriterion ("a", "is equal to", "a", 1)
+objectsAreIdentical (1, 2)
+nrow (3)
+do ("Foo", 1)
+do$ ("Foo", 1)
+do: "Foo"
+backslashTrigraphsToUnicode$ (3)
+tryToWriteFile ("x")
+semitonesToHertz ({ 1, 2 })
+hertzToBark (0), hertzToBark (-1), hertzToMel (-1), hertzToSemitones (0), barkToHertz (-1), erbToHertz (100)
+chooseReadFile$ (3)
+chooseWriteFile$ (3)
+chooseWriteFile$ (3, "a")
+chooseFolder$ ()
+chooseFolder$ (3)
+chooseDirectory$ (3)
+chooseDirectory$ ()
+demoWindowTitle (3)
+demoWindowTitle ()
+demoShow (3)
+demoWaitForInput (3)
+demoPeekInput (3)
+demoInput ()
+demoInput (3)
+demoClickedIn (3)
+demoClickedIn (1, 2, 3, "a")
+demoClicked (1)
+demoX (1)
+demoY (1)
+demoKeyPressed (1)
+demoKey$ (1)
+demoShiftKeyPressed (1)
+demoCommandKeyPressed (1)
+demoOptionKeyPressed (1)
+beginPause ()
+beginPause (3)
+endPause (1)
+editor ()
+editor (1, 2)
+editor ({ 1 })
+editor (77)
+editor ("nada")
+pauseScript ({ 1, 2
+integervector ("a", "x", "1")
+naturalvector ("a", "(range)", "1")
+integervector ("a", "(ranges)", "1")
+realvector ("a", "(ranges)", "1")
+naturalvector (3, "a", "(formula)", {1, 2})
+endPause ("a", "b", 3, 1)
+endPause ("a", 1, 2)

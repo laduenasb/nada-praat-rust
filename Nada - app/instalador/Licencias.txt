@@ -1,0 +1,14 @@
+Nāda 1.0.0
+
+Nāda mide la altura con código propio. El segundo medidor sigue el método publicado por D. J. Hermes
+(Measurement of pitch by subharmonic summation, J. Acoust. Soc. Am. 83, 1988). No incluye PRAAT
+ni código suyo.
+
+WebView2Loader.dll es de Microsoft y se distribuye con el SDK de WebView2.
+
+Nāda está escrita en Rust y usa, entre otras, estas bibliotecas libres: wry y tao (Tauri),
+symphonia, rustfft, serde_json, rfd, base64, flate2 y windows-rs.
+
+La forma de mostrar la melodía sigue a Music in Motion, el proyecto AUTRIM del NCPA de Mumbai y
+la Universidad de Ámsterdam (https://autrimncpa.wordpress.com). Nāda no tiene relación con ellos
+y no contiene su material.

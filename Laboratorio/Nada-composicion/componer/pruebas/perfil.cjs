@@ -1,0 +1,2 @@
+const M=require('./cargar.cjs').todo();const t=(k,f)=>{const a=performance.now();const r=f();console.log(k,(performance.now()-a).toFixed(0)+' ms');return r};
+for(const min of[10,30]){const s=M.nuevaSesion('Yaman','khayal',min,'p');for(let i=0;i<2;i++){const S=t('componer',()=>M.componer(s));t('interpretar',()=>M.interpretar(S,'bansuri'));t('auditar',()=>M.auditar(S));t('trozos',()=>M.trozos(S));S.I={notas:[],perc:[],aire:[],sombra:[]};t('parte',()=>M.busca(M.obra(s),{op:'parte',i:2}));const u=M.trozos(S).filter(u=>!u.fijo)[5];t('frase',()=>M.busca(S,{op:'frase',t:u.a}))}}

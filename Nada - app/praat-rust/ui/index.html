@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Nāda · Praat en Rust</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1200px;margin:auto;padding:24px;background:#24131f;color:#f7ecef;font:16px/1.5 "Segoe UI",sans-serif}
+h1{font:600 30px Georgia,serif;margin:0 0 16px}
+form,div.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+label,small{color:#cfb3c1;font-size:14px}
+input,button{font:inherit;color:inherit;accent-color:#f2b04a}
+input[type=number]{display:block;width:130px}
+input[type=file]{display:block;max-width:280px}
+input::file-selector-button{font:inherit;background:#58344b;color:#fff;border:0;border-radius:7px;padding:9px 10px;margin-right:8px;cursor:pointer}
+button:enabled{cursor:pointer}button:enabled:hover{filter:brightness(1.22)}
+#plot{border:1px solid #5b3a4f}
+#read{font-variant-numeric:tabular-nums;color:#ffce8a}
+#plot:has(#cur[hidden]){background:linear-gradient(135deg,#321c2b,#291824)}
+#help{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none;color:#cfb3c1;text-align:center}
+#help[hidden]{display:none}
+#help b{font:400 26px Georgia;color:#f7ecef;margin-bottom:8px}
+#brand{font-size:13px;color:#efbb76;letter-spacing:2px;margin-bottom:6px}
+@media(max-height:850px){#plot{height:32vh!important}body{padding:16px}}
+
+input[type=number],button{height:40px;padding:0 14px;background:#321c2b;border:1px solid #7a5269;border-radius:8px}
+#run{background:#f2b04a;color:#2a1520;font-weight:600}
+button:disabled{opacity:.45}
+#status{margin:16px 0;color:#f2b04a}
+#status.error{color:#ffb4a8}
+#plot{position:relative;height:400px;margin:12px 0;background:#321c2b;border-radius:12px;overflow:hidden}
+canvas{width:100%;height:100%;cursor:crosshair;touch-action:none}
+#sel,#cur{position:absolute;top:16px;bottom:44px;pointer-events:none;background:#f2b04a44}
+#cur{width:2px;background:#fff}
+audio{width:100%}
+</style>
+<div id="brand">NĀDA  /  PRAAT 7.0.04  ·  RUST</div><h1>Intensidad, espectrograma, altura y voz</h1>
+<form id="form">
+<label>Audio o MP4<input id="file" type="file" accept="audio/*,.mp4" required></label>
+<label>Altura mínima (Hz)<input id="floor" type="number" min="10" max="5000" step="any" value="100" required></label>
+<label>Paso (s), 0 = automático<input id="step" type="number" min="0" max="60" step="any" value="0" required></label>
+<label><input id="mean" type="checkbox" checked> Restar la media</label>
+<button id="run">Analizar</button>
+</form>
+<p id="status" role="status">Elige un archivo para empezar.</p>
+<div class="bar">
+<button id="zoom">Ampliar selección</button><button id="back">Volver</button>
+<button id="csv">Descargar CSV</button><span id="read"></span>
+</div>
+<div id="plot"><div id="help"><b>Explora el nivel del sonido en el tiempo</b>Selecciona una grabación y pulsa Analizar.</div><canvas id="cv" aria-label="Curva de intensidad"></canvas><div id="sel" hidden></div><div id="cur" hidden></div></div>
+<audio id="audio" controls></audio>
+<small>Haz clic para mover el cursor o arrastra para seleccionar. La intensidad mide el nivel sonoro, no la altura tonal; la altura mínima solo ajusta la ventana de análisis. Referencia de 20 µPa sin calibración. Web Audio puede remuestrear el archivo. El gráfico muestra hasta 100 dB bajo el pico; el CSV incluye todos los valores.</small>
+<script>
+const $ = id => document.getElementById(id), cv = $('cv'), g = cv.getContext('2d'), audio = $('audio');
+const L = 64, R = 16, T = 16, B = 44;
+let buf, data, url, sel, drag = null, job = 0, view = [0, 1], past = [];
+const say = (s, error) => { $('status').textContent = s; $('status').className = error ? 'error' : ''; };
+const W = () => cv.clientWidth - L - R;
+const toX = t => L + (t - view[0]) / (view[1] - view[0]) * W();
+const at = e => view[0] + Math.min(1, Math.max(0, (e.offsetX - L) / W())) * (view[1] - view[0]);
+const timeAt = i => data.times[i];
+
+function ticks(a, b, n) {
+  if (!(b > a)) return [];
+  const p = 10 ** Math.floor(Math.log10((b - a) / n)), s = p * [1, 2, 5, 10].find(k => k * p * n >= b - a);
+  const out = [], d = Math.min(12,Math.max(0, -Math.floor(Math.log10(s) + 1e-9)));
+  for (let i = Math.ceil(a / s); i * s <= b && out.length<32; i++) out.push([i * s, (i * s).toFixed(d)]);
+  return out;
+}
+function draw() {
+  const w = cv.clientWidth, h = cv.clientHeight, r = devicePixelRatio;
+  cv.width = w * r; cv.height = h * r; g.scale(r, r);
+  overlay();
+  $('help').hidden=!!data;
+  if (!data) return;
+  const from = Math.max(0, Math.floor((view[0] - data.x1) / data.dx));
+  const to = Math.min(data.values.length - 1, Math.ceil((view[1] - data.x1) / data.dx));
+  let lo = Infinity, hi = -Infinity;
+  for (let i = from; i <= to; i++) {
+    const v = data.values[i];
+    if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  }
+  if (hi < lo) { lo = 0; hi = 100; }
+  lo = Math.max(lo, hi - 100) - 3; hi += 3;
+  const y = v => T + (hi - v) / (hi - lo) * (h - T - B);
+  g.font = '14px "Segoe UI"'; g.fillStyle = '#cfb3c1'; g.strokeStyle = '#5b3a4f';
+  g.textAlign = 'right';
+  for (const [v, s] of ticks(lo, hi, 6)) { g.fillText(s, L - 8, y(v) + 5); g.strokeRect(L, y(v), W(), 0); }
+  g.textAlign = 'center';
+  for (const [t, s] of ticks(...view, 8)) { g.fillText(s, toX(t), h - 26); g.strokeRect(toX(t), T, 0, h - T - B); }
+  g.fillText('Tiempo (s)', w / 2, h - 6);
+  g.save(); g.translate(16, h / 2); g.rotate(-Math.PI / 2); g.fillText('Intensidad (dB)', 0, 0); g.restore();
+  g.beginPath(); g.rect(L, T, W(), h - T - B); g.clip();
+  g.beginPath(); g.strokeStyle = g.fillStyle = '#f2b04a'; g.lineWidth = 2;
+  for (let i = from, pen = false; i <= to; i++) {
+    const v = data.values[i], x = toX(timeAt(i));
+    if (v == null) { pen = false; continue; }
+    pen ? g.lineTo(x, y(v)) : g.moveTo(x, y(v));
+    if (to - from < 60) g.fillRect(x - 2, y(v) - 2, 4, 4);
+    pen = true;
+  }
+  g.stroke();
+}
+function overlay() {
+  const t = audio.currentTime;
+  $('cur').hidden = !data || t < view[0] || t > view[1];
+  $('cur').style.left = toX(t) + 'px';
+  $('sel').hidden = !sel;
+  if (sel) { $('sel').style.left = toX(sel[0]) + 'px'; $('sel').style.width = toX(sel[1]) - toX(sel[0]) + 'px'; }
+  $('zoom').disabled = !sel || drag !== null; $('back').disabled = !past.length; $('csv').disabled = !data;
+  const v = data?.values[Math.round((t - data.x1) / data.dx)];
+  $('read').textContent = data ? `${t.toFixed(3)} s · ${v == null ? 'sin valor' : v.toFixed(2) + ' dB'}` : '';
+}
+function clear() { data = sel = undefined; past = []; drag = null; draw(); }
+
+$('file').onchange = () => {
+  const f = $('file').files[0];
+  job++; buf = undefined; clear(); $('run').disabled = false;
+  if (url) URL.revokeObjectURL(url);
+  url = f && URL.createObjectURL(f);
+  if (f) audio.src = url; else { audio.removeAttribute('src'); audio.load(); }
+  say(f ? 'Archivo listo. Pulsa Analizar.' : 'Elige un archivo para empezar.');
+};
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const id = ++job, q = {floor: $('floor').value, step: $('step').value, mean: +$('mean').checked};
+  $('run').disabled = true; clear();
+  try {
+    if (!buf) {
+      say('Decodificando el audio…');
+      const head = new DataView(await $('file').files[0].slice(0,44).arrayBuffer());
+      const wav = head.byteLength===44 && head.getUint32(0)===0x52494646 && head.getUint32(8)===0x57415645 && head.getUint32(12)===0x666d7420;
+      const ctx = new AudioContext(wav ? {sampleRate:head.getUint32(24,true)} : {});
+      const b = await $('file').files[0].arrayBuffer().then(a => ctx.decodeAudioData(a))
+        .catch(() => { throw Error('No se pudo decodificar el audio. Prueba con otro archivo.'); })
+        .finally(() => ctx.close());
+      if (id !== job) return;
+      buf = b;
+    }
+    const n = buf.length, channels = buf.numberOfChannels, fs = buf.sampleRate;
+    if (n * channels * 4 > 96 * 1024 * 1024) {buf=undefined;throw Error('El audio decodificado supera 96 MiB. Usa un fragmento más corto.')}
+    const pcm = new DataView(new ArrayBuffer(n * channels * 4));
+    for (let c = 0; c < channels; c++) buf.getChannelData(c).forEach((v, i) => pcm.setFloat32((c * n + i) * 4, v, true));
+    say('Calculando la intensidad…');
+    const res = await fetch('/intensity?' + new URLSearchParams({fs, channels, ...q}), {method: 'POST', body: pcm.buffer})
+      .catch(() => { throw Error('No hay conexión con el motor de análisis.'); });
+    if (!res.ok) throw Error(await res.text() || `Error ${res.status} del motor.`);
+    const d = await res.json();
+    if (id !== job) return;
+    if (!d.values?.length) throw Error('El motor no devolvió valores.');
+    data = d; view = [0, d.duration]; draw();
+    say(`${d.values.length} valores · altura mínima ${q.floor} Hz · paso ${d.dx} s · canales: ${channels} · ${fs} Hz`);
+  } catch (err) { if (id === job) say(err.message, true); }
+  finally { if (id === job) $('run').disabled = false; }
+};
+cv.onpointerdown = e => { if (data) { cv.setPointerCapture(e.pointerId); drag = at(e); sel = undefined; overlay(); } };
+cv.onpointermove = e => { if (drag !== null) { sel = [drag, at(e)].sort((a, b) => a - b); overlay(); } };
+cv.onpointerup = e => {
+  if (drag === null) return;
+  if (!sel || toX(sel[1]) - toX(sel[0]) < 4 || sel[1]-sel[0]<data.dx) sel = undefined;
+  audio.currentTime = sel ? sel[0] : at(e);
+  drag = null; overlay();
+};
+cv.onpointercancel = () => { drag = null; sel = undefined; overlay(); };
+$('zoom').onclick = () => { past.push(view); view = sel; sel = undefined; draw(); };
+$('back').onclick = () => { view = past.pop(); sel = undefined; draw(); };
+$('csv').onclick = () => {
+  const rows = data.values.map((v, i) => `${timeAt(i)},${v ?? ''}\n`), a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['tiempo_s,intensidad_dB\n', ...rows]));
+  a.download = 'intensidad.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+audio.ontimeupdate = audio.onseeked = overlay;
+audio.onplay = function tick() { overlay(); if (!audio.paused) requestAnimationFrame(tick); };
+audio.onerror = () => { if (url) say('El reproductor no admite este archivo.', true); };
+new ResizeObserver(draw).observe($('plot'));
+</script>
+<script src="/spectrogram.js"></script>
+<script src="/jitter.js"></script>
+<script src="/pitchtier.js"></script>
+<script src="/pulsos.js"></script>
+<script src="/shimmer.js"></script>
+<script src="/voz.js"></script>
+</html>

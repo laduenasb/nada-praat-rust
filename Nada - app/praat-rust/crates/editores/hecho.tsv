@@ -1,0 +1,23 @@
+función C++	archivo	función Rust	comprobación
+menu_cb_MoveCursorToNearestZeroCrossing	foned/SoundArea.cpp	SoundArea::moveToNearestZeroCrossing	24 posiciones tras consulta de objeto
+QUERY_DATA_FOR_REAL__getPitch	foned/SoundAnalysisArea.cpp	Analyses::query(Pitch)	48 consultas de objeto (Hz)
+QUERY_DATA_FOR_REAL__getMinimumPitch	foned/SoundAnalysisArea.cpp	Analyses::query(MinimumPitch)	24 consultas de objeto (Hz)
+QUERY_DATA_FOR_REAL__getMaximumPitch	foned/SoundAnalysisArea.cpp	Analyses::query(MaximumPitch)	24 consultas de objeto (Hz)
+QUERY_DATA_FOR_REAL__getIntensity	foned/SoundAnalysisArea.cpp	Analyses::query(Intensity)	48 consultas de objeto (dB)
+QUERY_DATA_FOR_REAL__getMinimumIntensity	foned/SoundAnalysisArea.cpp	Analyses::query(MinimumIntensity)	24 consultas de objeto (dB)
+QUERY_DATA_FOR_REAL__getMaximumIntensity	foned/SoundAnalysisArea.cpp	Analyses::query(MaximumIntensity)	24 consultas de objeto (dB)
+do_getFormant	foned/SoundAnalysisArea.cpp	Analyses::query(Formant)	240 consultas de objeto (Hz)
+do_getBandwidth	foned/SoundAnalysisArea.cpp	Analyses::query(Bandwidth)	120 consultas de objeto (Hz)
+QUERY_DATA_FOR_REAL__GetStartingPointOfInterval	foned/TextGridArea.cpp	TextGridEditor::GetStartingPointOfInterval	9 consultas de objeto
+QUERY_DATA_FOR_REAL__GetEndPointOfInterval	foned/TextGridArea.cpp	TextGridEditor::GetEndPointOfInterval	9 consultas de objeto
+QUERY_DATA_FOR_STRING__GetLabelOfInterval	foned/TextGridArea.cpp	TextGridEditor::GetLabelOfInterval	9 consultas de objeto
+INFO_DATA__getAmplitudes	foned/SoundArea.cpp	SoundEditor::getAmplitudes	14 amplitudes y 12 medias exactas
+QUERY_DATA_FOR_REAL__getSpectralPowerAtCursorCross	foned/SoundAnalysisArea.cpp	Analyses::query(SpectralPower)	1 exacto y 3 indefinidos
+INFO_DATA__pitchListing	foned/SoundAnalysisArea.cpp	Analyses::pitchListing	78 filas a 6 decimales
+INFO_DATA__intensityListing	foned/SoundAnalysisArea.cpp	Analyses::intensityListing	64 filas a 6 decimales
+INFO_DATA__formantListing	foned/SoundAnalysisArea.cpp	Analyses::formantListing	186 filas a 6 decimales
+INFO_DATA__pulseListing	foned/SoundAnalysisArea.cpp	Analyses::pulseListing	448 filas a 12 decimales
+insertBoundaryOrPoint	foned/TextGridArea.cpp	TextGridEditor::insertBoundaryOrPoint	estado final equivalente, 16 extremos y 8 etiquetas
+CONVERT_DATA_TO_ONE__ViewSpectralSlice	foned/SoundAnalysisArea.cpp	SoundEditor::ViewSpectralSlice	6277 pares real e imaginario en 5 espectros, Gaussian2
+menu_cb_moveCursorToMinimumPitch	foned/SoundAnalysisArea.cpp	Analyses::pitchExtremumTime(false)	2 tiempos de mínimo, sin comparar el movimiento
+menu_cb_moveCursorToMaximumPitch	foned/SoundAnalysisArea.cpp	Analyses::pitchExtremumTime(true)	2 tiempos de máximo, sin comparar el movimiento

@@ -1,0 +1,7 @@
+// fragmentos de «mismas notas, otro raga»: existen, duran lo debido, solo llevan giros propios y no se distinguen por bordón, duración ni volumen
+const fs=require('fs'),p=require('path'),M=new Function(['ragas','compositor','auditor','interprete','ajustes','pares'].map(f=>fs.readFileSync(p.join(__dirname,'../src',f+'.js'),'utf8')).join('\n')+'\nreturn{RAGAS,PARES,trozoPar,ajustesPar,grado}')();
+let mal=0;for(const P of M.PARES){const g=r=>M.RAGAS[r].grados.join();if(g(P.a)!==g(P.b)){mal++;console.log('notas distintas',P.a,P.b)}
+ const R={};for(const[a,b]of[[P.a,P.b],[P.b,P.a]]){let no=0;const D=[],V=[],H=Array(12).fill(0),K=new Set();for(let i=0;i<40;i++){const x=M.trozoPar(a,b,'t'+i);if(!x){no++;continue}D.push(x.dur);K.add(x.notas.map(n=>n.s).join());const N=x.I.notas;V.push(N.reduce((q,n)=>q+n.v,0)/N.length);for(const n of x.notas)H[M.grado(n.s)]+=n.d;
+   if(N.some((n,j)=>j&&n.t<N[j-1].t)||N.some(n=>n.t<0||n.t+n.d>x.dur+.5)||x.I.tan.length<3)mal++}
+  const s=H.reduce((q,v)=>q+v);R[a]=H;mal+=no>0;const m=D.reduce((q,v)=>q+v)/D.length;console.log(a.padEnd(9),'sin fragmento',no,'distintos',K.size,'duración',Math.min(...D).toFixed(1),m.toFixed(1),Math.max(...D).toFixed(1),'fuerza',(V.reduce((q,v)=>q+v)/V.length).toFixed(2),'| reparto %',M.RAGAS[a].grados.map(g=>'SrRgGMmPdDnN'[g]+Math.round(100*H[g]/s)).join(' '))}}
+console.log(mal?'MAL '+mal:'pares ok');process.exitCode=mal?1:0;

@@ -1,0 +1,1412 @@
+# Guiones enteros para las órdenes que necesitan objetos muy concretos. «%% función» y el guion; ${Clase} o ${Clase[1]} pone el objeto de objetos.py.
+# genera.py los añade a los casos de cada orden y vuelca al final todos los objetos.
+%% CONVERT_ALL_TO_MULTIPLE__Distances_to_Configuration_indscal
+Create TableOfReal: "a", 6, 6
+Formula: ~ abs (row - col) + 0.1 * (row <> col) * ((row + col) mod 3)
+To Distance
+a = selected ()
+Create TableOfReal: "b", 6, 6
+Formula: ~ abs (row - col) * 1.5 + 0.2 * (row <> col) * ((row * col) mod 3)
+To Distance
+b = selected ()
+Create TableOfReal: "c", 6, 6
+Formula: ~ sqrt (abs (row - col)) + 0.1 * (row <> col) * ((row * col) mod 2)
+To Distance
+plusObject: a, b
+To Configuration (indscal): 2, "yes", 1e-5, 100, 1, "yes", "no"
+%% CONVERT_ALL_TO_MULTIPLE__Distances_to_Configuration_indscal
+Create TableOfReal: "a", 6, 6
+Formula: ~ abs (row - col) + 0.1 * (row <> col) * ((row + col) mod 3)
+To Distance
+a = selected ()
+Create TableOfReal: "b", 6, 6
+Formula: ~ abs (row - col) * 1.5 + 0.2 * (row <> col) * ((row * col) mod 3)
+To Distance
+plusObject: a
+To Configuration (indscal): 3, "no", 1e-7, 30, 3, "no", "no"
+%% CONVERT_EACH_TO_ONE__ComplexSpectrogram_to_Sound
+Create Sound from formula: "s", 1, 0, 0.5, 8000, ~ sin(2*pi*300*x) + randomGauss (0, 0.1)
+To ComplexSpectrogram: 0.02, 4000
+To Sound: 1.0
+%% CONVERT_EACH_TO_ONE__ComplexSpectrogram_to_Sound
+Create Sound from formula: "s", 1, 0.02, 0.5, 8000, ~ sin(2*pi*300*x) + randomGauss (0, 0.1)
+To ComplexSpectrogram: 0.021, 4000
+To Sound: 1.5
+%% CONVERT_EACH_TO_ONE__Sound_to_ComplexSpectrogram
+${Sound}
+To ComplexSpectrogram: 0.015, 4000
+%% CONVERT_EACH_TO_ONE__Sound_to_ComplexSpectrogram
+Create Sound from formula: "s", 1, 0.02, 0.3, 11025, ~ sin(2*pi*300*x) + randomGauss (0, 0.1)
+To ComplexSpectrogram: 0.03, 2500
+%% CONVERT_EACH_TO_ONE__EditDistanceTable_to_TableOfReal_directions
+Create Strings from tokens: "s", "a b c", " "
+a = selected ()
+Create Strings from tokens: "t", "a b d d", " "
+plusObject: a
+To EditDistanceTable
+do ("To TableOfReal (directions)...")
+%% MODIFY_EditDistanceTable_setDefaultCosts
+Create Strings from tokens: "s", "a b c", " "
+a = selected ()
+Create Strings from tokens: "t", "a b d d", " "
+plusObject: a
+To EditDistanceTable
+Set default costs: 1.0, 1.5, 2.0
+%% MODIFY_EditDistanceTable_setDefaultCosts
+Create Strings from tokens: "s", "k i t t e n", " "
+a = selected ()
+Create Strings from tokens: "t", "s i t t i n g", " "
+plusObject: a
+To EditDistanceTable
+Set default costs: 0.5, 3, 1.1
+%% CONVERT_EACH_TO_ONE__LPC_downto_Matrix_rc
+Create Sound from formula: "s", 1, 0, 0.5, 8000, ~ randomGauss (0, 0.1)
+To LPC (burg): 6, 0.025, 0.05, 50
+Down to Matrix (rc)
+%% CONVERT_EACH_TO_ONE__LPC_downto_Matrix_rc
+Create Sound from formula: "s", 1, 0, 0.3, 11025, ~ sin (700*x) + randomGauss (0, 0.1)
+To LPC (autocorrelation): 10, 0.025, 0.005, 50
+Down to Matrix (rc)
+%% CONVERT_EACH_TO_ONE__TableOfReal_to_MixingMatrix
+Create TableOfReal: "t", 3, 3
+Formula: ~ row / col + (row = col)
+To MixingMatrix
+%% CONVERT_EACH_TO_ONE__Table_collapseRows
+Create Table with column names: "t", 12, "g h n p v d f"
+Formula: "g", ~ "g" + string$ (row mod 3)
+Formula: "h", ~ "h" + string$ (row mod 2)
+Formula: "n", ~ row
+Formula: "p", ~ row * 1.7 - 4
+Formula: "v", ~ sin (row)
+Formula: "d", ~ 1 + abs (sin (row))
+Formula: "f", ~ 100 + row * row
+Collapse rows: { "g", "h" }, { "n" }, { "p" }, { "v" }, { "d" }, { "f" }
+%% CONVERT_EACH_TO_ONE__Table_collapseRows
+Create Table with column names: "t", 12, "g h n p v d f"
+Formula: "g", ~ "g" + string$ (row mod 3)
+Formula: "h", ~ "h" + string$ (row mod 2)
+Formula: "n", ~ row
+Formula: "p", ~ row * 1.7 - 4
+Formula: "v", ~ sin (row)
+Formula: "d", ~ 1 + abs (sin (row))
+Formula: "f", ~ 100 + row * row
+Collapse rows: { "g" }, { "n", "p" }, { "p" }, { "v", "n" }, { "d", "f" }, { "f" }
+%% CONVERT_EACH_TO_ONE__Table_to_DataModeler
+Create Table with column names: "t", 12, "x y s"
+Formula: "x", ~ row / 10
+Formula: "y", ~ 1 + row + randomGauss (0, 0.3)
+Formula: "s", ~ 0.1 + row / 50
+To DataModeler: 0, 0, "x", "y", "", "Legendre polynomials", 3
+%% CONVERT_EACH_TO_ONE__Table_to_DataModeler
+Create Table with column names: "t", 12, "x y s"
+Formula: "x", ~ row / 10
+Formula: "y", ~ 1 + row + randomGauss (0, 0.3)
+Formula: "s", ~ 0.1 + row / 50
+To DataModeler: 0, 1.5, "x", "y", "s", "Standard polynomials", 2
+%% CONVERT_EACH_TO_ONE__Table_to_DataModeler
+Create Table with column names: "t", 12, "x y s"
+Formula: "x", ~ row / 10
+Formula: "y", ~ 1 + row + randomGauss (0, 0.3)
+Formula: "s", ~ 0.1 + row / 50
+To DataModeler: 0, 1.5, "x", "y", "s", "Exponential", 2
+%% CONVERT_ONE_AND_ONE_TO_MULTIPLE__SoundSet_Table_getRandomizedPatterns
+Create Sound from formula: "s", 1, 0, 0.05, 8000, ~ sin (700*x)
+a = selected ()
+Create Sound from formula: "s", 1, 0, 0.06, 8000, ~ sin (1700*x)
+b = selected ()
+Create Sound from formula: "s", 1, 0, 0.07, 8000, ~ sin (3700*x)
+plusObject: a, b
+Combine into SoundSet
+c = selected ()
+Create Table with column names: "t", 3, "clase"
+Formula: "clase", ~ row
+plusObject: c
+Get randomized patterns: "clase", 20, 30, 3
+%% CONVERT_ONE_AND_ONE_TO_ONE__CCA_TableOfReal_to_TableOfReal_scores
+Create TableOfReal: "tg", 9, 4
+Formula: ~ (row mod 3) * col + sin (row * col * 7) + randomGauss (0, 0.1)
+a = selected ()
+To CCA: 2
+plusObject: a
+To TableOfReal (scores): 0
+%% CONVERT_ONE_AND_ONE_TO_ONE__CCA_TableOfReal_to_TableOfReal_scores
+Create TableOfReal: "tg", 9, 5
+Formula: ~ (row mod 3) * col + sin (row * col * 7) + randomGauss (0, 0.1)
+a = selected ()
+To CCA: 2
+plusObject: a
+To TableOfReal (scores): 1
+%% CONVERT_ONE_AND_ONE_TO_ONE__EEG_PCA_to_EEG_principalComponents
+${EEG}
+a = selected ()
+To PCA: 0, 0, "6 13 16", "Covariance"
+plusObject: a
+To EEG (principal components): 2
+Extract waveforms as Sound
+%% CONVERT_ONE_AND_ONE_TO_ONE__EEG_PCA_to_EEG_whiten
+${EEG}
+a = selected ()
+To PCA: 0, 0, "6 13 16", "Covariance"
+plusObject: a
+To EEG (whiten): 2
+Extract waveforms as Sound
+%% CONVERT_ONE_AND_ONE_TO_ONE__GaussianMixture_TableOfReal_to_GaussianMixture_CEMM
+Create TableOfReal: "t", 60, 2
+Formula: ~ (row mod 2) * 5 + randomGauss (0, 1)
+a = selected ()
+To GaussianMixture: 2, 0.01, 50, 0.001, "Complete", "Likelihood"
+plusObject: a
+To GaussianMixture (CEMM): 1, 0.001, 50, "no"
+%% CONVERT_ONE_AND_ONE_TO_ONE__Net_PatternList_to_ActivationList
+Create Net as deep belief network: "dbn", "5 4 2", "yes"
+a = selected ()
+Create PatternList: "pn", 5, 4
+Formula: ~ (row + col) / 10
+plusObject: a
+do ("To ActivationList", "Deterministic")
+%% CONVERT_ONE_AND_ONE_TO_ONE__Net_PatternList_to_ActivationList
+Create Net as deep belief network: "dbn", "5 4 2", "yes"
+a = selected ()
+Create PatternList: "pn", 5, 4
+Formula: ~ (row + col) / 10
+plusObject: a
+do ("To ActivationList", "Stochastic")
+%% CONVERT_ONE_AND_ONE_TO_ONE__Sound_MixingMatrix_mix
+Create Sound from formula: "s", 2, 0, 0.2, 8000, ~ sin (700*x*row) + randomGauss (0, 0.1)
+a = selected ()
+Create simple MixingMatrix: "mm", 2, 2, "1.0 0.5 0.2 1.0"
+plusObject: a
+Mix
+%% CONVERT_ONE_AND_ONE_TO_ONE__Sound_MixingMatrix_mixPart
+Create Sound from formula: "s", 2, 0, 0.2, 8000, ~ sin (700*x*row) + randomGauss (0, 0.1)
+a = selected ()
+Create simple MixingMatrix: "mm", 2, 2, "1.0 0.5 0.2 1.0"
+plusObject: a
+Mix part: 0.05, 0.1
+%% CONVERT_ONE_AND_ONE_TO_ONE__Sound_MixingMatrix_unmix
+Create Sound from formula: "s", 2, 0, 0.2, 8000, ~ sin (700*x*row) + randomGauss (0, 0.1)
+a = selected ()
+Create simple MixingMatrix: "mm", 2, 2, "1.0 0.5 0.2 1.0"
+plusObject: a
+Unmix
+%% MODIFY_FIRST_OF_ONE_AND_ONE__Sound_MixingMatrix_improveUnmixing
+Create Sound from formula: "s", 2, 0, 0.2, 8000, ~ sin (700*x*row) + randomGauss (0, 0.1)
+a = selected ()
+Create simple MixingMatrix: "mm", 2, 2, "1.0 0.5 0.2 1.0"
+b = selected ()
+plusObject: a
+Improve unmixing: 0, 0, 10, 0.002, 50, 0.001, "qdiag"
+%% MODIFY_FIRST_OF_ONE_AND_ONE__Sound_MixingMatrix_improveUnmixing
+Create Sound from formula: "s", 2, 0, 0.2, 8000, ~ sin (700*x*row) + randomGauss (0, 0.1)
+a = selected ()
+Create simple MixingMatrix: "mm", 2, 2, "1.0 0.5 0.2 1.0"
+b = selected ()
+plusObject: a
+Improve unmixing: 0, 0, 10, 0.002, 50, 0.001, "ffdiag"
+%% CONVERT_ONE_AND_ONE_TO_ONE__Sound_PCA_principalComponents
+Create Sound from formula: "s", 3, 0, 0.2, 8000, ~ sin (700*x*row) + randomGauss (0, 0.1)
+a = selected ()
+To Covariance (channels): 0, 0
+To PCA
+plusObject: a
+To Sound (principal components): 2
+%% CONVERT_TWO_TO_ONE__Matrix_solveMatrixEquation
+Create simple Matrix: "m", 5, 3, ~ x*y - 3*sin(x) + y*y
+a = selected ()
+Create simple Matrix: "n", 5, 2, ~ x + y
+plusObject: a
+Solve matrix equation: 1e-7
+%% CONVERT_TWO_TO_ONE__Matrix_solveMatrixEquation
+Create simple Matrix: "m", 4, 4, ~ x*y - 3*sin(x) + y*y + (row = col)
+a = selected ()
+Create simple Matrix: "n", 4, 3, ~ x + cos (y * x)
+plusObject: a
+Solve matrix equation: 1e-7
+%% CONVERT_TWO_TO_ONE__Sounds_to_CrossCorrelationTable_combined
+Create Sound from formula: "e", 2, 0, 0.5, 8000, ~ sin (700*x*row) + randomGauss (0, 0.1)
+a = selected ()
+Create Sound from formula: "f", 1, 0, 0.5, 8000, ~ sin (900*x*row) + randomGauss (0, 0.1)
+plusObject: a
+To CrossCorrelationTable (combined): 0.1, 0.4, 0.0005
+%% CREATE_ONE__Confusion_createSimple
+Create simple Confusion: "simple", "u i a"
+%% CREATE_ONE__Confusion_createSimple
+Create simple Confusion: "simple", "uno"
+%% CREATE_ONE__Confusion_createSimple
+Create simple Confusion: "simple", ""
+%% DO_Quit
+appendInfoLine: "a"
+Quit
+appendInfoLine: "b"
+%% INFO_ONE_AND_ONE__OTGrammar_PairDistribution_listObligatoryRankings
+Read from file: "@DATOS/ot0.txt"
+a = selected ()
+Read from file: "@DATOS/pe.txt"
+plusObject: a
+List obligatory rankings
+%% INFO_ONE_AND_ONE__OTGrammar_PairDistribution_listObligatoryRankings
+Read from file: "@DATOS/ot0.txt"
+a = selected ()
+Read from file: "@DATOS/pf.txt"
+plusObject: a
+List obligatory rankings
+%% INFO_ONE_AND_ONE__OTGrammar_PairDistribution_listObligatoryRankings
+Read from file: "@DATOS/ot0.txt"
+a = selected ()
+Read from file: "@DATOS/pv.txt"
+plusObject: a
+List obligatory rankings
+%% INFO_ONE_AND_ONE__OTGrammar_PairDistribution_listObligatoryRankings
+Read from file: "@DATOS/ot2.txt"
+a = selected ()
+Read from file: "@DATOS/pf.txt"
+plusObject: a
+List obligatory rankings
+%% INFO_ONE_AND_ONE__OTGrammar_PairDistribution_listObligatoryRankings
+Read from file: "@DATOS/ot2.txt"
+a = selected ()
+Read from file: "@DATOS/pv.txt"
+plusObject: a
+List obligatory rankings
+%% MODIFY_ComplexSpectrogram_Spectrogram_replaceAmplitudes
+Create Sound from formula: "s", 1, 0, 0.5, 8000, ~ sin(2*pi*300*x) + randomGauss (0, 0.1)
+To ComplexSpectrogram: 0.02, 4000
+a = selected ()
+Down to Spectrogram
+Formula: ~ self * 2 + 0.01
+plusObject: a
+Replace amplitudes
+%% MODIFY_EACH__OTGrammar_removeConstraint
+Create NoCoda grammar
+Remove constraint: "NoCoda"
+%% MODIFY_EACH__OTGrammar_removeConstraint
+Read from file: "@DATOS/ot1.txt"
+Remove constraint: "B"
+%% MODIFY_EACH__VocalTract_setLength
+Create Vocal Tract from phone: "a"
+do ("Set length", 0.2)
+%% MODIFY_EACH__VocalTract_setLength
+Create Vocal Tract from phone: "a"
+do ("Set length", "0.13")
+%% MODIFY_EACH__VocalTract_setLength
+Create Vocal Tract from phone: "a"
+Set length... 0.14
+%% MODIFY_EEG_editExternalElectrodeNames
+${EEG}
+Extract channels: "1:9"
+Edit external electrode names: "a", "b", "c", "d", "e", "f", "g", "h"
+%% MODIFY_EEG_removeChannel
+${EEG}
+Remove channel: "Pz"
+Extract waveforms as Sound
+%% MODIFY_EEG_setChannelToZero
+${EEG}
+Set channel to zero: "Pz"
+Extract waveforms as Sound
+%% MODIFY_EEG_subtractReference
+${EEG}
+Subtract reference: "EXG1", "EXG2"
+Extract waveforms as Sound
+%% MODIFY_EEG_subtractReference
+${EEG}
+Subtract reference: "Pz", ""
+Extract waveforms as Sound
+%% MODIFY_EEG_removeTriggers
+${EEG[1]}
+Remove triggers: "is equal to", "uno"
+Extract waveforms as Sound
+%% NEW_EEG_to_ERPTier_triggers
+${EEG[1]}
+To ERPTier (triggers): -0.1, 0.2, "is equal to", "uno"
+Extract ERP: 1
+Down to Sound
+%% NEW_EEG_to_ERPTier_triggers_preceded
+${EEG[1]}
+To ERPTier (triggers, preceded): -0.1, 0.2, "is equal to", "uno", "is equal to", "dos"
+Extract ERP: 1
+Down to Sound
+%% NEW_EEG_to_ERPTier_bit
+${EEG}
+To ERPTier (bit): -0.1, 0.15, 1
+Extract ERP: 1
+Down to Sound
+%% MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights
+Read from file: "@DATOS/ot1.txt"
+Set decision strategy: "LinearOT"
+a = selected ()
+Read from file: "@DATOS/pe.txt"
+plusObject: a
+Find positive weights: 1, 1
+%% MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights
+Read from file: "@DATOS/ot1.txt"
+Set decision strategy: "HarmonicGrammar"
+a = selected ()
+Read from file: "@DATOS/pf.txt"
+plusObject: a
+Find positive weights: 1, 1
+%% MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights
+Read from file: "@DATOS/ot1.txt"
+Set decision strategy: "PositiveHG"
+a = selected ()
+Read from file: "@DATOS/pf.txt"
+plusObject: a
+Find positive weights: 1, 1
+%% MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights
+Read from file: "@DATOS/ot1.txt"
+Set decision strategy: "LinearOT"
+a = selected ()
+Read from file: "@DATOS/pf.txt"
+plusObject: a
+Find positive weights: 0.5, 2
+%% MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights
+Read from file: "@DATOS/ot2.txt"
+Set decision strategy: "HarmonicGrammar"
+a = selected ()
+Read from file: "@DATOS/pv.txt"
+plusObject: a
+Find positive weights: 1, 1
+%% MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights
+Read from file: "@DATOS/ot2.txt"
+Set decision strategy: "LinearOT"
+a = selected ()
+Read from file: "@DATOS/pv.txt"
+plusObject: a
+Find positive weights: 0.3, 2.5
+%% MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights
+Read from file: "@DATOS/ot2.txt"
+Set decision strategy: "LinearOT"
+a = selected ()
+Read from file: "@DATOS/pf.txt"
+plusObject: a
+Find positive weights: 2, 0.1
+%% MODIFY_FIRST_OF_ONE_AND_ONE__TextGridNavigator_addTextGridTierNavigator
+${TextGridNavigator}
+a = selected ()
+Create TextGrid: 0, 1, "f w p", "p"
+Insert boundary: 2, 0.3
+Insert boundary: 2, 0.8
+Set interval text: 2, 1, "pam"
+Set interval text: 2, 2, "tesam"
+b = selected ()
+${NavigationContext}
+plusObject: b
+To TextGridTierNavigator: 2, "Match start to Match end"
+plusObject: a
+Add TextGridTierNavigator: "overlaps before and after"
+%% MODIFY_KlattGrid_replaceAmplitudeTier
+Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.05, 1000
+a = selected ()
+Create IntensityTier: "i", 0, 0.3
+Add point: 0.1, 60
+Add point: 0.2, 70
+plusObject: a
+Replace amplitude tier: "Oral formant", 2
+%% MODIFY_KlattGrid_replaceFormantGrid
+Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.05, 1000
+a = selected ()
+Create FormantGrid: "f", 0, 0.3, 5, 550, 1100, 60, 50
+plusObject: a
+Replace formant grid: "Oral formant"
+%% NEW1_EEGs_concatenate
+${EEG}
+a = selected ()
+Copy: "b"
+plusObject: a
+Concatenate
+Extract waveforms as Sound
+%% NEW1_ERPTier_Table_extractEventsWhereColumn_number
+${ERPTier}
+a = selected ()
+n = Get number of points
+Create Table with column names: "t", n, "u v"
+Formula: "u", ~ row
+Formula: "v", ~ "x" + string$ (row)
+plusObject: a
+Extract events where column (number): "u", "equal to", 1
+Extract ERP: 1
+Down to Sound
+%% NEW1_ERPTier_Table_extractEventsWhereColumn_text
+${ERPTier}
+a = selected ()
+n = Get number of points
+Create Table with column names: "t", n, "u v"
+Formula: "u", ~ row
+Formula: "v", ~ "x" + string$ (row)
+plusObject: a
+Extract events where column (text): "v", "is equal to", "x1"
+Extract ERP: 1
+Down to Sound
+%% NEW_EEG_MixingMatrix_to_EEG_mix
+${EEG}
+a = selected ()
+To MixingMatrix: 0, 0, 5, 0.02, 50, 0.001, "ffdiag"
+b = selected ()
+plusObject: a
+To EEG (unmix)
+plusObject: b
+To EEG (mix)
+Extract waveforms as Sound
+%% NEW_EEG_MixingMatrix_to_EEG_unmix
+${EEG}
+a = selected ()
+To MixingMatrix: 0, 0, 5, 0.02, 50, 0.001, "ffdiag"
+plusObject: a
+To EEG (unmix)
+Extract waveforms as Sound
+%% CONVERT_EACH_TO_ONE__Table_downto_TableOfReal
+Create Table with column names: "t", 6, "a b c d"
+for i to 6
+Set numeric value: i, "a", i / 3
+Set string value: i, "b", mid$ ("zebra?", i, 1)
+Set string value: i, "c", if i = 2 then "?" else if i = 3 then "--undefined--" else if i = 4 then " 25%" else if i = 5 then "1e3" else "" fi fi fi fi
+Set string value: i, "d", if i < 4 then "sí" else "no" fi
+endfor
+Down to TableOfReal: "d"
+%% CONVERT_EACH_TO_ONE__Table_downto_TableOfReal
+Create Table with column names: "t", 6, "a b c d"
+for i to 6
+Set numeric value: i, "a", i / 3
+Set string value: i, "b", mid$ ("zebra?", i, 1)
+Set string value: i, "c", if i = 2 then "?" else if i = 3 then "--undefined--" else if i = 4 then " 25%" else if i = 5 then "1e3" else "" fi fi fi fi
+Set string value: i, "d", if i < 4 then "sí" else "no" fi
+endfor
+Down to TableOfReal: "b"
+%% CONVERT_EACH_TO_ONE__Table_to_DataModeler
+Create Table with column names: "t", 6, "a b c d"
+for i to 6
+Set numeric value: i, "a", i / 3
+Set string value: i, "b", mid$ ("zebra?", i, 1)
+Set string value: i, "c", if i = 2 then "?" else if i = 3 then "--undefined--" else if i = 4 then " 25%" else if i = 5 then "1e3" else "" fi fi fi fi
+Set string value: i, "d", if i < 4 then "sí" else "no" fi
+endfor
+To DataModeler: 0, 0, "a", "b", "d", "Legendre polynomials", 2
+%% CONVERT_EACH_TO_ONE__Table_to_DataModeler
+Create Table with column names: "t", 6, "a b c d"
+for i to 6
+Set numeric value: i, "a", i / 3
+Set string value: i, "b", mid$ ("zebra?", i, 1)
+Set string value: i, "c", if i = 2 then "?" else if i = 3 then "--undefined--" else if i = 4 then " 25%" else if i = 5 then "1e3" else "" fi fi fi fi
+Set string value: i, "d", if i < 4 then "sí" else "no" fi
+endfor
+To DataModeler: 0, 0, "a", "c", "", "Legendre polynomials", 1
+%% CONVERT_EACH_TO_ONE__Table_to_KlattTable
+${KlattTable}
+To Table
+c$ = Get column label: 1
+Set string value: 2, c$, "x"
+To KlattTable
+To KlattGrid: 0.005
+%% CONVERT_EACH_TO_ONE__KlattTable_to_Sound
+${KlattTable}
+To Table
+c$ = Get column label: 3
+Set string value: 2, c$, "x"
+To KlattTable
+To Sound: 44100, "Cascade", 5, 0.005, 0, "natural", "sound"
+%% CREATE_ONE__SpeechRecognizer_create
+Create SpeechRecognizer: "ggml-base.bin", "Dutch"
+%% CREATE_ONE__SpeechRecognizer_create
+# modelos
+Create SpeechRecognizer: "ggml-tiny.bin", "Dutch"
+Info
+%% CREATE_ONE__SpeechRecognizer_create
+# modelos
+Create SpeechRecognizer: "ggml-tiny.bin", "Autodetect language"
+Copy: "b"
+a$ = Get Whisper model name
+appendInfoLine: a$
+Info
+%% CREATE_ONE__SpeechRecognizer_create
+# modelos
+Create SpeechRecognizer: "no.bin", "Dutch"
+%% QUERY_ONE_FOR_STRING__SpeechRecognizer_getModelName
+# modelos
+Create SpeechRecognizer: "ggml-tiny.bin", "Dutch"
+a$ = Get Whisper model name
+appendInfoLine: a$
+%% QUERY_ONE_FOR_STRING__SpeechRecognizer_getLanguageName
+# modelos
+Create SpeechRecognizer: "ggml-tiny.bin", "Dutch"
+a$ = Get language name
+appendInfoLine: a$
+%% QUERY_ONE_AND_ONE_FOR_STRING__SpeechRecognizer_Sound_recognize
+# modelos
+s = Read from file: "@FUENTE/test/fon ExperimentMFC/Sounds/weSayTheWord.wav"
+r = Create SpeechRecognizer: "ggml-tiny.bin", "Dutch"
+plusObject: s
+a$ = Transcribe
+appendInfoLine: a$
+a$ = Transcribe
+appendInfoLine: a$
+%% QUERY_ONE_AND_ONE_FOR_STRING__SpeechRecognizer_Sound_recognize
+# modelos
+s = Read from file: "@FUENTE/test/fon ExperimentMFC/Sounds/weSayTheWord.wav"
+r = Create SpeechRecognizer: "ggml-tiny.bin", "Dutch"
+nocheck Create SpeechRecognizer: "no.bin", "Dutch"
+selectObject: r, s
+a$ = Transcribe
+appendInfoLine: a$
+%% SETTINGS__SpeechRecognizerSettings
+# modelos
+AI settings: 2, 2
+s = Read from file: "@FUENTE/test/fon ExperimentMFC/Sounds/weSayTheWord.wav"
+r = Create SpeechRecognizer: "ggml-tiny.bin", "Dutch"
+plusObject: s
+a$ = Transcribe
+appendInfoLine: a$
+%% CONVERT_EACH_TO_ONE__Sound_to_TextGrid_speechActivity_silero
+Read from file: "@FUENTE/test/speed/trn09.wav"
+s = Extract part: 0, 12, "rectangular", 1, "no"
+Rename: "s"
+To TextGrid (speech activity, Silero): 0.5, 0.1, 0.25, 0.0, "", "speech"
+selectObject: s
+To TextGrid (speech activity, Silero): 0.8, 0.3, 0.1, 0.05, "nada", "voz"
+selectObject: s
+nocheck To TextGrid (speech activity, Silero): 1.5, 0.3, 0.1, 0.05, "nada", "voz"
+%% CONVERT_EACH_TO_ONE__Sound_to_TextGrid_speechActivity_silero
+Read from file: "@FUENTE/test/fon ExperimentMFC/Sounds/weSayTheWord.wav"
+plusObject: Read from file: "@FUENTE/dwtest/sa1.wav"
+To TextGrid (speech activity, Silero): 0.5, 0.1, 0.25, 0.0, "", "speech"
+%% MODIFY_TextGrid_Sound_diarizeInterval
+Read from file: "@FUENTE/test/speed/trn09.wav"
+s = Extract part: 0, 14, "rectangular", 1, "no"
+Rename: "s"
+t = To TextGrid: "uno dos", ""
+Insert boundary: 1, 2
+plusObject: s
+Diarize interval: 1, 2, 2, "yes", "", "speech", 0.7, 0.1
+%% MODIFY_TextGrid_Sound_diarizeInterval
+s = Read from file: "@FUENTE/dwtest/sa1.wav"
+t = To TextGrid: "uno dos", ""
+plusObject: s
+Diarize interval: 1, 1, 3, "no", "nada", "voz", 0.5, 0.2
+nocheck Diarize interval: 1, 9, 3, "no", "nada", "voz", 0.5, 0.2
+nocheck Diarize interval: 1, 1, 1, "no", "nada", "voz", 0.5, 0.2
+%% MODIFY_TextGrid_Sound_transcribeInterval
+s = Read from file: "@FUENTE/dwtest/sa1.wav"
+t = To TextGrid: "uno dos", ""
+plusObject: s
+Transcribe interval: 1, 1, "ggml-tiny.bin", "Dutch", "yes", "yes", 0.5, 0.1, 0.25, 0.0, "no", 2, "yes", 0.7, 0.1
+%% MODIFY_TextGrid_Sound_transcribeInterval
+# modelos
+s = Read from file: "@FUENTE/dwtest/sa1.wav"
+t = To TextGrid: "uno dos", ""
+plusObject: s
+Transcribe interval: 1, 1, "ggml-tiny.bin", "Dutch", "yes", "yes", 0.5, 0.1, 0.25, 0.0, "no", 2, "yes", 0.7, 0.1
+%% MODIFY_TextGrid_Sound_transcribeInterval
+# modelos
+s = Read from file: "@FUENTE/dwtest/sa1.wav"
+t = To TextGrid: "uno dos", ""
+plusObject: s
+Transcribe interval: 1, 1, "ggml-tiny.bin", "Spanish", "no", "no", 0.5, 0.1, 0.25, 0.0, "yes", 2, "yes", 0.7, 0.1
+%% CREATE_ONE__TabulateSpeechSynthesizerLanguageProperties
+t = Tabulate SpeechSynthesizer language properties
+appendInfoLine: selected$ ("Table")
+a$ = List: "yes"
+appendInfoLine: a$
+%% CREATE_ONE__TabulateSpeechSynthesizerVoiceProperties
+t = Tabulate SpeechSynthesizer voice properties
+appendInfoLine: selected$ ("Table")
+a$ = List: "yes"
+appendInfoLine: a$
+%% CREATE_ONE__SpeechSynthesizer_create
+Create SpeechSynthesizer: "English (America)", "Female1"
+Info
+%% CREATE_ONE__SpeechSynthesizer_create
+Create SpeechSynthesizer: "Dutch", "Male3"
+Info
+%% CREATE_ONE__SpeechSynthesizer_create
+Create SpeechSynthesizer: "English", "default"
+%% CREATE_ONE__SpeechSynthesizer_create
+Create SpeechSynthesizer: "Nada", "Male3"
+%% CREATE_ONE__SpeechSynthesizer_create
+Create SpeechSynthesizer: "Dutch", "nadie"
+%% MODIFY_EACH__SpeechSynthesizer_setTextInputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Set text input settings: "Phoneme codes only", "Kirshenbaum_espeak"
+Info
+%% MODIFY_EACH__SpeechSynthesizer_setTextInputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Set text input settings: "Text only", "Kirshenbaum_espeak"
+Info
+%% MODIFY_EACH__SpeechSynthesizer_estimateSpeechRateFromSpeech
+Create SpeechSynthesizer: "Dutch", "Male3"
+Estimate speech rate from speech: "no"
+Info
+%% MODIFY_EACH__SpeechSynthesizer_speechOutputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Speech output settings: 22050, -1, 1.5, 0.25, 500, "Kirshenbaum_espeak"
+Info
+%% MODIFY_EACH__SpeechSynthesizer_speechOutputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Speech output settings: 22050, 0.02, 1.5, 0.25, 90.5, "IPA"
+Info
+%% MODIFY_EACH__SpeechSynthesizer_speechOutputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Speech output settings: 22050, 0.02, 2.5, 0.25, 90.5, "IPA"
+%% MODIFY_EACH__SpeechSynthesizer_speechOutputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Speech output settings: 22050, 0.02, 1, 2.25, 90.5, "IPA"
+%% MODIFY_EACH__SpeechSynthesizer_setSpeechOutputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Set speech output settings: 22050, 0.02, 20, 120, 90, "yes", "IPA"
+Info
+%% MODIFY_EACH__SpeechSynthesizer_setSpeechOutputSettings
+Create SpeechSynthesizer: "Dutch", "Male3"
+Set speech output settings: 22050, 0.02, -4, 33, 90, "no", "Kirshenbaum_espeak"
+Info
+%% WINDOW_SpeechSynthesizer_viewAndEdit
+Create SpeechSynthesizer: "Dutch", "Male3"
+View & Edit: "English (America)", "Female2", "Spanish (Spain)"
+Info
+%% WINDOW_SpeechSynthesizer_viewAndEdit
+Create SpeechSynthesizer: "Dutch", "Male3"
+View & Edit: "Nada", "Female2", "Dutch"
+%% READMANY_Data_readFromFile
+Read from file: "@FUENTE/test/fon/test.flac"
+@todos
+%% READMANY_Data_readFromFile
+Read from file: "@FUENTE/test/fon/examples/にほん.flac"
+@todos
+%% READMANY_Data_readFromFile
+Read from file: "@FUENTE/dwtest/Example_vorbis_audio.ogg"
+@todos
+%% READMANY_Data_readFromFile
+Read from file: "@FUENTE/dwtest/Example_opus_audio.ogg"
+@todos
+%% READMANY_Data_readFromFile
+Read from file: "@FUENTE/test/fon ExperimentMFC/Sounds/M1F1-float32-AFsp.wav"
+@todos
+%% CONVERT_ONE_AND_ONE_TO_ONE__CPP_Pitch_markUnvoiced
+# Praat marca los cuadros en el CPP de partida, no en el nuevo (LPC/CPP.cpp:117-130); el nuevo no tiene «voiced» y su Info cierra Praat, así que se miran sus valores.
+Create Sound from formula: "s", 1, 0, 1, 11025, ~ if x < 0.5 then sin(2*pi*150*x) + 0.3*sin(2*pi*300*x) else randomGauss (0, 0.1) fi
+s = selected ()
+To PowerCepstrogram: 60, 0.01, 3900, 50
+c = To CPP: "yes", 0.02, 0.0005, 60, 330, "parabolic", 0.001, 0.05, "Straight", "Least squares"
+selectObject: s
+p = To Pitch: 0.01, 75, 600
+selectObject: c, p
+n = Mark unvoiced CPP frames
+appendInfoLine: selected$ ()
+for i to 100
+x = Get value in frame: i
+appendInfoLine: x
+endfor
+selectObject: c
+x = Get mean: 0, 0
+y = Get standard deviation: 0, 0
+appendInfoLine: x, " ", y
+Info
+%% READMANY_Data_readFromFile
+Read from file: "@SINT/capa3.mp3"
+@todos
+%% READMANY_Data_readFromFile
+Read from file: "@SINT/capa3b.mp3"
+@todos
+%% READMANY_Data_readFromFile
+Read from file: "@SINT/capa3e.mp3"
+@todos
+%% INFO_Praat_test
+a$ = Praat test: "_", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "CheckRandom1009_2009", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeRandomFraction", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeRandomGauss", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeInteger", "300000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeFloat", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeFloatToUnsigned_builtin", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeFloatToUnsigned_extern", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeUnsignedToFloat_builtin", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeUnsignedToFloat_extern", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringMelder32", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringMelder32_alloc", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringC++S", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringC++C", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringC++WS", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringC++WC", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringC++32", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStringC++U32STRING", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStrcpy", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeWcscpy", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStr32cpy", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeGraphicsTextTop", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeUndefinedNUMundefined", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeUndefinedIsinfOrIsnan", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeUndefined0x7FF", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeOuter##", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "invFisherQ(0.003,1,100000)", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeAutostring", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeChar32", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStdev", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeNsDate", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeStopwatch", "1000", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "_", "0", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeSort", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeInner", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeSum", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeMean", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeAlloc", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeAlloc0", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeZero", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeAdd", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeSin", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeVecAdd", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeMatMul", "20", "37", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeMatMul", "2", "5", "6", "7"
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeMalloc", "20", "37", "1.5", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeCalloc", "20", "37", "1.5", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeMedian", "1", "", "", ""
+appendInfoLine: replace_regex$ (replace_regex$ (a$, "^(\d+) [^ \n]+ [^ \n]+ \*[^*]*\*", "\1", 0), "[-0-9.e]+ (nano|per sec)", "\1", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeMelderClock", "1", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ (nano|per sec)", "\1", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "TimeSlopeSelection", "1", "", "", ""
+appendInfoLine: replace_regex$ (replace_regex$ (a$, "^(\d+ \d+) [^ \n]+ [^ \n]+ [^ \n]+ \*[^*]*\* [^ \n]+", "\1", 0), "[-0-9.e]+ nano", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+a$ = Praat test: "FileInMemory_io", "1", "", "", ""
+appendInfoLine: replace_regex$ (a$, "[-0-9.e]+ nanoseconds", "", 0)
+appendInfoLine: randomUniform (0, 1)
+%% INFO_Praat_test
+runScript: "@FUENTE/test/dwsys/FileInMemory.praat"
+%% INFO_NONE__listReadableTypesOfObjects
+List readable types of objects
+%% PRAAT__addMenuCommand
+Add menu command: "Objects", "New", "Pepe", "", 0, "@DATOS/../guiones/no.praat"
+Pepe
+%% PRAAT__addMenuCommand
+Add menu command: "Objects", "New", "Pepe", "Create Sound...", 1, ""
+Pepe
+%% PRAAT__addAction
+Add action command: "Sound", 0, "", 0, "", 0, "Pepe", "", 0, "@DATOS/../guiones/no.praat"
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+Pepe
+%% PRAAT__hideAction
+Hide action command: "Sound", "", "", "Get mean..."
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+x = Get mean: 0, 0, 0
+appendInfoLine: x
+Show action command: "Sound", "", "", "Get mean..."
+Show action command: "Sound", "", "", "Get meany..."
+%% PRAAT__showAction
+Hide action command: "Sound", "", "", "Get mean..."
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+x = Get mean: 0, 0, 0
+appendInfoLine: x
+Show action command: "Sound", "", "", "Get mean..."
+Show action command: "Sound", "", "", "Get meany..."
+%% PRAAT__hideMenuCommand
+Hide menu command: "Objects", "New", "Nada"
+Show menu command: "Objects", "New", "Nada"
+Hide menu command: "Objects", "New", "Create Sound from formula..."
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+%% PRAAT__showMenuCommand
+Hide menu command: "Objects", "New", "Nada"
+Show menu command: "Objects", "New", "Nada"
+Hide menu command: "Objects", "New", "Create Sound from formula..."
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+%% PRAAT__addMenuCommand
+Add menu command: "Objects", "New", "Pepe", "Nada", 0, "@DATOS/../guiones/no.praat"
+Add menu command: "Objects", "New", "-- raya --", "", 0, ""
+appendInfoLine: "bien"
+%% PRAAT__addAction
+Add action command: "Sound", 1, "Pitch", 1, "", 0, "Get mean...", "", 0, "@DATOS/../guiones/no.praat"
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+x = Get mean: 0, 0, 0
+appendInfoLine: x
+%% PRAAT__hideAction
+Hide action command: "Sound", "", "", "Get mean..."
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+x = Get mean: 0, 0, 0
+appendInfoLine: x
+%% PRAAT__showAction
+Hide action command: "Sound", "", "", "Get mean..."
+Show action command: "Sound", "", "", "Get mean..."
+Create Sound from formula: "s", 1, 0, 0.5, 11025, ~ x
+x = Get mean: 0, 0, 0
+appendInfoLine: x
+%% CONVERT_EACH_TO_ONE__TableOfReal_to_GaussianMixture
+t = Create TableOfReal: "t", 12, 2
+Formula: ~ randomGauss (0, 1) + (row mod 2) * 5
+g = To GaussianMixture: 2, 0.001, 0, 0.001, "Diagonals", "Likelihood"
+appendInfoLine: numberOfSelected ()
+%% CONVERT_EACH_TO_ONE__TableOfReal_to_GaussianMixture
+t = Create TableOfReal: "t", 12, 2
+Formula: ~ randomGauss (0, 1) + (row mod 2) * 5
+g = To GaussianMixture: 2, 0.001, 0, 0.001, "Diagonals", "Likelihood"
+Info
+%% CONVERT_EACH_TO_ONE__TableOfReal_to_GaussianMixture
+t = Create TableOfReal: "t", 12, 2
+Formula: ~ randomGauss (0, 1) + (row mod 2) * 5
+g = To GaussianMixture: 2, 0.001, 200, 0.001, "Complete", "Likelihood"
+Info
+To Covariance (total)
+Info
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_ActivationList_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Read from file: "af.txt"
+plusObject: f, p
+Learn slow: 1, 1e-07, 0.1, 0, "minimum-squared-error"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_ActivationList_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Read from file: "af.txt"
+plusObject: f, p
+Learn slow: 100, 1e-07, 0.1, 0, "minimum-squared-error"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_ActivationList_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Read from file: "af.txt"
+plusObject: f, p
+Learn slow: 20, 0.001, 0.05, 0, "minimum-squared-error"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_ActivationList_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Read from file: "af.txt"
+plusObject: f, p
+Learn slow: 1, 1e-07, 0.1, 0, "minimum-cross-entropy"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_ActivationList_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Read from file: "af.txt"
+plusObject: f, p
+Learn slow: 100, 1e-07, 0.1, 0, "minimum-cross-entropy"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_ActivationList_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Read from file: "af.txt"
+plusObject: f, p
+Learn slow: 20, 0.001, 0.05, 0, "minimum-cross-entropy"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_Categories_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Create Strings from tokens: "sc", "uno dos dos uno", " "
+To Categories
+plusObject: f, p
+Learn slow: 1, 1e-07, 0.1, 0, "minimum-squared-error"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_Categories_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Create Strings from tokens: "sc", "uno dos dos uno", " "
+To Categories
+plusObject: f, p
+Learn slow: 100, 1e-07, 0.1, 0, "minimum-squared-error"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_Categories_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Create Strings from tokens: "sc", "uno dos dos uno", " "
+To Categories
+plusObject: f, p
+Learn slow: 20, 0.001, 0.05, 0, "minimum-squared-error"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_Categories_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Create Strings from tokens: "sc", "uno dos dos uno", " "
+To Categories
+plusObject: f, p
+Learn slow: 1, 1e-07, 0.1, 0, "minimum-cross-entropy"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_Categories_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Create Strings from tokens: "sc", "uno dos dos uno", " "
+To Categories
+plusObject: f, p
+Learn slow: 100, 1e-07, 0.1, 0, "minimum-cross-entropy"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_Categories_learnSlow
+Read from file: "@DATOS/fn.txt"
+f = selected ()
+Create PatternList: "pf", 3, 4
+Formula: ~ (row + col) / 8
+p = selected ()
+Create Strings from tokens: "sc", "uno dos dos uno", " "
+To Categories
+plusObject: f, p
+Learn slow: 20, 0.001, 0.05, 0, "minimum-cross-entropy"
+selectObject: f
+Info
+Extract weights: 1
+To Matrix
+Info
+for i to 3
+for j to 2
+x = Get value in cell: j, i
+appendInfoLine: x
+endfor
+endfor
+%% NEW_Sound_readWithAdjacentAnnotationFiles_kiel
+Read Sound with adjacent annotation files (Kiel): "@AQUI\k01be5.wav"
+n = numberOfSelected ()
+appendInfoLine: n
+s = selected ("Sound")
+t = selected ("TextGrid")
+@todos
+%% READMANY_Data_readFromFile
+Read from file: "@AQUI\k01be5.s1h"
+@todos
+%% NEW1_Label_Sound_to_TextGrid
+l = Read from file: "@DATOS/viejo.Label"
+Info
+s = Create Sound from formula: "s", 1, 0.1, 1, 11025, ~ x
+selectObject: l, s
+To TextGrid
+@todos
+%% NEW1_Label_Sound_to_TextGrid
+l = Read from file: "@DATOS/vacio.Label"
+Info
+s = Create Sound from formula: "s", 1, 0.1, 1, 11025, ~ x
+selectObject: l, s
+To TextGrid
+@todos
+%% CONVERT_EACH_TO_ONE__SpeechSynthesizer_to_Sound
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "This is some text, number 42.", "yes"
+%% CONVERT_EACH_TO_ONE__SpeechSynthesizer_to_Sound
+Create SpeechSynthesizer: "Spanish (Spain)", "Male3"
+Speech output settings: 16000, 0.02, 1.3, 0.8, 220, "Kirshenbaum_espeak"
+To Sound: "Hola, ¿cómo estás?", "yes"
+%% CONVERT_EACH_TO_ONE__SpeechSynthesizer_to_Sound
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+Debug: "no", -2
+To Sound: "Debug table.", "yes"
+Debug: "no", 0
+%% CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, c, g
+To TextGrid (align): 1, 1, 1, -35, 0.1, 0.1
+%% CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, c, g
+To TextGrid (align): 1, 1, 3, -35, 0.1, 0.1
+%% CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, c, g
+To TextGrid (align): 1, 2, 2, -35, 0.1, 0.1
+%% CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align2
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, c, g
+To TextGrid (align,trim): 1, 1, 1, -35, 0.1, 0.1, 0.08
+%% CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align2
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, c, g
+To TextGrid (align,trim): 1, 1, 3, -30, 0.05, 0.1, 0.02
+%% CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align2
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, c, g
+To TextGrid (align,trim): 1, 1, 1, -35, 0.1, 0.1, -1
+%% CONVERT_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_TextGrid_to_Sound
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, g
+To Sound: 1, 1, "yes"
+%% CONVERT_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_TextGrid_to_Sound
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, g
+To Sound: 1, 3, "no"
+%% CONVERT_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_TextGrid_to_Sound
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: s, g
+To Sound: 1, 2, "no"
+%% MODIFY_TextGrid_Sound_alignInterval
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: c, g
+Align interval: 1, 1, "English (Great Britain)", "yes", "yes"
+selectObject: g
+%% MODIFY_TextGrid_Sound_alignInterval
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: c, g
+Align interval: 1, 3, "Spanish (Spain)", "no", "yes"
+selectObject: g
+%% MODIFY_TextGrid_Sound_alignInterval
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+To Sound: "One. Two three. Four five six.", "no"
+c = selected ("Sound")
+g = To TextGrid: "a b", "b"
+Insert boundary: 1, 1
+Set interval text: 1, 1, "One. Two three."
+Insert boundary: 1, 1.9
+Set interval text: 1, 3, "Four five six."
+selectObject: c, g
+Align interval: 1, 2, "German", "yes", "no"
+selectObject: g
+%% QUERY_ONE_FOR_AUTOSTRING__SpeechSynthesizer_getPhonemesFromText
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+a$ = Get phonemes from text: "Hello world, again."
+appendInfoLine: a$
+%% QUERY_ONE_FOR_AUTOSTRING__SpeechSynthesizer_getPhonemesFromTextSpaceSeparated
+s = Create SpeechSynthesizer: "English (Great Britain)", "Male1"
+a$ = Get phonemes from text (space-separated): "Hello world, again."
+appendInfoLine: a$

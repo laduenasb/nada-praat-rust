@@ -1,0 +1,14 @@
+[package]
+name = "praat-graficos"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace]
+
+[dependencies]
+praat-objetos = { path = "../objetos" }
+praat-melder = { path = "../melder" }
+praat-numeros = { path = "../numeros" }
+praat-interprete = { path = "../interprete" }
+praat-algoritmos = { path = "../algoritmos" }

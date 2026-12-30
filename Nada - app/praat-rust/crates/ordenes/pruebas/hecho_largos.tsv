@@ -1,0 +1,40 @@
+APPEND_ALL__LongSounds_appendToExistingSoundFile	dwtools/praat_David_init.cpp:3508	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_TWO__LongSounds_saveAsStereoAiffFile	dwtools/praat_David_init.cpp:3514	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_TWO__LongSounds_saveAsStereoAifcFile	dwtools/praat_David_init.cpp:3520	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_TWO__LongSounds_saveAsStereoWavFile	dwtools/praat_David_init.cpp:3526	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_TWO__LongSounds_saveAsStereoNextSunFile	dwtools/praat_David_init.cpp:3532	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_TWO__LongSounds_saveAsStereoNistFile	dwtools/praat_David_init.cpp:3538	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+NEW_LongSound_extractPart	fon/praat_Sound.cpp:53	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+REAL_LongSound_getIndexFromTime	fon/praat_Sound.cpp:64	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+REAL_LongSound_getSamplePeriod	fon/praat_Sound.cpp:73	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+REAL_LongSound_getSampleRate	fon/praat_Sound.cpp:79	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+REAL_LongSound_getTimeFromIndex	fon/praat_Sound.cpp:85	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+INTEGER_LongSound_getNumberOfSamples	fon/praat_Sound.cpp:94	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+READ_ONE__LongSound_open	fon/praat_Sound.cpp:104	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+SAVE_ONE__LongSound_savePartAsAudioFile	fon/praat_Sound.cpp:120	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+NEW_LongSound_to_TextGrid	fon/praat_Sound.cpp:135	crates/ordenes/pruebas/largos.py: 48 archivos y errores
+SAVE_ALL__LongSound_saveAsAifcFile	fon/praat_Sound.cpp:151	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_saveAsAiffFile	fon/praat_Sound.cpp:157	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_saveAsNextSunFile	fon/praat_Sound.cpp:163	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_saveAsNistFile	fon/praat_Sound.cpp:169	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_saveAsFlacFile	fon/praat_Sound.cpp:175	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_saveAsWavFile	fon/praat_Sound.cpp:181	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveLeftChannelAsAifcFile	fon/praat_Sound.cpp:187	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveLeftChannelAsAiffFile	fon/praat_Sound.cpp:193	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveLeftChannelAsNextSunFile	fon/praat_Sound.cpp:199	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveLeftChannelAsNistFile	fon/praat_Sound.cpp:205	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveLeftChannelAsFlacFile	fon/praat_Sound.cpp:211	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveLeftChannelAsWavFile	fon/praat_Sound.cpp:217	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveRightChannelAsAifcFile	fon/praat_Sound.cpp:223	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveRightChannelAsAiffFile	fon/praat_Sound.cpp:229	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveRightChannelAsNextSunFile	fon/praat_Sound.cpp:235	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveRightChannelAsNistFile	fon/praat_Sound.cpp:241	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveRightChannelAsFlacFile	fon/praat_Sound.cpp:247	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ONE__LongSound_saveRightChannelAsWavFile	fon/praat_Sound.cpp:253	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_Sound_saveAsAifcFile	fon/praat_Sound.cpp:276	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_Sound_saveAsAiffFile	fon/praat_Sound.cpp:282	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_Sound_saveAsNextSunFile	fon/praat_Sound.cpp:288	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_Sound_saveAsNistFile	fon/praat_Sound.cpp:294	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_Sound_saveAsFlacFile	fon/praat_Sound.cpp:300	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+SAVE_ALL__LongSound_Sound_saveAsWavFile	fon/praat_Sound.cpp:306	crates/ordenes/pruebas/largos.py: leído por Praat igual que el original; faltan los bytes
+MODIFY_TextGrid_LongSound_scaleTimes	fon/praat_TextGrid_init.cpp:1576	crates/ordenes/pruebas/largos.py: 48 archivos y errores

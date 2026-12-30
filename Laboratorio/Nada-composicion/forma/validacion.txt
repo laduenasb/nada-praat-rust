@@ -1,0 +1,14 @@
+completo frente a original : khayal·ajuste 0.424 (-0.411 [-0.433, -0.335]) | khayal·validación 0.487 (-0.349 [-0.381, -0.285]) | dhrupad·A 0.977 (-0.182 [-0.305, -0.127]) | dhrupad·B 0.753 (-0.226 [-0.271, -0.179])
+sin tempo frente a completo: khayal·ajuste 0.474 (+0.051 [0.019, 0.087]) | khayal·validación 0.502 (+0.015 [-0.019, 0.047]) | dhrupad·A 0.977 (+0.000 [0.000, 0.000]) | dhrupad·B 0.753 (+0.000 [0.000, 0.000])
+sin aire frente a completo : khayal·ajuste 0.735 (+0.311 [0.233, 0.336]) | khayal·validación 0.775 (+0.288 [0.235, 0.321]) | dhrupad·A 1.174 (+0.197 [0.105, 0.302]) | dhrupad·B 1.007 (+0.254 [0.211, 0.287])
+sin ciclo frente a completo: khayal·ajuste 0.493 (+0.069 [0.026, 0.120]) | khayal·validación 0.510 (+0.023 [0.004, 0.071]) | dhrupad·A 0.977 (+0.000 [0.000, 0.000]) | dhrupad·B 0.753 (+0.000 [0.000, 0.000])
+sin dhrupad frente a completo: khayal·ajuste 0.424 (+0.000 [0.000, 0.000]) | khayal·validación 0.487 (+0.000 [0.000, 0.000]) | dhrupad·A 1.125 (+0.149 [0.100, 0.261]) | dhrupad·B 0.901 (+0.148 [0.084, 0.216])
+sin registro frente a completo: khayal·ajuste 0.464 (+0.041 [0.000, 0.066]) | khayal·validación 0.527 (+0.040 [-0.005, 0.073]) | dhrupad·A 0.977 (+0.000 [0.000, 0.000]) | dhrupad·B 0.753 (+0.000 [0.000, 0.000])
+sin finales frente a completo: khayal·ajuste 0.428 (+0.004 [-0.027, 0.053]) | khayal·validación 0.491 (+0.004 [-0.025, 0.050]) | dhrupad·A 0.979 (+0.002 [-0.111, 0.096]) | dhrupad·B 0.811 (+0.057 [-0.027, 0.104])
+dispersión entre conjuntos humanos (ajuste frente a validación): 0.262
+
+khayal·validación · empeoran más de 0,1: lento nps 0.97→1.16, lento carMin 0.22→0.37, lento carParte 0.17→0.29, medio densFin 0.47→0.87, medio fraseMed 0.11→1.11, medio silMin 0.14→0.88, rapido primerOct 0.02→0.35, rapido ultOct 0.02→0.60, rapido densFin 0.37→1.00, rapido fraseMed 0.00→0.27, rapido silMin 0.19→0.30, rapido contraste 0.43→0.53
+khayal·validación · siguen a más de 0,5: lento densFin 0.86, lento canta 1.27, lento silP90 0.50, lento silMin 0.50, lento silLargo 0.81, lento nps 1.16, lento samMisma 0.59, lento gInv 1.74, medio trasSam 0.57, medio densFin 0.87, medio canta 0.77, medio fraseMed 1.11, medio silMin 0.88, medio samMisma 1.71, rapido tempoMin 1.94, rapido trasSam 1.08, rapido ultOct 0.60, rapido densFin 1.00, rapido silMed 1.69, rapido nps 1.13, rapido carMin 0.97, rapido carParte 0.63, rapido contraste 0.53, rapido samMisma 3.00
+
+dhrupad·B · empeoran más de 0,1: dhrupad fraseMed 0.32→0.74, dhrupad silMin 0.45→0.58, dhrupad gInv 0.74→1.36, dhrupad m20 0.19→0.57
+dhrupad·B · siguen a más de 0,5: dhrupad primerOct 1.26, dhrupad canta 0.54, dhrupad fraseMed 0.74, dhrupad silMed 1.40, dhrupad silP90 1.34, dhrupad silMin 0.58, dhrupad silLargo 0.57, dhrupad nps 0.83, dhrupad carMin 3.00, dhrupad carParte 3.00, dhrupad grave 0.52, dhrupad samMisma 0.71, dhrupad gInv 1.36, dhrupad m20 0.57

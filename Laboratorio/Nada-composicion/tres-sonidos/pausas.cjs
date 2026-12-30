@@ -1,0 +1,5 @@
+const K=require('../juez/comun.cjs'),{fs,path}=K,o=[],C=JSON.parse(fs.readFileSync(path.join(K.LAB,'catalogo.json'))).videos;
+const go=(n,f,D,a,b,w)=>{const M=K.mide(D.c,D.e),v=[],s=[];let u=-1;for(let i=a*100|0;i<Math.min(M.n,b*100);i++)if(M.e[i]){if(u>=0&&i-u>35)s.push([u/100-a,i/100-a]);u=i;v.push(1)}else v.push(0);o.push({n,wav:w,a,b,s,v:v.join('')})};
+for(const v of JSON.parse(fs.readFileSync('../juez/cache/real.json')).filter(v=>!v.reserva&&v.es==='lento')){const x=C.find(x=>x.resultado.startsWith(v.id)),t=v.tramos.find(t=>t[2]==='lento');go('real',v.id,K.Notas.aplica(K.Notas.abre(JSON.parse(fs.readFileSync(path.join(K.LAB,'medidas-eje',x.resultado)))),[]),t[0]+60,Math.min(t[1],t[0]+180),path.join(K.RAIZ,'Videos de ragas',x.archivo))}
+for(const d of process.argv.slice(2))for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.json')))go(path.basename(d),f,K.Notas.aplica(K.Notas.abre(JSON.parse(fs.readFileSync(path.join(d,f)))),[]),60,180,path.join(d,f.replace('.json','.wav')));
+fs.writeFileSync('pausas.tmp.json',JSON.stringify(o));

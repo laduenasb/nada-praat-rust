@@ -1,0 +1,4 @@
+// Errores del auditor en todas las duraciones, formas y ragas. node barrido.cjs <src> <semilla> [ragas]
+const C=require('./pruebas/cargar.cjs'),M=C(['ragas.js','compositor.js','auditor.js','interprete.js','ajustes.js'],process.argv[2]),q=process.argv[4]?.split(',');let d=0,x={};
+for(const g in M.RAGAS)if(!q||q.includes(g))for(const f in M.FORMAS)for(const min of[5,10,20,30,60]){const S=M.componer(M.nuevaSesion(g,f,min,process.argv[3]+min));d++;for(const z of M.auditar(S).pruebas)if(!z.ok){const k=(z.tipo==='error'?'ERROR ':'aviso ')+g+' '+f+' '+min+' '+(z.nombre||z.n||'')+' '+(z.valor??z.v??z.detalle??'');x[k]=1}}
+const L=Object.keys(x);console.log(d,'piezas; errores',L.filter(k=>k[0]==='E').length,'avisos',L.filter(k=>k[0]==='a').length);for(const k of L.filter(k=>k[0]==='E'))console.log(k.slice(0,200));

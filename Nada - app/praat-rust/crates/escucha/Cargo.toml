@@ -1,0 +1,17 @@
+[package]
+name = "praat-escucha"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later AND MIT"
+description = "Reconocimiento de voz de Praat en Rust: whisper, detección de habla (Silero) y separación de hablantes (pyannote)"
+
+[dependencies]
+praat-melder = { path = "../melder" }
+praat-objetos = { path = "../objetos" }
+praat-numeros = { path = "../numeros", features = ["x87"] }
+praat-algoritmos = { path = "../algoritmos" }
+
+[profile.release]
+debug = 1
+
+[workspace]

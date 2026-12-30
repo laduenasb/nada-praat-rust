@@ -1,0 +1,28 @@
+[package]
+name = "praat-ordenes"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "La lista de objetos y las órdenes de Praat en Rust"
+
+[dependencies]
+praat-melder = { path = "../melder" }
+praat-objetos = { path = "../objetos" }
+praat-numeros = { path = "../numeros", features = ["x87"] }
+praat-interprete = { path = "../interprete" }
+praat-algoritmos = { path = "../algoritmos" }
+praat-graficos = { path = "../graficos" }
+praat-manual = { path = "../manual" }
+praat-voz = { path = "../voz" }
+praat-escucha = { path = "../escucha" }
+praat-audio = { path = "../audio" }
+
+[[bin]]
+name = "praat-rust"
+path = "src/main.rs"
+
+[profile.release]
+debug = false
+
+# Independiente del espacio de trabajo hasta que quien coordina la añada a él.
+[workspace]

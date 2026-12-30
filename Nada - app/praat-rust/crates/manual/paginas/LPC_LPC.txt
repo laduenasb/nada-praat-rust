@@ -1,0 +1,727 @@
+# paginas/LPC_LPC.txt, sacado de LPC/manual_LPC.cpp de Praat 7.0.04 por generar/genera.py. No editar a mano.
+#
+# manual_LPC.cpp
+#
+# Copyright (C) 1994-2026 David Weenink
+#
+# This code is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or (at
+# your option) any later version.
+#
+# This code is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this work. If not, see <http://www.gnu.org/licenses/>.
+P	Candidate modelling settings...	© djmw 20221129
+p	INTRO	0.0	0.0	-	A command in the #Candidates menu of the @FormantPathEditor window.
+p	TERM	0.0	0.0	-	##Coefficients by track#
+p	DEFINITION	0.0	0.0	-	determines how many coefficients will be used in the modelling of a formant track. The second number determines the number of coefficients for the modelling of formant 2, and so on. For example, if you specify "4 3 3", the first three formants will be modelled. Formant 1 will be modelled with 4 coefficients which means that a third order polynomial is used for modelling. Formant 2 and formant 3 are modelled with 3 coefficients which means that their tracks will be modelled as parabolas.
+p	TERM	0.0	0.0	-	##Variance exponent#
+p	DEFINITION	0.0	0.0	-	determines the power of the first term in the overall stress criterion #S. The best model is the one with the lowest value for the stress %S.
+p	NORMAL	0.0	0.0	-	The stress criterion #S is defined in @@Weenink (2015)@ as
+p	EQUATION	0.0	0.0	-	%S = (%s^2 / %k)^^%varianceExponent^ (%\\ci^^2^ / %d),
+p	NORMAL	0.0	0.0	-	where %s^^2^ is the sum of the squares of the standard errors of all the coefficients of the modelled formant tracks within one Formant object, %k is the total number of coefficients of these tracks, in the example given above %k is 10 (= 4 + 3 + 3), \\ci^^2^ is the sum of the chi squares of each track, %d is the sum of the degrees of freedom of each track. Because the standard error %s is proportional to bandwidth and \\ci^^2^ is inversely proportional to bandwidth, the expression for %S grows approximately as 2\\.c%varianceExponent-2 with bandwidth. Setting the %varianceExponent somewhat larger than one guarantees that for two tracks whose formants only differ in their bandwidths, the track with the larger bandwidths obtains a larger value for the stress value %S.
+P	CC: Paint...	© djmw 20040407
+p	INTRO	0.0	0.0	-	A command to paint the cepstral coefficients in shades of grey.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From coefficient#, ##To coefficient#
+p	DEFINITION	0.0	0.0	-	the range of coefficients that will be represented.
+P	CC: To DTW...	© djmw 20221114
+p	INTRO	0.0	0.0	-	You can choose this command after selecting two objects with cepstral coefficients (two @MFCC's or @LFCC's). With this command you perform dynamic time warping. 
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	First we calculate the distance matrix %D of all the distances between the cepstral frames of the two objects. This matrix has %n__1_ rows, the number of frames in the first object, and %n__2_ columns, the number of frames in the second object.
+p	NORMAL	0.0	0.0	-	The elements of %D are the distances %d__%ij_ between frame %i (from the first object) and frame %j (from the second one). The %d__%ij_ are composed of three parts:
+p	EQUATION	0.0	0.0	-	%d__%ij_ = %w__1_ \\.c %d__1_ + %w__2_ \\.c %d__2_ + %w__3_ \\.c %d__3_,
+p	NORMAL	0.0	0.0	-	where %w__1_, %w__2_ and %w__3_ are user-supplied weights and 
+p	TERM	0.0	0.0	-	%d__1_ = \\su^^N^__%k=1_ (%c__%ik_ - %c__%jk_)^2), 
+p	DEFINITION	0.0	0.0	-	the sum of the squared distances between the %N cepstral coefficients of the two frames. 
+p	TERM	0.0	0.0	-	%d__2_ = (c__%i0_ - c__%j0_)^2
+p	DEFINITION	0.0	0.0	-	the difference between the average 'power' of the two frames.
+p	TERM	0.0	0.0	-	%d__3_ = \\su^^N^__%k=1_ (%r__%ik_ - %r__%jk_)^2), 
+p	DEFINITION	0.0	0.0	-	in which %r__%ik_ is the regression coefficient of the cepstral coefficient %k, calculated from the frames within a time span of %T seconds, the %%regression window length%, around the centre of frame %i.
+p	NORMAL	0.0	0.0	-	After calculation of all the frame distances %d__%ij_, we find the optimal path through the distance matrix %D with a Viterbi-algorithm.
+P	CC: To Matrix	© djmw 20011123
+p	INTRO	0.0	0.0	-	Copies the cepstral coefficients of the selected @CC object to a newly created @Matrix object.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	EQUATION	0.0	0.0	-	%z__%ji_ = %c__%ij_, with 1 \\<_ %i \\<_ %nx and 1 \\<_ j \\<_ %numberOfCoefficients__%i_,
+p	NORMAL	0.0	0.0	-	where %z__%ji_ is the matrix element in row %j and column %i and %c__%ij_ is the %j-th cepstral coefficient in frame %i.
+P	CPP	© djmw 20260814
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	A CPP object represents Cepstral Peak Prominence as a function of time.
+p	NORMAL	0.0	0.0	-	CPP shows periodicity in the Spectrum. Periodicity in the Spectrum is caused by periodicity in the sound if the sound is composed of %%multiple% harmonics. A single sine with frequency f0 does not show periodicity in the spectrum, just a single peak. Only if there are harmonics of f0, periodicity in the spectrum will turn up.
+P	CPP compatibility settings...	© djmw 20261207
+p	INTRO	0.0	0.0	-	A hidden command in the ##Settings# menu to set how CPP values will be computed.
+p	INTRO	0.0	0.0	-	Several things have been changed in the way CPP values are calculated in Praat. The current calculation is the most precise up till now and many things in the calculation have been improved in precision as well as in faster calculation of CPP values. Unfortunately we also changed the fit methods without properly documenting it.
+p	NORMAL	0.0	0.0	-	Because many reference values in the literature for the AVQI measure, which uses the CPPS value, were determined using Praat version 6.0.48, we offer a compatibility mode with this version. However, we repeat that the current version offers more precise and faster calculations. 
+p	ENTRY	0.0	0.0	-	##Settings
+p	TERM	0.0	0.0	-	##Compatible with
+p	DEFINITION	0.0	0.0	-	defines whether you want the calculations to be compatible with the current version of Praat or with the 6.0.48 version.
+p	ENTRY	0.0	0.0	-	CPP changes from version 6.0.48 to current
+p	NORMAL	0.0	0.0	-	Now follows a precise account of the calculations of cepstral peak prominence (CPP) values since the reference 6.0.48 version of Praat.
+p	ENTRY	0.0	0.0	-	##Sound: To PowerCepstrogram
+p	NORMAL	0.0	0.0	-	For a mono sound with default settings, ##Sound: To PowerCepstrogram# uses the same algorithm in 6.0.48 and the current version. The code was rewritten and moved, but the numbers only change in the following ways:
+p	TERM	0.0	0.0	-	##Gaussian window
+p	DEFINITION	0.0	0.0	-	The new window is normalised by %size² where the old one used (%size+1)², so it drops slightly more at the edges. This is the only change that affects quefrencies above 0, by about 0.01 to 0.03 dB around the peak.
+p	TERM	0.0	0.0	-	##Factor 2
+p	DEFINITION	0.0	0.0	-	in the one-sided power (Jan 2026). This adds a constant ln 2 to the log spectrum, which shows up everywhere except in the q = 0 bin.
+p	TERM	0.0	0.0	-	##Stereo input
+p	DEFINITION	0.0	0.0	-	version 6.0.48 used channel 1 only. The current version averages the power spectra of all channels.
+p	TERM	0.0	0.0	-	##Short sounds
+p	DEFINITION	0.0	0.0	-	version 6.0.48 shortened the window to fit the sound. The current version now throws an error when the sound is shorter than 6/pitchFloor.
+p	TERM	0.0	0.0	-	##Silent frames
+p	DEFINITION	0.0	0.0	-	Between 6.4.67 and 26 Nov 2026, frames of digital silence could give minus infinity at Nyquist. This was fixed in 7.0.04.
+p	ENTRY	0.0	0.0	-	##PowerCepstrum calculations
+p	NORMAL	0.0	0.0	-	All versions compute CPP as the highest point of the cepstrum in dB minus the trend line at that quefrency, and the dB conversion is identical. The differences come from the following changes:
+p	TERM	0.0	0.0	-	##Robust fit
+p	DEFINITION	0.0	0.0	-	In version 6.0.48, “Robust” meant incomplete Theil. In 6.4.39--7.0.03 it became Siegel repeated medians. Since 7.0.04 it has been incomplete Theil again. The order of the options also changed, so a script that picked the method by number got a different one. The order has been restored now.
+p	TERM	0.0	0.0	-	##q = 0 bin
+p	DEFINITION	0.0	0.0	-	version 6.0.48 included the very large q = 0 value in a straight-line fit, which can tilt the line a lot. It has been left out of every fit since Dec 2021.
+p	TERM	0.0	0.0	-	##Defaults
+p	DEFINITION	0.0	0.0	-	The line type changed from Straight to Exponential decay in 2019 and back to Straight in Aug 2026. The fit range default is now 0.001–0.0 (=end).
+p	TERM	0.0	0.0	-	##Peak search
+p	DEFINITION	0.0	0.0	-	The scan is mostly the same. Current versions add a small tolerance when comparing values and searches from both sides of the range. In rare cases it reports a midpoint quefrency with an uninterpolated value.
+p	TERM	0.0	0.0	-	##Versions 6.2.x to 6.4.38
+p	DEFINITION	0.0	0.0	-	These subtracted the trend before looking for the peak and set negative values to 0 dB. Their results differ from both 6.0.48 and current versions.
+p	ENTRY	0.0	0.0	-	##CPP fit method changes
+p	NORMAL	0.0	0.0	-	The default fit method changed first, in 6.1.04. The robust algorithm itself changed later, in 6.4.39.
+p	TERM	0.0	0.0	-	##6.1.04
+p	DEFINITION	0.0	0.0	-	The default fit changed from Straight + Robust (incomplete Theil) to Exponential decay + Robust slow (complete Theil).
+p	TERM	0.0	0.0	-	##6.1.37
+p	DEFINITION	0.0	0.0	-	Smoothing and peak search: both were reworked, with more precise integration.
+p	TERM	0.0	0.0	-	##6.2.05
+p	DEFINITION	0.0	0.0	-	the q = 0 bin is left out of every fit.
+p	TERM	0.0	0.0	-	##6.2.15
+p	DEFINITION	0.0	0.0	-	CPP subtracts the trend before looking for the peak.
+p	TERM	0.0	0.0	-	##6.4.39
+p	DEFINITION	0.0	0.0	-	“Robust” became Siegel repeated medians and “Robust slow” became full Theil-Sen. CPP finds the peak first again.
+p	TERM	0.0	0.0	-	##7.0.01
+p	DEFINITION	0.0	0.0	-	the default line type is Straight again. “Robust slow” stays the default fit.
+P	Formant: List formant slope...	© djmw 20210813
+p	INTRO	0.0	0.0	-	A command available in the @@Query submenu@ if you select a @@Formant@ object. The Info window will show the characteristics of the slope of the chosen interval as a vector with a number of values.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Formant number#,
+p	DEFINITION	0.0	0.0	-	defines the formant whose slope characteristics you want.
+p	TERM	0.0	0.0	-	##Time range (s)#,
+p	DEFINITION	0.0	0.0	-	defines the start time and the end time of the segment on which the slope should be determined.
+p	TERM	0.0	0.0	-	##Slope curve#
+p	DEFINITION	0.0	0.0	-	defines the kind of curve you want to fit on the formant points to determine the slope characteristics. The options available are ##Exponential plus constant#, ##Parabolic# and ##Sigmoid plus constant#.
+p	ENTRY	0.0	0.0	-	The vector result
+p	NORMAL	0.0	0.0	-	The vector values are determined from the fit of the formant track with a an ##exponential plus constant# function %F(%t) = %a+%b\\.cexp(%c\\.c%t), or a ##parabolic# function %F(%t) = %a+%b\\.ct+%c\\.ct^2, or a ##sigmoid plus constant# function %F(%t) = %a+%b / (1 + exp(- (%t -c) / d)) on the chosen interval [%t__min_, %t__max_].
+p	TERM	0.0	0.0	-	##1. Average slope (Hz / s)#
+p	DEFINITION	0.0	0.0	-	defined as (%F__start_ - %F__end_) / (%t__max_ - %t__min_), where %F__start_ and %F__end_ are the start and end values of the fitted function %F(%t) and %t__max_ and %t__min_ are the start and end times of the interval.
+p	TERM	0.0	0.0	-	##2. %R^2#
+p	DEFINITION	0.0	0.0	-	The %R^2 value of the fit defined as %R^2 = 1 - %varianceAfter / %varianceBefore.
+p	TERM	0.0	0.0	-	##3. %F__start_#
+p	DEFINITION	0.0	0.0	-	the frequency in hertz of the function %F(%t__min_).
+p	TERM	0.0	0.0	-	##4. %F__end_#
+p	DEFINITION	0.0	0.0	-	the frequency in hertz of the function %F(%t__max_).
+p	TERM	0.0	0.0	-	##5. %a#
+p	DEFINITION	0.0	0.0	-	the parameter %a (hertz) of the function %F(%t).
+p	TERM	0.0	0.0	-	##6. %b#
+p	DEFINITION	0.0	0.0	-	the parameter %b of the function %F(%t).
+p	TERM	0.0	0.0	-	##7. %c#
+p	DEFINITION	0.0	0.0	-	the parameter %c ( / s) of the function %F(%t).
+p	TERM	0.0	0.0	-	##8. %d#
+p	DEFINITION	0.0	0.0	-	the parameter %d of the function %F(%t), if the sigmoid plus constant function was chosen.
+p	ENTRY	0.0	0.0	-	Remarks about the interpretation of the fit parameters.
+p	NORMAL	0.0	0.0	-	The returned average slope parameter is reliable only if the formant trajectory is clearly not constant and there is a large difference between the %F__start_ and the %F__end_ values. In cases where the formant trajectory shows a noisy pattern all return values have a large error margin and the determined average slope can also be unreliable.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The algorithm to fit the %%non-linear% exponential plus constant and the sigmoid plus constant functions to a series of (time, frequency) values by a non-iterative algorithm is described in @@Jacquelin (2009)@.
+P	HTK parameter file format	© djmw 20210311
+p	INTRO	0.0	0.0	-	HTK parameter format files consist of a contiguous sequence of frames preceded by a header. Each frame is a vector of either 2-byte integers or 4-byte floats. 2-byte integers are used for compressed forms and for vector quantised data. All multi-byte numbers are written as big-endian numbers.
+p	NORMAL	0.0	0.0	-	The HTK file format header is 12 bytes long and contains the following data:
+p	TERM	0.0	0.0	-	numberOfFrames (4-byte integer)
+p	DEFINITION	0.0	0.0	-	The number of analysis frames in a file
+p	TERM	0.0	0.0	-	samplePeriod (4-byte integer)
+p	DEFINITION	0.0	0.0	-	The sample period in units of 100 ns. A sampling frequency of 10 kHz would correspond to a sample period of 0.0001 s and to a value of 1000 in this field.
+p	TERM	0.0	0.0	-	frameSize (2-byte integer)
+p	DEFINITION	0.0	0.0	-	The number of bytes per frame.
+p	TERM	0.0	0.0	-	parameterKind (2-byte integer)
+p	DEFINITION	0.0	0.0	-	A code indication what kind of frames the file contains.
+p	ENTRY	0.0	0.0	-	Remarks
+p	NORMAL	0.0	0.0	-	The HTK parameter files do not contain specific information that identifies them as HTK parameter files. However, the file type can be deduced as follows. If we have any file and interpret the first 12 bytes as the above format specifies then we know that the first three numbers read have to be positive integers, that frameSize has to an even number and that %numberOfFrames * %frameSize + 12 must be equal to the number of bytes in the file. The chance that a random data file fulfils these conditions is very small.
+p	ENTRY	0.0	0.0	-	VTRFormants data in HTK parameter format
+p	NORMAL	0.0	0.0	-	The VTRFormants data of @@Deng et al. (2006)@ can serve as reference formant frequency values for (part of) the TIMIT acoustic phonetic corpus. These data are stored in HTK parameter files with extension ".fb". They can be download from %%http://www.seas.ucla.edu/spapl/VTRFormants.html%.
+p	NORMAL	0.0	0.0	-	HTK parameter files do not contain timing information and therefore we can only calculate the domain of the Formant from external information. From the ##Deng et al. (2006)# paper we assume that the data were taken every 10 ms and therefore the best guess for the duration of the Formant equals %numberOfFrames * 0.01.The value in these files for the samplePeriod is 10000 which is a factor 10 off from the correct value of 1000 in units of 100 ns.
+P	FormantPath	© djmw 20230225
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. A ##FormantPath# object maintains a path through a collection of Formant objects, each the result of a formant frequency analysis of the same sound but with a different setting of the analysis parameters.
+p	NORMAL	0.0	0.0	-	A FormantPath combines a collection of @@Formant@s with a TextGrid that indicates which of these formants is preferred in a certain time interval. 
+p	NORMAL	0.0	0.0	-	As an example we consider a FormantPath that has nine Formant objects in its collection. Suppose these formant objects were the result of nine @@Sound: To Formant (burg)...@ analyses of the ##same# sound, however, with a difference only in the "Formant ceiling (Hz)" parameter setting which was 4093.7, 4303.5, 4524.2, 4756.1, 5000.0, 5256.4, 5525.9, 5809.2, and 6107.0 Hz, respectively. In this way, this collection of Formants functions as a set of alternative analyses where the "Time step", the "Max. number of formants", the "Window length" and the "Pre-emphasis from" are constant for each analysis and only the frequency interval in which the number of formants should fit varies. 
+p	NORMAL	0.0	0.0	-	You create a FormantPath from a Sound with the @@Sound: To FormantPath (burg)...@ command. The FormantPath example above could have been created from a Sound by:
+p	CODE	0.0	0.0	-	To FormantPath (burg): 0.005, 5.0, 5000.0, 0.025, 50.0, 0.05, 4
+p	NORMAL	0.0	0.0	-	The Formant object which has a ceiling of 5000 Hz, the object at the middle in the set, here corresponds to the result of the "standard" analysis for a male voice where the interval from 0 to 5000 Hz is chosen and we expect, on average, five formant to exist in this interval. 
+p	NORMAL	0.0	0.0	-	To choose your own path through the alternatives you can use Praat's @@FormantPathEditor@.
+P	FormantPath: Down to Table (optimal interval)...	© djmw 20210817
+p	INTRO	0.0	0.0	-	A command that creates a @Table with formant frequency values for the chosen interval of the selected @@FormantPath@. The values in the table are from the segment that has the lowest stress value for the fit of its formant tracks.
+P	FormantPath: Down to Table (stresses)...	© djmw 20230235
+p	INTRO	0.0	0.0	-	A command that creates a @Table with stress of fit values for the selected @@FormantPath@.
+p	NORMAL	0.0	0.0	-	The resulting Table has one row for each of the ceiling frequencies. The number of columns will depend on the number of formant tracks that are modelled. 
+P	Sound: To FormantPath (burg)...	© djmw 20230225
+p	INTRO	0.0	0.0	-	A command that creates a @@FormantPath@ object from each selected @@Sound@ . 
+p	ENTRY	0.0	0.0	-	##Settings
+p	NORMAL	0.0	0.0	-	The settings for ##Time step (s)#, ##Maximum number of formants#, ##Window length (s)# and ##Pre-emphasis from (Hz)# are as you would set them with the @@Sound: To Formant (burg)...@ method. The defaults are 0.005 seconds, 5.0 formants, 0.025 seconds, and 50.0 Hz, respectively.
+p	TERM	0.0	0.0	-	##Middle formant ceiling (Hz)
+p	DEFINITION	0.0	0.0	-	determines the middle formant ceiling frequency in Hz. You normaly would use 5500.0 Hz for an average female voice and 5000.0 Hz for an average male voice as you would do for the ##Formant ceiling (Hz)# setting in ##To Formant (burg)...#. However, instead of performing only one analysis with a fixed ceiling, we perform multiple analyses, each with a different ceiling frequency. The number of analyses with a %%lower% formant ceiling than the %%middle formant ceiling% is equal to the number of analyses with a %%higher% formant ceiling than the %%middle formant ceiling%. 
+p	TERM	0.0	0.0	-	##Ceiling step size#
+p	DEFINITION	0.0	0.0	-	defines the increase or decrease in the formant ceiling between two successive analyses as exp(%ceilingStepSize) when we step up, or as exp(-%ceilingStepSize) when we step down.
+p	TERM	0.0	0.0	-	##Number of steps up / down
+p	DEFINITION	0.0	0.0	-	determines the number of steps we go up as well as the number of steps we go down with respect to the %middle formant ceiling%. The ceiling frequency for the %i^^th^ step down is %middleFormantCeiling\\.cexp (-%i\\.c%ceilingStepSize) and for the %i^^th^ step up is %middleFormantCeiling\\.cexp (+%i\\.c%ceilingStepSize). The total number of analyses is always 2\\.c%numberOfStepsUpDown+1.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The following algorithm describes what is going on. 
+p	CODE	0.0	0.0	-	ceiling [numberOfStepsUpDown + 1] = middleCeiling
+p	CODE	0.0	0.0	-	for istep from 1 to 2 * numberOfStepsUpDown + 1
+p	CODE1	0.0	0.0	-	if istep <= numberOfStepsUpDown
+p	CODE2	0.0	0.0	-	ceiling [istep] = middleFormantCeiling * exp (-(numberOfStepsUpDown - istep + 1) * ceilingStepSize)
+p	CODE1	0.0	0.0	-	elsif istep > numberOfStepsUpOrDown + 1
+p	CODE2	0.0	0.0	-	ceiling [istep] = middleFormantCeiling * exp ((istep - numberOfStepsUpDown - 1) * ceilingStepSize)
+p	CODE1	0.0	0.0	-	selectObject: sound
+p	CODE1	0.0	0.0	-	formant [istep] = To Formant (burg): timeStep, maxNumberOfFormants, ceiling [istep], windowLength, preEmphasis
+p	CODE	0.0	0.0	-	endfor
+p	NORMAL	0.0	0.0	-	This description is approximate because in the "To Formant" step we have to guarantee that all the Formant objects get the same time sampling.
+P	FormantPathEditor	© djmw 20220816
+p	INTRO	0.0	0.0	-	One of the @@Editors@ in Praat, for editing a @@FormantPath@ object.
+p	NORMAL	0.0	0.0	-	You can optionally include a @Sound and a @TextGrid in this editor, by selecting both the Sound and the FormantPath together, or the Sound and the TextGrid and the FormantPath together before clicking ##View & Edit#.
+p	NORMAL	0.0	0.0	-	With the FormantPathEditor you can, for each interval that you select, replace its formant frequencies and bandwidths by the corresponding values from one of the alternative Formant objects in the FormantPath's collection.
+p	ENTRY	0.0	0.0	-	Editor layout
+p	NORMAL	0.0	0.0	-	The left part of the editor is similar to the layout of the @@SoundEditor@.
+p	NORMAL	0.0	0.0	-	The right part is called the %%selection viewer%. Here you see alternative formant frequency analyses of the selected part of the sound laid out in a grid (or of the whole visible sound window if there is no selection).
+p	NORMAL	0.0	0.0	-	The selection viewer shows not only a formant's frequency but also its bandwidth as a vertical line. This will give you a better impression of the analysis results because well defined formants have small bandwidths and, therefore, show short vertical lines.
+p	ENTRY	0.0	0.0	-	How to operate
+p	NORMAL	0.0	0.0	-	When you start to edit a new FormantPath object, the formants in the path are set equal to the formants of the default analysis. This guarantees that there always is a path at the start. The ceiling of this path is indicated by the fat red line in the upper part of the spectrogram. If you click in one of the rectangles in the selection viewer the values of the formant frequencies (and bandwidths) in the selected part on the left are replaced by the values present in the rectangle and the fat red line will indicate the new ceiling. The colour of the clicked rectangle on the right will also change.
+p	NORMAL	0.0	0.0	-	This also works the other way around: if you click near a red line in the spectrogram the corresponding selection viewer will be shown.
+p	ENTRY	0.0	0.0	-	Details
+p	NORMAL	0.0	0.0	-	The stress numbers that are displayed above the rectangles in the selection viewer are explained in @@Weenink (2015)@. Basically each number is a combined stress score of the individual formant tracks within the rectangle. Each track's stress score quantifies how well the track has been modelled. The lower this number is, the better the track is modelled by a polynomial of the chosen order. The higher the order, the more flexible the curve is and the better it can adapt to the data. The higher the order of the polynomial, the more parameters are needed in the model. You may change the number of parameters that model each track with the ##Candidate modelling settings...# option in the Candidates menu.
+P	Formants: Extract smoothest part...	© djmw 20140313
+p	INTRO	0.0	0.0	-	Extracts the part from one of the selected formants which shows the smoothest formant tracks in a given interval. 
+p	ENTRY	0.0	0.0	-	Settings
+p	SCRIPT	5.0	3.4	-	Select inner viewport... 0.1 5.3 0.2 1.2+5*0.4\nheight = 100*(1+5*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half Formants: Extract smoothest part\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0\nHelvetica\ny += 40\nText... 255 right y half Fitter formant range:\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 1\nText... 380 left y half 3\nHelvetica\ny += 40\nText... 255 right y half Order of polynomials:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 3\nHelvetica\ny += 40\nif 1\n    Paint rectangle... yellow 265 279 y-7 y+7\n    Text special... 272 centre y half Times fontSize*1.2 0 ##√\nelse\n    Paint rectangle... white 265 279 y-7 y+7\nendif\nDraw rectangle... 265 279 y-7 y+7\nText... 281 left y half Use bandwidths to model formant tracks\ny += 40\nif 0\n    Paint rectangle... yellow 265 279 y-7 y+7\n    Text special... 272 centre y half Times fontSize*1.2 0 ##√\nelse\n    Paint rectangle... white 265 279 y-7 y+7\nendif\nDraw rectangle... 265 279 y-7 y+7\nText... 281 left y half Bandwidths for stress test\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)#
+p	DEFINITION	0.0	0.0	-	determines the position of the intervals that have to be compared.
+p	TERM	0.0	0.0	-	##Fitter formant range
+p	DEFINITION	0.0	0.0	-	determines which formant tracks will be modelled with a polynomial function. The goodness of fit of these models will be used in the comparison.
+p	TERM	0.0	0.0	-	##Order of polynomials
+p	DEFINITION	0.0	0.0	-	determines the maximum order of the polynomials that are used in modelling each formant track. Order 0 means a model which is a constant function; this model needs only one parameter. Order 1 means a model that is a straight line function; this order needs two parameters. Order 2 means that an additional parabolic function is used in the modelling; order 2 needs therefore 3 parameters. In general an order %p model needs %p+1 parameters.
+p	TERM	0.0	0.0	-	##Use bandwidths to model formant tracks
+p	DEFINITION	0.0	0.0	-	Bandwidths give an indication about the sharpness of a spectral peak. Sharp peaks have small bandwidths and, vice versa, broad peaks have large bandwidths. The width of a peak can also be interpreted as a measure of certainty for its formant frequency value. Setting this option %%on%, the default setting, means that you force the modelling function to be closer to frequencies that are well defined, i.e. that have sharp peaks, than to the frequencies of broad peaks, if choices have to be made. The consequence is that in the model sharp peaks will be better represented than broad peaks.
+p	TERM	0.0	0.0	-	##Bandwidths for stress test
+p	DEFINITION	0.0	0.0	-	determines whether for the stress determination the formant frequencies are still needed. Not using them anymore probably gives a better indication of the stress of a track.
+P	PowerCepstrogram	© djmw 20190909
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. A cepstrogram represents a time-quefrency representation of a sound. Horizontally it shows time, vertically it shows quefrency while the quefrency power density is shown as shades of grey.
+P	PowerCepstrogram: Get CPPS...	© djmw 20220721
+p	INTRO	0.0	0.0	-	A command to get the cepstral peak prominence (CPP) of the selected @@PowerCepstrogram@. 
+p	NORMAL	0.0	0.0	-	The returned value is the average of the cepstral peak prominences of the individual frames.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Subtract trend before smoothing#
+p	DEFINITION	0.0	0.0	-	determines whether the smoothing should be performed on the Cepstrogram after the trend of each PowerCepstrum frame has been removed. Because, in general, the trends in the analysis frames will not be equal, the value of CPPS will be different whether or not smoothing is performed. If no smoothing is going on the result should be independent of this setting. 
+p	TERM	0.0	0.0	-	##Time averaging window (s)#
+p	DEFINITION	0.0	0.0	-	determines the width of the averaging window in the time domain. The result of the smoothing will be that in the new smoothed PowerCepstrogram each cepstral value is the average of the cepstral values within the averaging window that was positioned symmetrically around the center of this frame in the selected PowerCepstrogram. By choosing a value of zero, you can prevent any smoothing in the time dimension. 
+p	TERM	0.0	0.0	-	##Quefrency averaging window (s)#
+p	DEFINITION	0.0	0.0	-	determines the width of the averaging window in the quefrency domain. By chosing a value of zero, you can prevent any smoothing in the quefrency dimension.
+p	TERM	0.0	0.0	-	##Peak search pitch range (Hz)#
+p	DEFINITION	0.0	0.0	-	determine the limits of the quefrency range where a peak is searched for. The lower quefrency is determined as 1 / %%pitchCeiling% and this value is in general more critical than the value of the upper quefrency which equals 1 / %%pitchFloor%. A %%pitchCeiling% of 300 Hz will correspond to a lower quefrency of 1/300\\~~0.0033 seconds.
+p	TERM	0.0	0.0	-	##Tolerance#
+p	DEFINITION	0.0	0.0	-	
+p	TERM	0.0	0.0	-	##Interpolation#
+p	DEFINITION	0.0	0.0	-	determines how the @@vector peak interpolation|amplitude and position of a peak are determined@.
+p	TERM	0.0	0.0	-	##Trend line quefrency range (s)#
+p	DEFINITION	0.0	0.0	-	the quefrency range for which the amplitudes (in dB) will be modelled by a straight line. In @@Hillenbrand et al. (1994)@, the lower value for this range was chosen as 0.001 s in order to reduce the effect of very low quefrency data on the straight line fit. In our analysis this value is not so critical if we use the robust fitting procedure. If you choose the "Least squares" fit method then it matters more.
+p	TERM	0.0	0.0	-	##Trend type#
+p	DEFINITION	0.0	0.0	-	defines how to model the cepstrum background. We can model it with a straight line as was done in @@Hillenbrand et al. (1994)@. The slope of this line will generally be negative because the background amplitudes get weaker for higher quefrencies. Or, we could use an exponential model in which the background cepstral amplitudes decay in a non-linear fashion.  
+p	TERM	0.0	0.0	-	##Fit method#
+p	DEFINITION	0.0	0.0	-	defines how the line that models the cepstrum background is calculated. The default method, "Robust slow", corresponds to @@theil regression|Theil's robust line fit@. The "Robust" method corresponds to the incomplete theil regression and is computationally faster but somewhat less precise. To be compatible with the past, a standard least squares line fit can also be chosen but it is much less precise than the other two because a least squares fit is much more influenced by the peak cepstral values than the other two.
+P	PowerCepstrogram: To Table (cepstral peak prominences)...	© djmw 20210916
+p	INTRO	0.0	0.0	-	A command to create a table with @@PowerCepstrum: Get peak prominence...|cepstral peak prominence@ values.
+p	ENTRY	0.0	0.0	-	Settings
+p	SCRIPT	5.0	4.52	-	Select inner viewport... 0.1 5.3 0.2 1.2+7.8*0.4\nheight = 100*(1+7.8*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PowerCepstrogram: To Table (cepstral peak prominences)\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Peak search pitch range (Hz):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 60.0\nText... 380 left y half 300.0\nHelvetica\ny += 40\nif "Interpolation" <> ""\n    Text... 255 right y half Interpolation:\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half None\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 1\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half parabolic\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half cubic\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half sinc70\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half sinc700\ny += 40\nText... 255 right y half Trend line quefrency range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.001\nText... 380 left y half 0.05\nHelvetica\ny += 40\nText... 255 right y half Trend type:\nPaint rounded rectangle... 'buttonColour$' 265 505 y-12 y+12 1.0\nDraw rounded rectangle... 265 505 y-12 y+12 2.0\nText... 270 left y half Exponential decay\nHelvetica\ny += 40\nText... 255 right y half Fit method:\nPaint rounded rectangle... 'buttonColour$' 265 505 y-12 y+12 1.0\nDraw rounded rectangle... 265 505 y-12 y+12 2.0\nText... 270 left y half Robust\nHelvetica\ny += 40\n
+p	NORMAL	0.0	0.0	-	The meaning of these settings is explained @@PowerCepstrum: Get peak prominence...|here@.
+P	PowerCepstrogram: Paint...	© djmw 20131001
+p	INTRO	0.0	0.0	-	A command to draw the selected @@PowerCepstrogram@ object(s) in shades of grey.
+p	ENTRY	0.0	0.0	-	Settings
+p	SCRIPT	5.0	4.2	-	Select inner viewport... 0.1 5.3 0.2 1.2+7*0.4\nheight = 100*(1+7*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PowerCepstrogram: Paint\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0\nHelvetica\ny += 40\nText... 255 right y half Quefrency range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 0.0\nHelvetica\ny += 40\nText... 255 right y half Maximum (dB):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 80.0\nHelvetica\ny += 40\nif 0\n    Paint rectangle... yellow 265 279 y-7 y+7\n    Text special... 272 centre y half Times fontSize*1.2 0 ##√\nelse\n    Paint rectangle... white 265 279 y-7 y+7\nendif\nDraw rectangle... 265 279 y-7 y+7\nText... 281 left y half Autoscaling\ny += 40\nText... 255 right y half Dynamic range (dB):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 30.0\nHelvetica\ny += 40\nText... 255 right y half Dynamic compression (0-1):\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nHelvetica\ny += 40\nif 1\n    Paint rectangle... yellow 265 279 y-7 y+7\n    Text special... 272 centre y half Times fontSize*1.2 0 ##√\nelse\n    Paint rectangle... white 265 279 y-7 y+7\nendif\nDraw rectangle... 265 279 y-7 y+7\nText... 281 left y half Garnish\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the time domain along the %%x% axis.
+p	TERM	0.0	0.0	-	##Quefrency range (s)
+p	DEFINITION	0.0	0.0	-	the quefency domain along the %%y% axis.
+p	TERM	0.0	0.0	-	##Maximum (dB)
+p	DEFINITION	0.0	0.0	-	cells that have cepstral values greater or equal than this value are drawn in black.
+p	TERM	0.0	0.0	-	##Autoscaling
+p	DEFINITION	0.0	0.0	-	If %%on%, overrules the effects of the previous option and the following three options. I.e. the global maximum and the global minimum cepstral values determine the maximum blackness and the minimal blackness. Values in-between have apropriate values of grey.
+p	TERM	0.0	0.0	-	##Dynamic range (dB)
+p	DEFINITION	0.0	0.0	-	All values more than %%Dynamic range% below the maximum will be drawn in white. Values in-between have apropriate values of grey.
+p	TERM	0.0	0.0	-	##Dynamic compression (0-1)
+p	DEFINITION	0.0	0.0	-	determines how much stronger weak frames should be made before drawing. Normally this parameter is between 0 and 1. If it is 0, no dynamic compression will take place. If it is 1, all time frames (vertical bands) will contain cepstral values that are drawn in black. If the global %%maximum% is set at 80 dB, %%autoscaling% is off, %%dynamic range% is 30 dB and %%dynamic compression% is 0.4 then for a frame with a local maximum of 40 dB all values will be lifted by 0.4*(80-40)=16 dB, so that its maximum will be seen at 56 dB (thus making the corresponding cell visible).
+p	TERM	0.0	0.0	-	##Garnish
+p	DEFINITION	0.0	0.0	-	Draws a box around the cepstrogram and labels the axes.
+P	PowerCepstrogram: Smooth...	© djmw 20201216
+p	INTRO	0.0	0.0	-	Smoothes the selected @PowerCepstrogram by averaging with a rectangular window. The smoothed PowerCepstrogram is the result of two separate steps. In the first step, cepstra are averaged across time. In the second step, cepstra are averaged across quefrency.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time averaging window (s)
+p	DEFINITION	0.0	0.0	-	determines the width of the averaging window in the time domain. The result of the smoothing will be that in the new smoothed PowerCepstrogram each cepstral value is the average of the cepstral values within the averaging window that was positioned symmetrically around the center of this frame in the selected PowerCepstrogram. By choosing a value of zero, you can prevent any smoothing in the time dimension. 
+p	TERM	0.0	0.0	-	##Quefrency averaging window (s)
+p	DEFINITION	0.0	0.0	-	determines the width of the averaging window in the quefrency domain. By chosing a value of zero, you can prevent any smoothing in the quefrency dimension.
+p	ENTRY	0.0	0.0	-	Note
+p	NORMAL	0.0	0.0	-	The following commands should reproduce the smoothing described in the @@Hillenbrand & Houde (1996)@ article, where they use a 20 ms (10 frame) time smoothing and a 1 ms (10 bin) quefrency smoothing. 
+p	CODE	0.0	0.0	-	selectObject ("Sound xxx")
+p	CODE	0.0	0.0	-	To PowerCepstrogram: 60.0, 0.002, 5000.0, 50.0
+p	CODE	0.0	0.0	-	Smooth: 0.02, 0.001
+P	Cepstrum	© djmw 20130616
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	ENTRY	0.0	0.0	-	Description
+p	NORMAL	0.0	0.0	-	A Cepstrum is the log spectrum of the log power spectrum.
+P	PowerCepstrum	© djmw 20200403
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	ENTRY	0.0	0.0	-	Description
+p	NORMAL	0.0	0.0	-	A PowerCepstrum is the power spectrum of the log power spectrum. When drawn the vertical scale will show the amplitude expressed in dB. The horizontal scale shows %%quefrency% in units of seconds. It is calculated from the ##Spectrum# by a method described at @@Spectrum: To PowerCepstrum@.
+P	PowerCepstrum: Get peak prominence...	© djmw 20190912
+p	INTRO	0.0	0.0	-	Calculates the cepstral peak prominence measure (CPP) as defined by @@Hillenbrand et al. (1994)@
+p	NORMAL	0.0	0.0	-	The CPP measure is the difference in amplitude between the cepstral peak and the corresponding value on the trend line that is directly below the peak (i.e., the predicted magnitude for the quefrency at the cepstral peak). The CPP measure represents how far the cepstral peak emerges from the cepstrum background. 
+p	ENTRY	0.0	0.0	-	Settings
+p	SCRIPT	7.0	4.12	-	Select inner viewport... 0.1 5.3 0.2 1.2+6.8*0.4\nheight = 100*(1+6.8*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half PowerCepstrum: Get peak prominence\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Search peak in pitch range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 60.0\nText... 380 left y half 333.3\nHelvetica\ny += 40\nif "Interpolation" <> ""\n    Text... 255 right y half Interpolation:\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half None\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half parabolic\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 1\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half cubic\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half sinc70\ny += 40\ny -= 12\nif "" <> ""\n    Text... 255 right y half :\nendif\nif 0\n    Paint circle... yellow 272 y 7\n    Paint circle... black 272 y 3\nelse\n    Paint circle... white 272 y 7\nendif\nDraw circle... 272 y 7\nText... 281 left y half sinc700\ny += 40\nText... 255 right y half Trend line quefrency range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.001\nText... 380 left y half 0.0 (= end)\nHelvetica\ny += 40\nText... 255 right y half Fit method:\nPaint rounded rectangle... 'buttonColour$' 265 505 y-12 y+12 1.0\nDraw rounded rectangle... 265 505 y-12 y+12 2.0\nText... 270 left y half Robust\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Search peak in pitch range
+p	DEFINITION	0.0	0.0	-	determine the limits of the quefrency range where a peak is searched for. The lower quefrency is determined as 1 / %%pitchCeiling% and this value is in general more critical than the value of the upper quefrency which equals 1 / %%pitchFloor%. A %%pitchCeiling% of 300 Hz will correspond to a lower quefrency of 1/300\\~~0.0033 seconds.
+p	TERM	0.0	0.0	-	##Interpolation
+p	DEFINITION	0.0	0.0	-	determines how the @@vector peak interpolation|amplitude and position of a peak are determined@.
+p	TERM	0.0	0.0	-	##Trend line quefrency range
+p	DEFINITION	0.0	0.0	-	the quefrency range for which the amplitudes (in dB) will be modelled by a straight line. In @@Hillenbrand et al. (1994)@, the lower value for this range was chosen as 0.001 s in order to reduce the effect of very low quefrency data on the straight line fit. In our analysis this value is not so critical if we use the robust fitting procedure. If you choose the "Least squares" fit method then it matters more.
+p	TERM	0.0	0.0	-	##Trend type#
+p	DEFINITION	0.0	0.0	-	defines how to model the cepstrum background. We can model it with a straight line as was done in @@Hillenbrand et al. (1994)@. The slope of this line will generally be negative because the background amplitudes get weaker for higher quefrencies. Or, we could use an exponential model in which the background cepstral amplitudes decay in a non-linear fashion.  
+p	TERM	0.0	0.0	-	##Fit method
+p	DEFINITION	0.0	0.0	-	defines how the line that models the cepstrum background is calculated. The default method, "Robust slow", corresponds to @@theil regression|Theil's robust line fit@. The "Robust" method corresponds to the incomplete theil regression and is computationally faster but somewhat less precise. To be compatible with the past, a standard least squares line fit can also be chosen but it is much less precise than the other two because a least squares fit is much more influenced by the peak cepstral values than the other two.
+p	ENTRY	0.0	0.0	-	Examples
+p	NORMAL	0.0	0.0	-	Next picture of a PowerCepstrum with its straight blue trend line and its corresponding peak prominence value was generated with the following script. Note that the first four lines in the script are only necessary to generate a PowerCepstrum of a part of a vowel. 
+p	CODE	0.0	0.0	-	Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000
+p	CODE	0.0	0.0	-	To Sound
+p	CODE	0.0	0.0	-	To PowerCepstrogram: 60, 0.002, 5000, 50
+p	CODE	0.0	0.0	-	To PowerCepstrum (slice): 0.1
+p	CODE	0.0	0.0	-	prominence = Get peak prominence: 60, 333.3, "parabolic", 0.001, 0.05, "straight", "robust slow"
+p	CODE	0.0	0.0	-	Text top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"
+p	CODE	0.0	0.0	-	Draw: 0, 0, 0, 110, "yes"
+p	CODE	0.0	0.0	-	Colour: "blue"
+p	CODE	0.0	0.0	-	Draw trend line: 0, 0, 0, 110, 0.001, 0.05, "straight", "robust slow"
+p	CODE	0.0	0.0	-	Colour: "black"
+p	CODE	0.0	0.0	-	Text top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"
+p	SCRIPT	5.0	3.0	-	kg = Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000\nvowel = To Sound\ncepstrogram = To PowerCepstrogram: 60, 0.002, 5000, 50\ncepstrum = To PowerCepstrum (slice): 0.1\nprominence = Get peak prominence: 60, 333.3, "parabolic", 0.001, 0.05, "straight", "robust slow"\nText top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"\nDraw: 0, 0, 0, 110, "yes"\nColour: "Blue"\nDraw trend line: 0, 0, 0, 110, 0.001, 0.05, "straight", "robust slow"\nColour: "Black"\nText top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"\nremoveObject: kg, vowel, cepstrogram, cepstrum\n
+p	NORMAL	0.0	0.0	-	In the next picture the trend line is of exponential decay type and consequently the peak prominence value has changed a little bit.
+p	SCRIPT	5.0	3.0	-	kg = Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000\nvowel = To Sound\ncepstrogram = To PowerCepstrogram: 60, 0.002, 5000, 50\ncepstrum = To PowerCepstrum (slice): 0.1\nprominence = Get peak prominence: 60, 333.3, "parabolic", 0.001, 0.05, "exponential decay", "robust slow"\nText top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"\nDraw: 0, 0, 0, 110, "yes"\nColour: "Blue"\nDraw trend line: 0, 0, 0, 110, 0.001, 0.05, "exponential decay", "robust slow"\nColour: "Black"\nText top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"\nremoveObject: kg, vowel, cepstrogram, cepstrum\n
+P	PowerCepstrum: Draw...	© djmw 20190914
+p	INTRO	0.0	0.0	-	A command to draw the selected @@PowerCepstrum@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Quefrency range (s)#
+p	DEFINITION	0.0	0.0	-	define the extrema on the horizontal scale of the picture.
+p	TERM	0.0	0.0	-	##Amplitude range (dB)#
+p	DEFINITION	0.0	0.0	-	define the extrema on the vertical scale of the picture
+p	ENTRY	0.0	0.0	-	Remark
+p	NORMAL	0.0	0.0	-	Cepstrum values are drawn as 20\\.clog10 (value +\\ep), where \\ep is a small number that avoids taking the logarithm of zero if the cepstrum value happens to be zero.
+P	PowerCepstrum: Draw trend line...	© djmw 20191008
+p	INTRO	0.0	0.0	-	Draws the line that models the background of the selected @@PowerCepstrum@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Quefrency range (s)#
+p	DEFINITION	0.0	0.0	-	define the extrema on the horizontal scale of the picture.
+p	TERM	0.0	0.0	-	##Amplitude range (dB)#
+p	DEFINITION	0.0	0.0	-	define the extrema on the vertical scale of the picture
+p	TERM	0.0	0.0	-	##Trend line quefrency range (s)
+p	DEFINITION	0.0	0.0	-	the quefrency range for which the amplitudes (in dB) will be modelled by a straight line. In @@Hillenbrand et al. (1994)@, the lower value for this range was chosen as 0.001 s in order to reduce the effect of very low quefrency data on the straight line fit. In our analysis this value is not so critical if we use the robust fitting procedure. If you choose the "Least squares" fit method then it matters more.
+p	TERM	0.0	0.0	-	##Trend type#
+p	DEFINITION	0.0	0.0	-	defines how to model the cepstrum background. We can model it with a straight line as was done in @@Hillenbrand et al. (1994)@. The slope of this line will generally be negative because the background amplitudes get weaker for higher quefrencies. Or, we could use an exponential model in which the background cepstral amplitudes decay in a non-linear fashion.  
+p	TERM	0.0	0.0	-	##Fit method
+p	DEFINITION	0.0	0.0	-	defines how the line that models the cepstrum background is calculated. The default method, "Robust slow", corresponds to @@theil regression|Theil's robust line fit@. The "Robust" method corresponds to the incomplete theil regression and is computationally faster but somewhat less precise. To be compatible with the past, a standard least squares line fit can also be chosen but it is much less precise than the other two because a least squares fit is much more influenced by the peak cepstral values than the other two.
+p	ENTRY	0.0	0.0	-	Examples
+p	NORMAL	0.0	0.0	-	The next picture shows a PowerCepstrum with %%two% drawn trend lines, a straight line in blue and an exponential decay line in green.  The picture was generated by the following script. Note that the first four lines in the script are only necessary to generate a PowerCepstrum of a part of a vowel.
+p	CODE	0.0	0.0	-	Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000
+p	CODE	0.0	0.0	-	To Sound
+p	CODE	0.0	0.0	-	To PowerCepstrogram: 60, 0.002, 5000, 50
+p	CODE	0.0	0.0	-	To PowerCepstrum (slice): 0.1
+p	CODE	0.0	0.0	-	Draw: 0, 0, 0, 110, "yes"
+p	CODE	0.0	0.0	-	Colour: "Blue"
+p	CODE	0.0	0.0	-	Draw trend line: 0, 0, 0, 110, 0.001, 0.05, "Straight", "Robust slow"
+p	CODE	0.0	0.0	-	Colour: "Green"
+p	CODE	0.0	0.0	-	Draw trend line: 0, 0, 0, 110, 0.001, 0.05, "Exponential decay", "Robust slow"
+p	CODE	0.0	0.0	-	Colour: "Black"
+p	SCRIPT	5.0	3.0	-	kg = Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000\nvowel = To Sound\ncepstrogram = To PowerCepstrogram: 60, 0.002, 5000, 50\ncepstrum = To PowerCepstrum (slice): 0.1\nDraw: 0, 0, 0, 110, "yes"\nColour: "Blue"\nDraw trend line: 0, 0, 0, 110, 0.001, 0.05, "Straight", "Robust slow"\nColour: "Green"\nDraw trend line: 0, 0, 0, 110, 0.001, 0.05, "Exponential decay", "Robust slow"\nColour: "Black"\nremoveObject: kg, vowel, cepstrogram, cepstrum\n
+P	PowerCepstrum: Get peak...	© djmw 20190910
+p	INTRO	0.0	0.0	-	Get the amplitude of the peak in the selected @@PowerCepstrum@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Search peak in pitch range (Hz)#
+p	DEFINITION	0.0	0.0	-	determine the limits of the quefrency range where a peak is searched for. The lower quefrency is determined as 1 / %%pitchCeiling% and this value is in general more critical than the value of the upper quefrency which equals 1 / %%pitchFloor%. A %%pitchCeiling% of 300 Hz will correspond to a lower quefrency of 1/300\\~~0.0033 seconds.
+p	TERM	0.0	0.0	-	##Interpolation#
+p	DEFINITION	0.0	0.0	-	determines how the @@vector peak interpolation|amplitude and position of a peak are determined@.
+P	PowerCepstrum: Get quefrency of peak...	© djmw 20190910
+p	INTRO	0.0	0.0	-	A command to get the quefrency of the peak in the selected @@PowerCepstrum@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Search peak in pitch range (Hz)#
+p	DEFINITION	0.0	0.0	-	determine the limits of the quefrency range where a peak is searched for. The lower quefrency is determined as 1 / %%pitchCeiling% and this value is in general more critical than the value of the upper quefrency which equals 1 / %%pitchFloor%. A %%pitchCeiling% of 300 Hz will correspond to a lower quefrency of 1/300\\~~0.0033 seconds.
+p	TERM	0.0	0.0	-	##Interpolation#
+p	DEFINITION	0.0	0.0	-	determines how the @@vector peak interpolation|amplitude and position of a peak are determined@.
+P	PowerCepstrum: Get trend line slope...	© djmw 20190910
+p	INTRO	0.0	0.0	-	A command to calculate the slope of the line that models the cepstrum background of the selected @@PowerCepstrum@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Trend line quefrency range (s)#
+p	DEFINITION	0.0	0.0	-	the quefrency range for which the amplitudes (in dB) will be modelled by a straight line. In @@Hillenbrand et al. (1994)@, the lower value for this range was chosen as 0.001 s in order to reduce the effect of very low quefrency data on the straight line fit. In our analysis this value is not so critical if we use the robust fitting procedure. If you choose the "Least squares" fit method then it matters more.
+p	TERM	0.0	0.0	-	##Trend type#
+p	DEFINITION	0.0	0.0	-	defines how to model the cepstrum background. We can model it with a straight line as was done in @@Hillenbrand et al. (1994)@. The slope of this line will generally be negative because the background amplitudes get weaker for higher quefrencies. Or, we could use an exponential model in which the background cepstral amplitudes decay in a non-linear fashion.  
+p	TERM	0.0	0.0	-	##Fit method
+p	DEFINITION	0.0	0.0	-	defines how the line that models the cepstrum background is calculated. The default method, "Robust slow", corresponds to @@theil regression|Theil's robust line fit@. The "Robust" method corresponds to the incomplete theil regression and is computationally faster but somewhat less precise. To be compatible with the past, a standard least squares line fit can also be chosen but it is much less precise than the other two because a least squares fit is much more influenced by the peak cepstral values than the other two.
+P	PowerCepstrum: Get trend line intercept...	© djmw 20190910
+p	INTRO	0.0	0.0	-	A command to calculate the intercept of the line that models the cepstrum background of the selected @@PowerCepstrum@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Trend line quefrency range (s)#
+p	DEFINITION	0.0	0.0	-	the quefrency range for which the amplitudes (in dB) will be modelled by a straight line. In @@Hillenbrand et al. (1994)@, the lower value for this range was chosen as 0.001 s in order to reduce the effect of very low quefrency data on the straight line fit. In our analysis this value is not so critical if we use the robust fitting procedure. If you choose the "Least squares" fit method then it matters more.
+p	TERM	0.0	0.0	-	##Trend type#
+p	DEFINITION	0.0	0.0	-	defines how to model the cepstrum background. We can model it with a straight line as was done in @@Hillenbrand et al. (1994)@. The slope of this line will generally be negative because the background amplitudes get weaker for higher quefrencies. Or, we could use an exponential model in which the background cepstral amplitudes decay in a non-linear fashion.  
+p	TERM	0.0	0.0	-	##Fit method
+p	DEFINITION	0.0	0.0	-	defines how the line that models the cepstrum background is calculated. The default method, "Robust slow", corresponds to @@theil regression|Theil's robust line fit@. The "Robust" method corresponds to the incomplete theil regression and is computationally faster but somewhat less precise. To be compatible with the past, a standard least squares line fit can also be chosen but it is much less precise than the other two because a least squares fit is much more influenced by the peak cepstral values than the other two.
+P	PowerCepstrum: Smooth...	© djmw 20191005
+p	INTRO	0.0	0.0	-	A command to smooth the selected @@PowerCepstrum@ by averaging values at successive quefrencies.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Quefrency averaging window (s)#
+p	DEFINITION	0.0	0.0	-	determines the width of the averaging window in the quefrency domain. By chosing a value of zero, you can prevent any smoothing in the quefrency dimension.
+p	TERM	0.0	0.0	-	##Number of iterations#
+p	DEFINITION	0.0	0.0	-	determines how often the averaging will take place. If chosen 2, for example, the output PowerCepstrum after the first averaging will be averaged once again.
+p	ENTRY	0.0	0.0	-	Examples
+p	NORMAL	0.0	0.0	-	The figure below is the PowerCepstrum taken from an artificial /a/ vowel synthesized as follows:
+p	CODE	0.0	0.0	-	Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000
+p	CODE	0.0	0.0	-	To Sound
+p	CODE	0.0	0.0	-	To PowerCepstrogram: 60, 0.002, 5000, 50
+p	CODE	0.0	0.0	-	To PowerCepstrum (slice): 0.1
+p	CODE	0.0	0.0	-	prominence = Get peak prominence: 60, 333.3, "Parabolic", 0.001, 0.05, "Straight", "Robust slow"
+p	CODE	0.0	0.0	-	Draw: 0, 0, 0, 110, "yes"
+p	CODE	0.0	0.0	-	Text top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"
+p	SCRIPT	5.0	3.0	-	kg = Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000\nvowel = To Sound\ncepstrogram = To PowerCepstrogram: 60, 0.002, 5000, 50\ncepstrum = To PowerCepstrum (slice): 0.3\nprominence = Get peak prominence: 60, 333.3, "Parabolic", 0.001, 0.05, "Straight", "Robust slow"\nDraw: 0, 0, 0, 110, "yes"\nText top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"\nremoveObject: kg, vowel, cepstrogram, cepstrum\n
+p	NORMAL	0.0	0.0	-	After 1 iteration with an averaging window of 0.0005 s the PowerCepstrum is:
+p	SCRIPT	5.0	3.0	-	kg = Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000\nvowel = To Sound\ncepstrogram = To PowerCepstrogram: 60, 0.002, 5000, 50\ncepstrum = To PowerCepstrum (slice): 0.3\nsmooth = Smooth: 0.0005, 1\nprominence = Get peak prominence: 60, 333.3, "Parabolic", 0.001, 0.05, "Straight", "Robust slow"\nText top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"\nDraw: 0, 0, 0, 110, "yes"\nremoveObject: kg, vowel, cepstrogram, cepstrum, smooth\n
+p	NORMAL	0.0	0.0	-	After 2 iterations with an averaging window of 0.0005 s the PowerCepstrum is:
+p	SCRIPT	5.0	3.0	-	kg = Create KlattGrid from vowel: "a", 0.3, 125, 800, 80, 1200, 80, 2300, 100, 2800, 0.1, 1000\nvowel = To Sound\ncepstrogram = To PowerCepstrogram: 60, 0.002, 5000, 50\ncepstrum = To PowerCepstrum (slice): 0.3\nsmooth = Smooth: 0.0005, 2\nprominence = Get peak prominence: 60, 333.3, "Parabolic", 0.001, 0.05, "Straight", "Robust slow"\nDraw: 0, 0, 0, 110, "yes"\nText top: "no", "Peak prominence = " + fixed$ (prominence, 2) + " dB"\nremoveObject: kg, vowel, cepstrogram, cepstrum, smooth\n
+P	PowerCepstrum: Subtract trend...	© djmw 20190914
+p	INTRO	0.0	0.0	-	Subtract the cepstrum trend from the selected @@PowerCepstrum@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Trend line quefrency range (s)#
+p	DEFINITION	0.0	0.0	-	the quefrency range for which the amplitudes (in dB) will be modelled by a straight line. In @@Hillenbrand et al. (1994)@, the lower value for this range was chosen as 0.001 s in order to reduce the effect of very low quefrency data on the straight line fit. In our analysis this value is not so critical if we use the robust fitting procedure. If you choose the "Least squares" fit method then it matters more.
+p	TERM	0.0	0.0	-	##Trend type#
+p	DEFINITION	0.0	0.0	-	defines how to model the cepstrum background. We can model it with a straight line as was done in @@Hillenbrand et al. (1994)@. The slope of this line will generally be negative because the background amplitudes get weaker for higher quefrencies. Or, we could use an exponential model in which the background cepstral amplitudes decay in a non-linear fashion.  
+p	TERM	0.0	0.0	-	##Fit method#
+p	DEFINITION	0.0	0.0	-	defines how the line that models the cepstrum background is calculated. The default method, "Robust slow", corresponds to @@theil regression|Theil's robust line fit@. The "Robust" method corresponds to the incomplete theil regression and is computationally faster but somewhat less precise. To be compatible with the past, a standard least squares line fit can also be chosen but it is much less precise than the other two because a least squares fit is much more influenced by the peak cepstral values than the other two.
+P	Formant & Spectrogram: To IntensityTier...	© djmw 20130109
+p	INTRO	0.0	0.0	-	Determines the formant intensities from the selected Spectrogram.
+p	NORMAL	0.0	0.0	-	The intensities at the frequencies of the selected formant are copied from the corresponding positions in the spectrogram. If the selected formant doesn't exist in a particular frame, then a large negative value (< -200 dB) is substituted instead. Because the values in the spectrogram are expressed in Pa^^2^/Hz, the units in the intensity tier are in dB/Hz. 
+P	LFCC	© djmw 20040421
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	An object of type LFCC represents cepstral coefficients on a linear frequency scale as a function of time. The coefficients are represented in frames with constant sampling period.
+p	ENTRY	0.0	0.0	-	#LFCC commands
+p	NORMAL	0.0	0.0	-	Creation:
+p	LIST_ITEM	0.0	0.0	-	\\bu @@LPC: To LFCC...
+P	LFCC: To LPC...	© djmw 20040407
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LFCC's.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Number of coefficients
+p	DEFINITION	0.0	0.0	-	the desired number of linear predictive coefficients.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The transformation from cepstral coefficients to %a-coefficients as described in @@Markel & Gray (1976)@.
+P	LPC	© djmw 19990610
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	An object of type LPC represents filter coefficients as a function of time. The coefficients are represented in frames with constant sampling period.
+p	ENTRY	0.0	0.0	-	LPC commands
+p	NORMAL	0.0	0.0	-	Creation:
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (autocorrelation)...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (covariance)...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (burg)...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (marple)...@
+p	ENTRY	0.0	0.0	-	Conversion
+p	LIST_ITEM	0.0	0.0	-	\\bu @@LPC: To LFCC...|To LFCC...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@LPC: To Spectrogram...|To Spectrogram...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@LPC: To Spectrum (slice)...|To Spectrum (slice)...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@LPC: To Polynomial (slice)...|To Polynomial (slice)...@
+P	LPC: Draw gain...	© djmw 20040407
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LPC objects.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From time (s)#, ##To time (seconds)#
+p	DEFINITION	0.0	0.0	-	the time domain along the %x-axis.
+p	TERM	0.0	0.0	-	##Minimum gain#, ##Maximum gain#
+p	DEFINITION	0.0	0.0	-	the range for the %y-axis.
+p	TERM	0.0	0.0	-	##Garnish
+p	DEFINITION	0.0	0.0	-	determines whether to draw a bounding box and axis labels.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Gain will be drawn as a function of time (gain also equals the prediction error energy). 
+P	LPC: Draw poles...	© djmw 20040407
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LPC objects.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time of the nearest frame.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The @@Roots|roots@ of the @@LPC: To Polynomial (slice)...|linear prediction polynomial@, constructed from the coefficients of the analysis frame, will be drawn in the complex plane.
+P	LPC: To LFCC...	© djmw 20040407
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LPC objects.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The transformation from a-coefficients to cepstral coefficients as described in @@Markel & Gray (1976)@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	%%Number of coefficients%
+p	DEFINITION	0.0	0.0	-	the desired number of cepstral coefficients.
+P	LPC: To Matrix	© djmw 20011123
+p	INTRO	0.0	0.0	-	Copies the linear prediction coefficients of the selected @LPC object to a newly created @Matrix object.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	EQUATION	0.0	0.0	-	%z__%ji_ = %a__%ij_, with 1 \\<_ %i \\<_ %nx and 1 \\<_ j \\<_ %nCoefficients__%i_,
+p	NORMAL	0.0	0.0	-	where %z__%ji_ is the matrix element in row %j and column %i and %a__%ij_ is the %j-th linear prediction coefficient in frame %i.
+P	LPC: To Formant	© djmw 19970123
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LPC objects.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	For each LPC frame, the zeros of the linear prediction polynomial are extracted. Zeros that are outside the unit circle are reflected into it. Next, formant frequencies and bandwidths are calculated from all the roots that have the imaginary part positive, i.e., that lie in the upper half of the unit circle. Formant frequencies smaller than 50 Hz or larger than (%nyquistFrequency - 50) are discarded. The remaining frequencies and bandwidths are sorted and copied to the Formant frame. Finally, the %gain field of the LPC is copied to the %intensity field of the Formant frame.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The root finder is Laguerre's method followed by root polishing, see @@Press et al. (1992)@.
+p	ENTRY	0.0	0.0	-	Warning
+p	LIST_ITEM	0.0	0.0	-	\\bu The formant values can be very inaccurate if you did not resample the Sound before the LPC-analysis (consult the @@Source-filter synthesis@ tutorial).
+p	LIST_ITEM	0.0	0.0	-	\\bu The results of the root finder may not always be accurate when more than 30 roots have to be found.
+P	LPC: To Polynomial (slice)...	© djmw 20260104
+p	INTRO	0.0	0.0	-	A command that creates a Polynomial object from each selected @LPC object.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	defines the LPC frame whose coefficients will be selected.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The linear prediction coefficients %a__1..%n_ of the LPC frame that is nearest to the given time will be copied into polynomial coefficients %c__1..%n+1_ as follows:
+p	EQUATION	0.0	0.0	-	%c__%i_ = %a__%n\\--%i+1_  for %i=1..%n,
+p	EQUATION	0.0	0.0	-	%c__%n+1_ = 1
+P	LPC: To Spectrum (slice)...	© djmw 20071120
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LPC objects.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time at which the Spectrum should be calculated.
+p	TERM	0.0	0.0	-	##Minimum frequency resolution (Hz)
+p	DEFINITION	0.0	0.0	-	successive frequencies in the @Spectrum will be maximally this distance apart.
+p	TERM	0.0	0.0	-	##Bandwidth reduction (Hz)
+p	DEFINITION	0.0	0.0	-	formants with small bandwidths show up very well as peaks in the spectrum because the poles lie close to the contour along which the spectrum is computed (the unit circle in the z-plane). Peak enhancement can be realized by computing the spectrum in the z-plane along a contour of radius %r = exp (\\-- %\\pi \\.c %bandwidthReduction / %samplingFrequency). This technique is also called off-axis spectrum computation. Negative values evaluate the spectrum on a contour %outside the unit circle and therefore result in a flattened  spectrum.
+p	TERM	0.0	0.0	-	##De-emphasis frequency (Hz)
+p	DEFINITION	0.0	0.0	-	Performs de-emphasis when frequency is in the interval (0, @@Nyquist frequency@)
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The Spectrum at time %t will be calculated from the %nearest LPC frame according to:
+p	EQUATION	0.0	0.0	-	Spectrum (%f) = \\Vr(%gain\\.c%T/%df) / (1 + \\su__%k=1..%numberOfCoefficients_ %a__%k_%z^^\\--%k^),
+p	NORMAL	0.0	0.0	-	where %T is the sampling period and %z = exp (\\--2 %\\pi %i %f %T) and %df is the distance in Hz between two successive components in the Spectrum.
+p	LIST_ITEM	0.0	0.0	-	1. Allocate a large enough buffer [1..%nfft] to perform an FFT analysis.
+p	LIST_ITEM	0.0	0.0	-	2. Make the first value of the buffer 1 and copy the prediction coefficients #a into the buffer. This results in buffer values: (1, %a__1_, ..., %a__%numberOfCoefficients_, 0, ..., 0).
+p	LIST_ITEM	0.0	0.0	-	3. If ##De-emphasis frequency# is in the interval (0, %nyquistFrequency) then "multiply" the buffer with (1 - %b %z^^\\--1^), where %b = exp (\\-- %\\pi %deEmphasisFrequency %T). This results in buffer values: (1, %a__1_\\--%b, %a__2_\\--%b\\.c%a__1_, ..., %a__%numberOfCoefficients_\\--%b\\.c%a__%numberOfCoefficients\\--1_, \\--%b\\.c%a__%numberOfCoefficients_, 0, ..., 0). Note that the number of values in the buffer that differ from 0 has increased by one.
+p	LIST_ITEM	0.0	0.0	-	4. If ##Bandwidth reduction# is greater than 0 then multiply corresponding values in the buffer by %g^^%i\\--1^ where %g = exp (2%\\pi %bandwidthReduction %T / %nfft), and %i is the position index in the buffer. %i runs from 1 to %numberOfCoefficients+1+%t, where %t equals 1 when de-emphasis was performed, else 0.
+p	LIST_ITEM	0.0	0.0	-	5. Calculate the FFT spectrum of the buffer with the coefficients. This results in complex amplitudes (%a__%j_,%b__%j_), %j=1..%nfft/2+1.
+p	LIST_ITEM	0.0	0.0	-	6. Calculate the LPC Spectrum by taking the inverse of the FFT spectrum, i.e., each complex amplitude becomes (%a__%j_,%b__%j_)^^\\--1^ = (%a__%j_,\\--%b__%j_) / (%a__%j_^2 + %b__%j_^2)
+p	LIST_ITEM	0.0	0.0	-	7. Multiply all values with the scale factor \\Vr(%gain\\.c%T/%df).
+P	LPC: To Spectrogram...	© djmw 20040407
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LPC objects.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Minimum frequency resolution (Hz)
+p	DEFINITION	0.0	0.0	-	successive frequencies in the Spectrum will be maximally this distance apart
+p	TERM	0.0	0.0	-	##Bandwidth reduction (Hz)
+p	DEFINITION	0.0	0.0	-	formants with small bandwidths show up very well as darker regions in the spectrogram because the poles lie close to the contour along which a spectrum is computed (the unit circle in the z-plane). Peak enhancement can be realized by computing a spectrum in the z-plane along a contour of radius %r = exp (\\-- %\\pi \\.c %bandwidthReduction / %samplingFrequency).
+p	TERM	0.0	0.0	-	##De-emphasis frequency (Hz)
+p	DEFINITION	0.0	0.0	-	Performs de-emphasis when value is in the interval (0, @@Nyquist frequency@)
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	For each LPC frame the corresponding Spectrum will be calculated according to the algorithm explained in @@LPC: To Spectrum (slice)...@. For each frequency the power, i.e., the square of the complex values, will be stored in the corresponding area in the Spectrogram.
+P	LPC: To VocalTract (slice)...	© djmw 20050615
+p	INTRO	0.0	0.0	-	You can choose this command after selecting 1 or more @LPC objects.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time of the nearest frame, in seconds.
+p	TERM	0.0	0.0	-	##Length (m)
+p	DEFINITION	0.0	0.0	-	the length of the vocal tract, in metres.
+P	LPC & Sound: Filter...	© djmw 20040407
+p	INTRO	0.0	0.0	-	A command that creates a new Sound object from one @Sound and one @LPC object which have been selected together.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Use LPC gain
+p	DEFINITION	0.0	0.0	-	Determines whether the gain from the LPC is used in the synthesis.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Filters the selected Sound by the selected LPC-filter.
+p	NORMAL	0.0	0.0	-	When the LPC-gain is used the samples in the new Sound will be multiplied with the square root of the corresponding LPC-gain value.
+p	NORMAL	0.0	0.0	-	In #Z-domain notation: #O(%z) = #H(%z) \\.c #E(%z), where #E(%z) is the selected filter input Sound, #H(%z) the selected LPC filter, and, #O(%z) the filter output (the new Sound that will appear in the List of objects).
+P	LPC & Sound: Filter with filter at time...	© djmw 20101009
+p	INTRO	0.0	0.0	-	Filters the selected @Sound with a static filter that is formed by the filter coefficients from only one @LPC frame.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Channel
+p	DEFINITION	0.0	0.0	-	determines the sound channel to be filtered.
+p	TERM	0.0	0.0	-	##Use filter at time (s)
+p	DEFINITION	0.0	0.0	-	determines which LPC frame will be chosen to filter the sound. 
+P	LPC & Sound: Filter (inverse)	© djmw 19970126
+p	INTRO	0.0	0.0	-	A command that creates a new Sound object from one @Sound and one @LPC object which have been selected together.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Given a filter (the selected LPC) and its output (the selected Sound), its input is reconstructed (the new Sound that will appear in the List of objects).
+p	NORMAL	0.0	0.0	-	In Z-domain notation: #E(%z) = #O(%z) / #H(%z), where #O(%z) is the filter output Sound, #H(%z) the LPC filter, and, #E(%z) the filter input Sound. (Selecting this newly generated Sound and the LPC, choosing the command ##Filter...# generates a Sound that is identical to the Sound that originated the LPC.)
+P	LPC & Sound: Filter (inverse) with filter at time...	© djmw 20101009
+p	INTRO	0.0	0.0	-	%%Inverse% filters the selected @Sound with a static inverse filter that is formed by the filter coefficients from only one @LPC frame.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Channel
+p	DEFINITION	0.0	0.0	-	determines the sound channel to be filtered.
+p	TERM	0.0	0.0	-	##Use filter at time (s)
+p	DEFINITION	0.0	0.0	-	determines which LPC frame will be chosen to inverse filter the sound. 
+P	MFCC	© djmw 20160225
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	An object of type MFCC represents mel frequency cepstral coefficients as a function of time. The coefficients are represented in a number of frames centred at equally spaced times. at constant sampling period.
+p	ENTRY	0.0	0.0	-	MFCC commands
+p	NORMAL	0.0	0.0	-	Creation:
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To MFCC...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@MelSpectrogram: To MFCC...@
+P	MFCC: To MelFilter...	© djmw 20141023
+p	INTRO	0.0	0.0	-	A #deprecated command replaced by @@MFCC: To MelSpectrogram...@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From coefficient#, ##To coefficient#
+p	DEFINITION	0.0	0.0	-	the range of coefficients that will be used in the reconstruction.
+p	ENTRY	0.0	0.0	-	Details
+p	NORMAL	0.0	0.0	-	The output of the triangular filters in a mel filter bank will be reconstructed by applying the inverse cosine transform:
+p	EQUATION	0.0	0.0	-	%P__%j_ = 2/N (%c__0_/2 + \\Si__%k=1_^^%N-1^ %c__%k_ cos (\\pi%k(%j-0.5)/%N))),
+p	NORMAL	0.0	0.0	-	where %N represents the number of filters, %j runs from 1 to %N, and coefficients %c__%k_ with %k less than %%fromCoefficient% and %k larger than %%toCoefficient% take zero values in the evaluation.
+P	MFCC: To MelSpectrogram...	© djmw 20141023
+p	INTRO	0.0	0.0	-	A command to (re)construct a @MelSpectrogram object from the selected @MFCC object.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From coefficient#, ##To coefficient#
+p	DEFINITION	0.0	0.0	-	the range of coefficients that will be used in the reconstruction.
+p	TERM	0.0	0.0	-	##Include constant term
+p	DEFINITION	0.0	0.0	-	selects whether or not to include the %c__0_ coefficient in the reconstruction. As can be seen from the formula below, the contribution of the %c__0_ term is equal for each filter.
+p	ENTRY	0.0	0.0	-	Details
+p	NORMAL	0.0	0.0	-	The values %P__%j_ in each frame of the MelSpectrogram will be constructed by applying the inverse Discrete Cosine Transform to the corresponding frame of the MFCC object:
+p	EQUATION	0.0	0.0	-	%P__%j_ = 2/N (%c__0_/2 + \\Si__%k=1_^^%N-1^ %c__%k_ cos (\\pi%k(%j-0.5)/%N))),
+p	NORMAL	0.0	0.0	-	where %N represents the number of filters that were used to get the MFCC object, %j runs from 1 to %N, and coefficients %c__%k_ with %k less than %%fromCoefficient% and %k larger than %%toCoefficient% take zero values in the evaluation.
+P	Sound: To PowerCepstrogram...	© djmw 20200403
+p	INTRO	0.0	0.0	-	A command that creates a @@PowerCepstrogram@ from every selected @@Sound@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Pitch floor (Hz)
+p	DEFINITION	0.0	0.0	-	determines the effective length of the analysis window as three periods of this pitch, e.g. if the pitch floor is 60 Hz, the analysis window will be 3/60 = 0.05 seconds long.
+p	TERM	0.0	0.0	-	##Time step (s)
+p	DEFINITION	0.0	0.0	-	defines the distance between the centres of subsequent frames. This determines the number of frames in the resulting PowerCepstrogram.
+p	TERM	0.0	0.0	-	##Maximum frequency (Hz)
+p	DEFINITION	0.0	0.0	-	the maximum frequency subject to analysis.
+p	TERM	0.0	0.0	-	##Pre-emphasis from (Hz)
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The sound will first be resampled to twice the value of the %%Maximum frequency%, with the algorithm described at @@Sound: Resample...@. After this, pre-emphasis is applied with the algorithm described at @@Sound: Pre-emphasize (in-place)...@. For each analysis window a Gaussian window is applied and the ##Spectrum# is calculated. The Spectrum is then transformed to a ##PowerCepstrum# with the procedure described at @@Spectrum: To PowerCepstrum@. Finally, the values from the PowerCepstrum are stored in the vertical slice of the PowerCepstrogram.
+P	Sound: To Formant (robust)...	© djmw 20111027
+p	INTRO	0.0	0.0	-	A command that creates a @@Formant@ object from every selected @@Sound@. 
+p	ENTRY	0.0	0.0	-	Settings
+p	NORMAL	0.0	0.0	-	The settings for ##Time step (s)#, ##Maximum number of formants#, ##Formant ceiling (Hz), ##Window length (s)# and ##Pre-emphasis from (Hz)# are as in @@Sound: To Formant (burg)...@.  The following settings determine aspects of the iterative formant frequency refinement.
+p	TERM	0.0	0.0	-	%%Number of std. dev.%,
+p	DEFINITION	0.0	0.0	-	determines the number of standard deviations from where selective weighing of samples starts. 
+p	TERM	0.0	0.0	-	%%Maximum number of iterations%,
+p	DEFINITION	0.0	0.0	-	determines the maximum number of iterations allowed in the refinement step.
+p	TERM	0.0	0.0	-	%%Tolerance%,
+p	DEFINITION	0.0	0.0	-	detemines another stop ctriterion for the refinement step. If the relative change in variance between successive iterations is less then this value, iteration stops. Iteration stops whenever one of the two defined stop criteria is reached.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	First the sound is downsampled to twice the maximum formant frequency. Next, the LPC coefficients are determined by the autocorrelation method. Finally, in an iterative procedure as described by @@Lee (1988)@, the formant frequencies and bandwidths are refined by selective weighting of samples values.
+P	Sound: LPC analysis	© djmw 19970126
+p	INTRO	0.0	0.0	-	You can perform this analysis by selecting one or more @Sound objects and choosing the appropriate command to generate an @LPC.
+p	NORMAL	0.0	0.0	-	The acronym LPC stands for Linear Predictive Coding.
+p	NORMAL	0.0	0.0	-	In the LPC analysis one tries to predict %x__%n_ on the basis of the %p previous samples,
+p	EQUATION	0.0	0.0	-	%x\\'p__%n_ = \\su %a__%k_ %x__%%n-k%_
+p	NORMAL	0.0	0.0	-	then {%a__1_, %a__2_, ..., %a__%p_} can be chosen to minimize the prediction power %%Q__p_% where
+p	EQUATION	0.0	0.0	-	%%Q__p_% = E [ |%x__%n_ - %x\\'p__%n_|^2].
+p	NORMAL	0.0	0.0	-	Several different algorithms exist for minimizing %%Q__p_%:
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (autocorrelation)...|To LPC (autocorrelation)...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (covariance)...|To LPC (covariance)...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (burg)...|To LPC (burg)...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Sound: To LPC (marple)...|To LPC (marple)...@
+P	Sound: To LPC (autocorrelation)...	© David Weenink & Paul Boersma 20040407
+p	INTRO	0.0	0.0	-	With this command you create a new @LPC from every selected @Sound, using the autocorrelation method.
+p	ENTRY	0.0	0.0	-	Warning
+p	NORMAL	0.0	0.0	-	You are advised not to use this command for formant analysis. For formant analysis, instead use @@Sound: To Formant (burg)...@, which also works via LPC (linear predictive coding). This is because ##Sound: To Formant (burg)...# lets you specify a maximum frequency, whereas the ##To LPC# commands automatically use the @@Nyquist frequency@ as their maximum frequency. If you do use one of the ##To LPC# commands for formant analysis, you may therefore want to downsample the sound first. For instance, if you want five formants below 5500 Hz but your Sound has a sampling frequency of 44100 Hz, you have to downsample the sound to 11000 Hz with the @@Sound: Resample...@ command. After that, you can use the ##To LPC# commands, with a prediction order of 10 or 11.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Prediction order#
+p	DEFINITION	0.0	0.0	-	the number of linear prediction coefficients, also called the %%number of poles%. Choose this number at least twice as large as the number of spectral peaks that you want to detect.
+p	TERM	0.0	0.0	-	##Analysis window duration (s)
+p	DEFINITION	0.0	0.0	-	the effective duration of each analysis frame, in seconds.
+p	TERM	0.0	0.0	-	##Time step (s)
+p	DEFINITION	0.0	0.0	-	the time step between two consecutive analysis frames.
+p	TERM	0.0	0.0	-	##Pre-emphasis frequency (Hz)
+p	DEFINITION	0.0	0.0	-	a +6dB / octave filtering will be applied above this frequency. A pre-emphasis frequency of 48.47 Hz for a signal with a sampling frequency of 10 kHz approximately corresponds to a value of %a = 0.97 for the filter %y__%n_ = %x__%n_ - %a \\.c %x__%n-1_. The relation between %a and the pre-emphasis frequency is: %a = exp (\\--2\\.c%\\pi\\.c%preemphasisFrequency/%samplingFrequency). If you do not want pre-emphasis, choose a frequency greater than the @@Nyquist frequency@.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The autocorrelation algorithm is decribed in @@Markel & Gray (1976)@.
+P	Sound: To LPC (covariance)...	© David Weenink & Paul Boersma 20040407
+p	INTRO	0.0	0.0	-	With this command you create a new @LPC from every selected @Sound, using the covariance method.
+p	ENTRY	0.0	0.0	-	Warning
+p	NORMAL	0.0	0.0	-	You are advised not to use this command for formant analysis. For formant analysis, instead use @@Sound: To Formant (burg)...@, which also works via LPC (linear predictive coding). This is because ##Sound: To Formant (burg)...# lets you specify a maximum frequency, whereas the ##To LPC# commands automatically use the @@Nyquist frequency@ as their maximum frequency. If you do use one of the ##To LPC# commands for formant analysis, you may therefore want to downsample the sound first. For instance, if you want five formants below 5500 Hz but your Sound has a sampling frequency of 44100 Hz, you have to downsample the sound to 11000 Hz with the @@Sound: Resample...@ command. After that, you can use the ##To LPC# commands, with a prediction order of 10 or 11.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Prediction order#
+p	DEFINITION	0.0	0.0	-	the number of linear prediction coefficients, also called the %%number of poles%. Choose this number at least twice as large as the number of spectral peaks that you want to detect.
+p	TERM	0.0	0.0	-	##Analysis window duration (s)
+p	DEFINITION	0.0	0.0	-	the effective duration of each analysis frame, in seconds.
+p	TERM	0.0	0.0	-	##Time step (s)
+p	DEFINITION	0.0	0.0	-	the time step between two consecutive analysis frames.
+p	TERM	0.0	0.0	-	##Pre-emphasis frequency (Hz)
+p	DEFINITION	0.0	0.0	-	a +6dB / octave filtering will be applied above this frequency. A pre-emphasis frequency of 48.47 Hz for a signal with a sampling frequency of 10 kHz approximately corresponds to a value of %a = 0.97 for the filter %y__%n_ = %x__%n_ - %a \\.c %x__%n-1_. The relation between %a and the pre-emphasis frequency is: %a = exp (\\--2\\.c%\\pi\\.c%preemphasisFrequency/%samplingFrequency). If you do not want pre-emphasis, choose a frequency greater than the @@Nyquist frequency@.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The covariance algorithm is decribed in @@Markel & Gray (1976)@.
+P	Sound: To LPC (marple)...	© djmw 19970126
+p	INTRO	0.0	0.0	-	With this command you create a new @LPC from every selected @Sound, using Marple's method.
+p	ENTRY	0.0	0.0	-	Warning
+p	NORMAL	0.0	0.0	-	You are advised not to use this command for formant analysis. For formant analysis, instead use @@Sound: To Formant (burg)...@, which also works via LPC (linear predictive coding). This is because ##Sound: To Formant (burg)...# lets you specify a maximum frequency, whereas the ##To LPC# commands automatically use the @@Nyquist frequency@ as their maximum frequency. If you do use one of the ##To LPC# commands for formant analysis, you may therefore want to downsample the sound first. For instance, if you want five formants below 5500 Hz but your Sound has a sampling frequency of 44100 Hz, you have to downsample the sound to 11000 Hz with the @@Sound: Resample...@ command. After that, you can use the ##To LPC# commands, with a prediction order of 10 or 11.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Prediction order#
+p	DEFINITION	0.0	0.0	-	the number of linear prediction coefficients, also called the %%number of poles%. Choose this number at least twice as large as the number of spectral peaks that you want to detect.
+p	TERM	0.0	0.0	-	##Analysis window duration (s)
+p	DEFINITION	0.0	0.0	-	the effective duration of each analysis frame, in seconds.
+p	TERM	0.0	0.0	-	##Time step (s)
+p	DEFINITION	0.0	0.0	-	the time step between two consecutive analysis frames.
+p	TERM	0.0	0.0	-	##Pre-emphasis frequency (Hz)
+p	DEFINITION	0.0	0.0	-	a +6dB / octave filtering will be applied above this frequency. A pre-emphasis frequency of 48.47 Hz for a signal with a sampling frequency of 10 kHz approximately corresponds to a value of %a = 0.97 for the filter %y__%n_ = %x__%n_ - %a \\.c %x__%n-1_. The relation between %a and the pre-emphasis frequency is: %a = exp (\\--2\\.c%\\pi\\.c%preemphasisFrequency/%samplingFrequency). If you do not want pre-emphasis, choose a frequency greater than the @@Nyquist frequency@.
+p	TERM	0.0	0.0	-	##Tolerance 1
+p	DEFINITION	0.0	0.0	-	stop the iteration when %E(%m) / %E(0) < %%Tolerance 1%, where %E(%m) is the prediction error for order %m.
+p	TERM	0.0	0.0	-	##Tolerance 2
+p	DEFINITION	0.0	0.0	-	stop the iteration when (%E(%m) - %E(%m-1)) / %E(%m-1) < %%Tolerance 2.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The algorithm is described in @@Marple (1980)@.
+P	Sound: To LPC (burg)...	© David Weenink & Paul Boersma 20040407
+p	INTRO	0.0	0.0	-	With this command you create a new @LPC from every selected @Sound, using Burg's method.
+p	ENTRY	0.0	0.0	-	Warning
+p	NORMAL	0.0	0.0	-	You are advised not to use this command for formant analysis. For formant analysis, instead use @@Sound: To Formant (burg)...@, which also works via LPC (linear predictive coding). This is because ##Sound: To Formant (burg)...# lets you specify a maximum frequency, whereas the ##To LPC# commands automatically use the @@Nyquist frequency@ as their maximum frequency. If you do use one of the ##To LPC# commands for formant analysis, you may therefore want to downsample the sound first. For instance, if you want five formants below 5500 Hz but your Sound has a sampling frequency of 44100 Hz, you have to downsample the sound to 11000 Hz with the @@Sound: Resample...@ command. After that, you can use the ##To LPC# commands, with a prediction order of 10 or 11.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Prediction order#
+p	DEFINITION	0.0	0.0	-	the number of linear prediction coefficients, also called the %%number of poles%. Choose this number at least twice as large as the number of spectral peaks that you want to detect.
+p	TERM	0.0	0.0	-	##Analysis window duration (s)
+p	DEFINITION	0.0	0.0	-	the effective duration of each analysis frame, in seconds.
+p	TERM	0.0	0.0	-	##Time step (s)
+p	DEFINITION	0.0	0.0	-	the time step between two consecutive analysis frames.
+p	TERM	0.0	0.0	-	##Pre-emphasis frequency (Hz)
+p	DEFINITION	0.0	0.0	-	a +6dB / octave filtering will be applied above this frequency. A pre-emphasis frequency of 48.47 Hz for a signal with a sampling frequency of 10 kHz approximately corresponds to a value of %a = 0.97 for the filter %y__%n_ = %x__%n_ - %a \\.c %x__%n-1_. The relation between %a and the pre-emphasis frequency is: %a = exp (\\--2\\.c%\\pi\\.c%preemphasisFrequency/%samplingFrequency). If you do not want pre-emphasis, choose a frequency greater than the @@Nyquist frequency@.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	Burg's algorithm is described in @@Anderson (1978)@
+P	Sound: To MFCC...	© djmw 20141022
+p	INTRO	0.0	0.0	-	A command that creates a @MFCC object from every selected @Sound object.
+p	NORMAL	0.0	0.0	-	The analysis proceeds in two steps:
+p	LIST_ITEM	0.0	0.0	-	1.  We perform a spectrum analysis on a mel frequency scale (see @@Sound: To MelSpectrogram...@ for details).
+p	LIST_ITEM	0.0	0.0	-	2.  We convert the melspectrogram values to mel frequency cepstral coefficients (see @@MelSpectrogram: To MFCC...@ for details).
+P	Spectrum: To PowerCepstrum	© djmw 20190908
+p	INTRO	0.0	0.0	-	A command to create a @PowerCepstrum from every selected @Spectrum.
+p	ENTRY	0.0	0.0	-	Mathematical procedure
+p	NORMAL	0.0	0.0	-	The spectrum %X(%f) is transformed to a new spectrum %%X%\\'p(%f), where Re(%X\\'p(%f)) = ln (Re(%X(%f))^^2^ + Im(%X(%f))^^2^) and Im(%X\\'p(%f)) = 0.
+p	NORMAL	0.0	0.0	-	The new spectrum %X\\'p(%f) is then transformed to a Sound %x(%t) by means of an inverse Fourier transform as is described in @@Spectrum: To Sound@. The %%squares% of the transformed values, %x(%t)^^2^, are stored in the ##PowerCepstrum#.
+P	VocalTractTier	© djmw 20120423
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. A VocalTractTier objects contains a number of (%%time%, %%VocalTract%) points, where a @@VocalTract@ represents the area function of the vocal tract expressed as m^^2^, running from the glottis to the lips.
+P	theil regression	© djmw 20190909
+p	NORMAL	0.0	0.0	-	a robust linear regression method, first proposed by @@Theil (1950)@. The slope of the regression line is estimated as the median of all pairwise slopes between each pair of points in the data set. Because this number of pairs increases quadratically with the number of data points, we have implemented a somewhat less computationally intensive procedure, the %%incomplete% theil regression. In the incomplete method we first split the data set of %N data points (%x__%i_, %y__%i_), %i = 1..%N, in two equal sets of size %N/2 and then calculate %N/2 slopes as 
+p	EQUATION	0.0	0.0	-	%m__%i_ = (%y__%N/2+%i_ - %y__%i_) / (%x__%N/2+%i_ - %x__%i_), for %i = 1..%N/2.
+p	NORMAL	0.0	0.0	-	The regression slope %m is calculated as the median of these %N/2 values %m__%i_.
+p	NORMAL	0.0	0.0	-	Given the slope %m, the offset %b is calculated as the median of the %N values %b__%i_= %y__%i_ - %m\\.c%x__%i_.
+p	NORMAL	0.0	0.0	-	The theil regression has a breakdown point of 29.3\\% , which means that it can tolerate arbitrary corruption of up to 29.3\\%  of the input data-points without degradation of its accuracy
+P	Ammar et al. (2001)	© djmw 20200416
+p	NORMAL	0.0	0.0	-	G.S. Ammar, D. Calvetti, W.B. Gragg, L. Reichel (2001): "Polynomial zero finders based on Szegö polynomials", %%Journal of Computational and Applied Mathematics% #127: 1\\-–16.
+P	Anderson (1978)	© djmw 20030701
+p	NORMAL	0.0	0.0	-	N. Anderson (1978): "On the calculation of filter coefficients for maximum entropy spectral analysis." In Childers: %%Modern Spectrum Analysis%, IEEE Press: 252\\--255.
+P	Deng et al. (2006)	© djmw 20210310
+p	NORMAL	0.0	0.0	-	L. Deng, X. Cui, R. Pruvenok, J. Huang, S. Momen, Y. Chen & A. Alwan (2006): "A database of vocal tract resonance trajectories for research in speech processing", %%Proceedings of the IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)%, Toulouse, France, May 2006.
+P	Fleisher et al. (2015)	© djmw 20191008
+p	NORMAL	0.0	0.0	-	M. Fleisher, S. Pinkert, W. Mattheus, A. Mainka & D. Mürbe (2015): "Formant frequencies and bandwidths of the vocal transfer function are affected by the mechanical impedance of the vocal tract wall.", %%Biomech Model Mechanobiol% #14: 719\\--733.
+P	Hawks & Miller (1995)	© djmw 20191008
+p	NORMAL	0.0	0.0	-	J. Hawks &  J. Miller (1995): "A formant bandwidth estimation procedure for vowel synthesis.", %%Journal of the Acoustical Society of America% #97: 1343\\--1344.
+P	Hillenbrand et al. (1994)	© djmw 20121017
+p	NORMAL	0.0	0.0	-	J. Hillenbrand, R.A. Cleveland & R.L. Erickson (1994): "Acoustic correlates of breathy vocal quality", %%Journal of speech and hearing research% #37: 769\\--778.
+P	Hillenbrand & Houde (1996)	© djmw 20121203
+p	NORMAL	0.0	0.0	-	J. Hillenbrand & R.A. Houde (1996): "Acoustic correlates of breathy vocal quality: Dysphonic voices and continuous speech", %%Journal of speech and hearing research% #39: 311\\--321.
+P	Jacquelin (2009)	© djmw 20210126
+p	NORMAL	0.0	0.0	-	J. Jacquelin (2009): "Régressions et équations intégrales", https://fr.scribd.com/doc/14674814/Regressions-et-equations-integrales: 1\\--84.
+P	Lee (1988)	© djmw 20111027
+p	NORMAL	0.0	0.0	-	C.-H. Lee (1988): "On robust linear prediction of speech.", %%IEEE Trans. on ASSP% #36: 642\\--649.
+P	Markel & Gray (1976)	© djmw 19980114
+p	NORMAL	0.0	0.0	-	J.D. Markel & A.H. Gray, Jr. (1976): %%Linear prediction of speech.% Springer Verlag, Berlin.
+P	Marple (1980)	© djmw 19980114
+p	NORMAL	0.0	0.0	-	L. Marple (1980): "A new autoregressive spectrum analysis algorithm." %%IEEE Trans. on ASSP% #28, 441\\--454.
+P	Rothweiler (1999)	© djmw 20160507
+p	NORMAL	0.0	0.0	-	J. Rothweiler (1999): "On polynomial reduction in the computation of LSP frequencies." %%IEEE Trans. on ASSP% #7, 592\\--594.
+P	Theil (1950)	© djmw 20121118
+p	NORMAL	0.0	0.0	-	H. Theil (1950): "A rank-invariant method of linear and polynomial regression analysis", %%Proceedings of Koninklijke Nederlandse Akademie van Wetenschappen% ##A.53#: 1397\\--1412.
+P	Wakita (1977)	© djmw 19980114
+p	NORMAL	0.0	0.0	-	H. Wakita (1977): "Normalization of vowels by vocal-tract length and its application to vowel identification." %%IEEE Trans. on ASSP% #25: 183\\--192.
+P	Weenink (2015)	© djmw 20200514
+p	NORMAL	0.0	0.0	-	D. Weenink (2015): "Improved formant frequency measurements of short segments", %%Proceedings of the 18th International Congress of Phonetic Sciences%, Brighton. 

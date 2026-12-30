@@ -1,0 +1,1179 @@
+# paginas/fon_Fon.txt, sacado de fon/manual_Fon.cpp de Praat 7.0.04 por generar/genera.py. No editar a mano.
+#
+# manual_Fon.cpp
+#
+# Copyright (C) 1992-2008,2010,2011,2014-2017,2019-2025 Paul Boersma
+#
+# This code is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or (at
+# your option) any later version.
+#
+# This code is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this work. If not, see <http://www.gnu.org/licenses/>.
+Q	404
+################################################################################
+"Get high index from time..."
+© Paul Boersma 2010-12-30
+
+A @@Query submenu|query@ to ask the selected tier object
+(@DurationTier, @IntensityTier, @PitchTier)
+which point is nearest to, but no earlier than, the specified time.
+
+Setting
+=======
+##Time (s)
+:	the time from which you want to get the point index.
+
+Return value
+============
+This query returns the index of the point with the lowest time greater than or equal to #Time.
+It is @undefined if there are no points.
+It is the number of points plus 1 (offright) if the specified time is greater than the time of the last point.
+
+################################################################################
+"Get low index from time..."
+© Paul Boersma 2010-12-30
+
+A @@Query submenu|query@ to ask the selected tier object
+(@DurationTier, @IntensityTier, @PitchTier)
+which point is nearest to, but no later than, the specified time.
+
+Setting
+=======
+##Time (s)
+:	the time from which you want to get the point index.
+
+Return value
+============
+This query returns the index of the point with the highest time less than or equal to #Time.
+It is @undefined if there are no points.
+It is 0 (offleft) if the specified time is less than the time of the first point.
+
+################################################################################
+"Get nearest index from time..."
+© Paul Boersma 2010, 2023-04-14
+
+A @@Query submenu|query@ to ask the selected tier object
+(@DurationTier, @IntensityTier, @PitchTier)
+which point is nearest to the specified time.
+
+Setting
+=======
+##Time (s)
+:	the time near which you want to get the point index.
+
+Return value
+============
+This query returns the index of the point whose time is closest to #Time.
+It is @undefined if there are no points.
+
+################################################################################
+"Remove point..."
+© Paul Boersma 2010-12-30
+
+A command to remove one point from every selected time-based tier object
+(@DurationTier, @IntensityTier, @PitchTier).
+
+Setting
+=======
+##Point number
+:	the index of the point you want to remove.
+
+Behaviour
+=========
+If ##Point number# is 3, the third point counted from the start of the tier (if it exists)
+is removed from the tier.
+
+################################################################################
+"Remove point near..."
+© Paul Boersma 2010-12-30
+
+A command to remove one point from every selected time-based tier object
+(@DurationTier, @IntensityTier, @PitchTier).
+
+Setting
+=======
+
+##Time (s)
+:	the time near which you want to remove a point.
+
+Behaviour
+=========
+The point nearest to #Time (if there is any point) is removed from the tier.
+
+################################################################################
+"Remove points between..."
+© Paul Boersma 2010-12-30
+
+A command to remove some points from every selected time-based tier object
+(@DurationTier, @IntensityTier, @PitchTier).
+
+Settings
+========
+##From time (s), To time (s)
+:	the times between which you want to remove all points.
+
+Behaviour
+=========
+Any points between ##From time# and ##To Time# (inclusive) are removed from the tier.
+
+################################################################################
+"AmplitudeTier"
+© Paul Boersma 2007
+
+One of the @@types of objects@ in Praat.
+An AmplitudeTier object represents a time-stamped amplitude contour,
+i.e., it contains a series of (%time, %amplitude) points.
+The amplitude values are in Pascal. To see some applications, consult the @IntensityTier information;
+the difference between an AmplitudeTier and an IntensityTier is that the former has values in Pascal
+which multiply linearly with a Sound (for instance), and the latter has values in dB,
+which multiply logarithmically with a Sound.
+
+################################################################################
+"AmplitudeTier: Add point..."
+© Paul Boersma 2023
+I
+A command to add a point to each selected @AmplitudeTier.
+
+Settings
+========
+##Time (s)
+: the time at which a point is to be added.
+
+##Sound pressure (Pa)
+: the amplitude value of the requested new point.
+
+Behaviour
+=========
+The tier is modified so that it contains the new point.
+If a point at the specified time was already present in the tier, nothing happens.
+
+################################################################################
+"Cochleagram"
+© Paul Boersma 2003-03-16
+
+One of the @@types of objects@ in Praat. It represents the excitation pattern
+of the basilar membrane in the inner ear (see @Excitation) as a function of time.
+
+################################################################################
+"Cochleagram: Formula..."
+© Paul Boersma 2002-12-06
+
+A command for changing the data in all selected @Cochleagram objects.
+See the @Formulas tutorial for examples and explanations.
+
+################################################################################
+"Create AmplitudeTier..."
+© Paul Boersma 2023
+
+A command in the @@New menu@ to create an empty @AmplitudeTier object.
+The resulting object will have the specified name and time domain, but contain no amplitude points.
+To add some points to it, use @@AmplitudeTier: Add point...@.
+
+################################################################################
+"Create DurationTier..."
+© Paul Boersma 2014-04-21, 2023-04-30
+
+A command in the @@New menu@ to create an empty @DurationTier object.
+The resulting object will have the specified name and time domain, but contain no duration points.
+To add some points to it, use @@DurationTier: Add point...@.
+
+Example
+=======
+To create a tier 0.9 seconds long, with an deceleration around 0.6 seconds,
+you do (either in a script or by choosing these 4 commands by hand):
+{
+	\#{Create DurationTier:} “dur”, 0, 0.9
+	\@{DurationTier: ||Add point:} 0.3, 1
+	Add point: 0.6, 2.3
+	Add point: 0.7, 1
+}
+The result will look like
+{- 5x2.5
+	x# = { 0.0, 0.3, 0.6, 0.7, 0.9 }
+	y# = { 1.0, 1.0, 2.3, 1.0, 1.0 }
+	Red
+	Create Polygon from values: "durationTier", x#, y#
+	Draw: 0.0, 0.9, 0.0, 2.5
+	Black
+	Draw inner box
+	Marks left every: 1.0, 1.0, "yes", "yes", "no"
+	Marks bottom every: 1.0, 0.1, "yes", "yes", "no"
+	Text bottom: "yes", "Time (s)"
+	Text left: "yes", "Relative duration"
+}
+The target duration will be the area under this curve, which is 0.9 + 1/2 · 1.3 · 0.4 = 1.16 seconds.
+
+################################################################################
+"Create IntensityTier..."
+© Paul Boersma 2002-12-04
+
+A command in the @@New menu@ to create an empty @IntensityTier object.
+The resulting object will have the specified name and time domain, but contain no intensity points.
+To add some points to it, use @@IntensityTier: Add point...@.
+
+################################################################################
+"Create Matrix..."
+© Paul Boersma 2002-12-12
+
+A command in the #Matrix submenu of the #Generics submenu of the @@New menu@,
+to create a @Matrix with the specified sampling attributes,
+filled with values from a formula (see @@Matrix: Formula...@).
+
+################################################################################
+"Create simple Matrix..."
+© Paul Boersma 2002-12-04
+
+A command in the #Matrix submenu of the #Generics submenu of the @@New menu@,
+to create a @Matrix with the specified number of rows and columns,
+filled with values from a formula (see @@Matrix: Formula...@).
+
+################################################################################
+"Create simple Matrix from values..."
+© Paul Boersma 2023
+
+A command in the #Matrix submenu of the #Generics submenu of the @@New menu@,
+to create a @Matrix with the specified cells.
+
+################################################################################
+"Create Photo..."
+© Paul Boersma 2023
+
+A command in the #Photo submenu of the #Generics submenu of the @@New menu@,
+to create a @Photo with the specified sampling attributes,
+filled with values from a formula for each of the three colour channels.
+
+################################################################################
+"Create simple Photo..."
+© Paul Boersma 2023
+
+A command in the #Photo submenu of the #Generics submenu of the @@New menu@,
+to create a @Photo with the specified number of rows and columns,
+filled with values from a formula for each of the three colour channels.
+
+################################################################################
+"Create Strings as folder list..."
+© Paul Boersma 2006(with “directory list”),2020,2024
+
+A command in the @@New menu@ to create a @Strings object containing a list of folders in a given parent folder.
+It works completely analogously to @@Create Strings as file list...@.
+
+Script usage
+============
+See @@Create Strings as file list...@.
+If you don’t need the resulting @Strings object,
+it may be easier to use @`folderNames$#` instead.
+
+################################################################################
+"Create Strings as directory list..."
+
+A synonym for @@Create Strings as folder list...@.
+
+You can see this command in older scripts, but not in Praat’s menus.
+This command is kept for reasons of compatibility.
+
+################################################################################
+"Create Strings as file list..."
+© Paul Boersma 1998,2006,2013-2015,2020,2024,2025
+
+A command in the @@New menu@ to create a @Strings object containing a list of files in a given folder.
+
+Settings
+========
+{- 5.4x2.44
+Select inner viewport... 0.1 5.3 0.2 1.2+2.6*0.4
+height = 100*(1+2.6*0.4)
+Axes... 0 100*5.2 height 0
+Paint rectangle... 0.8 0 520 0 30
+Paint circle... {1,0.5,0.5} 15 15 8
+Draw line... 15-5 10 15+5 20
+Draw line... 15+5 10 15-5 20
+Helvetica
+Text... 260 centre 15 half Create Strings as file list
+Paint rectangle... 0.9 0 520 30 height
+Draw line... 0 30 520 30
+buttonColour$ = "0.95"
+Paint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0
+Draw rounded rectangle... 15 85 height-10 height-34 2.0
+Text... 50 centre height-21 half Help
+Paint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0
+Draw rounded rectangle... 95 195 height-10 height-34 2.0
+Text... 145 centre height-21 half Standards
+Paint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0
+Draw rounded rectangle... 275 345 height-10 height-34 2.0
+Text... 310 centre height-21 half Cancel
+Paint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0
+Draw rounded rectangle... 355 425 height-10 height-34 2.0
+Text... 390 centre height-21 half Apply
+Line width... 2
+Paint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0
+Draw rounded rectangle... 435 505 height-10 height-34 2.0
+Line width... 1
+Text... 470 centre height-21 half OK
+Draw rectangle... 0 520 0 height
+info$ = Picture info
+fontSize = extractNumber (info$, "Font size: ")
+y = 55
+Text... 255 right y half Name:
+Paint rectangle... white 265 505 y-12 y+12
+Draw rectangle... 265 505 y-12 y+12
+;Courier
+Text... 265 left y half fileList
+Helvetica
+y += 40
+Text... 12 left y half File path:
+y += 24
+Paint rectangle... white 15 505 y-12 y+12
+Draw rectangle... 15 505 y-12 y+12
+;Courier
+Text... 15 left y half /Users/miep/Sounds/*.wav
+Helvetica
+y += 40
+
+}
+
+##Name
+: the name of the resulting Strings object.
+
+##File path
+: the folder name, with optional %wildcards (see below) for selecting files.
+
+Behaviour
+=========
+The resulting Strings object will contain an alphabetical list of file names (by naïve Unicode-sorting),
+without the preceding path through the folder structures. If there are no files that match the file path,
+the Strings object will contain no strings.
+
+Usage
+=====
+There are two ways to specify the file path.
+
+One way is to specify a folder name only. On Unix, the file path could be
+`/usr/people/miep/sounds` or `/usr/people/miep/sounds/`, for instance. On Windows,
+`C:\Users\Miep\Sounds` or `C:\Users\Miep\Sounds\`.
+On Macintosh, `/Users/miep/Sounds` or `/Users/miep/Sounds/`. Any of these produce
+a list of all the files in the specified folder.
+
+The other way is to specify a %wildcard (an asterisk) for the file names.
+To get a list of all the files whose names start with “`hal`” and end in “`.wav`”,
+type `/usr/people/miep/sounds/hal*.wav`, `C:\Users\Miep\Sounds\hal*.wav`,
+or `/Users/miep/Sounds/hal*.wav`.
+
+You can even use %two wildcards: `/usr/people/miep/sounds/*al*.wav` gives you a list
+of all files whose names contain `al` and end in `wav`.
+
+Script usage
+============
+In a script, you can use this command to cycle through the files in a folder.
+For instance, to read in all the sound files in a specified folder,
+you could use the following script:
+{;
+	folder$ = “/usr/people/miep/sounds”
+	strings = \#{Create Strings as file list:} “list”, folder$ + “/*.wav”
+	numberOfFiles = Get number of strings
+	for ifile to numberOfFiles
+		\`{selectObject}: strings
+		fileName$ = Get string: ifile
+		\@{Read from file:} folder$ + “/” + fileName$
+	endfor
+	removeObject: strings
+}
+If the script has been saved to a script file, you can use file paths that are relative to the folder
+where you saved the script. Thus, with
+{;
+	\#{Create Strings as file list:} “list”, “*.wav”
+}
+you get a list of all the `.wav` files that are in the same folder as the script that contains this line.
+And to get a list of all the `.wav` files in the folder `Sounds` that resides in the same folder as your script,
+you can do
+{;
+	\#{Create Strings as file list:} “list”, “Sounds/*.wav”
+}
+As is usual in Praat scripting, the forward slash (“/”) in this example can be used on all platforms, including Windows.
+This makes your script portable across platforms.
+
+Note that the above functionality can also be written four lines shorter, using built-in functions:
+{;
+	folder$ = “/usr/people/miep/sounds”
+	list$# = \#`{fileNames$#}: folder$ + “/*.wav”
+	for ifile to \`{size} (list$#)
+		\@{Read from file:} folder$ + “/” + list$# [ifile]
+	endfor
+}
+This doesn’t produce a Strings object.
+
+See also
+========
+To get a list of folders instead of files, use @@Create Strings as folder list...@.
+
+################################################################################
+"Photo"
+© Paul Boersma 2023
+
+One of the @@types of objects@ in Praat. It is comparable to a @Matrix
+but has a matrix of cells for each of three colour channels: red, green and blue.
+
+################################################################################
+
+P	Distributions	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. Inherits most actions from @TableOfReal.
+p	ENTRY	0.0	0.0	-	Actions
+p	LIST_ITEM	0.0	0.0	-	@@Distributions: To Strings...@
+P	Distributions: To Strings...	© ppgb 19971022
+p	INTRO	0.0	0.0	-	A command to create a @Strings object from every selected @Distributions object.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Column number
+p	DEFINITION	0.0	0.0	-	the column (in the #Distributions object) that contains the distribution that you are interested in. Often the #Distributions object will only contain a single distribution, so this argument will often be 1. If the #Distributions object contains nine distributions, specify any number between 1 and 9.
+p	TERM	0.0	0.0	-	##Number of strings
+p	DEFINITION	0.0	0.0	-	the number of times a string will be drawn from the chosen distribution. This is the number of strings that the resulting @Strings object is going to contain.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Every string in the resulting #Strings object will be a row label of the #Distributions object. The number in each row at the specified column will be considered the relative frequency of occurrence of that row.
+p	NORMAL	0.0	0.0	-	%#Example. Suppose we have the following #Distributions:
+p	CODE	0.0	0.0	-	File type = "ooTextFile"
+p	CODE	0.0	0.0	-	Object class = "Distributions"
+p	CODE	0.0	0.0	-	2 (number of columns)
+p	CODE	0.0	0.0	-	         "English"  "French" (column labels)
+p	CODE	0.0	0.0	-	3 (number of rows)
+p	CODE	0.0	0.0	-	"the"     108        1.5
+p	CODE	0.0	0.0	-	"a"       58.1       33
+p	CODE	0.0	0.0	-	"pour"    0.7        15.5
+p	NORMAL	0.0	0.0	-	If you set %Column to 1 and %%Number of strings% to 1000, you will get a @Strings object with approximately 647 occurrences of “the”, 348 occurrences of “a”, and 4 occurrences of “pour”. If you had set %Column to 2 (“French”), you would have gotten about 30 times “the”, 660 times “a”, and 310 times “pour”. The actual numbers will vary because the choice of a string will not depend on previous choices.
+P	DurationTier	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. A DurationTier object contains a number of (%time, %duration) points, where %duration is to be interpreted as a relative duration (e.g. the duration of a manipulated sound as compared to the duration of the original). For instance, if your DurationTier contains two points, one with a duration value of 1.5 at a time of 0.5 seconds and one with a duration value of 0.6 at a time of 1.1 seconds, this is to be interpreted as a relative duration of 1.5 (i.e. a slowing down) for all original times before 0.5 seconds, a relative duration of 0.6 (i.e. a speeding up) for all original times after 1.1 seconds, and a linear interpolation between 0.5 and 1.1 seconds (e.g. a relative duration of 1.2 at 0.7 seconds, and of 0.9 at 0.9 seconds).
+p	NORMAL	0.0	0.0	-	See @@Intro 8.2. Manipulation of duration@ and @@Create DurationTier...@.
+P	DurationTier: Add point...	© ppgb 20030216
+p	INTRO	0.0	0.0	-	A command to add a point to each selected @DurationTier. For an example, see @@Create DurationTier...@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time at which a point is to be added.
+p	TERM	0.0	0.0	-	##Relative duration
+p	DEFINITION	0.0	0.0	-	the relative duration value of the requested new point.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The tier is modified so that it contains the new point. If a point at the specified time was already present in the tier, nothing happens.
+P	DurationTier: Get target duration...	© ppgb 20101228
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @DurationTier for the target duration of a specified time range.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From time (s)
+p	TERM	0.0	0.0	-	##To time (s)
+p	DEFINITION	0.0	0.0	-	the start and end of the (original) time range.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the target duration in seconds.
+P	DurationTierEditor	© ppgb 20110128
+p	INTRO	0.0	0.0	-	One of the @editors in the Praat program, for viewing and editing a @DurationTier object. To create a DurationTierEditor window, select a DurationTier and click ##View & Edit#.
+P	Editors	© ppgb 20110128
+p	INTRO	0.0	0.0	-	Many @@types of objects@ in Praat can be viewed and edited in their own windows.
+p	ENTRY	0.0	0.0	-	Editor windows
+p	LIST_ITEM	0.0	0.0	-	• @SoundEditor
+p	LIST_ITEM	0.0	0.0	-	• @LongSoundEditor
+p	LIST_ITEM	0.0	0.0	-	• @TextGridEditor
+p	LIST_ITEM	0.0	0.0	-	• @ManipulationEditor
+p	LIST_ITEM	0.0	0.0	-	• @SpectrumEditor
+p	LIST_ITEM	0.0	0.0	-	• @PitchEditor
+p	LIST_ITEM	0.0	0.0	-	• @PointEditor
+p	LIST_ITEM	0.0	0.0	-	• @PitchTierEditor
+p	LIST_ITEM	0.0	0.0	-	• @IntensityTierEditor
+p	LIST_ITEM	0.0	0.0	-	• @DurationTierEditor
+p	LIST_ITEM	0.0	0.0	-	• #SpectrogramEditor
+p	LIST_ITEM	0.0	0.0	-	• #ArtwordEditor
+p	LIST_ITEM	0.0	0.0	-	• @OTGrammarEditor
+p	LIST_ITEM	0.0	0.0	-	• (any type: @Inspect)
+p	ENTRY	0.0	0.0	-	How to open an editor for an object
+p	NORMAL	0.0	0.0	-	To open an editor window for an object in the list, select the object and choose ##View & Edit# (if the ##View & Edit# button exists, it is usually at the top of the @@Dynamic menu@). The name of the object will appear as the title of the editor window.
+p	NORMAL	0.0	0.0	-	Objects that cannot be modified (e.g. LongSound) just have the command #View instead of ##View & Edit#.
+p	ENTRY	0.0	0.0	-	General behaviour
+p	NORMAL	0.0	0.0	-	Changes that you make to an object in its editor window will take effect immediately. For instance, you do not have close the editor window before saving the changed object to disk.
+p	NORMAL	0.0	0.0	-	If you @Remove an object that you are viewing or editing from the @@List of Objects@, the editor window will automatically disappear from the screen.
+p	NORMAL	0.0	0.0	-	All editors are independent windows: you can minimize and maximize them; if an editor window goes hiding behind another window, you can raise it by choosing the ##View & Edit# command again.
+p	NORMAL	0.0	0.0	-	If you rename an object that you are viewing or editing (with @@Rename...@), the title of the editor window immediately changes to the new name.
+p	ENTRY	0.0	0.0	-	Ways to control an editor window
+p	LIST_ITEM	0.0	0.0	-	• @@Click
+p	LIST_ITEM	0.0	0.0	-	• @@Shift-click
+p	LIST_ITEM	0.0	0.0	-	• @@Drag
+p	LIST_ITEM	0.0	0.0	-	• @@Shift-drag
+p	LIST_ITEM	0.0	0.0	-	• @@Time selection
+p	LIST_ITEM	0.0	0.0	-	• @@Keyboard shortcuts
+P	Excitation	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. It represents the excitation pattern of the basilar membrane in the inner ear.
+p	ENTRY	0.0	0.0	-	Inside an Excitation object
+p	NORMAL	0.0	0.0	-	With @Inspect, you will see the following attributes.
+p	TERM	0.0	0.0	-	%xmin = 0
+p	DEFINITION	0.0	0.0	-	minimum place or frequency (Bark).
+p	TERM	0.0	0.0	-	%xmax = 25.6 Bark
+p	DEFINITION	0.0	0.0	-	maximum place or frequency (Bark).
+p	TERM	0.0	0.0	-	%nx
+p	DEFINITION	0.0	0.0	-	number of places or frequencies.
+p	TERM	0.0	0.0	-	%dx = 25.6 / %nx
+p	DEFINITION	0.0	0.0	-	Place or frequency step (Bark).
+p	TERM	0.0	0.0	-	%x1 = %dx / 2
+p	DEFINITION	0.0	0.0	-	centre of first place or frequency band (Bark).
+p	TERM	0.0	0.0	-	%ymin = %ymax = %dy = %y_1 = 1; %ny = 1
+p	DEFINITION	0.0	0.0	-	dummies.
+p	TERM	0.0	0.0	-	%z [1]
+p	DEFINITION	0.0	0.0	-	intensity (sensation level) in phon.
+P	Excitation: Formula...	© ppgb 20021206
+p	INTRO	0.0	0.0	-	A command for changing the data in all selected @Excitation objects.
+p	NORMAL	0.0	0.0	-	See the @Formulas tutorial for examples and explanations.
+P	Excitation: Get loudness	© ppgb 19991016
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to ask the selected @Excitation object for its loudness.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the loudness in sone units.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The loudness is defined as
+p	EQUATION	0.0	0.0	-	∫%df 2^^(%e(%f) - 40 phon) / 10^
+p	NORMAL	0.0	0.0	-	where %f is the frequency in Bark, and %e(%f) the excitation in phon. For our discrete Excitation object, the loudness is computed as
+p	EQUATION	0.0	0.0	-	Δ%f ∑ 2^^(%e_%i - 40) / 10
+p	NORMAL	0.0	0.0	-	where Δ%f is the distance between the excitation channels (in Bark).
+P	Formula...	© ppgb 19980319
+p	NORMAL	0.0	0.0	-	See @@Matrix: Formula...@
+P	Frequency selection	© ppgb 20010402
+p	INTRO	0.0	0.0	-	The way to select a frequency domain in the @SpectrumEditor. This works completely analogously to the @@time selection@ in other editors.
+P	Get area...	© ppgb 20030216
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected tier object (@PitchTier, @IntensityTier, @DurationTier).
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the area under the curve.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##From time (s)
+p	TERM	0.0	0.0	-	##To time (s)
+p	DEFINITION	0.0	0.0	-	the selected time domain. Values outside this domain are ignored. If ##To time# is not greater than ##From time#, the entire time domain of the tier is considered.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The curve consists of a sequence of line segments. The contribution of the line segment from (%t__1_, %f__1_) to (%t__2_, %f__2_) to the area is
+p	EQUATION	0.0	0.0	-	1/2 (%f__1_ + %f__2_) (%t__2_ – %t__1_)
+P	Intensity	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	An Intensity object represents an intensity contour at linearly spaced time points %t__%i_ = %t__1_ + (%i – 1) %dt, with values in dB SPL, i.e. dB relative to 2·10^^-5^ Pascal, which is the normative auditory threshold for a 1000-Hz sine wave.
+P	Intensity: Get maximum...	© ppgb 20200912
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the maximum value within the specified time domain, expressed in dB.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the time range (%t__1_, %t__2_). Values outside this range are ignored. If %t__1_ is not less than %t__2_, the entire time domain of the Intensity is considered.
+p	TERM	0.0	0.0	-	%%Interpolation
+p	DEFINITION	0.0	0.0	-	the interpolation method (#none, #parabolic, #cubic, #sinc70, #sinc700) of the @@vector peak interpolation@. The standard is Parabolic because of the usual nonlinearity (logarithm) in the computation of intensity; sinc interpolation would be too stiff and may give unexpected results.
+P	Intensity: Get mean...	© ppgb 20041107
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the mean (in dB) of the intensity values of the frames within a specified time domain.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the time range (%t__1_, %t__2_). Values outside this range are ignored. If %t__1_ is not less than %t__2_, the entire time domain of the Intensity is considered.
+p	TERM	0.0	0.0	-	##Averaging method
+p	DEFINITION	0.0	0.0	-	the units in which the averaging is performed. If the method is #energy, the returned dB value is based on the mean power (in Pa^2/s) between %t__1_ and %t__2_. If the method is #dB, the returned value is the mean of the intensity curve in dB. If the method is #sones, the returned value is in between these two, and based on averaging properties of the human ear.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	If the averaging method is #dB, the mean intensity between the times %t__1_ and %t__2_ is defined as
+p	EQUATION	0.0	0.0	-	1/(%t__2_ - %t__1_)  ∫__%%t%1_^^%%t%2^ %x(%t) %dt
+p	NORMAL	0.0	0.0	-	where %x(%t) is the intensity as a function of time, in dB. If the method is #energy, the result is
+p	EQUATION	0.0	0.0	-	10 log__10_ { 1/(%t__2_ - %t__1_)  ∫__%%t%1_^^%%t%2^ 10^^%x(%t)/10^ %dt }
+p	NORMAL	0.0	0.0	-	If the method is #sones, the result is
+p	EQUATION	0.0	0.0	-	10 log__2_ { 1/(%t__2_ - %t__1_)  ∫__%%t%1_^^%%t%2^ 2^^%x(%t)/10^ %dt }
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	After you do @@Sound: To Intensity...@, the mean intensity of the resulting #Intensity, if the averaging method is #energy, should be close to the mean SPL of the original #Sound, which can be found with #Info.
+P	Intensity: Get minimum...	© ppgb 20200912
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the minimum value within a specified time domain, expressed in dB.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the time range (%t__1_, %t__2_). Values outside this range are ignored. If %t__1_ is not less than %t__2_, the entire time domain of the Intensity is considered.
+p	TERM	0.0	0.0	-	##Interpolation
+p	DEFINITION	0.0	0.0	-	the interpolation method (#none, #parabolic, #cubic, #sinc70, #sinc700) of the @@vector peak interpolation@. The standard is Parabolic because of the usual nonlinearity (logarithm) in the computation of intensity; sinc interpolation would be too stiff and may give unexpected results.
+P	Intensity: Get standard deviation...	© ppgb 20041107
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the standard deviation (in dB) of the intensity values of the frames within a specified time domain.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	%%Time range (s)
+p	DEFINITION	0.0	0.0	-	the time range (%t__1_, %t__2_). Values outside this range are ignored. If %t__1_ is not less than %t__2_, the entire time domain of the Intensity is considered.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The standard deviation between the times %t__1_ and %t__2_ is defined as
+p	EQUATION	0.0	0.0	-	√ {1/(%t__2_ - %t__1_)  ∫__%%t%1_^^%%t%2^ %dt (%x(%t) - %μ)^2}
+p	NORMAL	0.0	0.0	-	where %x(%t) is the intensity (in dB) as a function of time, and %μ its mean. For our discrete Intensity object, the standard deviation is approximated by
+p	EQUATION	0.0	0.0	-	√ {1/(%n-1) ∑__%i=%m..%m+%n-1_ (%x__%i_ - %μ)^2}
+p	NORMAL	0.0	0.0	-	where %n is the number of frames between %t__1_ and %t__2_. Note the "minus 1".
+P	Intensity: Get time of maximum...	© ppgb 20200912
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the time (in seconds) associated with the maximum intensity within a specified time domain.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	%%Time range (s)
+p	DEFINITION	0.0	0.0	-	the time range (%t__1_, %t__2_). Values outside this range are ignored, except for purposes of interpolation. If %t__1_ is not less than %t__2_, the entire time domain of the Intensity is considered.
+p	TERM	0.0	0.0	-	%%Interpolation
+p	DEFINITION	0.0	0.0	-	the interpolation method (#none, #parabolic, #cubic, #sinc70, #sinc700) of the @@vector peak interpolation@. The standard is Parabolic because of the usual nonlinearity (logarithm) in the computation of intensity; sinc interpolation would be too stiff and may give unexpected results.
+P	Intensity: Get time of minimum...	© ppgb 20200912
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the time (in seconds) associated with the minimum intensity within a specified time domain.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	the time range (%t__1_, %t__2_). Values outside this range are ignored, except for purposes of interpolation. If %t__1_ is not less than %t__2_, the entire time domain of the Intensity is considered.
+p	TERM	0.0	0.0	-	##Interpolation
+p	DEFINITION	0.0	0.0	-	the interpolation method (#none, #parabolic, #cubic, #sinc70, #sinc700) of the @@vector peak interpolation@. The standard is Parabolic because of the usual nonlinearity (logarithm) in the computation of intensity; sinc interpolation would be too stiff and may give unexpected results.
+P	Intensity: Get value at time...	© ppgb 20030916
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the intensity (in dB) at a specified time. If %time is outside the frames of the Intensity, the result is 0.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time at which the value is to be evaluated.
+p	TERM	0.0	0.0	-	##Interpolation
+p	DEFINITION	0.0	0.0	-	the interpolation method, see @@vector value interpolation@. The standard is “cubic” because of the usual nonlinearity (logarithm) in the computation of intensity; sinc interpolation would be too stiff and may give unexpected results.
+P	Intensity: Get value in frame...	© ppgb 19991016
+p	INTRO	0.0	0.0	-	A @@Query submenu|query@ to the selected @Intensity object.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Frame number
+p	DEFINITION	0.0	0.0	-	the frame whose value is to be looked up.
+p	ENTRY	0.0	0.0	-	Return value
+p	NORMAL	0.0	0.0	-	the intensity value (in dB) in the specified frame. If the index is less than 1 or greater than the number of frames, the result is 0; otherwise, it is %z [1] [%%frame number%].
+P	Intensity: To IntensityTier	© ppgb 19970321
+p	INTRO	0.0	0.0	-	A command to convert each selected @Intensity object to an @IntensityTier.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Every sample in the @Intensity object is copied to a point on the @IntensityTier.
+p	ENTRY	0.0	0.0	-	Postconditions
+p	DEFINITION	0.0	0.0	-	Equal time domains:
+p	LIST_ITEM	0.0	0.0	-	• %result. %xmin == %intensity. %xmin
+p	LIST_ITEM	0.0	0.0	-	• %result. %xmax == %intensity. %xmax
+p	DEFINITION	0.0	0.0	-	Equal number of points:
+p	LIST_ITEM	0.0	0.0	-	• %result. %points. %size == %intensity. %nx
+p	NORMAL	0.0	0.0	-	For all points %i = 1 ... %intensity. %nx:
+p	DEFINITION	0.0	0.0	-	   Explicit times:
+p	LIST_ITEM	0.0	0.0	-	   • %result. %points. %item [%i]. %time == %intensity. %x1 + (%i – 1) * %intensity. %dx
+p	DEFINITION	0.0	0.0	-	   Equal number of points:
+p	LIST_ITEM	0.0	0.0	-	   • %result. %points. %item [%i]. %value == %intensity. %z [1] [%i]
+P	Intensity & PointProcess: To IntensityTier...	© ppgb 20101230
+p	INTRO	0.0	0.0	-	A command to copy information from an @Intensity, at times specified by a @PointProcess, to points on an @IntensityTier.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	For all the times of the points in the PointProcess, an intensity is computed from the information in the Intensity object, by linear interpolation.
+P	IntensityTier	© ppgb 20101230
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. An IntensityTier object represents a time-stamped intensity contour, i.e., it contains a series of (%time, %intensity) points. The intensity values are in dB.
+p	NORMAL	0.0	0.0	-	For examples, see @@Source-filter synthesis@.
+p	ENTRY	0.0	0.0	-	IntensityTier commands
+p	NORMAL	0.0	0.0	-	Creation:
+p	LIST_ITEM	0.0	0.0	-	From scratch:
+p	LIST_ITEM	0.0	0.0	-	• @@Create IntensityTier...
+p	LIST_ITEM	0.0	0.0	-	• @@IntensityTier: Add point...
+p	LIST_ITEM	0.0	0.0	-	Copy from another object:
+p	LIST_ITEM	0.0	0.0	-	• @@Intensity: To IntensityTier@: trivial copying of linearly spaced points.
+p	LIST_ITEM	0.0	0.0	-	• @@Intensity & PointProcess: To IntensityTier...@: copying interpolated values at specified points.
+p	LIST_ITEM	0.0	0.0	-	• @@PointProcess: Up to IntensityTier...@: equal values at specified points.
+p	NORMAL	0.0	0.0	-	Viewing and editing:
+p	LIST_ITEM	0.0	0.0	-	• @IntensityTierEditor
+p	NORMAL	0.0	0.0	-	Conversion:
+p	LIST_ITEM	0.0	0.0	-	• @@IntensityTier: Down to PointProcess@: copy times.
+p	NORMAL	0.0	0.0	-	Synthesis (see @@Source-filter synthesis@):
+p	LIST_ITEM	0.0	0.0	-	• @@Sound & IntensityTier: Multiply@
+p	NORMAL	0.0	0.0	-	Queries:
+p	LIST_ITEM	0.0	0.0	-	• @@Get low index from time...
+p	LIST_ITEM	0.0	0.0	-	• @@Get high index from time...
+p	LIST_ITEM	0.0	0.0	-	• @@Get nearest index from time...
+p	NORMAL	0.0	0.0	-	Modification:
+p	LIST_ITEM	0.0	0.0	-	• @@Remove point...
+p	LIST_ITEM	0.0	0.0	-	• @@Remove point near...
+p	LIST_ITEM	0.0	0.0	-	• @@Remove points between...
+p	LIST_ITEM	0.0	0.0	-	• @@IntensityTier: Add point...@
+P	IntensityTier: Add point...	© ppgb 20010410
+p	INTRO	0.0	0.0	-	A command to add a point to each selected @IntensityTier.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Time (s)
+p	DEFINITION	0.0	0.0	-	the time at which a point is to be added.
+p	TERM	0.0	0.0	-	##Intensity (dB)
+p	DEFINITION	0.0	0.0	-	the intensity value of the requested new point.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The tier is modified so that it contains the new point. If a point at the specified time was already present in the tier, nothing happens.
+P	IntensityTier: Down to PointProcess	© ppgb 20010410
+p	INTRO	0.0	0.0	-	A command to degrade every selected @IntensityTier to a @PointProcess.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The times of all the points are trivially copied, and so is the time domain. The intensity information is lost.
+P	IntensityTierEditor	© ppgb 20110128
+p	INTRO	0.0	0.0	-	One of the @editors in the Praat program, for viewing and editing an @IntensityTier object. To create a IntensityTierEditor window, select an IntensityTier and click ##View & Edit#.
+P	Command-click	© ppgb 20210228
+p	INTRO	0.0	0.0	-	To %%Command-click% means to click while the %%Command key% is pressed. The Command key is the key that is marked with an apple or the word "command" on Apple keyboards, or to the key that is marked "Ctrl" if you are on a Windows or Linux computer.
+P	Keyboard shortcuts	© ppgb 20220701
+p	INTRO	0.0	0.0	-	To accelerate menu commands in Praat, you can sometimes choose them with the keyboard, sometimes while also pressing the Command key, Option key, or Shift key. All of these commands can also be chosen from a menu.
+p	NORMAL	0.0	0.0	-	When mentioning the %%Command key%, this manual refers to the key that is marked with an apple or the word "command" on Apple keyboards or to the key that is marked "Ctrl" if you are on a Windows or Linux computer.
+p	NORMAL	0.0	0.0	-	When mentioning the %%Option key%, this manual refers to the key that is marked with the word "option" on Apple keyboards or with "Alt" if you are on Windows or Linux.
+p	NORMAL	0.0	0.0	-	When mentioning the %%Extra-Command key%, this manual refers to pressing the “Command” and “Shift” keys together (on Windows) or pressing the “Command” and “Option” keys together (on the Mac). In Praat, Extra-Command is sometimes used for destructive actions that are the reverse of the actions invoked by using the Command key only. For instance, if Command-T means "add a target at the cursor position", Extra-Command-T may mean "remove the selected targets".
+p	ENTRY	0.0	0.0	-	Shortcuts
+p	LIST_ITEM	0.0	0.0	-	Command-A: Zoom all
+p	LIST_ITEM	0.0	0.0	-	Command-C: Copy (the selected text, or the selected sound, or the selected part of the Picture window)
+p	LIST_ITEM	0.0	0.0	-	Command-D (in TextGrid window): Align interval
+p	LIST_ITEM	0.0	0.0	-	Command-D (in Manipulation window): Insert duration point at cursor
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-D (in Manipulation window): Remove selected duration points
+p	LIST_ITEM	0.0	0.0	-	Command-E (in Picture window): Erase all
+p	LIST_ITEM	0.0	0.0	-	Command-E (in OT windows): Edit ranking
+p	LIST_ITEM	0.0	0.0	-	Command-F: Find
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-F: Replace (yes, this is destructive...)
+p	LIST_ITEM	0.0	0.0	-	Command-G: Find again
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-G: Replace again (yes, this is destructive...)
+p	LIST_ITEM	0.0	0.0	-	Command-H (in script window): Paste history
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-H: Move cursor to maximum pitch
+p	LIST_ITEM	0.0	0.0	-	Command-I: Zoom in
+p	LIST_ITEM	0.0	0.0	-	Command-L (in Objects window): @@Open long sound file...@
+p	LIST_ITEM	0.0	0.0	-	Command-L (in sound windows): @@Intro 3.6. Viewing a spectral slice|View spectral slice@
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-L: Move cursor to minimum pitch
+p	LIST_ITEM	0.0	0.0	-	Command-M: Search Praat manual...
+p	LIST_ITEM	0.0	0.0	-	Command-N: Zoom to selection
+p	LIST_ITEM	0.0	0.0	-	Command-O (in Objects window): @@Read from file...@
+p	LIST_ITEM	0.0	0.0	-	Command-O (in sound windows): Zoom out
+p	LIST_ITEM	0.0	0.0	-	Command-P (in Picture window): Print
+p	LIST_ITEM	0.0	0.0	-	Command-P (in PointProcess window): Add point at cursor
+p	LIST_ITEM	0.0	0.0	-	Command-P (in Manipulation window): Add pulse at cursor
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-P (in Manipulation window): Remove selected pulses
+p	LIST_ITEM	0.0	0.0	-	Command-Q: Quit Praat
+p	LIST_ITEM	0.0	0.0	-	Command-R (in Script window): Run
+p	LIST_ITEM	0.0	0.0	-	Command-R: Reverse selection
+p	LIST_ITEM	0.0	0.0	-	Command-S: Save
+p	LIST_ITEM	0.0	0.0	-	Command-T (in script window): Run selection
+p	LIST_ITEM	0.0	0.0	-	Command-T (in TextGrid window): Transcribe interval
+p	LIST_ITEM	0.0	0.0	-	Command-T (in PitchTier/DurationTier/RealTier/FormantGrid window): Add point at cursor
+p	LIST_ITEM	0.0	0.0	-	Command-T (in Manipulation window): Add pitch point at cursor
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-T (in Manipulation window): Remove selected pitch points
+p	LIST_ITEM	0.0	0.0	-	Command-U: @@Calculator...@
+p	LIST_ITEM	0.0	0.0	-	Command-V (in text window or TextGrid window): Paste (insert over the selected text
+p	LIST_ITEM	0.0	0.0	-	Command-V (in Sound window): Paste after selection (insert the sound clipboard after the selected sound)
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-V (in Sound window): Paste over selection (insert the sound clipboard over the selected sound)
+p	LIST_ITEM	0.0	0.0	-	Command-W: Close window
+p	LIST_ITEM	0.0	0.0	-	Command-X: Cut (the selected text or the selected sound)
+p	LIST_ITEM	0.0	0.0	-	Command-Y: Redo
+p	LIST_ITEM	0.0	0.0	-	Command-Z: Undo
+p	LIST_ITEM	0.0	0.0	-	Command-0 (in sound windows): Move cursor to nearest zero crossing
+p	LIST_ITEM	0.0	0.0	-	Command-0 (in OT windows): Evaluate with zero noise
+p	LIST_ITEM	0.0	0.0	-	Command-1 through Command-8: Add interval on tier 1, 2, 3, 4, 5, 6, 7 or 8.
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-1 through Extra-Command-8 (TextGrid window): Add boundary on tier 1, 2, 3, 4, 5, 6, 7 or 8 (you can also just click in the circle).
+p	LIST_ITEM	0.0	0.0	-	Command-2 (in Manipulation window): Stylize pitch (2 semitones)
+p	LIST_ITEM	0.0	0.0	-	Command-2 (in OT windows): Evaluate with noise 2.0
+p	LIST_ITEM	0.0	0.0	-	Command-4 (in Manipulation window): Interpolate quadratically (4 points)
+p	LIST_ITEM	0.0	0.0	-	Extra-Command-9 (TextGrid window): Add a boundary on all tiers.
+p	LIST_ITEM	0.0	0.0	-	Shift-Command-?: Local help
+p	LIST_ITEM	0.0	0.0	-	Command-,: Move start of selection to nearest zero crossing
+p	LIST_ITEM	0.0	0.0	-	Command-.: Move end of selection to nearest zero crossing
+p	LIST_ITEM	0.0	0.0	-	Command-F1: Formant listing
+p	LIST_ITEM	0.0	0.0	-	F1: Get first formant
+p	LIST_ITEM	0.0	0.0	-	F2: Get second formant
+p	LIST_ITEM	0.0	0.0	-	F3: Get third formant
+p	LIST_ITEM	0.0	0.0	-	F4: Get fourth formant
+p	LIST_ITEM	0.0	0.0	-	On Windows and Linux: F5: Get pitch
+p	LIST_ITEM	0.0	0.0	-	On Windows and Linux: Command-F5: Pitch listing
+p	LIST_ITEM	0.0	0.0	-	On Windows and Linux: Option-F5: Get minimum pitch
+p	LIST_ITEM	0.0	0.0	-	On Windows and Linux: Shift-F5: Get maximum pitch
+p	LIST_ITEM	0.0	0.0	-	F6: Get cursor
+p	LIST_ITEM	0.0	0.0	-	F7: Get spectral power at cursor cross
+p	LIST_ITEM	0.0	0.0	-	F8: Get intensity
+p	LIST_ITEM	0.0	0.0	-	Command-F8: Intensity listing
+p	LIST_ITEM	0.0	0.0	-	Option-F8: Get minimum intensity
+p	LIST_ITEM	0.0	0.0	-	Shift-F8: Get maximum intensity
+p	LIST_ITEM	0.0	0.0	-	Command-F9: Pulse listing
+p	LIST_ITEM	0.0	0.0	-	On the Mac: F10: Get pitch
+p	LIST_ITEM	0.0	0.0	-	On the Mac: Command-F10: Pitch listing
+p	LIST_ITEM	0.0	0.0	-	On the Mac: Option-F10: Get minimum pitch
+p	LIST_ITEM	0.0	0.0	-	On the Mac: Shift-F10: Get maximum pitch
+p	LIST_ITEM	0.0	0.0	-	F11: Voice report
+p	LIST_ITEM	0.0	0.0	-	F12: Log 1
+p	LIST_ITEM	0.0	0.0	-	Shift-F12: Log 2
+p	LIST_ITEM	0.0	0.0	-	Option-F12: Log script 3
+p	LIST_ITEM	0.0	0.0	-	Command-F12: Log script 4   [note: Command-Fxx combinations are not available to apps on all computers]
+p	LIST_ITEM	0.0	0.0	-	Tab (in sound windows): Play selection
+p	LIST_ITEM	0.0	0.0	-	Shift-Tab (in sound windows): Play window
+p	LIST_ITEM	0.0	0.0	-	Arrow-up (in sound windows): Select earlier
+p	LIST_ITEM	0.0	0.0	-	Arrow-down (in sound windows): Select later
+p	LIST_ITEM	0.0	0.0	-	Shift-Arrow-up (in sound windows): Move start of selection left
+p	LIST_ITEM	0.0	0.0	-	Shift-Arrow-down (in sound windows): Move start of selection right
+p	LIST_ITEM	0.0	0.0	-	Command-Arrow-up (in sound windows): Move end of selection left
+p	LIST_ITEM	0.0	0.0	-	Command-Arrow-down (in sound windows): Move end of selection right
+p	LIST_ITEM	0.0	0.0	-	Page-up (in sound windows): Scroll page back
+p	LIST_ITEM	0.0	0.0	-	Page-down (in sound windows): Scroll page forward
+p	LIST_ITEM	0.0	0.0	-	Escape: Interrupt playing
+P	Log files	© ppgb 20230122
+p	INTRO	0.0	0.0	-	With some commands in the @@Analyses menu@ of the @SoundEditor and @TextGridEditor, you can write combined information about times, pitch values, formants, and intensities to the @@Info window@ and/or to a log file.
+p	NORMAL	0.0	0.0	-	A log file is a text file on disk. It consists of a number of similar lines, whose format you determine with the log settings in the Analyses menu.
+p	NORMAL	0.0	0.0	-	Every time you press @@Keyboard shortcuts|F12@ (or choose ##Log 1# from the Analysis menu), Praat will write a line to the Info window and/or to log file 1. If you press @@Keyboard shortcuts|Shift-F12@ (or choose ##Log 2# from the Analysis menu), Praat will write a line to the Info window and/or to log file 2.
+p	NORMAL	0.0	0.0	-	With the ##log settings# command window, you determine the following:
+p	TERM	0.0	0.0	-	##Write log 1 to
+p	DEFINITION	0.0	0.0	-	this determines whether your log line will be written to log file 1 only, to the Info window only, or to both.
+p	TERM	0.0	0.0	-	##Log file 1
+p	DEFINITION	0.0	0.0	-	the name of the log file. Click Browse to select a file to write to. On most platforms you can also use a home-relative name such as `~/Desktop/pitchLog.txt`.
+p	TERM	0.0	0.0	-	##Log 1 format
+p	DEFINITION	0.0	0.0	-	the format of the line that Praat will write. See below.
+p	NORMAL	0.0	0.0	-	The same goes for log file 2.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	The logging facility has been implemented in Praat especially for former users of Kay CSL, who have been used to doing it for years and like to continue doing it in Praat. Otherwise, you may prefer to use the @TextGridEditor to mark time points and run an automatic analysis afterwards.
+p	NORMAL	0.0	0.0	-	If you do want to use the logging facility, you typically start by deleting any old log file (by choosing ##Delete log file 1# or ##Delete log file 2#), if you want to re-use the file name. Otherwise, you can change the log file name (with ##Log settings...#). After this, you will move the cursor to various time locations and press @@Keyboard shortcuts|F12@ (or @@Keyboard shortcuts|Shift-F12@) each time, so that information about the current time will be written to the log file.
+p	ENTRY	0.0	0.0	-	Example 1: pitch logging
+p	NORMAL	0.0	0.0	-	Suppose you want to log the time of the cursor and the pitch value at the cursor. You could use the following log format:
+p	CODE	0.0	0.0	-	Time 'time:6' seconds, pitch 'f0:2' hertz
+p	NORMAL	0.0	0.0	-	If you now click at 3.456789876 seconds, and the pitch happens to be 355.266 hertz at that time, the following line will be appended to the log file and/or to the Info window:
+p	CODE	0.0	0.0	-	Time 3.456790 seconds, pitch 355.27 hertz.
+p	NORMAL	0.0	0.0	-	The parts ":6" and ":2" denote the number of digits after the decimal point. If you leave them out, the values will be written with a precision of 17 digits.
+p	NORMAL	0.0	0.0	-	The words 'time' and 'f0' mean exactly the same as the result of the commands ##Get cursor# and ##Get pitch#. Therefore, if instead of setting a cursor line you selected a larger piece of the sound, 'time' will give the centre of the selection and 'f0' will give the mean pitch in the selection.
+p	NORMAL	0.0	0.0	-	Beware of the following pitfall: if your pitch units are not hertz, but semitones, then 'f0' will give the result in semitones. A format as in this example will then be misleading.
+p	ENTRY	0.0	0.0	-	Example 2: formant logging
+p	NORMAL	0.0	0.0	-	Suppose you want to log the start and finish of the selection, its duration, and the mean values of the first three formants, all separated by tab stops for easy importation into Microsoft® Excel™. You could use the following log format:
+p	CODE	0.0	0.0	-	't1:4''tab$''t2:4''tab$''f1:0''tab$''f2:0''tab$''f3:0'
+p	NORMAL	0.0	0.0	-	You see that 't1' and 't2' are the start and finish of the selection, respectively, and that they are written with 4 digits after the decimal point. By using ":0", the three formant values are rounded to whole numbers in hertz. The word `tab$` is the tab stop.
+p	ENTRY	0.0	0.0	-	Loggable values
+p	NORMAL	0.0	0.0	-	The following values can be logged:
+p	LIST_ITEM	0.0	0.0	-	`time`: the time of the cursor, or the centre of the selection.
+p	LIST_ITEM	0.0	0.0	-	`t1`: the start of the selection ("B").
+p	LIST_ITEM	0.0	0.0	-	`t2`: the end of the selection ("E").
+p	LIST_ITEM	0.0	0.0	-	`dur`: the duration of the selection.
+p	LIST_ITEM	0.0	0.0	-	`freq`: the frequency at the frequency cursor.
+p	LIST_ITEM	0.0	0.0	-	`f0`: the pitch at the cursor time, or the mean pitch in the selection.
+p	LIST_ITEM	0.0	0.0	-	`f1`, `f2`, `f3`, `f4`, `f5`: the first/second/third/fourth/fifth formant at the cursor time, or the mean first/second/third/fourth/fifth formant in the selection.
+p	LIST_ITEM	0.0	0.0	-	`b1`, `b2`, `b3`, `b4`, `b5`: the bandwidth of the first/second/third/fourth/fifth formant at the cursor time or at the centre of the selection.
+p	LIST_ITEM	0.0	0.0	-	`intensity`: the intensity at the cursor time, or the mean intensity in the selection, in dB.
+p	LIST_ITEM	0.0	0.0	-	`power`: the spectral power at the cursor cross, in Pa^2/Hz.
+p	LIST_ITEM	0.0	0.0	-	`tab$`: the tab stop.
+p	LIST_ITEM	0.0	0.0	-	`editor$`: the title of the editor window (i.e. the name of the visible Sound or TextGrid).
+p	ENTRY	0.0	0.0	-	More flexibility in logging
+p	NORMAL	0.0	0.0	-	You may sometimes require information in your log file that cannot be generated directly by the loggable values above. Suppose, for instance, that you want to log the values for F1 and F2-F1 at the points where you click. You could write the following script:
+p	CODE	0.0	0.0	-	f1 = Get first formant
+p	CODE	0.0	0.0	-	f2 = Get second formant
+p	CODE	0.0	0.0	-	f21 = f2 - f1
+p	CODE	0.0	0.0	-	appendInfoLine: fixed$ (f1, 0), " ", fixed$ (f21, 0)
+p	CODE	0.0	0.0	-	appendFileLine: "D:\\Praat logs\\Formant log.txt", fixed$ (f1, 0), tab$, fixed$ (f21, 0)
+p	NORMAL	0.0	0.0	-	With this script, the information would be appended both to the Info window and to the file "Formant log.txt" on your desktop.
+p	NORMAL	0.0	0.0	-	You can make this script accessible with @@Keyboard shortcuts|Option-F12@ (or @@Keyboard shortcuts|Command-F12@) by saving the script and specifying the name of the script file in the ##Log script 3# (or #4) field in the ##Log settings...# window.
+p	NORMAL	0.0	0.0	-	These scripts may take arguments. Suppose, for instance, that you want to specify a vowel symbol as you press @@Keyboard shortcuts|Option-F12@. The following script will take care of that:
+p	CODE	0.0	0.0	-	form: "Save vowel and formants"
+p	CODE1	0.0	0.0	-	word: "Vowel", "a"
+p	CODE	0.0	0.0	-	endform
+p	CODE	0.0	0.0	-	f1 = Get first formant
+p	CODE	0.0	0.0	-	f2 = Get second formant
+p	CODE	0.0	0.0	-	f21 = f2 - f1
+p	CODE	0.0	0.0	-	appendInfoLine: vowel$, " ", fixed$ (f1, 0), " ", fixed$ (f21, 0)
+p	CODE	0.0	0.0	-	appendFileLine: "~/Praat logs/Vowels and formants log", vowel$, tab$, fixed$ (f1, 0), tab$, fixed$ (f21, 0)
+p	NORMAL	0.0	0.0	-	Beware of the following pitfall: because of the nature of scripts, you should not try to do this when you have two editor windows with the same name. We cannot predict which of the two windows will answer the #Get queries...
+P	Manipulation	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat, for changing the pitch and duration contours of a sound.
+p	ENTRY	0.0	0.0	-	Inside a manipulation object
+p	NORMAL	0.0	0.0	-	With @Inspect, you will see the following attributes:
+p	TERM	0.0	0.0	-	##timeStep
+p	DEFINITION	0.0	0.0	-	the time step (or %%frame length%) used in the pitch analysis. A common value is 0.010 seconds.
+p	TERM	0.0	0.0	-	##pitchFloor
+p	DEFINITION	0.0	0.0	-	the minimum pitch frequency considered in the pitch analysis. A common value is 75 hertz.
+p	TERM	0.0	0.0	-	##pitchCeiling
+p	DEFINITION	0.0	0.0	-	the maximum pitch frequency considered in the pitch analysis. A common value is 600 hertz.
+p	NORMAL	0.0	0.0	-	A Manipulation object also contains the following smaller objects:
+p	LIST_ITEM	0.0	0.0	-	1. The original @Sound.
+p	LIST_ITEM	0.0	0.0	-	2. A @PointProcess representing glottal pulses.
+p	LIST_ITEM	0.0	0.0	-	3. A @PitchTier.
+p	LIST_ITEM	0.0	0.0	-	4. A @DurationTier.
+p	ENTRY	0.0	0.0	-	Analysis
+p	NORMAL	0.0	0.0	-	When a Manipulation object is created from a sound, the following steps are performed:
+p	LIST_ITEM	0.0	0.0	-	1. A pitch analysis is performed on the original sound, with the method of @@Sound: To Pitch...@. This uses the time step, pitch floor, and pitch ceiling parameters.
+p	LIST_ITEM	0.0	0.0	-	2. The information of the resulting pitch contour (frequency and voiced/unvoiced decisions) is used to posit glottal pulses where the original sound contains much energy. The method is the same as in @@Sound & Pitch: To PointProcess (cc)@.
+p	LIST_ITEM	0.0	0.0	-	3. The pitch contour is converted to a pitch tier with many points (targets), with the method of @@Pitch: To PitchTier@.
+p	LIST_ITEM	0.0	0.0	-	4. An empty @DurationTier is created.
+p	ENTRY	0.0	0.0	-	Resynthesis
+p	TERM	0.0	0.0	-	A Manipulation object can produce Sound input. This Sound can be computed in several ways:
+p	LIST_ITEM	0.0	0.0	-	• @@overlap-add@: from original sound + pulses + pitch tier + duration tier;
+p	LIST_ITEM	0.0	0.0	-	• #LPC: from LPC (from original sound) + pulses + pitch tier;
+p	LIST_ITEM	0.0	0.0	-	• from the pulses only, as a pulse train or hummed;
+p	LIST_ITEM	0.0	0.0	-	• from the pitch tier only, as a pulse train or hummed.
+P	Manipulation: Extract duration tier	© ppgb 20010330
+p	INTRO	0.0	0.0	-	A command to extract a copy of the duration information in each selected @Manipulation object into a new @DurationTier object.
+P	Manipulation: Extract original sound	© ppgb 20010330
+p	INTRO	0.0	0.0	-	A command to copy the original sound in each selected @Manipulation object to a new @Sound object.
+P	Manipulation: Extract pitch tier	© ppgb 20010330
+p	INTRO	0.0	0.0	-	A command to extract a copy of the pitch information in each selected @Manipulation object into a new @PitchTier object.
+P	Manipulation: Extract pulses	© ppgb 20010330
+p	INTRO	0.0	0.0	-	A command to extract a copy of the vocal-pulse information in each selected @Manipulation object into a new @PointProcess object.
+P	Manipulation: Play (overlap-add)	© ppgb 20070722
+p	INTRO	0.0	0.0	-	A command to play each selected @Manipulation object, resynthesized with the @@overlap-add@ method.
+P	Manipulation: Get resynthesis (overlap-add)	© ppgb 20070722
+p	INTRO	0.0	0.0	-	A command to extract the sound from each selected @Manipulation object, resynthesized with the @@overlap-add@ method.
+P	Manipulation: Replace duration tier	© ppgb 20030216
+p	INTRO	0.0	0.0	-	You can replace the duration tier that you see in your @Manipulation object with a separate @DurationTier object, for instance one that you extracted from another Manipulation or one that you created with @@Create DurationTier...@.
+p	NORMAL	0.0	0.0	-	To do this, select your Manipulation object together with the @DurationTier object and click ##Replace duration tier#.
+P	Manipulation: Replace pitch tier	© ppgb 20030216
+p	INTRO	0.0	0.0	-	You can replace the pitch tier that you see in your @Manipulation object with a separate @PitchTier object, for instance one that you extracted from another Manipulation or one that you created with @@Create PitchTier...@.
+p	NORMAL	0.0	0.0	-	To do this, select your Manipulation object together with the @PitchTier object and click ##Replace pitch tier#.
+P	Manipulation: Replace pulses	© ppgb 20010330
+p	INTRO	0.0	0.0	-	A command to replace the vocal-pulse information in the selected @Manipulation object with the selected @PointProcess object.
+P	Manipulation: Replace original sound	© ppgb 20010330
+p	INTRO	0.0	0.0	-	A command to replace the original sound in the selected @Manipulation object with the selected @Sound object.
+P	ManipulationEditor	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @Editors in Praat, for viewing and manipulating a @Manipulation object.
+p	ENTRY	0.0	0.0	-	Objects
+p	NORMAL	0.0	0.0	-	The editor shows:
+p	LIST_ITEM	0.0	0.0	-	• The original @Sound.
+p	LIST_ITEM	0.0	0.0	-	• The @PointProcess that represents the glottal %pulses. You can edit it for improving the pitch analysis.
+p	LIST_ITEM	0.0	0.0	-	• A pitch contour based on the locations of the pulses, for comparison (drawn as grey dots). Changes shape if you edit the pulses.
+p	LIST_ITEM	0.0	0.0	-	• The @PitchTier that determines the pitch contour of the resynthesized @Sound (drawn as blue circles). At the creation of the @Manipulation object, it is computed from the original pitch contour. You can manipulate it by simplifying it (i.e., removing targets), or by moving parts of it up and down, and back and forth.
+p	LIST_ITEM	0.0	0.0	-	• A @DurationTier for manipulating the relative durations of the voiced parts of the sound.
+p	ENTRY	0.0	0.0	-	Playing
+p	NORMAL	0.0	0.0	-	To play (a part of) the %resynthesized sound (by any of the methods shown in the #Synth menu, like @@overlap-add@ and #LPC), @click any of the 1 to 8 buttons below and above the drawing area or use the commands from the Play menu.
+p	NORMAL	0.0	0.0	-	To play the %original sound instead, use ##Shift-click#.
+p	ENTRY	0.0	0.0	-	Pulses
+p	TERM	0.0	0.0	-	To add:
+p	DEFINITION	0.0	0.0	-	#click at the desired time location, and choose ##Add pulse at cursor# or type @@Keyboard shortcuts|Command-P@.
+p	TERM	0.0	0.0	-	To remove:
+p	DEFINITION	0.0	0.0	-	make a @@time selection@, and choose ##Remove pulse(s)# or type @@Keyboard shortcuts|Option-Command-P@. If there is no selection, the pulse nearest to the cursor is removed.
+p	ENTRY	0.0	0.0	-	Pitch points
+p	TERM	0.0	0.0	-	To add one at a specified %%time and frequency%:
+p	DEFINITION	0.0	0.0	-	#click at the desired time-frequency location, and choose ##Add pitch point at cursor# or type @@Keyboard shortcuts|Command-t@.
+p	TERM	0.0	0.0	-	To add one at a specified %time only:
+p	DEFINITION	0.0	0.0	-	#click at the desired time, and choose ##Add pitch point at time slice#. ManipulationEditor tries to compute the frequency from the intervals between the pulses, basically by a median-of-three method.
+p	TERM	0.0	0.0	-	To remove:
+p	DEFINITION	0.0	0.0	-	make a @@time selection@, and choose ##Remove pitch point(s)# or type @@Keyboard shortcuts|Option-Command-t@. If there is no selection, the pitch point nearest to the cursor is removed.
+p	TERM	0.0	0.0	-	To move %some:
+p	DEFINITION	0.0	0.0	-	make a @@time selection@ (the points become red) and ##Shift-drag# the points across the window. You cannot drag them across adjacent points, or below 50 Hz, or above the maximum frequency. You can only drag them horizontally if the %%dragging strategy% is ##All# or ##Only horizontal#, and you can drag them vertically if the dragging strategy is not ##Only horizontal#. You can change the dragging strategy with ##Set pitch dragging strategy...# from the #Pitch menu.
+p	TERM	0.0	0.0	-	To move %one:
+p	DEFINITION	0.0	0.0	-	@drag that point across the window. You can only drag it horizontally if the dragging strategy is not ##Only vertical#, and you can drag it vertically if the dragging strategy is not ##Only horizontal#.
+p	ENTRY	0.0	0.0	-	Duration points
+p	NORMAL	0.0	0.0	-	Work pretty much the same as pitch points.
+p	ENTRY	0.0	0.0	-	Stylization
+p	NORMAL	0.0	0.0	-	Before editing the Pitch points, you may want to reduce their number by choosing any of the #Stylize commands from the #Pitch menu.
+P	Matrix	© ppgb 20240712
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. A Matrix object represents a function %z (%x, %y) on the domain [%x__%min_, %x__%max_] × [%y__%min_, %y__%max_]. The domain has been sampled in the %x and %y directions with constant sampling intervals (%dx and %dy) along each direction. The samples are thus %z [%i_%y] [%i_%x], %i_%x = 1 ... %n_%x, %i_%y = 1 ... %n_%y. The samples represent the function values %z (%x__1_ + (%i_%x - 1) %dx, %y__1_ + (%i_%y - 1) %dy).
+p	ENTRY	0.0	0.0	-	Matrix commands
+p	NORMAL	0.0	0.0	-	Creation:
+p	LIST_ITEM	0.0	0.0	-	• @@Create Matrix...
+p	LIST_ITEM	0.0	0.0	-	• @@Create simple Matrix...
+p	LIST_ITEM	0.0	0.0	-	• @@Read from file...
+p	LIST_ITEM	0.0	0.0	-	• @@Read Matrix from raw text file...
+p	LIST_ITEM	0.0	0.0	-	• ##Read Matrix from LVS AP file...
+p	NORMAL	0.0	0.0	-	Drawing:
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Draw rows...
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Draw contours...
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Paint contours...
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Paint cells...
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Scatter plot...
+p	LIST_ITEM	0.0	0.0	-	• @@Matrix: Draw as squares...
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Draw value distribution...
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Paint surface...
+p	NORMAL	0.0	0.0	-	Modification:
+p	LIST_ITEM	0.0	0.0	-	• @@Matrix: Formula...
+p	LIST_ITEM	0.0	0.0	-	• ##Matrix: Scale...
+p	ENTRY	0.0	0.0	-	Inside a Matrix object
+p	NORMAL	0.0	0.0	-	With @Inspect, you will see the following attributes.
+p	TERM	0.0	0.0	-	%xmin, %xmax ≥ %xmin
+p	DEFINITION	0.0	0.0	-	%x domain.
+p	TERM	0.0	0.0	-	%nx ≥ 1
+p	DEFINITION	0.0	0.0	-	number of columns.
+p	TERM	0.0	0.0	-	%dx > 0.0
+p	DEFINITION	0.0	0.0	-	distance between columns.
+p	TERM	0.0	0.0	-	%x1
+p	DEFINITION	0.0	0.0	-	%x value associated with first column.
+p	TERM	0.0	0.0	-	%ymin, %ymax ≥ %ymin
+p	DEFINITION	0.0	0.0	-	%y domain.
+p	TERM	0.0	0.0	-	%ny ≥ 1
+p	DEFINITION	0.0	0.0	-	number of rows.
+p	TERM	0.0	0.0	-	%dy > 0.0
+p	DEFINITION	0.0	0.0	-	distance between rows.
+p	TERM	0.0	0.0	-	%y1
+p	DEFINITION	0.0	0.0	-	%y value associated with first row.
+p	TERM	0.0	0.0	-	%z [1..%ny] [1..%nx]
+p	DEFINITION	0.0	0.0	-	The sample values.
+p	NORMAL	0.0	0.0	-	After creation of the #Matrix, %xmin, %xmax, %ymin, %ymax, %nx, %ny, %dx, %dy, %x1, and %y1 do not usually change. The contents of %z do.
+p	NORMAL	0.0	0.0	-	Normally, you will want %xmin ≤ %x1 and %xmax ≥ %x1 + (%nx - 1) %dx.
+p	ENTRY	0.0	0.0	-	Example: simple matrix
+p	NORMAL	0.0	0.0	-	If a simple matrix has %x equal to column number and %y equal to row number, it has the following attributes:
+p	LIST_ITEM	0.0	0.0	-	%xmin = 1;   %xmax = %nx;   %dx = 1;  %x1 = 1;
+p	LIST_ITEM	0.0	0.0	-	%ymin = 1;   %ymax = %ny;   %dy = 1;  %y1 = 1;
+p	ENTRY	0.0	0.0	-	Example: sampled signal
+p	NORMAL	0.0	0.0	-	If the matrix represents a sampled signal of 1 second duration with a sampling frequency of 10 kHz, it has the following attributes:
+p	LIST_ITEM	0.0	0.0	-	%xmin = 0.0;   %xmax = 1.0;   %nx = 10000 ;   %dx = 1.0·10^^-4^;   %x1 = 0.5·10^^-4^;
+p	LIST_ITEM	0.0	0.0	-	%ymin = 1;   %ymax = 1;   %ny = 1;   %dy = 1;   %y1 = 1;
+p	ENTRY	0.0	0.0	-	Example: complex signal
+p	NORMAL	0.0	0.0	-	If the matrix represents a complex spectrum derived with an @FFT from the sound of example 2, it has the following attributes:
+p	LIST_ITEM	0.0	0.0	-	%xmin = 0.0;   %xmax = 5000.0;   %nx = 8193 ;   %dx = 5000.0 / 8192;   %x1 = 0.0;
+p	LIST_ITEM	0.0	0.0	-	%ny = 2 (real and imaginary part);
+p	LIST_ITEM	0.0	0.0	-	%ymin = 1 (first row, real part);
+p	LIST_ITEM	0.0	0.0	-	%ymax = 2 (second row, imaginary part);
+p	LIST_ITEM	0.0	0.0	-	%dy = 1;   %y1 = 1;  (so that %y is equal to row number)
+P	Matrix: Draw as squares...	© ppgb 19980319
+p	INTRO	0.0	0.0	-	A command to draw a @Matrix object into the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Xmin
+p	TERM	0.0	0.0	-	##Xmax
+p	DEFINITION	0.0	0.0	-	the windowing domain in the %x direction. Elements outside will not be drawn. %Autowindowing: if (%Xmin ≥ %Xmax), the entire %x domain [%x__%min_, %x__%max_] of the Matrix is used.
+p	TERM	0.0	0.0	-	##Ymin
+p	TERM	0.0	0.0	-	##Ymax
+p	DEFINITION	0.0	0.0	-	the windowing domain in the %y direction. Elements outside will not be drawn. %Autowindowing: if (%Ymin ≥ %Ymax), the entire %y domain [%y__%min_, %y__%max_] of the Matrix is used.
+p	TERM	0.0	0.0	-	##Garnish
+p	DEFINITION	0.0	0.0	-	determines whether axes are drawn around the picture. Turn this button off if you prefer to garnish your picture by yourself with the @Margins menu.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	For every element of the Matrix inside the specified windowing domain, an opaque white or black rectangle is painted (white if the value of the element is positive, black if it is negative), surrounded by a thin black box. The %area of the rectangle is proportional to the value of the element.
+p	ENTRY	0.0	0.0	-	Trick
+p	NORMAL	0.0	0.0	-	If you prefer the %sides of the rectangle (instead of the area) to be proportional to the value of the element, you can use the formula "`self^2`" before drawing (see @@Matrix: Formula...@).
+P	Matrix: Formula...	© ppgb 20021206
+p	INTRO	0.0	0.0	-	A command for changing the data in all selected @Matrix objects.
+p	NORMAL	0.0	0.0	-	See the @Formulas tutorial for examples and explanations.
+P	Matrix: Paint cells...	© ppgb 20021204
+p	INTRO	0.0	0.0	-	A command to draw the contents of a @Matrix to the @@Picture window@.
+p	NORMAL	0.0	0.0	-	Every cell of the matrix is drawn as a rectangle filled with a grey value between white (if the content of the cell is small) and black (if the content is large).
+P	Matrix: Set value...	© ppgb 19980319
+p	INTRO	0.0	0.0	-	A command to change the value of one cell in each selected @Matrix object.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Row number
+p	DEFINITION	0.0	0.0	-	the number of the row of the cell whose value you want to change.
+p	TERM	0.0	0.0	-	##Column number
+p	DEFINITION	0.0	0.0	-	the number of the column of the cell whose value you want to change.
+p	TERM	0.0	0.0	-	##New value
+p	DEFINITION	0.0	0.0	-	the value that you want the specified cell to have.
+P	Matrix: To TableOfReal	© ppgb 19991030
+p	INTRO	0.0	0.0	-	A command to convert every selected @Matrix to a @TableOfReal.
+p	NORMAL	0.0	0.0	-	This command is available from the #Cast menu. The resulting TableOfReal has the same number of rows and columns as the original Matrix, and the same data in the cells. However, it does not yet have any row or column labels; you can add those with some commands from the TableOfReal #Modify menu.
+P	Modify	© ppgb 20021204
+p	INTRO	0.0	0.0	-	The title of a submenu of the @@dynamic menu@ for many object types. This submenu usually collects all the commands that can change the selected object.
+P	PairDistribution	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. A PairDistribution object represents the relative probabilities with which the specified pairs of strings occur.
+p	ENTRY	0.0	0.0	-	Class description
+p	TERM	0.0	0.0	-	##struct-list# pairs
+p	DEFINITION	0.0	0.0	-	a list of relative string-pair probabilities. Each element consists of:
+p	TERM1	0.0	0.0	-	#string %string1
+p	DEFINITION1	0.0	0.0	-	the first string.
+p	TERM1	0.0	0.0	-	#string %string2
+p	DEFINITION1	0.0	0.0	-	the second string.
+p	TERM1	0.0	0.0	-	#real %weight
+p	DEFINITION1	0.0	0.0	-	the relative probability associated with the string pair. This value cannot be negative.
+P	PairDistribution: To Stringses...	© ppgb 20030916
+p	INTRO	0.0	0.0	-	A command to generate a number of string pairs from the selected @PairDistribution object. This command will create two aligned @Strings objects of equal size.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Number# (standard: 1000)
+p	DEFINITION	0.0	0.0	-	the number of the strings in either resulting Strings object.
+p	TERM	0.0	0.0	-	##Name of first Strings# (standard: "input")
+p	DEFINITION	0.0	0.0	-	the name of the resulting Strings object associated with the first string of each pair.
+p	TERM	0.0	0.0	-	##Name of second Strings# (standard: "output")
+p	DEFINITION	0.0	0.0	-	the name of the resulting Strings object associated with the second string of each pair.
+p	ENTRY	0.0	0.0	-	Example
+p	NORMAL	0.0	0.0	-	Suppose the PairDistribution contains the following:
+p	CODE	0.0	0.0	-	4 pairs
+p	CODE	0.0	0.0	-	"at+ma"  "atma"  100
+p	CODE	0.0	0.0	-	"at+ma"  "apma"    0
+p	CODE	0.0	0.0	-	"an+pa"  "anpa"   20
+p	CODE	0.0	0.0	-	"an+pa"  "ampa"   80
+p	NORMAL	0.0	0.0	-	The resulting Strings object "input" may then contain:
+p	EQUATION	0.0	0.0	-	at+ma, an+pa, an+pa, at+ma, at+ma, an+pa, an+pa, an+pa, an+pa, at+ma, ...
+p	NORMAL	0.0	0.0	-	The Strings object "output" may then contain:
+p	EQUATION	0.0	0.0	-	atma,  ampa,  ampa,  atma,  atma,  ampa,  anpa,  ampa,  ampa,  atma, ...
+P	ParamCurve	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	An object of class #ParamCurve represents a sequence of time-stamped points (%x (%%t__i_), %y (%%t__i_)) in a two-dimensional space.
+Q	7
+"Polygon"
+© ppgb 2003-03-16
+
+One of the @@types of objects@ in Praat.
+
+A Polygon object represents a sequence of points (%%x__i_, %%y__i_) in a two-dimensional space.
+
+Q	28
+"Create Polygon from values..."
+© David Weenink & Paul Boersma 2023-01-16
+
+Creates a @@Polygon@ from user-supplied x\--y pairs (“points” or “vertices”).
+
+Settings
+===
+
+##Name
+: defines the name of the resulting Polygon.
+
+##X values
+: the X-coordinates of the vertices of the Polygon.
+
+##Y values
+: the Y-coordinates of the vertices of the Polygon.
+
+Example
+===
+The command ##Create Polygon from values: "triangle", "0 50 20", "0 10 80"#
+defines a Polygon with the three points (0, 0), (50, 10), and (20, 80).
+In the figure the three points are indicated with open circles while the Polygon is drawn as a closed figure.
+{+ 4x4
+	Create Polygon from values: "triangle", "0 50 20", "0 10 80"
+	Draw circles: 0, 0, 0, 0, 3
+	Draw closed: 0, 0, 0, 0
+}
+
+P	Read Matrix from raw text file...	© ppgb 19980322
+p	INTRO	0.0	0.0	-	A command to read a @Matrix object from a file on disk.
+p	ENTRY	0.0	0.0	-	File format
+p	NORMAL	0.0	0.0	-	The file should contain each row of the matrix on a separate line. Within each row, the elements must be separated by spaces or tabs.
+p	NORMAL	0.0	0.0	-	For instance, the following text file will be read as a Matrix with three rows and four columns:
+p	CODE	0.0	0.0	-	0.19 3 245 123
+p	CODE	0.0	0.0	-	18e-6 -3e18 0 0.0
+p	CODE	0.0	0.0	-	1.5 2.5 3.5 4.5
+p	NORMAL	0.0	0.0	-	The resulting Matrix will have the same domain and sampling as Matrices created with ##Create simple Matrix...#. In the above example, this means that the Matrix will have %x__%min_ = 0.5, %x__%max_ = 4.5, %n__%x_ = 4, %dx = 1.0, %x__1_ = 1.0, %y__%min_ = 0.5, %y__%max_ = 3.5, %n__%y_ = 3, %dy = 1.0, %y__1_ = 1.0.
+P	Read Strings from raw text file...	© ppgb 19990502
+p	INTRO	0.0	0.0	-	A command to read a @Strings object from a simple text file. Each line is read as a separate string. See @Strings for an example.
+P	RealTier	© ppgb 20210612
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. An RealTier object represents a time-stamped curve, i.e., it contains a series of (%time, %value) points. The values have no physical units, so a RealTier is a generic, "mathematical", type, just as a @Matrix is. Special, physically interpretable, kinds of RealTiers are @PitchTier, @IntensityTier, @DurationTier and @AmplitudeTier. You can convert a RealTier to and from these other tier types.
+p	NORMAL	0.0	0.0	-	A RealTier can come in handy if you have time-stamped real-valued data that cannot be interpreted as any of the physical tier types. You can "View & Edit" a RealTier in its own window.
+p	ENTRY	0.0	0.0	-	How to import a RealTier from raw data
+p	NORMAL	0.0	0.0	-	While you create a RealTier from the New menu, you will often have data in a text file produced by a different app than Praat. For instance, your text file may look like this, with a header:
+p	CODE	0.0	0.0	-	Time Value
+p	CODE	0.0	0.0	-	0.134 67.9
+p	CODE	0.0	0.0	-	0.178 -138.6
+p	CODE	0.0	0.0	-	0.211 78.9
+p	CODE	0.0	0.0	-	0.213 100.0
+p	CODE	0.0	0.0	-	0.456 -97.0
+p	NORMAL	0.0	0.0	-	You can import this text file as a Table object with ##Read Table from whitespace-separated file...# or perhaps with ##Read Table from tab-separated file...#). You can then choose ##To RealTier...# from the Convert menu. Alternatively, your text file may simply look like this, without header:
+p	CODE	0.0	0.0	-	0.134 67.9
+p	CODE	0.0	0.0	-	0.178 -138.6
+p	CODE	0.0	0.0	-	0.211 78.9
+p	CODE	0.0	0.0	-	0.213 100.0
+p	CODE	0.0	0.0	-	0.456 -97.0
+p	NORMAL	0.0	0.0	-	You can import this text file as a Matrix object with @@Read Matrix from raw text file...@. You can then choose ##To RealTier...# from the Cast menu.
+P	Sound: To Intensity...	© ppgb 20100605
+p	INTRO	0.0	0.0	-	A command to create an @Intensity object from every selected @Sound.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Pitch floor (Hz)
+p	DEFINITION	0.0	0.0	-	the minimum periodicity frequency in your signal. If you set it too high, you will end up with a pitch-synchronous intensity modulation. If you set it too low, your intensity contour may appear smeared, so you should set it as high as allowed by the signal if you want a sharp contour.
+p	TERM	0.0	0.0	-	##Time step (s)
+p	DEFINITION	0.0	0.0	-	the time step of the resulting intensity contour. If you set it to zero, the time step is computed as one quarter of the effective window length, i.e. as 0.8 / %pitchFloor.
+p	TERM	0.0	0.0	-	##Subtract mean
+p	DEFINITION	0.0	0.0	-	See @@Intro 6.2. Configuring the intensity contour@.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The values in the sound are first squared, then convolved with a Gaussian analysis window (Kaiser-20; sidelobes below -190 dB). The effective duration of this analysis window is 3.2 / %pitchFloor, which will guarantee that a periodic signal is analysed as having a pitch-synchronous intensity ripple not greater than 0.00001 dB.
+P	Sound & IntensityTier: Multiply	© ppgb 20000724
+p	INTRO	0.0	0.0	-	A command to create a new Sound from the selected @Sound and @Intensity objects.
+p	NORMAL	0.0	0.0	-	The resulting Sound equals the original sound, multiplied by a linear interpolation of the intensity. Afterwards, the resulting Sound is scaled so that its maximum absolute amplitude is 0.9.
+P	Strings	© ppgb 20201226
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat. Represents an ordered list of strings.
+p	ENTRY	0.0	0.0	-	Creation
+p	NORMAL	0.0	0.0	-	The difficult way is to create a #Strings object from a generic Praat text file (if there are non-ASCII symbols, use UTF-8 or UTF-16 format):
+p	CODE	0.0	0.0	-	"ooTextFile"
+p	CODE	0.0	0.0	-	"Strings"
+p	CODE	0.0	0.0	-	5 ! number of strings
+p	CODE	0.0	0.0	-	"Hello"
+p	CODE	0.0	0.0	-	"Goodbye"
+p	CODE	0.0	0.0	-	"Auf wiedersehen"
+p	CODE	0.0	0.0	-	"Tschüss"
+p	CODE	0.0	0.0	-	"Arrivederci"
+p	NORMAL	0.0	0.0	-	In this example, we see that a double quote within a string should be written twice; the fourth string will therefore be read as ##Tschüss#. This file can be read simply with the generic @@Read from file...@ command from the #Open menu.
+p	NORMAL	0.0	0.0	-	An easier way is to use the special command @@Read Strings from raw text file...@. The file can then simply look like this:
+p	CODE	0.0	0.0	-	Hello
+p	CODE	0.0	0.0	-	Goodbye
+p	CODE	0.0	0.0	-	Auf wiedersehen
+p	CODE	0.0	0.0	-	Tschüss
+p	CODE	0.0	0.0	-	Arrivederci
+p	NORMAL	0.0	0.0	-	You can also create a #Strings object from a folder listing or from some other objects:
+p	LIST_ITEM	0.0	0.0	-	• @@Create Strings as file list...
+p	LIST_ITEM	0.0	0.0	-	• @@Distributions: To Strings...@
+p	LIST_ITEM	0.0	0.0	-	• @@OTGrammar: Generate inputs...@
+p	LIST_ITEM	0.0	0.0	-	• @@OTGrammar & Strings: Inputs to outputs...@
+P	Strings: To Distributions	© ppgb 19971025
+p	INTRO	0.0	0.0	-	A command to analyse each selected @Strings object into a @Distributions object.
+p	NORMAL	0.0	0.0	-	The resulting #Distributions will collect the occurrences of every string in the #Strings object, and put the number of occurrences in its first and only column.
+p	ENTRY	0.0	0.0	-	Example
+p	NORMAL	0.0	0.0	-	We start from the following #Strings:
+p	CODE	0.0	0.0	-	6 (number of strings)
+p	CODE	0.0	0.0	-	"hallo"
+p	CODE	0.0	0.0	-	"dag allemaal"
+p	CODE	0.0	0.0	-	"hallo"
+p	CODE	0.0	0.0	-	"tot morgen"
+p	CODE	0.0	0.0	-	"hallo"
+p	CODE	0.0	0.0	-	"tot morgen"
+p	NORMAL	0.0	0.0	-	This will give us the following #Distributions:
+p	CODE	0.0	0.0	-	1 (number of columns) "" (no column name)
+p	CODE	0.0	0.0	-	"hallo"         3
+p	CODE	0.0	0.0	-	"dag allemaal"  1
+p	CODE	0.0	0.0	-	"tot morgen"    2

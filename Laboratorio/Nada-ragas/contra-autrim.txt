@@ -1,0 +1,25 @@
+111 vídeos sin copias · ponderado por cuadros
+  acuerdo ≤50 cents: todo 98.4 · firme 99.2 · dudoso 95.4 · discrepante 87.8
+  ≤35: 97.8 · octavas 0.51 · mediana abs (mediana de vídeos) 2.7 c, en notas quietas 2.1 c
+  de lo que dibuja AUTRIM, Nāda no da nada en 7.3 %, y lo da firme y a ≤50 c en 79.1 %
+  de lo que da Nāda, AUTRIM no dibuja 3.3 %
+  PRAAT solo: a50 93.1, cubre 92.5
+  desfase: mediana -0.010 s, extremos -0.080 a 0.095; |1ª mitad − 2ª| máx 2.110
+  notas quietas 99.1 % · movimiento rápido 97.4 % (el 37 % de los cuadros); reloj: deriva máx 0.09 s
+   073 marubihag_-_ajoy_chakrabarty (720p).mp4    a50 85.5 firme 86.7 oct 0.3 solo_autrim 4.3 sa 131.1/131 dibujo 131.1 desf -0.00/0.00
+   079 miyan_ki_malhar_(bandish)_-_uday_bhawalkar a50 88.6 firme 92.1 oct 5.7 solo_autrim 12.4 sa 138.2/138 dibujo 138.2 desf -0.05/-0.05
+   083 multani_-_uday_bhawalkar (720p).mp4        a50 94.0 firme 95.7 oct 5.1 solo_autrim 4.2 sa 138.0/138 dibujo 138.0 desf -0.01/0.00
+   097 shankara_-_uday_bhawalkar (720p).mp4       a50 95.2 firme 97.8 oct 3.4 solo_autrim 9.3 sa 137.8/138 dibujo 137.8 desf 0.09/0.09
+   038 gaud_sarang_-_manjiri_asanare (720p).mp4   a50 95.2 firme 97.2 oct 0.0 solo_autrim 15.0 sa 207.0/207 dibujo 207.0 desf -0.01/-0.01
+   075 marva_-_uday_bhawalkar (720p).mp4          a50 95.5 firme 99.0 oct 4.1 solo_autrim 3.1 sa 137.7/138 dibujo 137.7 desf -0.04/-0.04
+   085 nat_bhairav_-_ajoy_chakrabarty (720p).mp4  a50 96.4 firme 98.2 oct 0.3 solo_autrim 6.8 sa 131.4/139 dibujo 131.4 desf 0.02/0.03
+   048 hindol_-_ulhas_kashalkar (720p).mp4        a50 96.6 firme 98.8 oct 1.1 solo_autrim 20.2 sa 156.2/156 dibujo 156.2 desf -0.01/-2.06
+   064 kedar_-_uday_bhawalkar (720p).mp4          a50 96.7 firme 97.9 oct 1.5 solo_autrim 7.6 sa 137.8/138 dibujo 137.8 desf -0.03/-0.02
+   090 pilu_-_ajoy_chakrabarty (720p).mp4         a50 96.7 firme 98.4 oct 0.0 solo_autrim 3.8 sa 130.8/131 dibujo 130.9 desf -0.01/-0.01
+   100 shri_-_uday_bhawalkar (720p).mp4           a50 97.1 firme 98.3 oct 2.7 solo_autrim 1.1 sa 138.3/138 dibujo 138.3 desf -0.01/-0.00
+   024 brindavani_sarang_-_ulhas_kashalkar (720p) a50 97.2 firme 98.9 oct 0.6 solo_autrim 11.4 sa 156.0/156 dibujo 156.0 desf -0.01/0.00
+   095 ramkali_-_ulhas_kashalkar (720p).mp4       a50 97.2 firme 99.2 oct 1.4 solo_autrim 6.2 sa 156.1/156 dibujo 156.0 desf 0.05/0.05
+   052 jaunpuri_-_uday_bhawalkar (720p).mp4       a50 97.4 firme 98.5 oct 2.5 solo_autrim 3.0 sa 138.1/138 dibujo 138.1 desf -0.01/0.00
+rótulo ≠ sonido (>15 c): [('011', 'Basant mukhari', 139, 131.4, -98), ('044', 'Hansadhvani', 139, 131.0, -102), ('062', 'Kamod', 131, 138.0, 90), ('065', 'Khamaj', 138, 139.3, 17), ('085', 'Nat bhairav', 139, 131.4, -97)]
+Sa medido frente a sa_eje : ≤50 c absoluto 107 · por clase 107 de 111 [('Basant mukhari', -97), ('Hansadhvani', -102), ('Kamod', 90), ('Nat bhairav', -97)]
+Sa medido frente a sa_dibujo : ≤50 c absoluto 111 · por clase 111 de 111 []

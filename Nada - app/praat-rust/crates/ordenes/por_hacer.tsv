@@ -1,0 +1,181 @@
+CONVERT_ALL_TO_MULTIPLE__Distances_to_Configuration_indscal	Distance	To Configuration (indscal)	dwtools/praat_MDS_init.cpp
+CONVERT_EACH_TO_ONE__Cepstrumc_to_Matrix	Cepstrumc	To Matrix	LPC/praat_LPC_init.cpp
+CONVERT_EACH_TO_ONE__ComplexSpectrogram_to_Sound	ComplexSpectrogram	To Sound	dwtools/praat_David_init.cpp
+CONVERT_EACH_TO_ONE__EditDistanceTable_to_TableOfReal_directions	EditDistanceTable	To TableOfReal (directions)	dwtools/praat_David_init.cpp
+CONVERT_EACH_TO_ONE__LPC_downto_Matrix_rc	LPC	Down to Matrix (rc)	LPC/praat_LPC_init.cpp
+CONVERT_EACH_TO_ONE__Sound_to_ComplexSpectrogram	Sound	To ComplexSpectrogram	dwtools/praat_David_init.cpp
+CONVERT_EACH_TO_ONE__Sound_to_Formant_interval	Sound	To Formant (interval)	dwtools/praat_DataModeler_init.cpp
+CONVERT_EACH_TO_ONE__Sound_to_Formant_interval_constrained	Sound	To Formant (interval, constrained)	dwtools/praat_DataModeler_init.cpp
+CONVERT_EACH_TO_ONE__Sound_to_Formant_interval_constrained_robust	Sound	To Formant (interval, constrained, robust)	dwtools/praat_DataModeler_init.cpp
+CONVERT_EACH_TO_ONE__Sound_to_OptimalCeilingTier	Sound	To OptimalCeilingTier	dwtools/praat_DataModeler_init.cpp
+CONVERT_EACH_TO_ONE__Sound_to_TextGrid_speechActivity_silero	Sound	To TextGrid (speech activity, Silero)	fon/praat_Sound.cpp
+CONVERT_EACH_TO_ONE__SpeechSynthesizer_to_Sound	SpeechSynthesizer	To Sound	dwtools/praat_David_init.cpp
+CONVERT_EACH_TO_ONE__TableOfReal_to_GaussianMixture	TableOfReal	To GaussianMixture	dwtools/praat_HMM_init.cpp
+CONVERT_EACH_TO_ONE__TableOfReal_to_MixingMatrix	TableOfReal	To MixingMatrix	dwtools/praat_BSS_init.cpp
+CONVERT_EACH_TO_ONE__Table_collapseRows	Table	Collapse rows	stat/praat_Stat.cpp
+CONVERT_EACH_TO_ONE__Table_to_DataModeler	Table	To DataModeler	dwtools/praat_DataModeler_init.cpp
+CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align	SpeechSynthesizer+Sound+TextGrid	To TextGrid (align)	dwtools/praat_David_init.cpp
+CONVERT_ONE_AND_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_Sound_TextGrid_align2	SpeechSynthesizer+Sound+TextGrid	To TextGrid (align,trim)	dwtools/praat_David_init.cpp
+CONVERT_ONE_AND_ONE_TO_MULTIPLE__SoundSet_Table_getRandomizedPatterns	SoundSet+Table	Get randomized patterns	fon/praat_Sound.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__CCA_TableOfReal_to_TableOfReal_scores	CCA+TableOfReal	To TableOfReal (scores)	dwtools/praat_David_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__CPP_Pitch_markUnvoiced	CPP+Pitch	Mark unvoiced CPP frames	LPC/praat_LPC_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__EEG_PCA_to_EEG_principalComponents	EEG+PCA	To EEG (principal components)	dwtools/praat_BSS_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__EEG_PCA_to_EEG_whiten	EEG+PCA	To EEG (whiten)	dwtools/praat_BSS_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Eigen_Covariance_project	PCA+Covariance	Project	dwtools/praat_David_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Eigen_Matrix_projectColumns	?	Project	dwtools/praat_David_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Eigen_Matrix_projectColumns	?	To Matrix (project columns)	dwtools/praat_David_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Eigen_SSCP_project	Discriminant+SSCP	Project	dwtools/praat_David_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__GaussianMixture_TableOfReal_to_GaussianMixture_CEMM	GaussianMixture+TableOfReal	To GaussianMixture (CEMM)	dwtools/praat_HMM_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Net_PatternList_to_ActivationList	Net+PatternList	To ActivationList	gram/praat_gram.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Sound_MixingMatrix_mix	Sound+MixingMatrix	Mix	dwtools/praat_BSS_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Sound_MixingMatrix_mixPart	Sound+MixingMatrix	Mix part	dwtools/praat_BSS_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Sound_MixingMatrix_unmix	Sound+MixingMatrix	Unmix	dwtools/praat_BSS_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__Sound_PCA_principalComponents	Sound+PCA	To Sound (principal components)	dwtools/praat_BSS_init.cpp
+CONVERT_ONE_AND_ONE_TO_ONE__SpeechSynthesizer_TextGrid_to_Sound	SpeechSynthesizer+TextGrid	To Sound	dwtools/praat_David_init.cpp
+CONVERT_TWO_TO_ONE__Matrix_solveMatrixEquation	Matrix	Solve matrix equation	dwtools/praat_David_init.cpp
+CONVERT_TWO_TO_ONE__Sounds_to_CrossCorrelationTable_combined	Sound	To CrossCorrelationTable (combined)	dwtools/praat_BSS_init.cpp
+CONVERT_TWO_TO_ONE__TablesOfReal_to_GSVD	TableOfReal	To GSVD	dwtools/praat_David_init.cpp
+CREATE_ONE__Confusion_createSimple	[Objects/New]	Create simple Confusion	dwtools/praat_David_init.cpp
+CREATE_ONE__Confusion_createSimple	[Objects/New]	new TableOfReal children --	dwtools/praat_David_init.cpp
+CREATE_ONE__SpeechRecognizer_create	[Objects/New]	Create SpeechRecognizer	fon/praat_SpeechRecognizer.cpp
+CREATE_ONE__SpeechSynthesizer_create	[Objects/New]	Create SpeechSynthesizer	dwtools/praat_David_init.cpp
+CREATE_ONE__TabulateSpeechSynthesizerLanguageProperties	[Objects/New]	Tabulate SpeechSynthesizer language properties	dwtools/praat_David_init.cpp
+CREATE_ONE__TabulateSpeechSynthesizerVoiceProperties	[Objects/New]	Tabulate SpeechSynthesizer voice properties	dwtools/praat_David_init.cpp
+CREATION_WINDOW__VowelEditor_create	[Objects/New]	Create Sound from VowelEditor	dwtools/praat_David_init.cpp
+DO_Quit	[Objects/Praat]	Quit	sys/praat.cpp
+INFO_NONE__LongSound_concatenate	LongSound	Concatenate?	fon/praat_Sound.cpp
+INFO_NONE__Praat_reportSoundServerProperties	[Objects/Technical]	Report sound server properties	fon/praat_Sound.cpp
+INFO_NONE__listReadableTypesOfObjects	[Objects/Technical]	List readable types of objects	sys/praat_objectMenus.cpp
+INFO_NONE__reportGraphicalProperties	[Objects/Technical]	Report graphical properties	sys/praat_objectMenus.cpp
+INFO_NONE__reportMemoryUse	[Objects/Technical]	Report memory use	sys/praat_objectMenus.cpp
+INFO_ONE_AND_ONE__OTGrammar_PairDistribution_listObligatoryRankings	OTGrammar+PairDistribution	List obligatory rankings	gram/praat_gram.cpp
+INFO_PitchTier_Manipulation_replace	PitchTier	& Manipulation: Replace?	fon/praat_Tiers.cpp
+INFO_Praat_test	[Objects/Technical]	Praat test	fon/praat_uvafon_init.cpp
+INFO_praat_library_createC	[Objects/Technical]	Create C interface	sys/praat_objectMenus.cpp
+MODIFY_ComplexSpectrogram_Spectrogram_replaceAmplitudes	ComplexSpectrogram+Spectrogram	Replace amplitudes	dwtools/praat_David_init.cpp
+MODIFY_EACH__OTGrammar_removeConstraint	OTGrammar	Remove constraint	gram/praat_gram.cpp
+MODIFY_EACH__SpeechSynthesizer_estimateSpeechRateFromSpeech	SpeechSynthesizer	Estimate speech rate from speech	dwtools/praat_David_init.cpp
+MODIFY_EACH__SpeechSynthesizer_setSpeechOutputSettings	SpeechSynthesizer	Set speech output settings	dwtools/praat_David_init.cpp
+MODIFY_EACH__SpeechSynthesizer_setTextInputSettings	SpeechSynthesizer	Set text input settings	dwtools/praat_David_init.cpp
+MODIFY_EACH__SpeechSynthesizer_speechOutputSettings	SpeechSynthesizer	Speech output settings	dwtools/praat_David_init.cpp
+MODIFY_EACH__VocalTract_setLength	VocalTract	Set length	LPC/praat_LPC_init.cpp
+MODIFY_EEG_editExternalElectrodeNames	EEG	Edit external electrode names	EEG/praat_EEG.cpp
+MODIFY_EEG_removeChannel	EEG	Remove channel	EEG/praat_EEG.cpp
+MODIFY_EEG_removeTriggers	EEG	Remove triggers	EEG/praat_EEG.cpp
+MODIFY_EEG_setChannelToZero	EEG	Set channel to zero	EEG/praat_EEG.cpp
+MODIFY_EEG_subtractReference	EEG	Subtract reference	EEG/praat_EEG.cpp
+MODIFY_EditDistanceTable_setDefaultCosts	?	Set default costs	dwtools/praat_David_init.cpp
+MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_ActivationList_learnSlow	FFNet+PatternList+ActivationList	Learn slow	FFNet/praat_FFNet_init.cpp
+MODIFY_FIRST_OF_ONE_AND_ONE_AND_ONE__FFNet_PatternList_Categories_learnSlow	FFNet+PatternList+Categories	Learn slow	FFNet/praat_FFNet_init.cpp
+MODIFY_FIRST_OF_ONE_AND_ONE__OTGrammar_PairDistribution_findPositiveWeights	OTGrammar+PairDistribution	Find positive weights	gram/praat_gram.cpp
+MODIFY_FIRST_OF_ONE_AND_ONE__Sound_MixingMatrix_improveUnmixing	Sound+MixingMatrix	Improve unmixing	dwtools/praat_BSS_init.cpp
+MODIFY_FIRST_OF_ONE_AND_ONE__TextGridNavigator_addTextGridTierNavigator	TextGridNavigator+TextGridTierNavigator	Add TextGridTierNavigator	dwtools/praat_David_init.cpp
+MODIFY_KlattGrid_replaceAmplitudeTier	KlattGrid+IntensityTier	Replace amplitude tier	dwtools/praat_KlattGrid_init.cpp
+MODIFY_KlattGrid_replaceFormantGrid	KlattGrid+FormantGrid	Replace formant grid	dwtools/praat_KlattGrid_init.cpp
+MODIFY_TextGrid_Sound_alignInterval	Sound+TextGrid	Align interval	fon/praat_TextGrid_init.cpp
+MODIFY_TextGrid_Sound_diarizeInterval	Sound+TextGrid	Diarize interval	fon/praat_TextGrid_init.cpp
+MODIFY_TextGrid_Sound_transcribeInterval	Sound+TextGrid	Transcribe interval	fon/praat_TextGrid_init.cpp
+NEW1_EEGs_concatenate	EEG	Concatenate	EEG/praat_EEG.cpp
+NEW1_ERPTier_Table_extractEventsWhereColumn_number	ERPTier+Table	Extract events where column (number)	EEG/praat_EEG.cpp
+NEW1_ERPTier_Table_extractEventsWhereColumn_text	ERPTier+Table	Extract events where column (text)	EEG/praat_EEG.cpp
+NEW1_Label_Sound_to_TextGrid	Label+Sound	To TextGrid	fon/praat_TextGrid_init.cpp
+NEW_EEG_MixingMatrix_to_EEG_mix	EEG+MixingMatrix	To EEG (mix)	EEG/praat_EEG.cpp
+NEW_EEG_MixingMatrix_to_EEG_unmix	EEG+MixingMatrix	To EEG (unmix)	EEG/praat_EEG.cpp
+NEW_EEG_to_ERPTier_bit	EEG	To ERPTier	EEG/praat_EEG.cpp
+NEW_EEG_to_ERPTier_bit	EEG	To ERPTier (bit)	EEG/praat_EEG.cpp
+NEW_EEG_to_ERPTier_triggers	EEG	To ERPTier (triggers)	EEG/praat_EEG.cpp
+NEW_EEG_to_ERPTier_triggers_preceded	EEG	To ERPTier (triggers, preceded)	EEG/praat_EEG.cpp
+NEW_Sound_readWithAdjacentAnnotationFiles_kiel	[Objects/Open]	Read Sound with adjacent annotation files (Kiel)	fon/praat_TextGrid_init.cpp
+PRAAT_ManPages_saveToHtmlFolder	ManPages	Save to HTML folder	sys/praat_objectMenus.cpp
+PRAAT__GoToManualPage	[Objects/ApplicationHelp]	Go to manual page	sys/praat_objectMenus.cpp
+PRAAT__SearchManual	[Objects/ApplicationHelp]	Search	sys/praat_objectMenus.cpp
+PRAAT__addAction	[Objects/Praat]	Add action command	sys/praat_objectMenus.cpp
+PRAAT__addMenuCommand	[Objects/Praat]	Add menu command	sys/praat_objectMenus.cpp
+PRAAT__close	[Objects/Window]	Close	sys/praat_objectMenus.cpp
+PRAAT__copy	[Objects/Edit]	Copy	sys/praat_objectMenus.cpp
+PRAAT__cut	[Objects/Edit]	Cut	sys/praat_objectMenus.cpp
+PRAAT__editButtons	[Objects/Settings]	Buttons	sys/praat_objectMenus.cpp
+PRAAT__hideAction	[Objects/Praat]	Hide action command	sys/praat_objectMenus.cpp
+PRAAT__hideMenuCommand	[Objects/Praat]	Hide menu command	sys/praat_objectMenus.cpp
+PRAAT__minimize	[Objects/Window]	Minimize	sys/praat_objectMenus.cpp
+PRAAT__newNotebook	[Objects/Praat]	New Praat notebook	sys/praat_objectMenus.cpp
+PRAAT__newScript	[Objects/Praat]	New Praat script	sys/praat_objectMenus.cpp
+PRAAT__openNotebook	[Objects/Praat]	Open Praat notebook	sys/praat_objectMenus.cpp
+PRAAT__openScript	[Objects/Praat]	Open Praat script	sys/praat_objectMenus.cpp
+PRAAT__paste	[Objects/Edit]	Paste	sys/praat_objectMenus.cpp
+PRAAT__showAction	[Objects/Praat]	Show action command	sys/praat_objectMenus.cpp
+PRAAT__showMenuCommand	[Objects/Praat]	Show menu command	sys/praat_objectMenus.cpp
+PRAAT__zoom	[Objects/Window]	Zoom	sys/praat_objectMenus.cpp
+QUERY_ONE_AND_ONE_FOR_BOOLEAN__OTGrammar_Strings_areAllPartialOutputsGrammatical	OTGrammar+Strings	Are all partial outputs grammatical?	gram/praat_gram.cpp
+QUERY_ONE_AND_ONE_FOR_BOOLEAN__OTGrammar_Strings_areAllPartialOutputsSinglyGrammatical	OTGrammar+Strings	Are all partial outputs singly grammatical?	gram/praat_gram.cpp
+QUERY_ONE_AND_ONE_FOR_STRING__SpeechRecognizer_Sound_recognize	SpeechRecognizer+Sound	Transcribe	fon/praat_SpeechRecognizer.cpp
+QUERY_ONE_FOR_AUTOSTRING__SpeechSynthesizer_getPhonemesFromText	SpeechSynthesizer	Get phonemes from text	dwtools/praat_David_init.cpp
+QUERY_ONE_FOR_AUTOSTRING__SpeechSynthesizer_getPhonemesFromTextSpaceSeparated	SpeechSynthesizer	Get phonemes from text (space-separated)	dwtools/praat_David_init.cpp
+QUERY_ONE_FOR_BOOLEAN__Eigen_areAllEigenvaluesReal	Eigen	Are all eigenvalues real?	dwtools/praat_David_init.cpp
+QUERY_ONE_FOR_BOOLEAN__FileInMemorySet_hasDirectory	FileInMemorySet	Has directory?	dwtools/praat_David_init.cpp
+QUERY_ONE_FOR_BOOLEAN__OTGrammar_areAllOutputsDistinguishable	OTGrammar	Are all outputs distinguishable?	gram/praat_gram.cpp
+QUERY_ONE_FOR_BOOLEAN__OTGrammar_isCandidateGrammatical	OTGrammar	Is candidate grammatical	gram/praat_gram.cpp
+QUERY_ONE_FOR_BOOLEAN__OTGrammar_isCandidateSinglyGrammatical	OTGrammar	Is candidate singly grammatical	gram/praat_gram.cpp
+QUERY_ONE_FOR_BOOLEAN__OTGrammar_isPartialOutputGrammatical	OTGrammar	Is partial output grammatical	gram/praat_gram.cpp
+QUERY_ONE_FOR_BOOLEAN__OTGrammar_isPartialOutputSinglyGrammatical	OTGrammar	Is partial output singly grammatical	gram/praat_gram.cpp
+QUERY_ONE_FOR_REAL__Sound_getOptimalFormantCeiling	Sound	Get optimal formant ceiling	dwtools/praat_DataModeler_init.cpp
+QUERY_ONE_FOR_STRING__SpeechRecognizer_getLanguageName	SpeechRecognizer	Get language name	fon/praat_SpeechRecognizer.cpp
+QUERY_ONE_FOR_STRING__SpeechRecognizer_getModelName	SpeechRecognizer	Get Whisper model name	fon/praat_SpeechRecognizer.cpp
+QUERY_ONE_FOR_STRING__SpeechSynthesizer_getLanguageName	SpeechSynthesizer	Get language name	dwtools/praat_David_init.cpp
+QUERY_ONE_FOR_STRING__SpeechSynthesizer_getPhonemeSetName	SpeechSynthesizer	Get phoneme set name	dwtools/praat_David_init.cpp
+QUERY_ONE_FOR_STRING__SpeechSynthesizer_getVoiceName	SpeechSynthesizer	Get voice name	dwtools/praat_David_init.cpp
+QUERY_ONE_FOR_STRING__SpeechSynthesizer_getVoiceName	SpeechSynthesizer	Get voice variant	dwtools/praat_David_init.cpp
+SAVE_ALL__Sound_saveAs24BitWavFile	Sound	Save as 24-bit WAV file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAs32BitWavFile	Sound	Save as 32-bit WAV file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsAifcFile	Sound	Save as AIFC file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsAiffFile	Sound	Save as AIFF file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsFlacFile	Sound	Save as FLAC file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsNextSunFile	Sound	Save as NeXT/Sun file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsNistFile	Sound	Save as NIST file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsStereoAifcFile	Sound	Write to stereo AIFC file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsStereoAiffFile	Sound	Write to stereo AIFF file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsStereoFlacFile	Sound	Write to stereo FLAC file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsStereoNextSunFile	Sound	Write to stereo NeXT/Sun file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsStereoNistFile	Sound	Write to stereo NIST file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsStereoWavFile	Sound	Write to stereo WAV file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsSunAudioFile	Sound	Save as Sun audio file	fon/praat_Sound.cpp
+SAVE_ALL__Sound_saveAsWavFile	Sound	Save as WAV file	fon/praat_Sound.cpp
+SAVE_Data_writeToBinaryFile	Daata	Save as binary file	sys/praat_objectMenus.cpp
+SAVE_Data_writeToShortTextFile	Daata	Save as short text file	sys/praat_objectMenus.cpp
+SAVE_Data_writeToTextFile	Daata	Save as text file	sys/praat_objectMenus.cpp
+SAVE_IntervalTier_writeToXwaves	IntervalTier	Save as Xwaves label file	fon/praat_TextGrid_init.cpp
+SAVE_Manipulation_writeToBinaryFileWithoutSound	Manipulation	Save as binary file without Sound	fon/praat_uvafon_init.cpp
+SAVE_Manipulation_writeToTextFileWithoutSound	Manipulation	Save as text file without Sound	fon/praat_uvafon_init.cpp
+SAVE_Matrix_writeToHeaderlessSpreadsheetFile	Matrix	Save as headerless spreadsheet file	fon/praat_Matrix.cpp
+SAVE_Matrix_writeToMatrixTextFile	Matrix	Save as matrix text file	fon/praat_Matrix.cpp
+SAVE_ONE__OTGrammar_writeToHeaderlessSpreadsheetFile	OTGrammar	Save as headerless spreadsheet file	gram/praat_gram.cpp
+SAVE_ONE__Sound_saveAsKayFile	Sound	Save as Kay sound file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw16bitBigEndianFile	Sound	Save as raw 16-bit big-endian file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw16bitLittleEndianFile	Sound	Save as raw 16-bit little-endian file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw24bitBigEndianFile	Sound	Save as raw 24-bit big-endian file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw24bitLittleEndianFile	Sound	Save as raw 24-bit little-endian file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw32bitBigEndianFile	Sound	Save as raw 32-bit big-endian file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw32bitLittleEndianFile	Sound	Save as raw 32-bit little-endian file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw8bitSignedFile	Sound	Save as raw 8-bit signed file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsRaw8bitUnsignedFile	Sound	Save as raw 8-bit unsigned file	fon/praat_Sound.cpp
+SAVE_ONE__Sound_saveAsSesamFile	Sound	Save as Sesam file	fon/praat_Sound.cpp
+SAVE_ONE__Table_writeToCommaSeparatedFile	Table	Save as comma-separated file	stat/praat_Stat.cpp
+SAVE_ONE__Table_writeToSemicolonSeparatedFile	Table	Save as semicolon-separated file	stat/praat_Stat.cpp
+SAVE_ONE__Table_writeToTabSeparatedFile	Table	Save as tab-separated file	stat/praat_Stat.cpp
+SAVE_Photo_saveAsAppleIconFile	Photo	Save as Apple icon file	fon/praat_Matrix.cpp
+SAVE_Photo_saveAsGIF	Photo	Save as GIF file	fon/praat_Matrix.cpp
+SAVE_Photo_saveAsJPEG	Photo	Save as lossy JPEG file	fon/praat_Matrix.cpp
+SAVE_Photo_saveAsJPEG2000	Photo	Save as JPEG-2000 file	fon/praat_Matrix.cpp
+SAVE_Photo_saveAsPNG	Photo	Save as PNG file	fon/praat_Matrix.cpp
+SAVE_Photo_saveAsTIFF	Photo	Save as TIFF file	fon/praat_Matrix.cpp
+SAVE_Photo_saveAsWindowsBitmapFile	Photo	Save as Windows bitmap file	fon/praat_Matrix.cpp
+SAVE_Photo_saveAsWindowsIconFile	Photo	Save as Windows icon file	fon/praat_Matrix.cpp
+SAVE_PitchTier_writeToHeaderlessSpreadsheetFile	PitchTier	Save as headerless spreadsheet file	fon/praat_Tiers.cpp
+SAVE_PitchTier_writeToPitchTierSpreadsheetFile	PitchTier	Save as PitchTier spreadsheet file	fon/praat_Tiers.cpp
+SAVE_Strings_writeToRawTextFile	Strings	Save as raw text file	fon/praat_uvafon_init.cpp
+SAVE_TableOfReal_writeToHeaderlessSpreadsheetFile	?	Save as headerless spreadsheet file	stat/praat_TableOfReal.cpp
+SAVE_TextGrid_writeToChronologicalTextFile	TextGrid	Save as chronological text file	fon/praat_TextGrid_init.cpp
+SAVE_TextGrid_writeToChronologicalTextFile	TextGrid	Write to chronological text file	fon/praat_TextGrid_init.cpp
+SAVE__Sound_saveAsHighestQualityMP3File	Sound	Save as highest quality MP3 file	dwtools/praat_David_init.cpp
+SINGLETON_CREATION_WINDOW__Sound_recordMono	[Objects/New]	Record mono Sound	fon/praat_Sound.cpp
+SINGLETON_CREATION_WINDOW__Sound_recordStereo	[Objects/New]	Record stereo Sound	fon/praat_Sound.cpp

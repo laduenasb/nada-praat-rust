@@ -1,0 +1,228 @@
+# paginas/dwtools_BSS.txt, sacado de dwtools/manual_BSS.cpp de Praat 7.0.04 por generar/genera.py. No editar a mano.
+#
+# manual_BSS.cpp
+#
+# Copyright (C) 2010-2023,2025 David Weenink
+#
+# This code is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or (at
+# your option) any later version.
+#
+# This code is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this work. If not, see <http://www.gnu.org/licenses/>.
+P	CrossCorrelationTable	© djmw 20170908
+p	INTRO	0.0	0.0	-	One of the types of objects in Praat. A ##CrossCorrelationTable# represents the cross-correlations between a number of signals. Cell [%i,%j] of a CrossCorrelationTable contains the cross-correlation between the %i-th and the %j-th signal. For example, the CrossCorrelationTable of an %n-channel sound is a %n\\xx%n table where the number in cell [%i,%j] is the cross-correlation of channel %i with channel %j (for a particular lag time %\\ta).
+p	NORMAL	0.0	0.0	-	A CrossCorrelationTable has a square matrix whose cells contain the cross-correlations between the signals and a centroid vector with the average value of each signal.
+p	ENTRY	0.0	0.0	-	Remarks
+p	NORMAL	0.0	0.0	-	Sometimes in the statistical literature, the cross-correlation between signals is also called "covariance". However, the only thing a @@Covariance@ has in common with a CrossCorrelationTable is that both are symmetric matrices. The differences between a CrossCorrelationTable and a Covariance are:
+p	TERM	0.0	0.0	-	1. A Covariance matrix is always positive-definite; for a cross-correlation table this is only guaranteed if the lag time %\\ta = 0.
+p	TERM	0.0	0.0	-	2. The elements %%c__ij_% in a Covariance always satisfy |%%c__ij_%/\\Vr(%%c__ii_%\\.c%%c__jj_%)| \\<_ 1; this is generally not the case for cross-correlations.
+P	CrossCorrelationTableList	© djmw 20220111
+p	INTRO	0.0	0.0	-	One of the types of objects in Praat. A CrossCorrelationTableList represents a collection of @@CrossCorrelationTable@ objects.
+P	CrossCorrelationTableList: Create test set...	© djmw 20230801
+p	INTRO	0.0	0.0	-	Create a collection of @@CrossCorrelationTable@s that are all derived from different diagonal matrices by the same transformation matrix.
+p	ENTRY	0.0	0.0	-	Settings
+p	SCRIPT	5.4	3.0	-	Select inner viewport... 0.1 5.3 0.2 1.2+4*0.4\nheight = 100*(1+4*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half CrossCorrelationTableList: Create test set\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Matrix dimension:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 5\nHelvetica\ny += 40\nText... 255 right y half Number of matrices:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 20\nHelvetica\ny += 40\nif 1\n    Paint rectangle... yellow 265 279 y-7 y+7\n    Text special... 272 centre y half Times fontSize*1.2 0 ##√\nelse\n    Paint rectangle... white 265 279 y-7 y+7\nendif\nDraw rectangle... 265 279 y-7 y+7\nText... 281 left y half First is positive-definite\ny += 40\nText... 255 right y half Sigma:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.02\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Matrix dimension
+p	DEFINITION	0.0	0.0	-	determines the size of the square matrix with cross-correlations.
+p	TERM	0.0	0.0	-	##Number of matrices
+p	DEFINITION	0.0	0.0	-	determines the number of matrices that have to be generated.
+p	TERM	0.0	0.0	-	##First is positive-definite
+p	DEFINITION	0.0	0.0	-	guarantees that the first matrix of the series is positive definite.
+p	TERM	0.0	0.0	-	##Sigma
+p	DEFINITION	0.0	0.0	-	the standard deviation of the noise that is added to each transformation matrix element. A value of zero makes all the cross-correlation matrices jointly diagonalizable. A value greater than zero makes each transformation matrix a little different and the collection not jointly diagonalizable anymore.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	All the CrossCorrelationTable matrices are generated as #%V\\'p #%D__%k_ #%V, where #%D__%k_ is a diagonal matrix with entries randomly chosen from the [-1,1] interval. The matrix #%V is a "random" orthogonal matrix obtained from the singular value decomposition of a matrix #%M = #%U #%D #%V\\'p, where the cells of the matrix #%M are random Gaussian numbers with mean 0 and standard deviation 1.
+p	NORMAL	0.0	0.0	-	If the first matrix has to be positive definite, the numbers on the diagonal of #%D__1_ are randomly chosen from the [0.1,1] interval.
+P	Create simple MixingMatrix...	© djmw 20170908
+p	INTRO	0.0	0.0	-	Create a new @@MixingMatrix@.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Number of inputs
+p	DEFINITION	0.0	0.0	-	defines the number of input channels, i.e. the number of columns in the matrix.
+p	TERM	0.0	0.0	-	##Number of outputs
+p	DEFINITION	0.0	0.0	-	defines the number of output channels, i.e. the number of rows in the matrix.
+p	TERM	0.0	0.0	-	##Mixing coefficients
+p	DEFINITION	0.0	0.0	-	define the coefficients. You input them row-wise. There have to be %%numberOfOutPuts% \\xx %%numberOfInputs% values. 
+P	MixingMatrix	© djmw 20170907
+p	INTRO	0.0	0.0	-	One of the @@Types of objects|type of Objects@ in Praat. A ##MixingMatrix# shows a mapping of the channels of an input @Sound to the channels of an output Sound. A channel in the input sound is called an %%input% channel. Each output channel is a linear combination of input channels. 
+p	NORMAL	0.0	0.0	-	The mixing of input channels can be written as the matrix multiplication ##R=M\\.cS#. Here #S is the matrix that represents the input sound, with %numberOfInputs% rows and %%numberOfSamples% columns. Each row in #S corresponds to one input channel. #M is the %%numberOfOutputChannels%\\xx %%numberOfInputs% MixingMatrix and #R is the %%numberOfOutputChannels%\\xx %%numberOfSamples% matrix that is the result of the mixing.
+p	NORMAL	0.0	0.0	-	Row %i in the MixingMatrix #M therefore represents the weights %m__%ij_ of the different input channels %j in output channel %i, the number of rows of #M determines the number of output channels in the resulting #R. Column %j in #M represents the weight factors %m__%ij_ of input %j in the different output channels %i.
+p	ENTRY	0.0	0.0	-	Examples
+p	NORMAL	0.0	0.0	-	Given the following stereo Sound with a tone of 300 Hz in channel 1 and a tone of 600 Hz in channel two: 
+p	CODE	0.0	0.0	-	stereo = Create Sound from formula: "s", 2, 0, 1, 44100, "sin(2*pi*row*300*x)"
+p	TERM	0.0	0.0	-	Example 1
+p	CODE	0.0	0.0	-	mm1 = Create simple MixingMatrix: "mm1", 2, 1, "1 0"
+p	CODE	0.0	0.0	-	selectObject: mm1, stereo
+p	CODE	0.0	0.0	-	Mix
+p	DEFINITION	0.0	0.0	-	will produce a new %mono Sound object that shows a tone with a frequency of 300 Hz.
+p	DEFINITION	0.0	0.0	-	The example creates a Mixing matrix with one row and two columns. The resulting new Sound object will have only one channel which is the result of adding the two channels from the stereo sound with weights of 1.0 and 0.0, respectively.
+p	TERM	0.0	0.0	-	Example 2
+p	CODE	0.0	0.0	-	mm2 = Create simple MixingMatrix: "mm2", 2, 1, "0 1"
+p	CODE	0.0	0.0	-	selectObject: mm2, stereo
+p	CODE	0.0	0.0	-	Mix
+p	DEFINITION	0.0	0.0	-	will produce a new mono Sound object that shows a tone with a frequency of 600 Hz.
+p	TERM	0.0	0.0	-	Example 3
+p	CODE	0.0	0.0	-	mm3 = Create simple MixingMatrix: "mm3", 2, 1, "1 1"
+p	CODE	0.0	0.0	-	selectObject: mm3, stereo
+p	CODE	0.0	0.0	-	Mix
+p	DEFINITION	0.0	0.0	-	will produce a new mono Sound object that shows a complex tone composed of frequencies 300 and 600 Hz. The amplitude of the output sound will be larger than 1
+p	TERM	0.0	0.0	-	Example 4
+p	CODE	0.0	0.0	-	mm4 = Create simple MixingMatrix: "mm4", 2, 2, "1 0 1 0"
+p	CODE	0.0	0.0	-	selectObject: mm4, stereo
+p	CODE	0.0	0.0	-	Mix
+p	DEFINITION	0.0	0.0	-	will produce a new stereo Sound object that shows a tone of frequency 300 Hz in both channels.
+p	TERM	0.0	0.0	-	Example 5
+p	CODE	0.0	0.0	-	mm5 = Create simple MixingMatrix: "mm5", 2, 1, "0.5 0.5"
+p	CODE	0.0	0.0	-	selectObject: mm5, stereo
+p	CODE	0.0	0.0	-	Mix
+p	DEFINITION	0.0	0.0	-	will produce a new mono Sound object that shows a complex tone composed of frequencies 300 and 600 Hz. The amplitudes of the output sound are now half the amplitude of the output sound of example 3.
+p	TERM	0.0	0.0	-	Example 6
+p	CODE	0.0	0.0	-	mono = Create Sound from formula: "s", 1, 0, 1, 44100, "sin(2*pi*300*x)"
+p	CODE	0.0	0.0	-	mm6 = Create simple MixingMatrix: "mm6", 1, 2, "1 1"
+p	CODE	0.0	0.0	-	selectObject: mm6, mono
+p	CODE	0.0	0.0	-	Mix
+p	DEFINITION	0.0	0.0	-	will produce from the mono input sound a stereo output sound that shows a tone of frequency 300 Hz in both channels.
+p	TERM	0.0	0.0	-	Example 7
+p	CODE	0.0	0.0	-	mm7 = Create simple MixingMatrix: "mm7", 2, 2, "0 1 1 0"
+p	CODE	0.0	0.0	-	selectObject: mm7, stereo
+p	CODE	0.0	0.0	-	Mix
+p	DEFINITION	0.0	0.0	-	will interchange the channels.
+p	TERM	0.0	0.0	-	Example 8
+P	MixingMatrix: Multiply input channel...	© djmw 20170908
+p	INTRO	0.0	0.0	-	Multiply an input channel of the selected @@MixingMatrix@ by a value.
+p	ENTRY	0.0	0.0	-	Examples
+p	TERM	0.0	0.0	-	Increase the contribution of input channel 1 in each output channel by a factor of 2
+p	CODE	0.0	0.0	-	Multiply input channel: 1, 2
+p	TERM	0.0	0.0	-	Remove the contribution of channel 1 in each output channel
+p	CODE	0.0	0.0	-	Multiply input channel: 1, 0
+P	Sound: To CrossCorrelationTable...	© djmw 20110212
+p	INTRO	0.0	0.0	-	A command that creates a @@CrossCorrelationTable@ form every selected @@Sound@ object.
+p	ENTRY	0.0	0.0	-	Settings
+p	SCRIPT	5.4	2.2	-	Select inner viewport... 0.1 5.3 0.2 1.2+2*0.4\nheight = 100*(1+2*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half Sound: To CrossCorrelationTable\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range:\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 10.0\nHelvetica\ny += 40\nText... 255 right y half Lag time:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)#,
+p	DEFINITION	0.0	0.0	-	determines the time range over which the table is calculated.
+p	TERM	0.0	0.0	-	##Lag time (s)#,
+p	DEFINITION	0.0	0.0	-	determines the lag time.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The cross-correlation between channel %i and channel %j for lag time \\ta is defined as the discretized #integral
+p	EQUATION	0.0	0.0	-	cross-corr (%c__%i_, %c__%j_) [%\\ta] \\=3 \\su__%t_ %c__%i_[%t] %c__%j_[%t+%\\ta] %%\\Det%,
+p	NORMAL	0.0	0.0	-	where %t and %t+%\\ta are discrete times and %%\\Det% is the @@sampling period@. 
+P	Sound: To Covariance (channels)...	© djmw 20120303
+p	INTRO	0.0	0.0	-	Detemines the @@Covariance|covariances@ between the channels of a selected @Sound.
+p	NORMAL	0.0	0.0	-	The covariance of a sound is determined by calculating the @@CrossCorrelationTable@ of a multichannel sound for a lag time equal to zero.
+P	Sound: To Sound (blind source separation)...	© djmw 20190811
+p	INTRO	0.0	0.0	-	Analyze the selected multi-channel sound into its independent components by an iterative method.
+p	NORMAL	0.0	0.0	-	The @@blind source separation@ method to find the independent components tries to simultaneously diagonalize a number of @@CrossCorrelationTable@s that are calculated from the multi-channel sound at different lag times.
+p	ENTRY	0.0	0.0	-	Settings
+p	SCRIPT	5.4	3.8000000000000003	-	Select inner viewport... 0.1 5.3 0.2 1.2+6*0.4\nheight = 100*(1+6*0.4)\nAxes... 0 100*5.2 height 0\nPaint rectangle... 0.8 0 520 0 30\nPaint circle... {1,0.5,0.5} 15 15 8\nDraw line... 15-5 10 15+5 20\nDraw line... 15+5 10 15-5 20\nHelvetica\nText... 260 centre 15 half Sound: To Sound (blind source separation)\nPaint rectangle... 0.9 0 520 30 height\nDraw line... 0 30 520 30\nbuttonColour$ = "0.95"\nPaint rounded rectangle... 'buttonColour$' 15 85 height-10 height-34 2.0\nDraw rounded rectangle... 15 85 height-10 height-34 2.0\nText... 50 centre height-21 half Help\nPaint rounded rectangle... 'buttonColour$' 95 195 height-10 height-34 2.0\nDraw rounded rectangle... 95 195 height-10 height-34 2.0\nText... 145 centre height-21 half Standards\nPaint rounded rectangle... 'buttonColour$' 275 345 height-10 height-34 2.0\nDraw rounded rectangle... 275 345 height-10 height-34 2.0\nText... 310 centre height-21 half Cancel\nPaint rounded rectangle... 'buttonColour$' 355 425 height-10 height-34 2.0\nDraw rounded rectangle... 355 425 height-10 height-34 2.0\nText... 390 centre height-21 half Apply\nLine width... 2\nPaint rounded rectangle... {0.8,0.8,1} 435 505 height-10 height-34 2.0\nDraw rounded rectangle... 435 505 height-10 height-34 2.0\nLine width... 1\nText... 470 centre height-21 half OK\nDraw rectangle... 0 520 0 height\ninfo$ = Picture info\nfontSize = extractNumber (info$, "Font size: ")\ny = 55\nText... 255 right y half Time range (s):\nPaint rectangle... white 265 370 y-12 y+12\nDraw rectangle... 265 370 y-12 y+12\nPaint rectangle... white 380 505 y-12 y+12\nDraw rectangle... 380 505 y-12 y+12\n;Courier\nText... 265 left y half 0.0\nText... 380 left y half 10.0\nHelvetica\ny += 40\nText... 255 right y half Number of cross-correlations:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 20\nHelvetica\ny += 40\nText... 255 right y half Lag times:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.002\nHelvetica\ny += 40\nText... 255 right y half Maximum number of iterations:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 100\nHelvetica\ny += 40\nText... 255 right y half Tolerance:\nPaint rectangle... white 265 505 y-12 y+12\nDraw rectangle... 265 505 y-12 y+12\n;Courier\nText... 265 left y half 0.001\nHelvetica\ny += 40\nText... 255 right y half Diagonalization method:\nPaint rounded rectangle... 'buttonColour$' 265 505 y-12 y+12 1.0\nDraw rounded rectangle... 265 505 y-12 y+12 2.0\nText... 270 left y half ffdiag\nHelvetica\ny += 40\n
+p	TERM	0.0	0.0	-	##Time range (s)
+p	DEFINITION	0.0	0.0	-	defines the time range over which the ##CrossCorrelationTable#s of the sound will be calculated.
+p	TERM	0.0	0.0	-	##Number of cross-correlations
+p	DEFINITION	0.0	0.0	-	defines the number of ##CrossCorrelationTable#s to be calculated.
+p	TERM	0.0	0.0	-	##Lag times
+p	DEFINITION	0.0	0.0	-	defines the lag time %\\ta__0_ for the ##CrossCorrelationTable#s. These tables are calculated at lag times %\\ta__k_=(%k - 1)%\\ta__0_, where %k runs from 1 to %%numberOfCrosscorrelations%.
+p	TERM	0.0	0.0	-	##Maximum number of iterations
+p	DEFINITION	0.0	0.0	-	defines a stopping criterion for the iteration. The iteration will stops when this number is reached.
+p	TERM	0.0	0.0	-	##Tolerance
+p	DEFINITION	0.0	0.0	-	defines another stopping criterion that depends on the method used.
+p	TERM	0.0	0.0	-	##Diagonalization method
+p	DEFINITION	0.0	0.0	-	defines the method to determine the independent components.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	This method tries to decompose the sound according to the %%instantaneous% mixing model
+p	EQUATION	0.0	0.0	-	#Y=#A\\.c#X.
+p	NORMAL	0.0	0.0	-	In this model #Y is a matrix with the selected multi-channel sound, #A is a so-called %%mixing matrix% and #X is a matrix with the independent components. Essentially the model says that each channel in the multi-channel sound is a linear combination of the independent sound components in #X. If we would know the mixing matrix #A we could easily solve the model above for #X by standard means. However, if we don't know #A and we don't know #X, the decomposition of #Y is underdetermined.  This means there are an infinite number of possible combinations of #A and #X that result in the same #Y. 
+p	NORMAL	0.0	0.0	-	One approach to solve the equation above is to make assumptions about the statistical properties of the components in the matrix #X: it turns out that a sufficient assumption is to assume that the components in #X at each time instant are %%statistically independent%. This is not an unrealistic assumption in many cases, although in practice it need not be exactly the case. Another assumption is that the mixing matrix is constant, which means that the mixing conditions did not change during the recoding of the sound.
+p	NORMAL	0.0	0.0	-	The theory says that statistically independent signals are not correlated (although the reverse is not always true: signals that are not correlated don't have to be statistically independent). The methods implemented here all follow this lead as follows. If we calculate the @@CrossCorrelationTable@ for the left and the right side signals of the equation above, then, for the multi-channel sound #Y this will result in a cross-correlation matrix #C. For the right side we obtain #A\\.c#D\\.c#A\\'p, where #D is a diagonal matrix because all the cross-correlations between different independent components are zero by definition. This results in the following identity: 
+p	EQUATION	0.0	0.0	-	#C(\\ta)=#A\\.c#D(\\ta)\\.c#A\\'p, for all values of the lag time \\ta.
+p	NORMAL	0.0	0.0	-	This equation says that, given the model, the cross-correlation matrix can be diagonalized for all values of the lag time %%by the same transformation matrix% #A.
+p	NORMAL	0.0	0.0	-	If we calculate the cross-correlation matrices for a number of different lag times, say 20, we then have to obtain the matrix #A that diagonalizes them all. Unfortunately there is no closed form solution that diagonalizes more than two matrices at the same time and we have to resort to iterative algorithms for joint diagonalization. 
+p	NORMAL	0.0	0.0	-	Two of these algorithms are the ##qdiag# method as described in @@Vollgraf & Obermayer (2006)@ and the ##ffdiag# method as described in @@Ziehe et al. (2004)@. 
+p	NORMAL	0.0	0.0	-	Unfortunately the convergence criteria of these two algorithms cannot easily be compared as the criterion for the ##ffdiag# algorithm is the relative change of the square root of the sum of the squared off-diagonal elements of the transformed cross-correlation matrices and the criterion for ##qdiag# is the largest change in the eigenvectors norm during an iteration.
+p	ENTRY	0.0	0.0	-	Example
+p	NORMAL	0.0	0.0	-	We start by creating a speech synthesizer that need to create two sounds. We will mix the two sounds and finally our blind source separation software will try to undo our mixing by extracting the two original sounds as well as possible from the two mixtures.
+p	CODE	0.0	0.0	-	synth = Create SpeechSynthesizer: "English (Great Britain)", "Female1"
+p	CODE	0.0	0.0	-	s1 = To Sound: "This is some text", "no"
+p	NORMAL	0.0	0.0	-	The first speech sound was created from the text "This is some text" at a speed of 175 words per minute.
+p	CODE	0.0	0.0	-	selectObject: synth
+p	CODE	0.0	0.0	-	Speech output settings: 44100, 0.01, 1.2, 1.0, 145, "IPA"
+p	CODE	0.0	0.0	-	Estimate speech rate from speech: "no"
+p	CODE	0.0	0.0	-	s2 = To Sound.: "Abracadabra, abra", "no"
+p	NORMAL	0.0	0.0	-	The second sound "Abracadabra, abra" was synthesized at 145 words per minute with a somewhat larger pitch excursion (80) than the previous sound (50).
+p	CODE	0.0	0.0	-	plusObject: s1
+p	CODE	0.0	0.0	-	stereo = Combine to stereo
+p	NORMAL	0.0	0.0	-	We combine the two separate sounds into one stereo sound because our blind source separation works on multichannel sounds only.
+p	CODE	0.0	0.0	-	mm = Create simple MixingMatrix: "mm", 2, 2, "1.0 2.0 2.0 1.0"
+p	NORMAL	0.0	0.0	-	A two by two MixingMatrix is created.
+p	CODE	0.0	0.0	-	plusObject: stereo
+p	CODE	0.0	0.0	-	Mix
+p	NORMAL	0.0	0.0	-	The last command, Mix, creates a new two-channel sound where each channel is a linear mixture of the two channels in the stereo sound, i.e. channel 1 is the sum of s1 and s2 with mixture strengths of 1 and 2, respectively. The second channel is also the sum of s1 and s2 but now with mixture strengths 2 and 1, respectively.
+p	CODE	0.0	0.0	-	To Sound (blind source separation): 0.1, 1, 20, 0.0002, 100, 0.001, "ffdiag"
+p	NORMAL	0.0	0.0	-	The two channels in the new sound that results from this command contain a reasonable approximation of the two originating sounds.
+p	NORMAL	0.0	0.0	-	In the top panel the two speech sounds "This is some text" and "abracadabra, abra". The middle panel shows the two mixed sounds while the lower panel shows the two sounds after unmixing.
+p	SCRIPT	6.0	6.0	-	 syn = Create SpeechSynthesizer: "English (Great Britain)", "Female1"\ns1 = To Sound: "This is some text", "no"\nselectObject: syn\nSpeech output settings: 44100, 0.01, 1.2, 1.0, 145, "IPA"\nEstimate speech rate from speech: "no"\ns2 = To Sound: "abracadabra, abra", "no"\nplusObject: s1\nstereo = Combine to stereo\nSelect inner viewport: 1, 6, 0.1, 1.9\nDraw: 0, 0, 0, 0, "no", "Curve"\nDraw inner box\nmm = Create simple MixingMatrix: "mm", 2, 2, "1.0 2.0 2.0 1.0"\nplusObject: stereo\nmixed = Mix\nSelect inner viewport: 1, 6, 2.1, 3.9\nDraw: 0, 0, 0, 0, "no", "Curve"\nDraw inner box\nunmixed = To Sound (bss): 0.1, 1, 20, 0.00021, 100, 0.001, "ffdiag"\nSelect inner viewport: 1, 6, 4.1, 5.9\nDraw: 0, 0, 0, 0, "no", "Curve"\nDraw inner box\nremoveObject: unmixed, syn, stereo, s1, s2, mixed, mm\n
+p	NORMAL	0.0	0.0	-	The first two panels will not change between different sessions of praat. The last panel, which shows the result of the blind source separation, i.e. unmixing, will not always be the same because of two things. In the first place the unmixing always starts with an initialisation with random values of the parameters that we have to determine for the blind source separation. Therefore the iteration sequence will never be the same and the final outcomes might differ. In the second place, as was explained in the @@blind source separation@ manual, the unmixing is only unique up to a scale factor and a permutation. Therefore the channels in the unmixed sound do not necessarily correspond to the corresponding channel in our "original" stereo sound.
+p	NORMAL	0.0	0.0	-	The complete script:
+p	CODE	0.0	0.0	-	syn = Create SpeechSynthesizer: "English (Great Britain)", "Female1"
+p	CODE	0.0	0.0	-	s1 = To Sound: "This is some text", "no"
+p	CODE	0.0	0.0	-	selectObject: syn
+p	CODE	0.0	0.0	-	Speech output settings: 44100, 0.01, 1.2, 1.0, 145, "IPA"
+p	CODE	0.0	0.0	-	Estimate speech rate from speech: "no"
+p	CODE	0.0	0.0	-	s2 = To Sound: "abracadabra, abra", "no"
+p	CODE	0.0	0.0	-	plusObject: s1
+p	CODE	0.0	0.0	-	stereo = Combine to stereo
+p	CODE	0.0	0.0	-	Select inner viewport: 1, 6, 0.1, 1.9
+p	CODE	0.0	0.0	-	Draw: 0, 0, 0, 0, "no", "Curve"
+p	CODE	0.0	0.0	-	Draw inner box
+p	CODE	0.0	0.0	-	mm = Create simple MixingMatrix: "mm", 2, 2, "1.0 2.0 2.0 1.0"
+p	CODE	0.0	0.0	-	plusObject: stereo
+p	CODE	0.0	0.0	-	mixed = Mix
+p	CODE	0.0	0.0	-	Select inner viewport: 1, 6, 2.1, 3.9
+p	CODE	0.0	0.0	-	Draw: 0, 0, 0, 0, "no", "Curve"
+p	CODE	0.0	0.0	-	Draw inner box
+p	CODE	0.0	0.0	-	unmixed = To Sound (bss): 0.1, 1, 20, 0.00021, 100, 0.001, "ffdiag"
+p	CODE	0.0	0.0	-	Select inner viewport: 1, 6, 4.1, 5.9
+p	CODE	0.0	0.0	-	Draw: 0, 0, 0, 0, "no", "Curve"
+p	CODE	0.0	0.0	-	Draw inner box
+p	CODE	0.0	0.0	-	removeObject: unmixed, syn, stereo, s1, s2, mixed, mm
+P	Sound: To Sound (whiten channels)...	© djmw 20120303
+p	INTRO	0.0	0.0	-	Transforms the channels of the selected @Sound linearly to make them white, i.e. the new channels will be uncorrelated and their variances equal unity.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Variance fraction to keep#,
+p	DEFINITION	0.0	0.0	-	determines, indirectly, how many channels the final sound will have.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	We start by determining the @@Sound: To Covariance (channels)...|covariance@ of the selected sound. Next a @@Principal component analysis|principal component analysis@ determines the eigenvalues and eigenvectors of the covariance matrix. The settings of the variance fraction to keep determines how many eigenvalues and eigenvectors we use for the whitening. This number, %p, will also be equal to the number of channels of the resulting whitened sound.
+p	NORMAL	0.0	0.0	-	In mathematical terms. For an %n-channel sound, if #E is the matrix with the eigenvectors and #D=diag (%d__1_, %d__2_,..., %d__n_) is the diagonal matrix with the eigenvalues of the covariance matrix, then the whitening matrix is #W = #E#D^^-1/2^#E\\'p, where #D^^-1/2^=diag (%d__1_^^-1/2^, ..., %d__p_^^-1/2^, 0, ..., 0). Only the %p most important eigenvalues have been retained, where %p was determined as the smallest integer for which (%d__1_+%d__2_+...%d__%p_)/(%d__1_+%d__2_+ ... + %d__%n_) >= %%varianceFractionToKeep%.
+p	NORMAL	0.0	0.0	-	The resulting sound samples of the whitened sound, %w__%ij_, are then calculated from the samples of the original sound, %s__%kj_, as %w__%ij_ = \\Si__%k_ W__%ik_ %s__%kj_, where 1 \\<_ %i \\<_ %p, 1 \\<_ %j \\<_ numberOfSamples and 1 \\<_ %k \\<_ %n.
+P	blind source separation	© djmw 20120907
+p	INTRO	0.0	0.0	-	Blind source separation (BSS) is a technique for estimating individual source components from their mixtures at multiple sensors. It is called %blind because we don't use any other information besides the mixtures. 
+p	NORMAL	0.0	0.0	-	For example, imagine a room with a number of persons present and a number of microphones for recording. When one or more persons are speaking at the same time, each microphone registers a different %mixture of individual speaker's audio signals. It is the task of BSS to untangle these mixtures into their sources, i.e. the individual speaker's audio signals. In general, this is a difficult problem because of several complicating factors. 
+p	LIST_ITEM	0.0	0.0	-	\\bu Different locations of speakers and microphones in the room: the individual speaker's audio signals do not reach all microphones at the same time. 
+p	LIST_ITEM	0.0	0.0	-	\\bu Room acoustics: the signal that reaches a microphone is composed of the signal that %directly travels to the microphone and parts that come from room reverberations and echos. 
+p	LIST_ITEM	0.0	0.0	-	\\bu Varying distances to microphones: one or more speakers might be moving. This makes the mixing time dependent.
+p	NORMAL	0.0	0.0	-	If the number of sensors is %larger than the number of sources we speak of an %overdetermined problem. If the number of sensors and the number of sources are %equal we speak of a %determined problem. The more difficult problem is the %underdetermined one where the number of sensors is %less than the number of sources.
+p	ENTRY	0.0	0.0	-	Typology of mixtures
+p	NORMAL	0.0	0.0	-	In general two different types of mixtures are considered in the literature: %%instantaneous mixtures% and %%convolutive mixtures%. 
+p	TERM	0.0	0.0	-	%%Instantaneous mixtures%
+p	DEFINITION	0.0	0.0	-	where the mixing is instantaneous, corresponds to the model #Y=#A\\.c#X. In this model #Y is a matrix with the recorded microphone sounds, #A is a so-called %%mixing matrix% and #X is a matrix with the independent source signals. Essentially the model says that the signal that each microphone records is a (possibly different) linear combination of the %same source signals.  If we would know the mixing matrix #A we could easily solve the model above for #X by standard means. However, in general we don't know #A and #X and there are an infinite number of possible decompositions for #Y. The problem is however solvable by making some (mild) assumptions about #A and #X. 
+p	TERM	0.0	0.0	-	%%Convolutive mixtures%
+p	DEFINITION	0.0	0.0	-	are mixtures where the mixing is of convolutive nature, i.e. the model is 
+p	EQUATION	0.0	0.0	-	%%y__i_ (n)% = \\Si__%j_^^%d^\\Si__%\\ta_^^M__%ij_-1^ %%h__ij_(\\ta)x__j_(n-\\ta) + N__i_(n)%, for %i=1..m.
+p	DEFINITION	0.0	0.0	-	Here %%y__i_ (n) is the %n-th sample of the %i-th microphone signal, %m is the number of microphones, %%h__ij_(\\ta)% is the multi-input multi-output linear filter with the source-microphone impulse responses that characterize the propagation of the sound in the room and %%N__i_% is a noise source. This model is typically much harder to solve than the previous one because of the %%h__ij_(\\ta)% filter term that can have thousands of coefficients. For example, the typical @@reverberation time@ of a room is approximately 0.3 s which corresponds to 2400 samples, i.e. filter coefficients, for an 8 kHz sampled sound.
+p	ENTRY	0.0	0.0	-	Solving the blind source separation for instantaneous mixtures
+p	NORMAL	0.0	0.0	-	Various techniques exist for solving the blind source separation problem for %instantaneous mixtures. Very popular ones make make use of second order statistics (SOS) by trying to simultaneously diagonalize a large number of cross-correlation matrices. Other techniques like independent component analysis use higher order statistics (HOS) to find the independent components, i.e. the sources.
+p	NORMAL	0.0	0.0	-	Given the decomposition problem #Y=#A\\.c#X, we can see that the solution is determined only upto a permutation and a scaling of the components. This is called the %%indeterminancy problem% of BSS. This can be seen as follows: given a permutation matrix #P, i.e. a matrix which contains only zeros except for one 1 in every row and column, and a diagonal scaling matrix #D, any scaling and permutation of the independent components #X__%n_=(#D\\.c#P)\\.c#X can be compensated by the reversed scaling of the mixing matrix #A__%n_=#A\\.c(#D\\.c#P)^^-1^ because #A\\.c(#D\\.c#P)^^-1^\\.c(#D\\.c#P)\\.c#X = #A\\.c#X = #Y. 
+p	ENTRY	0.0	0.0	-	Solving the blind source separation for convolutive mixtures
+p	NORMAL	0.0	0.0	-	Solutions for %convolutive mixture problems are much harder to achieve. One normally starts by transforming the problem to the frequency domain where the convolution is turned into a multiplication. The problem then translates into a separate %%instantaneous% mixing problem for %%each% frequency in the frequency domain. It is here that the indeterminacy problem hits us because it is not clear beforehand how to combine the independent components of each frequency bin.
+P	reverberation time	© djmw 20110107
+p	NORMAL	0.0	0.0	-	Reverberation is the persistence of sound in a room after the sound source has silenced. 
+p	NORMAL	0.0	0.0	-	The %%reverberation time% is normally defined as the time required for the persistence of a direct sound to decay by 60 dB after the direct sound has silenced. Sometimes this dB level is indicated with a subscript and the reverberation time is given by the symbol %T__60_. The reverberation time depends mainly on a room's volume and area and on the absorption at the walls. Generally absorption is frequency dependent and therefore the reverberation time of a room varies with frequency. 
+P	Vollgraf & Obermayer (2006)	© djmw 20110105
+p	NORMAL	0.0	0.0	-	Roland Vollgraf & Klaus Obermayer (2006): "Quadratic optimization for simultaneous matrix diagonalization." %%IEEE Transactions On Signal Processing% #54: 3270\\--3278.
+P	Ziehe et al. (2004)	© djmw 20110105
+p	NORMAL	0.0	0.0	-	Andreas Ziehe, Pavel Laskov, Guido Nolte & Klaus-Robert M\\u"ller (2004): "A fast algorithm for joint diagonalization with non-orthogonal transformations and its application to blind source separation", %%Journal of Machine Learning Research% #5: 777\\--800.

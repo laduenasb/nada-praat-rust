@@ -1,0 +1,18 @@
+[package]
+name = "nada"
+version = "1.0.0"
+edition = "2021"
+description = "Nada: ver, medir y reproducir la melodia de una grabacion"
+
+[profile.release]
+opt-level = 3
+strip = true
+[profile.dev]
+opt-level = 2
+debug = false
+
+[dependencies]
+base64 = "0.23.1"
+rustfft = "6.4.1"
+serde_json = "1.0.157"
+symphonia = { version = "0.5", features = ["mp3","aac","isomp4","flac","ogg","vorbis","wav","pcm","aiff","alac"] }

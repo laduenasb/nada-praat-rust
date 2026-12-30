@@ -1,0 +1,29 @@
+T10 real: último cuarto/primero mediana 0.97; acelera >2 %: 51/79 (65 %); frena >2 %: 3/79 (4 %); retroceso sostenido >4 % sobre el tempo ya alcanzado: 9/79 (11 %)
+T10 Nāda con gestos: ciclos más lentos que el anterior 63/2202, peor frenazo 6.5 %
+T5 registro medio por décimas (semitonos sobre Sa)
+  alap+jod de Uday           n=11 -0.9 -1.0 1.0 2.9 4.1 4.5 7.1 9.2 7.4 2.5 | T6 parecido entre finales de frase menos entre trozos cualesquiera 0.081 [0.034, 0.116]
+  Nāda dhrupad alap          n=18 -0.4 -1.4 -1.8 -0.1 3.5 5.6 5.9 9.8 12.0 6.7 | T6 parecido entre finales de frase menos entre trozos cualesquiera 0.135 [0.101, 0.163]
+  alap breve de khayal real  n=51 0.0 0.0 1.3 2.0 3.5 5.1 6.5 6.5 5.4 3.5 | T6 parecido entre finales de frase menos entre trozos cualesquiera 0.062 [-0.049, 0.167]
+  Nāda khayal alap           n=18 0.7 0.3 -1.5 -1.1 -1.1 -1.6 -0.2 -0.6 -0.0 0.2 | T6 parecido entre finales de frase menos entre trozos cualesquiera 0.170 [0.086, 0.237]
+T8 real n=64: altura media sthayi 3.9, antara 9.4; antara más alta en 63/64 (98 %); techo p95 8.0 → 12.6; pisa Sa agudo sthayi 16/64 (25 %), antara 62/64 (97 %); la antara llega al 57 % de la parte con tala [24–84]
+T8 Nāda bada altura media por décimas 1.2 0.7 0.7 0.7 1.7 3.4 3.4 6.6 8.2 8.2
+T8 Nāda madhya altura media por décimas 4.2 4.7 4.8 7.0 8.6 8.9 8.6 7.7 8.9 7.2
+T8 Nāda drut altura media por décimas 9.0 8.8 7.9 6.7 6.1 7.7 8.4 8.3 8.2 6.4
+   real lento desde el primer sam       4.3 5.5 5.2 4.6 5.6 6.5 7.8 7.0 8.9 8.1
+   real medio desde el primer sam       5.2 5.7 5.3 5.3 5.7 7.0 8.3 9.3 9.2 8.2
+   real rapido desde el primer sam       4.4 5.4 5.9 5.9 6.3 6.6 7.4 7.9 8.1 8.5
+T12 lento    finales de frase por octavos de ciclo (1=azar) real 1.06 0.85 0.94 0.80 1.03 1.03 0.83 1.41 | Nāda 0.47 1.02 1.22 0.83 1.09 1.03 0.79 1.62
+     densidad por octavos real 0.60 0.82 0.93 1.00 0.99 1.16 1.24 1.20 | Nāda 1.07 1.45 0.84 0.82 1.04 0.98 0.72 1.06
+T12 medio    finales de frase por octavos de ciclo (1=azar) real 0.85 1.11 1.04 0.88 0.80 0.89 0.80 1.30 | Nāda 1.79 1.02 1.41 1.31 0.77 0.75 0.36 0.54
+     densidad por octavos real 0.87 0.75 0.94 1.07 1.03 1.13 1.11 1.11 | Nāda 0.94 0.84 1.00 1.08 1.11 1.00 1.20 0.94
+T12 rapido   finales de frase por octavos de ciclo (1=azar) real 1.08 0.82 0.82 1.01 0.71 0.79 1.08 1.13 | Nāda 2.07 1.37 0.45 0.79 0.72 0.39 0.41 1.57
+     densidad por octavos real 0.92 0.90 0.95 1.03 1.12 1.17 0.96 0.97 | Nāda 0.81 0.79 1.02 0.98 1.06 1.18 1.22 0.84
+T12 dhrupad  finales de frase por octavos de ciclo (1=azar) real 0.33 0.91 1.11 1.00 0.43 1.58 0.81 1.52 | Nāda 0.00 3.23 0.66 1.04 1.25 0.35 0.65 0.82
+     densidad por octavos real 1.04 0.80 1.04 1.01 1.20 1.01 1.03 0.89 | Nāda 1.64 0.83 0.93 0.85 0.69 1.01 1.10 0.95
+T13/T14 khayal real        469 carreras, 1.25 por minuto; dur 2.5 s; 6.7 sucesos/s; zigzag 80%, escalera 8%, recto 7%, vaivén 5%
+T13/T14 Nāda khayal        990 carreras, 2.29 por minuto; dur 2.2 s; 7.7 sucesos/s; zigzag 76%, escalera 2%, vaivén 21%, recto 1%
+T13/T14 Uday, todo         6 carreras, 0.04 por minuto; dur 3.2 s; 4.9 sucesos/s; recto 33%, vaivén 17%, zigzag 50%
+T13/T14 Nāda dhrupad alap  101 carreras, 0.44 por minuto; dur 2.4 s; 7.1 sucesos/s; recto 3%, zigzag 25%, vaivén 67%, escalera 5%
+T13/T14 Nāda jor           80 carreras, 0.82 por minuto; dur 2.2 s; 7.1 sucesos/s; vaivén 30%, zigzag 61%, recto 4%, escalera 5%
+T13/T14 Nāda jhala         97 carreras, 2.57 por minuto; dur 2.4 s; 6.7 sucesos/s; vaivén 24%, zigzag 72%, recto 3%, escalera 1%
+T13/T14 Nāda chautal       127 carreras, 1.09 por minuto; dur 2.2 s; 9.1 sucesos/s; vaivén 57%, zigzag 39%, escalera 3%, recto 1%

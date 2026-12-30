@@ -1,0 +1,23 @@
+// T2 con permutación al nivel de la grabación, influencia por raga, T1 con contexto completo, y qué tabla predice intérpretes no vistos
+const fs=require('fs'),{med,pct,sd,SW,JI}=require('./mide.cjs');let sem=11;const rnd=()=>{sem=sem+0x6D2B79F5|0;let t=Math.imul(sem^sem>>>15,1|sem);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const me=v=>v.reduce((a,b)=>a+b,0)/v.length,f=x=>(x>0?'+':'')+x.toFixed(1);
+for(const M of['eje','traza']){const R=JSON.parse(fs.readFileSync(__dirname+`/datos/real-${M}.json`));for(const r of R){r.N=r.notas.filter(x=>x.d>=.2&&x.e1>=.6);const s=r.N.filter(x=>x.g===0||x.g===7).map(x=>x.of);r.s0=s.length>=8?med(s):NaN;r.C={};for(const g of r.G){const v=r.N.filter(x=>x.g===g).map(x=>x.of);if(v.length>=10)r.C[g]=med(v)-r.s0}}
+ const Q=R.filter(r=>!isNaN(r.s0)),glob=(g,no=()=>false)=>med(Q.filter(r=>!no(r)&&r.C[g]!=null).map(r=>r.C[g]));console.log('\n====',M,'· referido a Sa y Pa cantados');
+ // vectores centrados
+ for(const r of Q){r.Z={};for(const g in r.C)if(+g!==0&&+g!==7)r.Z[g]=r.C[g]-glob(g)}
+ const par=(a,b)=>{const k=Object.keys(a.Z).filter(g=>b.Z[g]!=null);return k.length?{d:me(k.map(g=>Math.abs(a.Z[g]-b.Z[g]))),k:k.length}:null};
+ const Rg=[...new Set(Q.map(r=>r.raga))],mult=Rg.map(n=>Q.filter(r=>r.raga===n)).filter(v=>new Set(v.map(r=>r.int)).size>1);const A=[];for(const v of mult)for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++)if(v[i].int!==v[j].int)A.push([v[i],v[j]]);
+ const obs=me(A.map(([a,b])=>par(a,b)?.d).filter(x=>x!=null));
+ // nula: cada pareja se cambia por otra del mismo par de intérpretes... si no hay, un intérprete fijo y otra grabación del segundo con ≥3 notas comunes, raga distinto
+ const nul=[];for(let p=0;p<2000;p++){const o=[];for(const[a,b]of A){const k0=par(a,b)?.k||0;const c=Q.filter(r=>r.int===b.int&&r.raga!==a.raga&&(par(a,r)?.k||0)>=Math.min(3,k0));if(c.length)o.push(par(a,c[Math.floor(rnd()*c.length)]).d)}nul.push(me(o))}
+ console.log('T2 parejas del mismo raga',A.length,'(ragas '+mult.length+') |dif| media',obs.toFixed(2),'· nula (mismos intérpretes, otro raga)',me(nul).toFixed(2),'['+pct(nul,.025).toFixed(2)+'–'+pct(nul,.975).toFixed(2)+'] p',(nul.filter(x=>x<=obs).length/2000).toFixed(3));
+ // qué notas y ragas coinciden en apartarse de la media común: mismo signo y |z|≥8 en todos los intérpretes
+ const L=[];for(const v of mult)for(const g of Object.keys(v[0].Z)){const z=v.map(r=>r.Z[g]);if(z.every(x=>x!=null)&&(z.every(x=>x>6)||z.every(x=>x<-6)))L.push(v[0].raga+' '+SW[g]+' '+z.map(f).join('/'))}console.log('se apartan >6 cents en todos sus intérpretes:',L.join(' ; ')||'ninguna');
+ // tablas: predicción de intérprete no visto
+ const ET=[...Array(12).keys()].map(x=>100*x),er={JI:[],igual:[],comun:[],raga:[],comun2:[]},I=[...new Set(Q.map(r=>r.int))];for(const r of Q)for(const g in r.Z){const v=JI[g]+r.C[g],G=glob(g,q=>q.int===r.int);er.JI.push([r.int,Math.abs(v-JI[g])]);er.igual.push([r.int,Math.abs(v-ET[g])]);er.comun.push([r.int,Math.abs(v-JI[g]-G)]);const w=Q.filter(q=>q.raga===r.raga&&q.int!==r.int&&q.C[g]!=null);if(w.length){er.raga.push([r.int,Math.abs(r.C[g]-me(w.map(q=>q.C[g])))]);er.comun2.push([r.int,Math.abs(r.C[g]-G)])}}
+ for(const k in er){const pi=I.map(i=>er[k].filter(x=>x[0]===i).map(x=>x[1])).filter(v=>v.length);console.log('predice intérprete no visto:',{JI:'proporción justa',igual:'temperamento igual',comun:'tabla común medida',raga:'otro intérprete del mismo raga',comun2:'  (tabla común, en esas mismas notas)'}[k],'n',er[k].length,'error medio',me(er[k].map(x=>x[1])).toFixed(1),'por intérprete',pi.map(v=>me(v).toFixed(1)).join(' '))}
+ console.log('tabla común (cents):',[...Array(12).keys()].map(g=>SW[g]+' '+(JI[g]+glob(g)).toFixed(0)).join(' '));
+ // por persona
+ console.log('por intérprete G D N n g:',I.map(i=>i.split(' ')[0]+' '+[4,9,11,10,3].map(g=>{const v=Q.filter(r=>r.int===i&&r.C[g]!=null).map(r=>JI[g]+r.C[g]);return v.length?med(v).toFixed(0):'–'}).join('/')).join(' ; '));
+ // T1 con contexto: anterior abajo y siguiente arriba frente a lo contrario
+ const D=[];for(const r of Q)for(const g of r.G){const N=r.notas,u=[],d=[];N.forEach((x,i)=>{const s=N[i+1];if(x.g!==g||x.d<.2||x.e1<.6||x.pr==null||!s||s.pr==null||s.fr!==x.fr)return;if(x.pr<-70&&s.pr<-70)u.push(x.of);if(x.pr>70&&s.pr>70)d.push(x.of)});if(u.length>=3&&d.length>=3)D.push([r.int,med(u)-med(d)])}
+ const pi=I.map(i=>D.filter(x=>x[0]===i).map(x=>x[1])).filter(v=>v.length>1);const bo=[];for(let b=0;b<1000;b++){const s=[];for(let i=0;i<pi.length;i++)s.push(...pi[Math.floor(rnd()*pi.length)]);bo.push(med(s))}console.log('T1 línea que sube menos línea que baja: casos',D.length,f(med(D.map(x=>x[1]))),'IC',f(pct(bo,.025)),f(pct(bo,.975)))}

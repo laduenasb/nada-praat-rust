@@ -1,0 +1,39 @@
+File type = "ooTextFile"
+Object class = "OTMulti 2"
+
+<OptimalityTheory>
+0
+3
+"A"
+100
+100.5
+1
+"B"
+90
+91
+1
+"C"
+100
+99
+0.5
+5
+"pat /pa/"
+0
+1
+0
+"pat /pat/"
+1
+0
+0
+"pata /pat/"
+1
+1
+1
+"ka /pa/"
+0
+0
+1
+"ka /pap/"
+1
+0
+2

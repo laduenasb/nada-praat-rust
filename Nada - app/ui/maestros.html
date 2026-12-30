@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nāda</title>
+<style>
+:root{--bg:#4b2455;--deep:#35102a;--cr:#fdf3e3;--or:#ffc94d;--ln:color-mix(in srgb,var(--cr) 22%,transparent);--sv:color-mix(in srgb,var(--cr) 76%,transparent);--t:"Palatino Linotype","Book Antiqua",Palatino,serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;color:var(--cr);font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--deep);overflow-x:hidden}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;min-height:38px}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid var(--or);outline-offset:2px}[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:22px;padding:12px 22px;flex-wrap:wrap}h1{font:400 30px/1 var(--t);margin:0}nav{display:flex;gap:4px;flex:1 0 auto}nav a,nav b{color:inherit;text-decoration:none;font-weight:400;padding:8px 12px;border-radius:8px}nav b{background:var(--cr);color:var(--deep)}nav a:hover{background:#fff1}
+.lk{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:0 4px}.pr{background:var(--or);color:#2a1408;font-weight:600;padding:9px 20px;border-radius:8px}
+#todo{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;padding:0 22px 28px;align-items:start}
+#bib{list-style:none;margin:0;padding:0}#bib li{border-top:1px solid var(--ln)}#bib button{display:block;width:100%;text-align:left;padding:10px 8px}#bib button:hover{background:#fff1}#bib [aria-current=true]{background:var(--cr);color:var(--deep)}#bib b{display:block;font:400 18px/1.2 var(--t)}#bib small{display:block;color:var(--sv);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bib [aria-current=true] small{color:inherit}
+.fila{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}.seg{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.seg button{padding:6px 12px}.seg button+button{border-left:1px solid var(--ln)}.seg [aria-pressed=true]{background:var(--cr);color:var(--deep)}
+#obra{display:grid;gap:12px}#cab{display:flex;gap:6px 24px;align-items:baseline;flex-wrap:wrap}#cab h2{font:400 34px/1.1 var(--t);margin:0}#cab p{margin:0;color:var(--sv);flex:1}
+#esc{position:relative;background:var(--bg);border-radius:12px;overflow:hidden}canvas{display:block;width:100%;touch-action:none}#vista{height:78px;cursor:pointer;background:#0002}#rio{height:min(50vh,520px);min-height:300px;cursor:crosshair}
+#sel{background:var(--deep);border-top:1px solid var(--ln);padding:4px 12px;display:flex;gap:2px 12px;flex-wrap:wrap;align-items:center}#sel span{color:var(--sv)}
+#reloj{font-variant-numeric:tabular-nums;color:var(--sv);min-width:104px}#play{min-width:112px}label.z{display:flex;gap:8px;align-items:center;color:var(--sv)}input[type=range]{accent-color:var(--or);width:120px}
+#aviso{min-height:22px;color:var(--or)}[role=tablist]{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--ln)}[role=tab]{padding:8px 14px;border-bottom:3px solid transparent}[role=tab][aria-selected=true]{border-color:var(--or)}[role=tabpanel]{padding-top:4px}
+#lin{max-height:320px;overflow:auto;border:1px solid var(--ln);border-radius:8px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:var(--deep);text-align:left;font-weight:600}td,th{padding:5px 12px;border-top:1px solid var(--ln)}tbody tr{cursor:pointer}tbody tr:hover{background:#fff1}tr.ya{background:var(--cr)!important;color:var(--deep)}td:nth-child(3){font:18px/1 var(--t)}
+.ex{color:var(--sv);max-width:74ch;margin:8px 0}#tona{height:230px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}.campo{display:grid;gap:4px}.campo input,.campo select,#busca{background:#0003;border:1px solid var(--ln);border-radius:8px;padding:8px 11px;min-height:40px;width:100%}select option{background:var(--deep)}
+#cand button{border:1px solid var(--ln);border-radius:8px;padding:6px 12px;text-align:left}#cand [aria-pressed=true]{background:var(--cr);color:var(--deep)}#cand small{display:block}
+#vacio{padding:7vh 0;max-width:56ch}#vacio h2{font:400 40px/1.15 var(--t);margin:0 0 12px}#vacio p{font-size:17px;color:var(--sv)}#mide{padding:60px 24px}progress{width:100%;height:8px;accent-color:var(--or)}
+dialog{background:#fbf3e4;color:#2c1a16;border:0;border-radius:14px;max-width:820px;width:calc(100% - 32px);padding:26px 30px;max-height:86vh}dialog::backdrop{background:#0009}dialog h2{font:400 28px/1.2 var(--t);margin:0 0 10px}dialog h3{font:400 20px/1.2 var(--t);margin:20px 0 4px}dialog p,dialog li{max-width:68ch}dialog .c{position:sticky;top:0;float:right;background:#2c1a16;color:#fbf3e4;border-radius:8px;padding:6px 16px;z-index:2}dialog #busca{background:#fff;border-color:#2c1a1655}dialog td,dialog th{border-color:#2c1a1633}dialog th{background:#fbf3e4}dialog tbody tr{cursor:default}dialog .lk{color:#7a2430;padding:0;min-height:0;text-align:left}
+@media(max-width:900px){#todo{grid-template-columns:1fr}.dos{grid-template-columns:1fr}#bib{display:flex;overflow-x:auto}#bib li{border:0;flex:0 0 190px}}
+#filtro-bib{box-sizing:border-box;width:100%;margin:8px 0;padding:8px}
+#coleccion-estado,#resumen-medida{margin:8px 0;color:var(--sv)}
+#video-original{display:block;width:100%;max-height:45vh;margin-top:12px;background:#000}
+#video-original[hidden]{display:none}
+
+@media(min-width:901px){#bib{max-height:65vh;overflow:auto;scrollbar-width:thin}aside{position:sticky;top:8px}}
+#estudio{border-block:1px solid var(--ln);padding:10px 0;margin:8px 0}
+#estudio summary{cursor:pointer;color:var(--cr);font-weight:600}
+#estudio p{line-height:1.5;margin:8px 0}
+#guia,#ventanas{display:flex;gap:6px;flex-wrap:wrap;max-height:134px;overflow:auto;padding:4px}
+#estudio button,#estudio select{background:#0003;border:1px solid var(--ln);color:inherit;border-radius:8px;padding:7px 10px}
+#estudio option{background:#34192c;color:white}
+#estudio button:hover,#estudio button[aria-pressed=true]{background:#fff2;border-color:#ffcf83}
+#estudio button:disabled{opacity:.55;cursor:default}
+#fuente-datos,#lectura{font-size:15px}
+#ventanas button{min-width:74px;font-size:13px;border-bottom:4px solid transparent}
+#estudio h3{font-size:16px;margin:14px 0 6px}
+#aviso-sa{color:#ffdb9e}
+#ventanas small{display:block;color:var(--sv)}
+#autrim{border-block:1px solid var(--ln);padding:10px 0;display:grid;gap:8px}#autrim p{margin:0;max-width:92ch}#autrim .nota{color:var(--sv);font-size:14px}
+#autrim button,#autrim select{background:#0003;border:1px solid var(--ln);border-radius:8px;padding:7px 12px}#autrim button:hover:enabled{background:#fff2}#difA:empty{display:none}
+.marca{display:flex;gap:9px;align-items:center;min-height:38px;cursor:pointer;font-weight:600}.marca input{width:20px;height:20px;accent-color:#8ff5c6}
+#leyA{display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--sv);font-size:14px}#leyA span{display:flex;gap:7px;align-items:center}#leyA svg{flex:none}
+@media(max-width:700px){#sel{gap:0 12px}header{padding:10px 14px;gap:8px 14px}#todo{padding:0 14px 24px}}
+</style></head><body>
+<header><h1>Nāda</h1><nav aria-label="Modo"><b aria-current="page">Maestros</b><a href="/sonido">Laboratorio</a><a href="/componer">Componer</a></nav><button class="lk" id="bRagas">Ragas</button><button class="lk" id="bAyuda">Cómo leerlo</button><button class="pr" id="abrir">Abrir grabación</button></header>
+<div id="todo"><aside>
+<button class="lk" id="importar-ragas">Importar carpeta de ragas</button>
+<input type="search" id="filtro-bib" aria-label="Buscar en la biblioteca" placeholder="Raga, intérprete o archivo">
+<p id="coleccion-estado" role="status"></p>
+<ul id="bib" aria-label="Grabaciones"></ul>
+</aside>
+<main><section id="vacio" hidden><h2>Mira la melodía mientras suena</h2><p>Abre una grabación de una voz o un instrumento. Nāda dibuja su melodía, saca las notas y te deja tocarla con otro instrumento.</p><p>También puedes arrastrar aquí uno o varios archivos de audio.</p><button class="pr" id="abrir2">Abrir grabación</button></section>
+<section id="mide" hidden><h2 id="mT" style="font:400 30px var(--t)"></h2><p id="mP" role="status"></p><progress id="mB" max="100" value="0"></progress><button class="lk" id="mQ" hidden>Quitar de la lista</button></section>
+<section id="obra" hidden>
+<div id="cab"><h2 id="tit"></h2><p id="sub"></p><a class="lk" id="nuevo" style="color:inherit" hidden>Componer algo nuevo en este raga</a><button class="lk" id="datos">Raga y Sa</button><a class="lk" id="alLab" style="color:inherit" href="/sonido">Ver el sonido en el laboratorio</a></div>
+<p id="resumen-medida"></p>
+<details id="estudio">
+<summary>Estudio guiado · Sa, fuentes y tramos de 10 s</summary>
+<p id="aviso-sa"></p>
+<label for="criterio">Mi observación sobre Sa y la grabación</label>
+<input id="criterio" maxlength="500" placeholder="Qué escuché, en qué momento y por qué elegí este Sa" style="display:block;width:100%;background:#0002;border:1px solid var(--ln);padding:9px;border-radius:8px;margin:6px 0">
+<div class="fila"><button id="revisar-sa">Revisar Sa</button><button id="validar-sa">Marcar Sa como revisado</button><button id="restaurar-sa">Usar estimación inicial</button></div>
+<div id="referencia">
+<h3>Music in Motion · AUTRIM</h3>
+<p id="fuente-datos"></p><p id="contraste"></p>
+<div class="fila"><button id="ficha-web">Leer ficha y ver interpretación</button>
+<label>Montaje local <select id="vinculo"><option value="">Sin comprobar</option><option value="si">Confirmé la misma edición</option><option value="no">Es otra edición</option></select></label></div>
+<p id="eje"></p>
+<div class="fila"><button id="ver-eje">Ver eje a los 45 s</button><button id="usar-eje">Usar el Sa del vídeo</button><small>Cambia la referencia de las notas. La detección original se conserva.</small></div>
+<p id="instruccion"></p><div id="guia"></div>
+</div>
+<h3>Medida original de Nāda</h3>
+<p>Elige un intervalo para situar el cursor. Usa Escuchar y Repetir para estudiarlo. Una coincidencia puede seguir el acompañamiento o cambiar de voz.</p>
+<p id="pares"></p>
+<p id="lectura" aria-live="polite"></p><div id="ventanas"></div>
+<button id="duda">Ir al siguiente tramo con discrepancias ≥ 10 %</button>
+<button id="informe">Guardar estudio y correcciones (JSON)</button>
+</details>
+<button class="lk" id="ver-video" aria-controls="video-original" aria-expanded="false" hidden>Ver vídeo original</button>
+<video id="video-original" playsinline preload="metadata" hidden></video>
+<div id="esc"><canvas id="vista" tabindex="0" role="slider" aria-label="Recorrido de la grabación" aria-valuemin="0"></canvas><canvas id="rio" role="img" aria-label="Melodía de la grabación, que avanza con el sonido"></canvas>
+<div id="sel" hidden><span id="selT"></span><button class="lk" data-o="rep">Repetir</button><button class="lk" data-o="sube">Octava arriba</button><button class="lk" data-o="baja">Octava abajo</button><button class="lk" data-o="praat">Usar la otra medida</button><button class="lk" data-o="autrim" id="oAut" hidden>Usar la curva de AUTRIM aquí</button><button class="lk" data-o="calla">No es melodía</button><button class="lk" data-o="bien">Está bien</button><button class="lk" data-o="auto">Volver a la medida</button><button class="lk" data-o="fuera">Cerrar</button></div></div>
+<div class="fila"><button class="pr" id="play">Escuchar</button><span id="reloj"></span><div class="seg" id="oir" role="group" aria-label="Qué suena"><button data-i="">Original</button><button data-i="trazo">Trazo</button><button data-i="bansuri">Bansuri</button><button data-i="sarangi">Sarangi</button><button data-i="veena">Veena</button></div>
+<div class="seg" id="vel" role="group" aria-label="Velocidad"><button data-v="0.5">½</button><button data-v="0.75">¾</button><button data-v="1">1×</button></div><label class="z">Ver <input type="range" id="zoom" min="3" max="40" step="1"><span id="zT"></span></label></div>
+<section id="autrim" aria-label="Comparar con AUTRIM" hidden>
+<div class="fila"><label class="marca"><input type="checkbox" role="switch" id="verA">Curva de AUTRIM</label>
+<div id="leyA"><span><svg width="34" height="12" aria-hidden="true"><path d="M2 6h30" stroke="#ffc94d" stroke-width="3" stroke-linecap="round"/></svg>Nāda, línea llena</span><span><svg width="34" height="12" aria-hidden="true"><rect x="2" y="2" width="30" height="8" rx="4" fill="none" stroke="#8ff5c6" stroke-width="2"/></svg>AUTRIM, tubo hueco</span><span id="leyR"><svg width="44" height="14" aria-hidden="true" stroke="#8ff5c6"><path d="M3 0v14M8 0v14" stroke-width="1.5"/><path d="M22 0v14" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M38 0v14" opacity=".45"/></svg>sam, khali y vibhag de AUTRIM</span></div></div>
+<p id="totA"></p>
+<div class="fila"><label class="z">Buscar <select id="tipoA"></select></label><button id="sigA">Siguiente desacuerdo con AUTRIM</button><button id="samA" hidden>Usar el sam de AUTRIM</button></div>
+<div id="confA" class="fila" role="group" aria-labelledby="confT" hidden><span id="confT"></span><button id="samSi">Añadir</button><button id="samNo">Cancelar</button></div>
+<p id="difA" role="status"></p>
+<p class="nota">Leída de la imagen del vídeo; unos 6 cents por píxel. Es la lectura de AUTRIM, no la verdad absoluta.<span id="notaR"> El sam, el khali y el vibhag los deduce la app por el color y el orden de las rayas.</span></p>
+</section>
+<div id="aviso" role="status"></div>
+<div role="tablist" aria-label="Detalles"><button role="tab" data-p="pNotas">Notas</button><button role="tab" data-p="pAfina">Afinación</button><button role="tab" data-p="pRitmo">Ritmo</button><button role="tab" data-p="pRaga">Raga y Sa</button><button role="tab" data-p="pSaca">Guardar</button></div>
+<div role="tabpanel" id="pNotas"><p class="ex" id="nR"></p><div id="lin"><table><thead><tr><th>Inicio</th><th>Dura</th><th>Nota</th><th>Desvío</th><th>Gesto</th><th>Medida</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div role="tabpanel" id="pAfina" hidden><p class="ex" id="aR"></p><canvas id="tona" role="img" aria-label="Cuánto suena cada altura"></canvas></div>
+<div role="tabpanel" id="pRitmo" hidden><p class="ex">Mientras suena, pulsa la tecla T en cada sam, el primer tiempo del ciclo. Si eliges el tala, la app reparte los demás tiempos entre un sam y el siguiente.</p><div class="fila"><button class="pr" id="bSam">Marcar sam (T)</button><button class="lk" id="xSam">Quitar el más cercano</button><button class="lk" id="xSams">Quitar todos</button><label class="z">Tala <select id="tala" style="background:var(--deep);border:1px solid var(--ln);border-radius:8px;padding:6px 10px"></select></label><label class="lk" style="cursor:pointer">Leer un TextGrid de PRAAT<input type="file" id="tg" accept=".TextGrid" style="position:absolute;opacity:0;width:1px"></label></div><p class="ex" id="rR"></p></div>
+<div role="tabpanel" id="pRaga" hidden><div class="dos"><div class="campo"><label for="fR">Raga</label><input id="fR" list="lR" autocomplete="off"><datalist id="lR"></datalist></div><div class="campo"><label for="fM">Intérprete e instrumento</label><input id="fM" autocomplete="off"></div></div>
+<p class="ex" id="rI"></p><h3 style="font:400 20px var(--t);margin:14px 0 6px">¿Dónde está Sa?</h3><p class="ex">Sa es la nota de casa, y cada grabación tiene la suya. La app la busca en la tanpura y en la melodía. Si dudas, elige el Sa con el porcentaje más alto.</p><div class="fila" id="cand"></div>
+<div class="fila" style="margin-top:12px"><label class="z">Otro Sa, en Hz <input id="fS" inputmode="decimal" style="width:92px;background:#0003;border:1px solid var(--ln);border-radius:8px;padding:6px 10px"></label><button class="lk" id="oSa">Oír Sa</button><button class="lk" id="reM">Volver a medir con Sa automático</button><button class="lk" id="qui">Quitar de la lista</button></div></div>
+<div role="tabpanel" id="pSaca" hidden><p class="ex">Se guarda la melodía con tus correcciones. La grabación original no se copia ni se modifica.</p><div class="fila"><button class="lk" data-x="csv">Notas para Excel (CSV)</button><button class="lk" data-x="txt">Notas escritas (TXT)</button><button class="lk" data-x="mid">MIDI</button><button class="lk" data-x="PitchTier">Curva para PRAAT</button><button class="lk" data-x="TextGrid">Notas y sam para PRAAT</button><button class="lk" data-x="wav" id="xW">Audio del instrumento (WAV)</button></div><p class="ex">En MIDI, Sa es el Do central y la curva va en el pitch bend: pon su rango en 24 semitonos.</p></div>
+</section></main></div>
+<dialog id="dAyuda"><button class="c">Cerrar</button><h2>Cómo leerlo</h2><p>La línea azul es el ahora. La melodía viene de la derecha y sube o baja con la altura del sonido. Hay una raya por semitono; las del raga llevan nombre.</p>
+<ul><li><b>Línea continua:</b> los dos medidores de Nāda coinciden.</li><li><b>Puntos:</b> el segundo medidor da otra altura o no da ninguna. En los vídeos de AUTRIM nuestra línea acertó aquí unas 9 de cada 10 veces, así que escucha antes de cambiarla.</li><li><b>Hueco:</b> no se oye melodía.</li><li><b>Raya clara al pie:</b> trozo que has corregido tú.</li></ul>
+<h3>Las notas</h3><p>S r R g G m M P d D n N. La m es Ma natural y la M es Ma tivra. Un apóstrofo indica la octava aguda y un punto, la grave. Los signos / y \ son deslizamientos, y ~ una oscilación.</p>
+<h3>Corregir</h3><p>Arrastra sobre la melodía para elegir un trozo. Después puedes subirlo o bajarlo una octava, usar la del segundo medidor o indicar que ahí no hay melodía.</p>
+<p>Con el teclado: I marca el inicio del trozo en la línea azul y F, el final. Ctrl+Z deshace.</p>
+<h3>Comparar con AUTRIM</h3><p>En los vídeos de Music in Motion puedes ver encima la curva que dibujó AUTRIM: un tubo hueco verde. Si nuestra línea va por dentro, las dos lecturas coinciden. Las marcas verdes del recorrido señalan los desacuerdos. Ninguna de las dos es siempre la buena: escucha y decide.</p><p>Las rayas verticales verdes son las que AUTRIM colocó a mano: sam, khali y tali. En Rupak el ciclo empieza en khali, y ahí la app lo cuenta como sam.</p><p>«Usar la curva de AUTRIM aquí» cambia solo el trozo elegido y se puede deshacer. Una doble raya al pie lo recuerda, y sus notas llevan un asterisco o la palabra AUTRIM al guardarlas.</p>
+<h3>Original e instrumento</h3><p>«Original» es la grabación, intacta. Los demás botones tocan la altura y la fuerza medidas. No imitan el timbre del músico, y heredan los errores de la medida.</p>
+<h3>Qué precisión tiene</h3><p>En piezas sintéticas de altura conocida, con tanpura y tambor, la línea continua acertó en el 96 % de los casos. En 111 vídeos de canto de AUTRIM coincidió con su curva en el 99 % (a menos de medio semitono), pero no cubre toda la melodía: falta o queda en puntos cerca de una quinta parte. Una voz con poca compañía se mide mejor que un grupo. Con varios músicos a la vez, la app puede saltar de uno a otro.</p>
+<h3>Teclas</h3><p>Espacio: escuchar o parar. Flechas: 5 segundos. A: cambiar entre el original y el instrumento. T: marcar sam. I y F: inicio y final de un trozo. Esc: soltar el trozo. Ctrl+Z: deshacer.</p>
+<h3>De dónde viene</h3><p>La forma de mostrar la melodía sigue a <button class="lk" data-u="https://autrimncpa.wordpress.com/">Music in Motion</button>, el proyecto AUTRIM del NCPA y la Universidad de Ámsterdam. El gráfico de afinación sigue el manual de PRAAT para musicólogos de Wim van der Meer. La altura la miden dos medidores propios; el segundo sigue el método que publicó D. J. Hermes en 1988. Durante el desarrollo se comparan con <button class="lk" data-u="https://www.praat.org/">PRAAT</button>, que ya no va dentro de Nāda. Nāda no tiene relación con esos proyectos.</p></dialog>
+<dialog id="dRagas"><button class="c">Cerrar</button><h2>Ragas de Music in Motion</h2><p>Las notas y la hora son las que da AUTRIM para la versión que presenta. Sus vídeos se ven en su página.</p><input id="busca" type="search" placeholder="Buscar un raga o un intérprete" aria-label="Buscar un raga o un intérprete"><table><thead><tr><th>Raga</th><th>Notas</th><th>Hora</th><th>Intérpretes</th></tr></thead><tbody id="tR"></tbody></table></dialog>
+<script src="/notas.js"></script><script src="/estudio.js"></script><script src="/maestros.js"></script></body></html>

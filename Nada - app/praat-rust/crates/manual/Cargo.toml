@@ -1,0 +1,18 @@
+[package]
+name = "praat-manual"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "El manual de Praat 7.0.04 en Rust: páginas, enlaces, búsqueda, lectura y escritura en HTML"
+
+[lib]
+name = "praat_manual"
+
+[dependencies]
+praat-melder = { path = "../melder" }
+praat-numeros = { path = "../numeros" }
+
+[profile.release]
+debug = false
+
+[workspace]

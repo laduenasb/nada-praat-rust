@@ -1,0 +1,14 @@
+clases	orden	prueba	comparaciones
+AmplitudeTier+Sound	View & Edit	editores_combinados.py	5
+DurationTier+Sound	View & Edit	editores_combinados.py	5
+IntensityTier+Sound	View & Edit	editores_combinados.py	5
+PitchTier+Sound	View & Edit	editores_combinados.py	5
+RealTier+Sound	View & Edit	editores_combinados.py	5
+PointProcess+Sound	View & Edit	editores_combinados.py	5
+CubeGrid+Sound	View & Edit	editores_combinados.py	5
+NoulliGrid+Sound	View & Edit	editores_combinados.py	5
+SpellingChecker+TextGrid	View & Edit	editores_combinados.py	5
+Sound+SpellingChecker+TextGrid	View & Edit	editores_combinados.py	5
+Sound+FormantPath	View & Edit	editores_combinados.py	5
+TextGrid+FormantPath	View & Edit	editores_combinados.py	5
+Sound+TextGrid+FormantPath	View & Edit	editores_combinados.py	5

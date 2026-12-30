@@ -1,0 +1,6 @@
+// pasos emparejados verdad/medida en el banco: ¿acorta el medidor los pasos?
+const fs=require('fs'),{mide,Notas,med,RAIZ}=require('./mide.cjs');const B=RAIZ+'/Laboratorio/Nada-ragas/',o={u:[],d:[]};
+for(const f of fs.readdirSync(B+'banco-sintetico').filter(f=>f.endsWith('.json'))){const n=f.slice(0,-5),v=JSON.parse(fs.readFileSync(B+'banco-sintetico/'+f)).v,D=Notas.aplica(Notas.abre(JSON.parse(fs.readFileSync(B+'rs/b_'+n+'.json'))),[]);const N=Math.min(D.n,v.length);let i=1;
+ // en la verdad, tramos monótonos entre mesetas: comparar tiempo 10–90 en las dos curvas
+ const flat=k=>v[k]!=null&&v[k-6]!=null&&Math.abs(v[k]-v[k-6])<8;for(let k=10;k<N-60;k++){if(!flat(k)||flat(k+1))continue;let j=k+1;while(j<Math.min(N-10,k+70)&&v[j]!=null&&!(flat(j+6)))j++;if(j>=k+70||v[j]==null)continue;const a=v[k],b=v[j+5],dl=b-a;if(!(Math.abs(dl)>=90&&Math.abs(dl)<550))continue;const T=(c,ok)=>{let p=null,q=null;for(let m=k-3;m<=j+6;m++){if(!ok(m))return null;const y=(c[m]-a)/dl;if(y>.1&&p==null)p=m;if(y>=.9&&q==null)q=m}return p!=null&&q!=null?(q-p)*10:null};const t=T(v,m=>v[m]!=null),d=T(D.c,m=>D.e[m]>0);if(t!=null&&d!=null)o[dl>0?'u':'d'].push([t,d]);k=j}}
+for(const k in o)console.log(k==='u'?'suben':'bajan',o[k].length,'verdad',med(o[k].map(x=>x[0])),'medida',med(o[k].map(x=>x[1])),'dif mediana',med(o[k].map(x=>x[1]-x[0])))

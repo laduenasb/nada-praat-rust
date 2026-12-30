@@ -1,0 +1,60 @@
+
+=== C:\Users\Usuario\AppData\Local\Temp\claude\s\508051374889\scratchpad\j\fin ===
+Juez A (melodía), khayal: separación 0.77 [0.66–0.88], d 1.08 | a tamaño de un intérprete   - , d   -  | SUELO humano 0.72, d 0.81
+         distancia 1.41 [1.23–1.59]  frente a humano 1.10 [1.02–1.27]; variedad entre piezas 1.04 de la real
+         por forma: contemplativa alap 1.39 [1.10–1.67]; instrumental alap 1.28 [0.98–1.56]; khayal alap 1.55 [1.30–1.83]; instrumental lento 1.72 [1.49–1.98]; khayal lento 1.5 [1.32–1.71]; instrumental vivo 1.38 [1.22–1.54]; khayal vivo 1.07 [0.99–1.17]; dhrupad dhr-alap 1.87 [1.74–2.00]; dhrupad dhr-tala 2.4 [2.23–2.58]; (Bhawalkar frente a sí mismo 1.22)
+Juez B (curva y tiempo), khayal: separación 0.99 [0.98–1.00], d 3.46 | a tamaño de un intérprete   - , d   -  | SUELO humano 0.82, d 1.38
+         distancia 1.61 [1.55–1.69]  frente a humano 1.19 [1.05–1.34]; variedad entre piezas 0.71 de la real
+         por forma: contemplativa alap 1.38 [1.28–1.48]; instrumental alap 1.32 [1.24–1.40]; khayal alap 1.43 [1.36–1.49]; instrumental lento 2.04 [1.87–2.22]; khayal lento 1.75 [1.64–1.87]; instrumental vivo 1.69 [1.59–1.78]; khayal vivo 1.52 [1.47–1.57]; dhrupad dhr-alap 2.96 [2.76–3.12]; dhrupad dhr-tala 2.9 [2.63–3.10]; (Bhawalkar frente a sí mismo 1.17)
+Juez C (raga): primero 90 % [77–100] de 69 candidatos, 95 % sin contar parientes; margen 0.514; orden de notas 9.1 sigmas sobre barajado (n=162)
+Juez D (copia): mediana 26.2 bits, máximo 36.7; avisos 1, copias 0 de 162 | entre grabaciones reales: mediana 26.2, p95 34.8, máximo 41.8
+         revisar: Marwa|khayal|z2|lento 36.7 bits, 11 notas
+Juez E dentro_lento: repite 16 % [12–19]; real 15 % (p10-p90 [8–27])
+Juez E dentro_vivo: repite 13 % [9–18]; real 11 % (p10-p90 [6–15])
+Juez E entre semillas: comparten 17 % [13–21] de giros de 5 notas; dos intérpretes del mismo raga 13 %
+Auditor propio de Nāda: 63/63
+
+Distancia A/B por raga y forma (menos es más humano)
+raga           contemplativa         dhrupad    instrumental          khayal   C 1.º  margen
+Bhairav          0.85 / 1.66     1.93 / 2.16     1.12 / 1.86     1.13 / 1.83     83 % 0.19  Gunakri, Ramkali
+Bhimpalasi       1.48 / 1.63     1.87 / 2.92     1.49 / 1.78     1.26 / 1.72    100 % 0.34  
+Bhoopali         1.79 / 1.35     2.07 / 3.17     1.36 / 1.61     1.45 / 1.58    100 % 0.51  
+Deshkar          1.63 / 1.36     2.35 / 3.19     1.98 / 1.75     1.72 / 1.64     78 % 0.07  Kalavati
+Kamod            2.19 / 1.42     2.39 / 2.97     1.86 / 1.72     1.94 / 1.66    100 % 0.39  
+Malkauns         1.13 / 1.30     2.12 / 3.08     1.38 / 1.61     1.36 / 1.55    100 % 0.49  
+Marwa            1.59 / 1.30     1.87 / 3.18     1.60 / 1.59     1.54 / 1.54    100 % 1.71  
+Todi             0.94 / 1.12     1.91 / 2.75     1.26 / 1.64     1.22 / 1.48    100 % 0.78  
+Yaman            0.86 / 1.29     1.94 / 3.00     1.08 / 1.58     1.05 / 1.51     44 % 0.16  Yaman kalyan
+
+=== C:\Users\Usuario\AppData\Local\Temp\claude\s\508051374889\scratchpad\j\orig ===
+Juez A (melodía), khayal: separación 0.87 [0.80–0.94], d 1.66 | a tamaño de un intérprete   - , d   -  | SUELO humano 0.72, d 0.81
+         distancia 1.84 [1.74–1.94]  frente a humano 1.10 [1.02–1.27]; variedad entre piezas 1.16 de la real
+         por forma: contemplativa alap 1.8 [1.55–2.03]; instrumental alap 1.71 [1.45–2.01]; khayal alap 1.89 [1.68–2.13]; instrumental lento 1.58 [1.44–1.77]; khayal lento 1.99 [1.92–2.06]; instrumental vivo 1.4 [1.13–1.63]; khayal vivo 1.47 [1.34–1.61]; dhrupad dhr-alap 2.11 [1.93–2.28]; dhrupad dhr-tala 2.36 [1.96–2.70]; (Bhawalkar frente a sí mismo 1.22)
+Juez B (curva y tiempo), khayal: separación 0.99 [0.98–1.00], d 3.52 | a tamaño de un intérprete   - , d   -  | SUELO humano 0.82, d 1.38
+         distancia 1.87 [1.80–1.95]  frente a humano 1.19 [1.05–1.34]; variedad entre piezas 0.89 de la real
+         por forma: contemplativa alap 1.36 [1.24–1.48]; instrumental alap 1.29 [1.15–1.41]; khayal alap 1.44 [1.34–1.54]; instrumental lento 1.87 [1.75–1.98]; khayal lento 2.16 [2.10–2.23]; instrumental vivo 1.8 [1.64–1.97]; khayal vivo 1.73 [1.55–1.91]; dhrupad dhr-alap 3.17 [2.96–3.35]; dhrupad dhr-tala 3.35 [3.19–3.49]; (Bhawalkar frente a sí mismo 1.17)
+Juez C (raga): primero 81 % [62–96] de 69 candidatos, 85 % sin contar parientes; margen 0.424; orden de notas 6.8 sigmas sobre barajado (n=161)
+Juez D (copia): mediana 25.7 bits, máximo 35.5; avisos 0, copias 0 de 162 | entre grabaciones reales: mediana 26.2, p95 34.8, máximo 41.8
+Juez E dentro_lento: repite 20 % [15–24]; real 15 % (p10-p90 [8–27])
+Juez E dentro_vivo: repite 9 % [5–15]; real 11 % (p10-p90 [6–15])
+Juez E entre semillas: comparten 16 % [12–20] de giros de 5 notas; dos intérpretes del mismo raga 13 %
+Auditor propio de Nāda: 63/63
+
+Distancia A/B por raga y forma (menos es más humano)
+raga           contemplativa         dhrupad    instrumental          khayal   C 1.º  margen
+Bhairav          1.14 / 1.46     2.12 / 2.62     1.15 / 1.60     1.70 / 1.82     41 % -0.01  Gunakri, Lalit, Ramkali
+Bhimpalasi       2.03 / 1.74     2.07 / 3.06     1.44 / 1.75     1.73 / 2.00     89 % 0.20  Bahar, Jog
+Bhoopali         2.00 / 1.38     2.11 / 3.50     1.69 / 1.83     1.96 / 1.93    100 % 0.42  
+Deshkar          1.92 / 1.41     2.73 / 3.56     1.81 / 1.70     1.84 / 2.02     78 % 0.08  Kalavati
+Kamod            2.26 / 1.33     2.53 / 3.36     1.95 / 1.61     2.01 / 1.88     94 % 0.22  Nat bhairav
+Malkauns         1.46 / 1.28     2.19 / 3.47     1.72 / 1.93     1.76 / 1.97    100 % 0.45  
+Marwa            2.29 / 1.40     2.49 / 3.18     1.89 / 1.60     2.14 / 1.79    100 % 1.83  
+Todi             1.63 / 1.02     1.90 / 3.12     1.16 / 1.35     1.73 / 1.73     94 % 0.63  Gujari todi
+Yaman            1.48 / 1.18     1.55 / 3.19     1.24 / 1.50     1.66 / 1.74     28 % -0.03  Hansadhvani, Yaman kalyan
+
+=== diferencia emparejada (segunda menos primera; negativo = más cerca de lo humano en A y B; en C, positivo = mejor) ===
+A: +0.431 IC95 [0.296–0.540] (n=144, remuestreo por raga)
+B: +0.262 IC95 [0.171–0.332] (n=144, remuestreo por raga)
+C: -0.115 IC95 [-0.187–-0.036] (n=107, remuestreo por raga)
+
+99 s

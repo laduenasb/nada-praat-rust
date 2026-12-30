@@ -1,0 +1,36 @@
+// Centros de nota: error de Sa, subir/bajar, registro, y si el raga explica algo una vez descontado el intérprete
+const fs=require('fs'),{med,pct,sd,SW,JI}=require('./mide.cjs');const M=process.argv[2]||'eje',R=JSON.parse(fs.readFileSync(__dirname+`/datos/real-${M}.json`));let sem=7;const rnd=()=>{sem=sem+0x6D2B79F5|0;let t=Math.imul(sem^sem>>>15,1|sem);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f1=x=>isNaN(x)?'–':(x>0?'+':'')+x.toFixed(1),ic=(L,fn,B=400)=>{const o=[];for(let b=0;b<B;b++){const S=[];for(let i=0;i<L.length;i++)S.push(L[Math.floor(rnd()*L.length)]);const v=fn(S);if(!isNaN(v))o.push(v)}return[pct(o,.025),pct(o,.975)]};
+const grupos=(v)=>{const m={};for(const x of v)(m[x.fr]=m[x.fr]||[]).push(x);return Object.values(m)};
+const buena=x=>x.d>=.2&&x.e1>=.6;
+// error de Sa: centro del Sa quieto y del Pa quieto de cada grabación
+const sa=[],pa=[];for(const r of R){r.N=r.notas.filter(buena);const s=r.N.filter(x=>x.g===0).map(x=>x.of),p=r.N.filter(x=>x.g===7).map(x=>x.of);r.s0=s.length>=8?med(s):NaN;r.p0=p.length>=8?med(p):NaN;if(!isNaN(r.s0))sa.push(r.s0);if(!isNaN(r.p0))pa.push(r.p0)}
+console.log('Sa quieto medio por grabación: n',sa.length,'mediana',f1(med(sa)),'sd',sd(sa).toFixed(1),'rango',f1(Math.min(...sa)),f1(Math.max(...sa)),'| Pa-702: n',pa.length,f1(med(pa)),'sd',sd(pa).toFixed(1),'| Pa-Sa sd',sd(R.filter(r=>!isNaN(r.s0+r.p0)).map(r=>r.p0-r.s0)).toFixed(1));
+console.log('sa vs sa_auto (cents) sd',sd(R.map(r=>1200*Math.log2(r.sa/r.sa_auto)).filter(x=>Math.abs(x)<60)).toFixed(1));
+// centro por grabación y nota, referido al sa dado y al propio Sa cantado
+const C=[];for(const r of R)for(const g of r.G){const v=r.N.filter(x=>x.g===g);if(v.length<10)continue;const G=grupos(v),i=ic(G,S=>med(S.flat().map(x=>x.of)),200);C.push({r,raga:r.raga,int:r.int,g,n:v.length,of:med(v.map(x=>x.of)),i,iq:pct(v.map(x=>x.of),.75)-pct(v.map(x=>x.of),.25)})}
+console.log('\nPor nota (todas las grabaciones), desvío respecto a JI: mediana [p10,p90 entre grabaciones], ancho intercuartil dentro de una grabación, y margen IC típico');
+for(let g=0;g<12;g++){const v=C.filter(x=>x.g===g);if(v.length<4)continue;console.log(SW[g],'grab',v.length,'JI',JI[g],'centro',f1(med(v.map(x=>x.of))),'→',(JI[g]+med(v.map(x=>x.of))).toFixed(0),'['+f1(pct(v.map(x=>x.of),.1)),f1(pct(v.map(x=>x.of),.9))+']','IQR',med(v.map(x=>x.iq)).toFixed(1),'±IC',med(v.map(x=>(x.i[1]-x.i[0])/2)).toFixed(1))}
+// subir/bajar, dentro de cada grabación y nota
+console.log('\nT1 subiendo - bajando (cents), notas ≥0,2 s con anterior a ≤500 cents; remuestreo por intérpretes');
+for(const dm of[.2,.5,1]){const D=[];for(const r of R)for(const g of r.G){const u=r.N.filter(x=>x.d>=dm&&x.g===g&&x.pr!=null&&x.pr<-70&&x.pr>-500).map(x=>x.of),d=r.N.filter(x=>x.d>=dm&&x.g===g&&x.pr!=null&&x.pr>70&&x.pr<500).map(x=>x.of);if(u.length>=4&&d.length>=4)D.push({int:r.int,g,x:med(u)-med(d),w:1})}const I=[...new Set(D.map(x=>x.int))].map(i=>D.filter(x=>x.int===i));console.log('d≥',dm,'casos',D.length,'mediana',f1(med(D.map(x=>x.x))),'IC',ic(I,S=>med(S.flat().map(x=>x.x))).map(f1).join(' a '),'por intérprete',I.map(v=>f1(med(v.map(x=>x.x)))).join(' '));if(dm===.2)console.log('  por nota',[...Array(12).keys()].map(g=>{const v=D.filter(x=>x.g===g).map(x=>x.x);return v.length>=4?SW[g]+f1(med(v))+'('+v.length+')':''}).join(' '))}
+// registro
+for(const[a,b,n]of[[-1,0,'grave - medio'],[1,0,'agudo - medio']]){const D=[];for(const r of R)for(const g of r.G){const u=r.N.filter(x=>x.g===g&&x.o===a).map(x=>x.of),d=r.N.filter(x=>x.g===g&&x.o===b).map(x=>x.of);if(u.length>=4&&d.length>=4)D.push({int:r.int,x:med(u)-med(d)})}const I=[...new Set(D.map(x=>x.int))].map(i=>D.filter(x=>x.int===i));console.log('registro',n,'casos',D.length,f1(med(D.map(x=>x.x))),'IC',ic(I,S=>med(S.flat().map(x=>x.x))).map(f1).join(' a '))}
+// T2: ¿se parecen más dos intérpretes en el mismo raga que en ragas distintos? Se quita antes la media de cada nota y el Sa cantado
+for(const ref of['sa dado','Sa cantado']){const X=C.filter(x=>x.g!==0).map(x=>({...x,y:x.of-(ref==='Sa cantado'?x.r.s0:0)})).filter(x=>!isNaN(x.y));for(const x of X)x.z=x.y-med(X.filter(q=>q.g===x.g).map(q=>q.y));
+ // efecto de intérprete: media de sus z por nota
+ for(const x of X){const v=X.filter(q=>q.int===x.int&&q.raga!==x.raga&&q.g===x.g).map(q=>q.z);x.w=v.length>=2?x.z-med(v):x.z}
+ for(const k of['z','w']){const par=(mismo)=>{const o=[];for(let i=0;i<X.length;i++)for(let j=i+1;j<X.length;j++){const a=X[i],b=X[j];if(a.g!==b.g||a.int===b.int)continue;if((a.raga===b.raga)===mismo)o.push([a[k],b[k]])}return o};const A=par(true),B=par(false),dd=v=>med(v.map(([a,b])=>Math.abs(a-b))),co=v=>{let s=0,q=0,w=0;for(const[a,b]of v){s+=a*b;q+=a*a;w+=b*b}return s/Math.sqrt(q*w)};
+  // permutación: se barajan los nombres de raga entre grabaciones que comparten nota
+  const obs=co(A);let c=0;const NP=500;for(let p=0;p<NP;p++){const o=[];for(const[a,]of A){}for(let i=0;i<A.length;i++)o.push(B[Math.floor(rnd()*B.length)]);if(co(o)>=obs)c++}
+  console.log('\nT2 ('+ref+(k==='w'?', sin efecto intérprete×nota':'')+'): mismo raga, otro intérprete: pares',A.length,'|dif| mediana',dd(A).toFixed(1),'corr',obs.toFixed(2),'· raga distinto',B.length,dd(B).toFixed(1),'corr',co(B).toFixed(2),'· p',(c/NP).toFixed(3));
+  if(k==='z'){const P=[];for(let i=0;i<X.length;i++)for(let j=i+1;j<X.length;j++)if(X[i].g===X[j].g&&X[i].int===X[j].int&&X[i].raga!==X[j].raga)P.push([X[i].z,X[j].z]);console.log('   mismo intérprete, otro raga: pares',P.length,'|dif|',dd(P).toFixed(1),'corr',co(P).toFixed(2))}}}
+// AFIN de ragas.js
+const A={Bhairav:{r:96,d:809},Marva:{r:102,G:391,M:593,D:890,N:1100},Malkauns:{g:313,m:496,d:801,n:1006},Deshkar:{G:396},'Miyan ki todi':{r:100,g:302,M:607,d:800,N:1107}};
+console.log('\nAFIN frente a lo medido (centro e IC 95 % por frases; entre paréntesis referido a su Sa cantado)');
+for(const g in A)for(const l in A[g])console.log(g,l,'AFIN',A[g][l],'JI',JI[SW.indexOf(l)],'|',C.filter(x=>x.raga===g&&x.g===SW.indexOf(l)).map(x=>x.int.split(' ')[0]+' '+(JI[x.g]+x.of).toFixed(0)+' ['+(JI[x.g]+x.i[0]).toFixed(0)+'–'+(JI[x.g]+x.i[1]).toFixed(0)+'] ('+(JI[x.g]+x.of-x.r.s0).toFixed(0)+') n'+x.n).join(' ; '),'| todos',(JI[SW.indexOf(l)]+med(C.filter(x=>x.g===SW.indexOf(l)).map(x=>x.of))).toFixed(0));
+// prueba leave-one-out: ¿predice mejor AFIN, JI o la mediana global los centros medidos?
+const er={AFIN:[],JI:[],global:[]};for(const g in A)for(const l in A[g])for(const x of C.filter(x=>x.raga===g&&x.g===SW.indexOf(l))){const v=JI[x.g]+x.of-(isNaN(x.r.s0)?0:x.r.s0);er.AFIN.push(Math.abs(v-A[g][l]));er.JI.push(Math.abs(v-JI[x.g]));er.global.push(Math.abs(v-JI[x.g]-med(C.filter(q=>q.g===x.g&&q.r!==x.r).map(q=>q.of-(isNaN(q.r.s0)?0:q.r.s0)))))}
+console.log('error absoluto medio al predecir esos centros (n',er.JI.length+')',Object.entries(er).map(([k,v])=>k+' '+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)).join(' · '));
+// tanpura: ragas sin Pa o con ella
+for(const g of[4,9,3,11,5,10]){const a=C.filter(x=>x.g===g&&!isNaN(x.r.s0)&&!x.r.G.includes(7)).map(x=>x.of-x.r.s0),b=C.filter(x=>x.g===g&&!isNaN(x.r.s0)&&x.r.G.includes(7)).map(x=>x.of-x.r.s0);if(a.length>3)console.log('sin Pa / con Pa en la escala',SW[g],a.length,(JI[g]+med(a)).toFixed(0),'/',b.length,(JI[g]+med(b)).toFixed(0))}

@@ -1,0 +1,3 @@
+# bash pruebas.sh [semillas] [original]: las cuatro pruebas del proyecto contra la copia de esta carpeta (carpeta temporal; no toca los originales)
+A="$(cd "$(dirname "$0")" && pwd)";R="$A/../../../Nada - codigo";T=$(mktemp -d);mkdir "$T/src" "$T/pruebas";cp "$R/src/"*.js "$T/src/";cp "$R/pruebas/"*.cjs "$T/pruebas/";[ -z "$2" ] && cp "$A/compositor.js" "$T/src/compositor.js"
+for p in forma causal intensidad;do echo "== $p";node "$T/pruebas/$p.cjs"|cut -c1-260;done;for r in Bhairav,Deshkar Bhimpalasi,Marwa Yaman,Bhoopali Kamod,Malkauns Todi;do echo "== musica $r";node "$T/pruebas/musica.cjs" ${1:-2} $r|cut -c1-300|tr -s '\n ' ' ';echo;done;rm -r "$T"

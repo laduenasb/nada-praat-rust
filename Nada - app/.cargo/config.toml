@@ -1,0 +1,6 @@
+# Compila sin Visual Studio ni MinGW: usa el enlazador que trae Rust. Los archivos intermedios van al disco D.
+[build]
+target-dir = "D:/Rust/obra/nada"
+[target.x86_64-pc-windows-gnullvm]
+linker = "D:/Rust/rustup/toolchains/stable-x86_64-pc-windows-gnullvm/lib/rustlib/x86_64-pc-windows-gnullvm/bin/gcc-ld/ld.lld.exe"
+rustflags = ["-Clinker-flavor=ld", "-Clink-self-contained=yes"]

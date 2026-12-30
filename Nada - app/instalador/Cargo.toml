@@ -1,0 +1,21 @@
+[package]
+name = "nada-instalador"
+version = "1.0.0"
+edition = "2021"
+[workspace]
+[profile.release]
+opt-level = "s"
+strip = true
+[[bin]]
+name = "Desinstalar"
+path = "src/desinstalar.rs"
+[[bin]]
+name = "Nada-Instalador"
+path = "src/instalar.rs"
+[dependencies]
+flate2 = "1"
+rfd = { version = "0.18.0", default-features = false, features = ["common-controls-v6"] }
+windows = { version = "0.62", features = ["Win32_UI_Shell", "Win32_System_Com", "Win32_Storage_FileSystem"] }
+windows-registry = "0.6"
+[build-dependencies]
+flate2 = "1"

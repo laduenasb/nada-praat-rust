@@ -1,0 +1,6 @@
+// Las recetas de la versión 8 (entregada el 25-12-2026) suenan igual en la 9, con gestos y cambios. node v8.cjs
+const fs=require('fs'),p=require('path'),L=['ragas','compositor','auditor','interprete','ajustes','v6','motor','edicion'],c=d=>new Function(L.map(f=>fs.readFileSync(p.join(__dirname,d,f+'.js'),'utf8')).join('\n')+'\nreturn{RAGAS,FORMAS,VERSION,obra,ajustes,trozos}')();
+const A=c('v8-entregada'),B=c('src');let n=0,mal=0,otras=0,si=0,no=0;const k=S=>JSON.stringify([S.v,S.notas,S.perc,S.tan,S.partes,S.sams,S.I]);
+for(const r in A.RAGAS)for(const f in A.FORMAS)for(const inst of[A.FORMAS[f].inst,'voz']){const s={app:'nada',v:8,raga:r,forma:f,inst,min:20,semilla:'z'+n,gestos:n%2?[{t:300,tipo:'calma'}]:[],cambios:n%3?[{op:'parte',i:2,sem:'q'+n,ges:n%4-2,reg:n%2}]:[]};if(!s.cambios.length)delete s.cambios;
+ const con=M=>{const S=M.obra(JSON.parse(JSON.stringify(s)));if(M===A&&s.cambios)S.fallos?no++:si++;return k(S)};const a=con(A);n++;if(a!==con(B)||JSON.stringify(A.ajustes(r,inst,8))!==JSON.stringify(B.ajustes(r,inst,8))){mal++;if(mal<6)console.log('distinta',r,f,inst)}s.v=11;if(a!==con(B).replace('[11,','[8,'))otras++}
+console.log(`recetas v8 idénticas: ${n-mal}/${n}; con v${B.VERSION} cambian ${otras}; cambios aplicados ${si}, sin aplicar ${no}`);process.exit(mal?1:0);

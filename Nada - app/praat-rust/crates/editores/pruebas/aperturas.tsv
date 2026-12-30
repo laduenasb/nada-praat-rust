@@ -1,0 +1,16 @@
+clases	orden	prueba	comparaciones
+EEG	View & Edit	aperturas.py	5
+ERP	View & Edit	aperturas.py	5
+OTMulti	View & Edit	aperturas.py	5
+LongSound	View	aperturas.py	5
+FormantPath	View & Edit alone	aperturas.py	5
+TextGrid	View & Edit alone	aperturas.py	5
+LongSound+TextGrid	View & Edit	aperturas.py	5
+LongSound+SpellingChecker+TextGrid	View & Edit	aperturas.py	5
+CubeGrid	View & Edit	aperturas.py	5
+NoulliGrid	View & Edit	aperturas.py	5
+OptimalCeilingTier	View & Edit	aperturas.py	5
+Artword	View & Edit	aperturas.py	5
+Manipulation	View & Edit	aperturas.py	5
+OTGrammar	View & Edit	aperturas.py	5
+Table	View & Edit	aperturas.py	5

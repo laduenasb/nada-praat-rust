@@ -1,0 +1,22 @@
+[package]
+name = "praat-editores"
+version = "0.2.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Los editores de Praat 7.0.04, traducidos de sys/ y foned/"
+
+[workspace]
+
+[dependencies]
+praat-ventanas = { path = "../ventanas" }
+praat-manual = { path = "../manual" }
+praat-ordenes = { path = "../ordenes" }
+praat-escucha = { path = "../escucha" }
+praat-voz = { path = "../voz" }
+praat-interprete = { path = "../interprete" }
+praat-graficos = { path = "../graficos" }
+praat-algoritmos = { path = "../algoritmos" }
+praat-objetos = { path = "../objetos" }
+praat-numeros = { path = "../numeros" }
+praat-melder = { path = "../melder" }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_Media_Audio"] }

@@ -1,0 +1,14 @@
+[package]
+name = "praat-numeros"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+[features]
+# Acumulador x87 de 80 bits, como el `long double` de Praat en Windows x86-64. Sin ella: doble-doble.
+default = ["x87"]
+x87 = []
+[workspace]
+[dependencies]
+praat-melder = { path = "../melder" }
+[profile.release]
+debug = 1

@@ -1,0 +1,16 @@
+File type = "ooTextFile"
+Object class = "Distributions"
+
+2
+"p"
+"q"
+3
+"pat \-> pa"
+30
+1
+"pat \-> pat"
+70
+2
+"pa \-> pa"
+20
+0

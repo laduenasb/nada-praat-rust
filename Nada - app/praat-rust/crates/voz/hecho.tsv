@@ -1,0 +1,22 @@
+función de Praat	Rust	prueba	resultado
+classSpeechSynthesizer_initClass	CATALOGO	pruebas/comparar.py	137 idiomas y 104 voces, todas las columnas idénticas
+get_wordAfterPrecursor_u8	despues	pruebas/comparar.py	104 voces idénticas
+get_stringAfterPrecursor_u8	despues	pruebas/comparar.py	241 nombres idénticos
+SpeechSynthesizer_create	SpeechSynthesizer::crear	pruebas/comparar.py	250 idénticos en Info
+SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames	resolver	pruebas/comparar.py	250 en creación, conjunto ligado al idioma
+SpeechSynthesizer_setTextInputSettings	SpeechSynthesizer::entrada	pruebas/comparar.py	3 formatos en Info
+SpeechSynthesizer_setSpeechOutputSettings	SpeechSynthesizer::salida	pruebas/comparar.py	3 ajustes y valores por defecto en Info, codificación de salida no observable
+SpeechSynthesizer_setEstimateSpeechRateFromSpeech	SpeechSynthesizer::estimar	pruebas/comparar.py	ambos estados en Info
+structSpeechSynthesizer::v1_info	SpeechSynthesizer::info	pruebas/comparar.py	2750 líneas propias idénticas
+buffer_to_Sound	salida::buffer_to_sound	pruebas/salida.py	16 conversiones PCM recuperado de Praat a 22050 Hz, sin diferencias de bits
+Table_to_TextGrid	textgrid::tabla_a_textgrid	pruebas/eventos.py	8 tablas de Praat, 122 intervalos idénticos
+SpeechSynthesizer_getPhonemesFromText	textgrid::fonemas_de_eventos	pruebas/eventos.py	sólo desde eventos originales, 16 cadenas idénticas
+IntervalTier_addBoundaryUnsorted	textgrid::tabla_a_textgrid (dividir)	pruebas/eventos.py	8 tablas, rama de último intervalo
+IntervalTier_insertEmptyIntervalsFromOtherTier	textgrid::insertar_vacios	pruebas/eventos.py	8 tablas
+IntervalTier_mergeSpecialIntervals	textgrid::fusionar	pruebas/eventos.py	8 tablas
+IntervalTier_removeVeryShortIntervals	textgrid::tabla_a_textgrid (retain)	pruebas/eventos.py	8 tablas
+MelderString_trimWhiteSpaceAtEnd	textgrid::marca	pruebas/eventos.py	8 tablas
+almost_equal	textgrid::casi	pruebas/eventos.py	8 tablas
+Sound_upsample, Sound_resample	salida::Sonido::filtrar, remuestrear	pruebas/remuestrear.py 16000,44100,48000	178520 muestras y 72 valores geométricos idénticos
+external/espeak: 307 de sus 396 funciones	espeak_ng::*	pruebas/sintesis.py; lista con pruebas/huella.py	626 textos idénticos: muestras, TextGrid y fonemas; las otras 89 funciones, sin comprobar
+SpeechSynthesizer_generateSynthesisData, synthCallback	sintesis::genera	pruebas/sintesis.py	626 textos idénticos

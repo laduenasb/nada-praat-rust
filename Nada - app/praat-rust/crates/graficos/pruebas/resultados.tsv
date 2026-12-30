@@ -1,0 +1,364 @@
+función	iguales	iguales con error	cifras comparadas	distintos	casos en que Praat se cierra o pasa de 10 s	primer error
+GRAPHICS_ERP_draw	23	0	621	0	0	
+GRAPHICS_ERP_drawScalp	23	0	621	0	0	
+GRAPHICS_ERP_drawScalp_colour	24	0	648	0	0	
+GRAPHICS_ERP_drawScalp_garnish	11	0	297	0	0	
+GRAPHICS_EACH__FFNet_drawTopology	1	0	27	0	0	
+GRAPHICS_EACH__FFNet_drawWeights	2	4	162	0	0	Error: Argument “Layer number” should be a positive whole number. | Script line 5 not performed or completed: | « Draw weights: 0, "yes" »
+GRAPHICS_EACH__FFNet_drawWeightsToLayer	4	4	216	0	0	Error: Argument “Layer number” should be a positive whole number. | Script line 5 not performed or completed: | « Draw weights to layer: 0, "by maximum of all w
+GRAPHICS_EACH__FFNet_drawCostHistory	17	0	459	0	0	
+GRAPHICS_ONE_AND_ONE__FFNet_Eigen_drawIntersection	0	30	810	0	0	Error: Argument “X-component” empty. | Don't understand contents of field “X-component”. | Script line 9 not performed or completed:
+GRAPHICS_ONE_AND_ONE__FFNet_PatternList_drawActivation	3	2	135	0	0	Error: Argument “PatternList” should be a positive whole number. | Script line 8 not performed or completed: | « Draw activation: 0 »
+GRAPHICS_ONE_AND_ONE__FFNet_PCA_drawDecisionPlaneInEigenspace	33	8	1107	0	0	Error: Argument “Unit number” should be a positive whole number. | Script line 8 not performed or completed: | « Draw decision plane: 0, 1, 1, 2, 0.0, 0.0, 0.0,
+GRAPHICS_EACH__CPP_draw	12	2	378	0	0	Error: Argument “Maximum CPP” must be greater than 0.0. | Script line 7 not performed or completed: | « Draw: 0.0, 0.0, 0, "yes" »
+GRAPHICS_EACH__FormantPath_drawAsGrid	35	17	1404	0	3	Error: Argument “Maximum frequency” must be greater than 0.0. | Script line 6 not performed or completed: | « Draw as grid: 0.0, 0.1, 0, 1, 5, "yes", "red", "pu
+GRAPHICS_EACH__Cepstrum_drawLinear	23	0	621	0	0	
+GRAPHICS_EACH__PowerCepstrum_draw	23	0	621	0	0	
+GRAPHICS_EACH__PowerCepstrum_drawTrendLine	42	0	1134	2	0	
+GRAPHICS_EACH__old_PowerCepstrogram_paint	35	0	945	0	0	
+GRAPHICS_EACH__PowerCepstrogram_paint	39	0	1053	0	0	
+GRAPHICS_EACH__LineSpectralFrequencies_drawFrequencies	23	0	621	0	0	
+GRAPHICS_EACH__LPC_drawGain	23	0	621	0	0	
+GRAPHICS_EACH__LPC_drawPoles	4	1	135	0	0	Error: Cannot find roots of a constant function. | Polynomial: no roots can be calculated. | Script line 6 not performed or completed:
+GRAPHICS_EACH__VocalTract_drawSegments	4	4	216	0	0	Error: Argument “Maximum length” must be greater than 0.0. | Script line 5 not performed or completed: | « Draw segments: 0, 90.0, "yes" »
+GRAPHICS_Artword_draw	11	0	297	0	0	
+GRAPHICS_Art_Speaker_draw	1	0	27	0	0	
+GRAPHICS_Art_Speaker_fillInnerContour	1	0	27	0	0	
+GRAPHICS_Art_Speaker_drawMesh	1	0	27	0	0	
+GRAPHICS_Artword_Speaker_draw	3	2	135	0	0	Error: Argument “Number of steps” should be a positive whole number. | Script line 15 not performed or completed: | « Draw: 0 »
+GRAPHICS_VocalTract_draw	1	0	27	0	0	
+GRAPHICS_EACH__DataModeler_speckle	27	0	729	0	0	
+GRAPHICS_EACH__DataModeler_drawModel	24	2	702	0	0	Error: Argument “Number of points” should be a positive whole number. | Script line 20 not performed or completed: | « Draw model: 0.0, 0.0, 0.0, 0.0, 0, "yes" 
+GRAPHICS_EACH__DataModeler_drawEstimatedTrack	23	0	621	0	0	
+GRAPHICS_EACH__DataModeler_drawResiduals	21	0	567	0	2	
+GRAPHICS_EACH__FormantModeler_drawEstimatedTracks	20	6	702	0	1	Error: Argument “left Formant range” should be a positive whole number. | Script line 7 not performed or completed: | « Draw estimated tracks: 0.0, 0.0, 5500.0,
+GRAPHICS_EACH__FormantModeler_drawTracks	18	5	621	0	1	Error: Argument “left Formant range” should be a positive whole number. | Script line 7 not performed or completed: | « Draw tracks: 0.0, 0.0, 5500.0, 0, 3, "ye
+GRAPHICS_EACH__FormantModeler_speckle	19	5	648	0	1	Error: Argument “left Formant range” should be a positive whole number. | Script line 7 not performed or completed: | « Speckle: 0.0, 0.0, 5500.0, 0, 3, "yes", 
+GRAPHICS_EACH__FormantModeler_drawOutliersMarked	20	9	783	0	1	Error: Argument “left Formant range” should be a positive whole number. | Script line 7 not performed or completed: | « Draw outliers marked: 0.0, 0.0, 5500.0, 
+GRAPHICS_EACH__FormantModeler_drawVariancesOfShiftedTracks	28	4	864	0	1	Error: Argument “left Formant range” should be a positive whole number. | Script line 7 not performed or completed: | « Draw variances of shifted tracks: 0.0, 0
+GRAPHICS_EACH__FormantModeler_drawCumulativeChisqScores	22	0	594	0	1	
+GRAPHICS_EACH__FormantModeler_normalProbabilityPlot	9	6	405	0	1	Error: Argument “Formant number” should be a positive whole number. | Script line 7 not performed or completed: | « Normal probability plot: 0, 100, 0.0, 12, "+
+GRAPHICS_EACH__FormantModeler_drawBasisFunction	30	6	972	0	0	Error: Argument “Formant number” should be a positive whole number. | Script line 7 not performed or completed: | « Draw basis function: 0.0, 0.0, 0.0, 5500.0, 
+GRAPHICS_EACH__BarkFilter_drawSpectrum	29	0	783	0	0	
+GRAPHICS_EACH__BarkFilter_drawSekeyHansonFilterFunctions	29	0	783	0	0	
+GRAPHICS_EACH__BarkSpectrogram_drawSekeyHansonAuditoryFilters	28	0	756	0	0	
+GRAPHICS_EACH__BarkFilter_paint	35	0	945	0	0	
+GRAPHICS_EACH__CC_paint	27	0	729	0	0	
+GRAPHICS_EACH__CC_drawC0	24	0	648	0	0	
+GRAPHICS_EACH__CCA_drawEigenvector	11	2	351	0	17	Error: Argument “Mark size” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw eigenvector: "y", 1, "no", 0, 0, -1.0, 1.0, 0, "+", 
+GRAPHICS_EACH__Confusion_drawAsNumbers	7	2	243	0	0	Error: Argument “Precision” should be a positive whole number. | Script line 9 not performed or completed: | « Draw as numbers: "yes", "free", 0 »
+GRAPHICS_ONE_AND_ONE__Confusion_Matrix_draw	30	1	837	0	0	Error: Your category position should be at least 0. | Script line 11 not performed or completed: | « Draw confusion: -1, 0, 0.0, 0.0, 0.0, 0.0, "yes" »
+GRAPHICS_EACH__Discriminant_drawEigenvalues	17	5	594	0	0	Error: The first and last index must be within the interval [1,2]. | Script line 13 not performed or completed: | « Draw eigenvalues: -1, 0, 0.0, 0.0, "no", "no
+GRAPHICS_EACH__Discriminant_drawEigenvector	24	2	702	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw eigenvector: 1, "no", 0, 0, -1.0, 1.0, 0, "+", "yes"
+GRAPHICS_EACH__Discriminant_drawSigmaEllipses	29	4	891	0	5	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw sigma ellipses: 0, "yes", 1, 2, 0.0, 0.0, 0.0
+GRAPHICS_EACH__Discriminant_drawOneSigmaEllipse	29	4	891	0	5	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw one sigma ellipse: "", 0, "yes", 1, 2, 0.0, 0
+GRAPHICS_EACH__Discriminant_drawConfidenceEllipses	29	4	891	0	5	Error: Argument “Confidence level” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw confidence ellipses: 0, "yes", 1, 2, 0.0, 0.0
+GRAPHICS_TWO_AND_ONE__DTW_Sounds_draw	23	0	621	0	0	
+GRAPHICS_TWO_AND_ONE__DTW_Sounds_drawWarp_x	29	0	783	0	0	
+GRAPHICS_EACH__DTW_drawPath	23	0	621	0	0	
+GRAPHICS_EACH__DTW_paintDistances	35	0	945	0	0	
+GRAPHICS_EACH__DTW_drawWarp_x	29	0	783	0	0	
+GRAPHICS_EACH__DTW_drawWarp_y	29	0	783	0	0	
+GRAPHICS_EACH__EditDistanceTable_draw	9	2	297	0	0	Error: Argument “Precision” should be a positive whole number. | Script line 5 not performed or completed: | « Draw: "free", 0, 0.0 »
+GRAPHICS_EACH__EditDistanceTable_drawEditOperations	1	0	27	0	0	
+GRAPHICS_EACH__Eigen_drawEigenvalues	18	5	621	0	0	Error: The first and last index must be within the interval [1,3]. | Script line 7 not performed or completed: | « Draw eigenvalues: -1, 0, 0.0, 0.0, "no", "no"
+GRAPHICS_EACH__Eigen_drawEigenvector	25	2	729	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 7 not performed or completed: | « Draw eigenvector: 1, "no", 0, 0, -1.0, 1.0, 0, "+", "yes",
+GRAPHICS_EACH__FilterBank_drawFilters	36	0	972	0	0	
+GRAPHICS_EACH__FilterBank_drawOneContour	30	0	810	0	0	
+GRAPHICS_EACH__FilterBank_drawContours	36	0	972	0	0	
+GRAPHICS_EACH__FilterBank_drawFrequencyScales	26	0	702	0	0	
+GRAPHICS_EACH__MelSpectrogram_drawFrequencyScale	23	0	621	0	0	
+GRAPHICS_EACH__BarkSpectrogram_drawFrequencyScale	23	0	621	0	0	
+GRAPHICS_EACH__MelSpectrogram_paintImage	35	0	945	0	0	
+GRAPHICS_EACH__BarkSpectrogram_paintImage	35	0	945	0	0	
+GRAPHICS_EACH__FilterBank_paintImage	36	0	972	0	0	
+GRAPHICS_EACH__FilterBank_paintContours	36	0	972	0	0	
+GRAPHICS_EACH__FilterBank_paintCells	36	0	972	0	0	
+GRAPHICS_EACH__FilterBank_paintSurface	36	0	972	0	0	
+GRAPHICS_EACH__FormantFilter_drawFilterFunctions	30	2	864	0	0	Error: Argument “Bandwidth” must be greater than 0.0. | Script line 5 not performed or completed: | « Draw filter functions: 0, 0, 0, "Hertz", 0.0, 0.0, "yes", 
+GRAPHICS_EACH__FormantFilter_drawSpectrum_slice	29	0	783	0	0	
+GRAPHICS_EACH__old_FormantGrid_draw	24	0	648	0	0	
+GRAPHICS_EACH__FormantGrid_draw	26	0	702	0	0	
+GRAPHICS_EACH__FunctionSeries_draw	28	0	756	0	0	
+GRAPHICS_EACH__FunctionSeries_drawBasisFunction	23	2	675	0	16	Error: Argument “Index” should be a positive whole number. | Script line 5 not performed or completed: | « Draw basis function: 0, 0.0, 0.0, 0.0, 0.0, "no", "ye
+GRAPHICS_EACH__Matrix_drawAsSquares	23	0	621	0	0	
+GRAPHICS_EACH__Matrix_drawDistribution	46	2	1296	0	0	Error: Argument “Number of bins” should be a positive whole number. | Script line 5 not performed or completed: | « Draw distribution: 0.0, 0.0, 0.0, 0.0, 0.0, 
+GRAPHICS_EACH__Matrix_drawCumulativeDistribution	46	2	1296	0	0	Error: Argument “Number of bins” should be a positive whole number. | Script line 5 not performed or completed: | « Draw cumulative distribution: 0.0, 0.0, 0.0,
+GRAPHICS_EACH__Matrix_scatterPlot	28	6	918	0	0	Error: Argument “Column for X-axis” should be a positive whole number. | Script line 5 not performed or completed: | « Scatter plot: 0, 2, 0.0, 0.0, 0.0, 0.0, 1
+GRAPHICS_EACH__MelFilter_drawFilterFunctions	29	0	783	0	0	
+GRAPHICS_EACH__MelSpectrogram_drawTriangularFilterFunctions	28	0	756	0	0	
+GRAPHICS_EACH__MelFilter_drawSpectrum	29	0	783	0	0	
+GRAPHICS_EACH__MelSpectrogram_drawSpectrumAtNearestTimeSlice	29	0	783	0	0	
+GRAPHICS_EACH__BarkSpectrogram_drawSpectrumAtNearestTimeSlice	29	0	783	0	0	
+GRAPHICS_EACH__MelFilter_paint	35	0	945	0	0	
+GRAPHICS_EACH__NMF_paintFeatures	18	4	594	0	3	Error: Argument “From feature” should be a positive whole number. | Script line 6 not performed or completed: | « Paint features: 0, 0, 1, 0, 0.0, 0.0, "yes" »
+GRAPHICS_EACH__NMF_paintWeights	18	4	594	0	3	Error: Argument “From weight” should be a positive whole number. | Script line 6 not performed or completed: | « Paint weights: 0, 0, 1, 0, 0.0, 0.0, "yes" »
+GRAPHICS_EACH__PatternList_draw	25	2	729	0	0	Error: Argument “Pattern number” should be a positive whole number. | Script line 6 not performed or completed: | « Draw: 0, 0.0, 0.0, 0.0, 0.0, "yes" »
+GRAPHICS_EACH__Permutation_drawAsLine	2	0	54	0	0	
+GRAPHICS_ONE_AND_ONE__Polygon_Categories_draw	23	0	621	0	0	
+GRAPHICS_EACH__Roots_draw	24	2	702	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 6 not performed or completed: | « Draw: 0.0, 0.0, 0.0, 0.0, "o", 0, "no" »
+GRAPHICS_EACH__Sound_drawWhere	26	0	702	0	0	
+GRAPHICS_EACH__Sound_paintWhere	32	2	918	0	0	Error: Cannot compute a colour from “nada”. | Script line 5 not performed or completed: | « Paint where: "nada", 0.0, 0.0, 0.0, 0.0, 0.0, "yes", ~ self * 2 + 1 
+GRAPHICS_TWO__Sounds_paintEnclosed	26	2	756	0	0	Error: Cannot compute a colour from “nada”. | Script line 7 not performed or completed: | « Paint enclosed: "nada", 0.0, 0.0, 0.0, 0.0, "yes" »
+GRAPHICS_EACH__Spectrogram_drawLongtermSpectralFlatness	16	13	783	0	0	Error: The minimum flatness should be a negative number. | Script line 6 not performed or completed: | « Draw long-term spectral flatness: 0.0, 0.0, 0, 0.3, 0.1
+GRAPHICS_EACH__Spectrum_drawPhases	24	0	648	0	0	
+GRAPHICS_EACH__Spline_drawKnots	21	0	567	0	3	
+GRAPHICS_EACH__SSCP_drawConfidenceEllipse	25	9	918	0	0	Error: Argument “Confidence level” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw confidence ellipse: 0, 1, 2, 0.0, 0.0, 0.0, 0
+GRAPHICS_EACH__SSCP_drawSigmaEllipse	26	8	918	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw sigma ellipse: 0, 1, 2, 0.0, 0.0, 0.0, 0.0, "
+GRAPHICS_EACH__Table_scatterPlotWhere	21	2	621	0	0	Error: Argument “Font size” must be greater than 0.0. | Script line 19 not performed or completed: | « Scatter plot where: "F1", 0.0, 0.0, "F2", 0.0, 0.0, "Vowe
+GRAPHICS_EACH__Table_scatterPlotMarkWhere	21	2	621	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 19 not performed or completed: | « Scatter plot where (mark): "F1", 0.0, 0.0, "F2", 0.0, 0.0
+GRAPHICS_EACH__Table_barPlotWhere	32	1	891	0	0	Error: Argument “Vertical column” should be a string array, not a numeric vector. | Script line 19 not performed or completed: | « Bar plot where: { }, 0.0, 0.0
+GRAPHICS_EACH__Table_barPlot	32	1	891	0	0	Error: Argument “Vertical column” should be a string array, not a numeric vector. | Script line 19 not performed or completed: | « Bar plot: { }, 0.0, 0.0, "Vow
+GRAPHICS_EACH__Table_LineGraphWhere	23	0	621	0	0	
+GRAPHICS_EACH__Table_LineGraph_old	23	0	621	0	0	
+GRAPHICS_EACH__Table_LineGraph	32	0	864	0	0	
+GRAPHICS_EACH__Table_boxPlots	13	1	378	0	0	Error: Argument “Data columns” should be a string array, not a numeric vector. | Script line 19 not performed or completed: | « Box plots: { }, "Sex", 0.0, 0.0,
+GRAPHICS_EACH__Table_boxPlotsWhere	11	0	297	0	0	
+GRAPHICS_EACH__Table_drawEllipseWhere	21	2	621	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 19 not performed or completed: | « Draw ellipse where (standard deviation): "F1", 0.0
+GRAPHICS_EACH__Table_drawEllipses	24	2	702	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 19 not performed or completed: | « Draw ellipses: "F2", 0.0, 0.0, "F1", 0.0, 0.0, "Vo
+GRAPHICS_EACH__Table_drawEllipsesWhere	24	2	702	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 19 not performed or completed: | « Draw ellipses where: "F2", 0.0, 0.0, "F1", 0.0, 0.
+GRAPHICS_EACH__Table_normalProbabilityPlot	9	4	351	0	0	Error: Argument “Number of quantiles” should be a positive whole number. | Script line 19 not performed or completed: | « Normal probability plot: "F1", 0, 0.0,
+GRAPHICS_EACH__Table_normalProbabilityPlotWhere	9	4	351	0	0	Error: Argument “Number of quantiles” should be a positive whole number. | Script line 19 not performed or completed: | « Normal probability plot where: "F1", 0
+GRAPHICS_EACH__Table_quantileQuantilePlot	27	4	837	0	0	Error: Argument “Number of quantiles” should be a positive whole number. | Script line 19 not performed or completed: | « Quantile-quantile plot: "F1", "F2", 0,
+GRAPHICS_EACH__Table_quantileQuantilePlot_betweenLevels	27	4	837	0	0	Error: Argument “Number of quantiles” should be a positive whole number. | Script line 19 not performed or completed: | « Quantile-quantile plot (between levels
+GRAPHICS_EACH__Table_lagPlot	15	4	513	0	0	Error: Argument “Lag” should be a positive whole number. | Script line 19 not performed or completed: | « Lag plot: "errors", 0, 0.0, 0.0, 12, "+", "yes" »
+GRAPHICS_EACH__Table_lagPlotWhere	15	4	513	0	0	Error: Argument “Lag” should be a positive whole number. | Script line 19 not performed or completed: | « Lag plot where: "errors", 0, 0.0, 0.0, 12, "+", "yes",
+GRAPHICS_EACH__Table_distributionPlot	22	2	648	0	0	Error: Argument “Number of bins” should be a positive whole number. | Script line 19 not performed or completed: | « Distribution plot: "data", 0.0, 0.0, 0, 0.0
+GRAPHICS_EACH__Table_distributionPlotWhere	22	2	648	0	0	Error: Argument “Number of bins” should be a positive whole number. | Script line 19 not performed or completed: | « Distribution plot where: "data", 0.0, 0.0, 
+GRAPHICS_EACH__Table_horizontalErrorBarsPlot	23	0	621	0	0	
+GRAPHICS_EACH__Table_horizontalErrorBarsPlotWhere	23	0	621	0	0	
+GRAPHICS_EACH__Table_verticalErrorBarsPlot	23	0	621	0	0	
+GRAPHICS_EACH__Table_verticalErrorBarsPlotWhere	23	0	621	0	0	
+GRAPHICS_EACH__TableOfReal_drawAsScalableSquares	20	6	702	0	0	Error: Argument “From row” should be a positive whole number. | Script line 11 not performed or completed: | « Draw as scalable squares: 0, 0, 1, 0, "bottom-rig
+GRAPHICS_EACH__TableOfReal_drawScatterPlot	34	8	1134	0	0	Error: Argument “Horizontal axis column number” should be a positive whole number. | Script line 11 not performed or completed: | « Draw scatter plot: 0, 2, 0, 
+GRAPHICS_EACH__TableOfReal_drawScatterPlotMatrix	8	2	270	0	0	Error: Argument “Fraction white” must be greater than 0.0. | Script line 11 not performed or completed: | « Draw scatter plot matrix: 0, 0, 0 »
+GRAPHICS_EACH__TableOfReal_drawBiplot	33	0	891	0	0	
+GRAPHICS_EACH__TableOfReal_drawVectors	36	12	1296	0	0	Error: Argument “X1 column” should be a positive whole number. | Script line 7 not performed or completed: | « Draw vectors: 0, 2, 3, 4, 0.0, 0.0, 0.0, 0.0, "ar
+GRAPHICS_EACH__TableOfReal_drawRowAsHistogram	31	7	1026	0	1	Error: Argument “Row number” should be a positive whole number. | Script line 11 not performed or completed: | « Draw row as histogram: 0, 0, 0, 0.0, 0.0, 0.5, 
+GRAPHICS_EACH__TableOfReal_drawRowsAsHistogram	35	4	1053	0	0	Error: Invalid column numbers | Script line 11 not performed or completed: | « Draw rows as histogram: { 1, 2 }, -1, 0, 0.0, 0.0, 1.0, 1.0, 0.0, { 1.0, 1.0 }, "
+GRAPHICS_EACH__TableOfReal_drawBoxPlots	23	0	621	0	0	
+GRAPHICS_EACH__TableOfReal_drawColumnAsDistribution	27	4	837	0	0	Error: Argument “Column number” should be a positive whole number. | Script line 11 not performed or completed: | « Draw column as distribution: 0, 0.0, 0.0, 0.
+GRAPHICS_EACH__GaussianMixture_drawConcentrationEllipses	30	8	1026	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw concentration ellipses: 0, "yes", 1, 2, 0.0, 
+GRAPHICS_ONE_AND_ONE__GaussianMixture_PCA_drawConcentrationEllipses	29	8	999	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 16 not performed or completed: | « Draw concentration ellipses: 0, 1, 2, 0.0, 0.0, 0.
+GRAPHICS_EACH__GaussianMixture_drawMarginalPdf	30	5	945	0	0	Error: The dimension should be in the range from 1 to 3. | Script line 13 not performed or completed: | « Draw marginal pdf: 0, 0.0, 0.0, 0.0, 0.0, 500, 0.0, "y
+GRAPHICS_ONE_AND_ONE__GaussianMixture_PCA_drawMarginalPdf	29	5	918	0	1	Error: The dimension must be in the range from 1 to 3. | Script line 16 not performed or completed: | « Draw marginal pdf: 0, 0.0, 0.0, 0.0, 0.0, 500, 0.0, "yes
+GRAPHICS_EACH__HMM_draw	2	0	54	0	0	
+GRAPHICS_ONE_AND_ONE__HMM_HMMStateSequence_drawTrellis	3	0	81	0	0	
+GRAPHICS_NONE__HMM_drawForwardProbabilitiesIllustration	1	0	27	0	0	
+GRAPHICS_NONE__HMM_drawBackwardProbabilitiesIllustration	1	0	27	0	0	
+GRAPHICS_NONE__HMM_drawForwardAndBackwardProbabilitiesIllustration	1	0	27	0	0	
+GRAPHICS_EACH__KlattGrid_draw	2	0	54	0	0	
+GRAPHICS_EACH__KlattGrid_drawVocalTract	3	0	81	0	0	
+GRAPHICS_EACH__KlattGrid_drawPhonation	1	0	27	0	0	
+GRAPHICS_EACH__KlattGrid_drawFrication	1	0	27	0	0	
+GRAPHICS_NONE__drawSplines	19	7	702	0	1	Error: For the horizontal range the minimum value needs to be smaller than the maximum value. | Script line 2 not performed or completed: | « Draw splines: 1e6,
+GRAPHICS_NONE__drawMDSClassRelations	1	0	27	0	0	
+GRAPHICS_EACH__Configuration_draw	26	10	972	0	0	Error: Argument “Horizontal dimension” should be a positive whole number. | Script line 13 not performed or completed: | « Draw: 0, 2, 0.0, 0.0, 0.0, 0.0, 12, "
+GRAPHICS_EACH__Configuration_drawSigmaEllipses	25	12	999	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw sigma ellipses: 0, 1, 2, 0.0, 0.0, 0.0, 0.0, 
+GRAPHICS_EACH__Configuration_drawOneSigmaEllipse	25	12	999	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw one sigma ellipse: "", 0, 1, 2, 0.0, 0.0, 0.0
+GRAPHICS_EACH__Configuration_drawConfidenceEllipses	25	12	999	0	0	Error: Argument “Confidence level” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw confidence ellipses: 0, 1, 2, 0.0, 0.0, 0.0, 
+GRAPHICS_EACH__Configuration_drawOneConfidenceEllipse	25	12	999	0	0	Error: Argument “Confidence level” must be greater than 0.0. | Script line 13 not performed or completed: | « Draw one confidence ellipse: "", 0, 1, 2, 0.0, 0.0
+GRAPHICS_ONE_AND_ONE__Dissimilarity_Configuration_drawShepardDiagram	24	2	702	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 11 not performed or completed: | « Draw Shepard diagram: 0.0, 0.0, 0.0, 0.0, 0, "+", "yes" »
+GRAPHICS_ONE_AND_ONE__Dissimilarity_Configuration_drawAbsoluteRegression	26	2	756	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 11 not performed or completed: | « Draw absolute regression: 0.0, 0.0, 0.0, 0.0, 0, "+", "ye
+GRAPHICS_ONE_AND_ONE__Dissimilarity_Configuration_drawRatioRegression	26	2	756	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 11 not performed or completed: | « Draw ratio regression: 0.0, 0.0, 0.0, 0.0, 0, "+", "yes" 
+GRAPHICS_ONE_AND_ONE__Dissimilarity_Configuration_drawIntervalRegression	7	2	243	0	19	Error: Argument “Mark size” must be greater than 0.0. | Script line 11 not performed or completed: | « Draw interval regression: 0.0, 0.0, 0.0, 0.0, 0, "+", "ye
+GRAPHICS_ONE_AND_ONE__Dissimilarity_Configuration_drawMonotoneRegression	28	2	810	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 11 not performed or completed: | « Draw monotone regression: "Primary approach", 0.0, 0.0, 0
+GRAPHICS_ONE_AND_ONE__Dissimilarity_Configuration_drawISplineRegression	29	2	837	0	4	Error: Argument “Mark size” must be greater than 0.0. | Script line 11 not performed or completed: | « Draw i-spline regression: 1, 3, 0.0, 0.0, 0.0, 0.0, 0, "+
+GRAPHICS_ONE_AND_ONE__Distance_Configuration_drawScatterDiagram	24	2	702	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 24 not performed or completed: | « Draw scatter diagram: 0.0, 0.0, 0.0, 0.0, 0, "+", "yes" »
+GRAPHICS_ONE_AND_ONE__Distance_Dissimilarity_drawShepardDiagram	24	2	702	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 12 not performed or completed: | « Draw Shepard diagram: 0.0, 0.0, 0.0, 0.0, 0, "+", "yes" »
+GRAPHICS_EACH__Salience_draw	6	4	270	0	0	Error: Argument “Horizontal dimension” should be a positive whole number. | Script line 7 not performed or completed: | « Draw: 0, 2, "yes" »
+GRAPHICS_EACH__ConstantQLog2FSpectrogram_paint	24	2	702	0	0	Error: Argument “Dynamic range” must be greater than 0.0. | Script line 6 not performed or completed: | « Paint: 0.0, 0.0, 0.0, 0.0, 0, "yes" »
+GRAPHICS_EACH__GaborSpectrogram_paint	24	2	702	0	0	Error: Argument “Dynamic range” must be greater than 0.0. | Script line 6 not performed or completed: | « Paint: 0.0, 0.0, 0.0, 0.0, 0, "yes" »
+GRAPHICS_Matrix_drawRows	34	0	918	0	0	
+GRAPHICS_Matrix_drawOneContour	28	0	756	0	0	
+GRAPHICS_Matrix_drawContours	34	0	918	0	0	
+GRAPHICS_Matrix_paintImage	34	0	918	0	0	
+GRAPHICS_Matrix_paintContours	34	0	918	0	0	
+GRAPHICS_Matrix_paintCells	34	0	918	0	0	
+GRAPHICS_Matrix_paintSurface	34	0	918	0	0	
+GRAPHICS_Photo_paintCells	16	0	432	0	6	
+GRAPHICS_Photo_paintImage	16	0	432	0	6	
+GRAPHICS_Movie_paintOneImage	23	3	702	0	0	Error: Argument “Frame number” should be a positive whole number. | Script line 5 not performed or completed: | « Paint one image: 0, 0.0, 1.0, 0.0, 1.0 »
+GRAPHICS_EACH__old_Sound_draw	23	0	621	0	0	
+GRAPHICS_EACH__Sound_draw	26	0	702	0	0	
+GRAPHICS_TextGrid_Pitch_draw	23	7	810	0	0	Error: TextGrid “a_b_p”: the specified tier number is 0, but should be at least 1. | TextGrid “a_b_p” & Pitch “s”: not drawn. | Script line 16 not performed or 
+GRAPHICS_TextGrid_Pitch_drawErb	28	5	891	0	0	Error: TextGrid “a_b_p”: the specified tier number is 0, but should be at least 1. | TextGrid “a_b_p” & Pitch “s”: not drawn. | Script line 16 not performed or 
+GRAPHICS_TextGrid_Pitch_drawLogarithmic	18	9	729	0	0	Error: TextGrid “a_b_p”: the specified tier number is 0, but should be at least 1. | TextGrid “a_b_p” & Pitch “s”: not drawn. | Script line 16 not performed or 
+GRAPHICS_TextGrid_Pitch_drawMel	28	5	891	0	0	Error: TextGrid “a_b_p”: the specified tier number is 0, but should be at least 1. | TextGrid “a_b_p” & Pitch “s”: not drawn. | Script line 16 not performed or 
+GRAPHICS_TextGrid_Pitch_drawSemitones	28	5	891	0	0	Error: TextGrid “a_b_p”: the specified tier number is 0, but should be at least 1. | TextGrid “a_b_p” & Pitch “s”: not drawn. | Script line 16 not performed or 
+GRAPHICS_TextGrid_Pitch_drawSeparately	24	0	648	0	1	
+GRAPHICS_TextGrid_Pitch_drawSeparatelyErb	24	0	648	0	1	
+GRAPHICS_TextGrid_Pitch_drawSeparatelyLogarithmic	15	4	513	0	0	Error: Argument “left Frequency range” must be greater than 0.0. | Script line 16 not performed or completed: | « Draw separately (logarithmic): 0.0, 0.0, 0, 50
+GRAPHICS_TextGrid_Pitch_drawSeparatelyMel	24	0	648	0	1	
+GRAPHICS_TextGrid_Pitch_drawSeparatelySemitones	25	0	675	0	0	
+GRAPHICS_TextGrid_Pitch_speckle	24	2	702	0	0	Error: Argument “right Frequency range” must be greater than 0.0. | Script line 16 not performed or completed: | « Speckle: 1, 0.0, 0.0, 0.0, 0, "yes", "yes", "
+GRAPHICS_TextGrid_Pitch_speckleErb	28	0	756	0	1	
+GRAPHICS_TextGrid_Pitch_speckleLogarithmic	19	4	621	0	0	Error: Argument “left Frequency range” must be greater than 0.0. | Script line 16 not performed or completed: | « Speckle logarithmic: 1, 0.0, 0.0, 0, 500.0, "y
+GRAPHICS_TextGrid_Pitch_speckleMel	28	0	756	0	1	
+GRAPHICS_TextGrid_Pitch_speckleSemitones	29	0	783	0	0	
+GRAPHICS_TextGrid_Pitch_speckleSeparately	24	0	648	0	1	
+GRAPHICS_TextGrid_Pitch_speckleSeparatelyErb	24	0	648	0	1	
+GRAPHICS_TextGrid_Pitch_speckleSeparatelyLogarithmic	15	4	513	0	0	Error: Argument “left Frequency range” must be greater than 0.0. | Script line 16 not performed or completed: | « Speckle separately (logarithmic): 0.0, 0.0, 0,
+GRAPHICS_TextGrid_Pitch_speckleSeparatelyMel	24	0	648	0	1	
+GRAPHICS_TextGrid_Pitch_speckleSeparatelySemitones	25	0	675	0	0	
+GRAPHICS_TextGrid_Sound_draw	13	0	351	0	0	
+GRAPHICS_TextGrid_draw	13	0	351	0	0	
+GRAPHICS_FormantTier_speckle	12	2	378	0	0	Error: Argument “Maximum frequency” must be greater than 0.0. | Script line 7 not performed or completed: | « Speckle: 0.0, 0.0, 0, "yes" »
+GRAPHICS_old_PitchTier_draw	16	4	540	0	0	Error: Command requires more than the given 5 arguments: argument “Drawing method” not given. |  | Script line 8 not performed or completed:
+GRAPHICS_PitchTier_draw	18	4	594	0	0	Error: Your maximum frequency should be greater than your minimum frequency. |  | Script line 8 not performed or completed:
+GRAPHICS_PointProcess_draw	11	0	297	0	0	
+GRAPHICS_old_SpectrumTier_draw	23	0	621	0	0	
+GRAPHICS_SpectrumTier_draw	25	0	675	0	0	
+GRAPHICS_Cochleagram_paint	11	0	297	0	0	
+GRAPHICS_Excitation_draw	23	0	621	0	0	
+GRAPHICS_Formant_drawSpeckles	15	2	459	0	0	Error: Argument “Maximum frequency” must be greater than 0.0. | Script line 6 not performed or completed: | « Speckle: 0.0, 0.0, 0, 30.0, "yes" »
+GRAPHICS_Formant_drawTracks	12	2	378	0	0	Error: Argument “Maximum frequency” must be greater than 0.0. | Script line 6 not performed or completed: | « Draw tracks: 0.0, 0.0, 0, "yes" »
+GRAPHICS_Formant_scatterPlot	34	6	1080	0	0	Error: Argument “Horizontal formant number” should be a positive whole number. | Script line 6 not performed or completed: | « Scatter plot: 0.0, 0.0, 0, 3000.0
+GRAPHICS_Harmonicity_draw	22	0	594	0	0	
+GRAPHICS_Intensity_draw	23	0	621	0	0	
+GRAPHICS_Pitch_Intensity_draw	25	0	675	0	0	
+GRAPHICS_old_Ltas_draw	23	0	621	0	0	
+GRAPHICS_Ltas_draw	26	0	702	0	0	
+GRAPHICS_ParamCurve_draw	41	0	1107	0	0	
+GRAPHICS_Pitch_draw	16	4	540	0	0	Error: Maximum frequency must be greater than minimum frequency. | Script line 6 not performed or completed: | « Draw: 0.0, 0.0, 1e6, 500.0, "yes" »
+GRAPHICS_Pitch_drawErb	22	0	594	0	0	
+GRAPHICS_Pitch_drawLogarithmic	12	5	459	0	0	Error: Argument “left Frequency range” must be greater than 0.0. | Script line 6 not performed or completed: | « Draw logarithmic: 0.0, 0.0, 0, 500.0, "yes" »
+GRAPHICS_Pitch_drawMel	23	0	621	0	0	
+GRAPHICS_Pitch_drawSemitones100	23	0	621	0	0	
+GRAPHICS_Pitch_drawSemitones200	23	0	621	0	0	
+GRAPHICS_Pitch_drawSemitones440	23	0	621	0	0	
+GRAPHICS_Pitch_speckle	16	4	540	0	0	Error: Maximum frequency should be greater than minimum frequency. | Script line 6 not performed or completed: | « Speckle: 0.0, 0.0, 1e6, 500.0, "yes" »
+GRAPHICS_Pitch_speckleErb	23	0	621	0	0	
+GRAPHICS_Pitch_speckleLogarithmic	12	5	459	0	0	Error: Argument “left Frequency range” must be greater than 0.0. | Script line 6 not performed or completed: | « Speckle logarithmic: 0.0, 0.0, 0, 500.0, "yes" 
+GRAPHICS_Pitch_speckleMel	23	0	621	0	0	
+GRAPHICS_Pitch_speckleSemitones100	23	0	621	0	0	
+GRAPHICS_Pitch_speckleSemitones200	23	0	621	0	0	
+GRAPHICS_Pitch_speckleSemitones440	23	0	621	0	0	
+GRAPHICS_old_PitchTier_Pitch_draw	24	0	648	0	1	
+GRAPHICS_PitchTier_Pitch_draw	26	0	702	0	1	
+GRAPHICS_Polygon_draw	22	0	594	0	0	
+GRAPHICS_Polygon_drawCircles	23	2	675	0	0	Error: Argument “Diameter” must be greater than 0.0. | Script line 6 not performed or completed: | « Draw circles: 0.0, 0.0, 0.0, 0.0, 0 »
+GRAPHICS_Polygon_drawClosed	22	0	594	0	0	
+GRAPHICS_Polygons_drawConnection	24	2	702	0	0	Error: Argument “Relative length” must be greater than 0.0. | Script line 9 not performed or completed: | « Draw connection: 0.0, 0.0, 0.0, 0.0, "no", 0 »
+GRAPHICS_Polygon_paint	25	2	729	0	0	Error: Cannot compute a colour from “nada”. | Script line 6 not performed or completed: | « Paint: "nada", 0.0, 0.0, 0.0, 0.0 »
+GRAPHICS_Polygon_paintCircles	23	2	675	0	0	Error: Argument “Diameter” must be greater than 0.0. | Script line 6 not performed or completed: | « Paint circles: 0.0, 0.0, 0.0, 0.0, 0 »
+GRAPHICS_Spectrogram_paint	40	2	1134	0	0	Error: Argument “Dynamic range” must be greater than 0.0. | Script line 6 not performed or completed: | « Paint: 0.0, 0.0, 0.0, 0.0, 100.0, "yes", 0, 6.0, 0.0, 
+GRAPHICS_Spectrum_draw	21	0	567	0	0	
+GRAPHICS_Spectrum_drawLogFreq	10	4	378	0	1	Error: Argument “left Frequency range” must be greater than 0.0. | Script line 6 not performed or completed: | « Draw (log freq): 0, 10000.0, 0, 0, "yes" »
+GRAPHICS_Transition_drawAsNumbers	6	2	216	0	0	Error: Argument “Precision” should be a positive whole number. | Script line 6 not performed or completed: | « Draw as numbers: "decimal", 0 »
+GRAPHICS_EACH__Network_draw	2	0	54	0	0	
+GRAPHICS_EACH__OTGrammar_drawTableau	1	0	27	0	0	
+GRAPHICS_EACH__OTGrammar_drawTableau_narrowly	1	0	27	0	0	
+GRAPHICS_EACH__OTMulti_drawTableau	2	0	54	0	0	
+GRAPHICS_EACH__OTMulti_drawTableau_narrowly	2	0	54	0	0	
+GRAPHICS_NoulliGrid_paint	11	0	297	0	0	
+GRAPHICS_CubeGrid_paint	11	0	297	0	0	
+GRAPHICS_EACH__LogisticRegression_drawBoundary	22	1	621	0	0	Error: LogisticRegression “tb” has no parameter named "nada". | Script line 13 not performed or completed: | « Draw boundary: "nada", 0.0, 0.0, "b", 0.0, 0.0, "
+GRAPHICS_EACH__Table_scatterPlot	21	2	621	0	0	Error: Argument “Font size” must be greater than 0.0. | Script line 19 not performed or completed: | « Scatter plot: "F1", 0.0, 0.0, "F2", 0.0, 0.0, "Vowel", 0,
+GRAPHICS_EACH__Table_scatterPlot_mark	21	2	621	0	0	Error: Argument “Mark size” must be greater than 0.0. | Script line 19 not performed or completed: | « Scatter plot (mark): "F1", 0.0, 0.0, "F2", 0.0, 0.0, 0, "
+GRAPHICS_EACH__Table_drawEllipse	21	2	621	0	0	Error: Argument “Number of sigmas” must be greater than 0.0. | Script line 19 not performed or completed: | « Draw ellipse (standard deviation): "F1", 0.0, 0.0,
+GRAPHICS_TableOfReal_drawAsNumbers	23	4	729	0	0	Error: Argument “From row” should be a positive whole number. | Script line 5 not performed or completed: | « Draw as numbers: 0, 0, "free", 5 »
+GRAPHICS_TableOfReal_drawAsNumbers_if	23	4	729	0	0	Error: Argument “From row” should be a positive whole number. | Script line 5 not performed or completed: | « Draw as numbers if: 0, 0, "free", 5, "self <> 0" »
+GRAPHICS_TableOfReal_drawAsSquares	24	4	756	0	0	Error: Argument “From row” should be a positive whole number. | Script line 5 not performed or completed: | « Draw as squares: 0, 0, 1, 0, "yes" »
+GRAPHICS_TableOfReal_drawHorizontalLines	18	2	540	0	0	Error: Argument “From row” should be a positive whole number. | Script line 5 not performed or completed: | « Draw horizontal lines: 0, 0 »
+GRAPHICS_TableOfReal_drawLeftAndRightLines	18	2	540	0	0	Error: Argument “From row” should be a positive whole number. | Script line 5 not performed or completed: | « Draw left and right lines: 0, 0 »
+GRAPHICS_TableOfReal_drawTopAndBottomLines	18	2	540	0	0	Error: Argument “From row” should be a positive whole number. | Script line 5 not performed or completed: | « Draw top and bottom lines: 0, 0 »
+GRAPHICS_TableOfReal_drawVerticalLines	18	2	540	0	0	Error: Argument “From row” should be a positive whole number. | Script line 5 not performed or completed: | « Draw vertical lines: 0, 0 »
+GRAPHICS_NONE__Times	1	0	27	0	0	
+GRAPHICS_NONE__Helvetica	1	0	27	0	0	
+GRAPHICS_NONE__Palatino	1	0	27	0	0	
+GRAPHICS_NONE__Courier	1	0	27	0	0	
+GRAPHICS_10	1	0	27	0	0	
+GRAPHICS_12	1	0	27	0	0	
+GRAPHICS_14	1	0	27	0	0	
+GRAPHICS_18	1	0	27	0	0	
+GRAPHICS_24	1	0	27	0	0	
+GRAPHICS_Font_size	2	2	108	0	0	Error: Argument “Font size” must be greater than 0.0. | Script line 4 not performed or completed: | « Font size: 0 »
+GRAPHICS_MouseSelectsInnerViewport	1	0	27	0	0	
+GRAPHICS_MouseSelectsOuterViewport	1	0	27	0	0	
+GRAPHICS_SelectInnerViewport	20	2	594	0	0	Error: The left and right edges of the viewport cannot be equal. | Please change the horizontal range. | Script line 4 not performed or completed:
+GRAPHICS_SelectOuterViewport	20	2	594	0	0	Error: The left and right edges of the viewport cannot be equal. | Please change the horizontal range. | Script line 4 not performed or completed:
+GRAPHICS_ViewportText	7	0	189	0	0	
+GRAPHICS_Solid_line	1	0	27	0	0	
+GRAPHICS_Dotted_line	1	0	27	0	0	
+GRAPHICS_Dashed_line	1	0	27	0	0	
+GRAPHICS_Dashed_dotted_line	1	0	27	0	0	
+GRAPHICS_Line_width	2	2	108	0	0	Error: Argument “Line width” must be greater than 0.0. | Script line 4 not performed or completed: | « Line width: 0 »
+GRAPHICS_Arrow_size	2	2	108	0	0	Error: Argument “Arrow size” must be greater than 0.0. | Script line 4 not performed or completed: | « Arrow size: 0 »
+GRAPHICS_Speckle_size	2	2	108	0	0	Error: Argument “Speckle size” must be greater than 0.0. | Script line 4 not performed or completed: | « Speckle size: 0 »
+GRAPHICS_Black	1	0	27	0	0	
+GRAPHICS_White	1	0	27	0	0	
+GRAPHICS_Red	1	0	27	0	0	
+GRAPHICS_Green	1	0	27	0	0	
+GRAPHICS_Blue	1	0	27	0	0	
+GRAPHICS_Yellow	1	0	27	0	0	
+GRAPHICS_Cyan	1	0	27	0	0	
+GRAPHICS_Magenta	1	0	27	0	0	
+GRAPHICS_Maroon	1	0	27	0	0	
+GRAPHICS_Lime	1	0	27	0	0	
+GRAPHICS_Navy	1	0	27	0	0	
+GRAPHICS_Teal	1	0	27	0	0	
+GRAPHICS_Purple	1	0	27	0	0	
+GRAPHICS_Olive	1	0	27	0	0	
+GRAPHICS_Pink	1	0	27	0	0	
+GRAPHICS_Silver	1	0	27	0	0	
+GRAPHICS_Grey	1	0	27	0	0	
+GRAPHICS_Colour	4	2	162	0	0	Error: Cannot compute a colour from “nada”. | Script line 4 not performed or completed: | « Colour: "nada" »
+GRAPHICS_Undo	1	0	27	0	0	
+GRAPHICS_Erase_all	1	0	27	0	0	
+GRAPHICS_Text	12	0	324	0	0	
+GRAPHICS_TextSpecial	20	2	594	0	0	Error: Argument “Font size” must be greater than 0.0. | Script line 4 not performed or completed: | « Text special: 0.0, "left", 0.0, "half", "Times", 0, "0", "
+GRAPHICS_RectangleText_MaximalFit	45	0	1215	0	0	
+GRAPHICS_RectangleText_WrapAndTruncate	24	0	648	0	0	
+GRAPHICS_DrawLine	22	0	594	0	0	
+GRAPHICS_DrawArrow	22	0	594	0	0	
+GRAPHICS_DrawDoubleArrow	22	0	594	0	0	
+GRAPHICS_DrawFunction	15	14	783	0	0	Error: Argument “Number of horizontal steps” should be a positive whole number. | Script line 4 not performed or completed: | « Draw function: 0.0, 0.0, 0, ~ x^
+GRAPHICS_DrawRectangle	22	0	594	0	0	
+GRAPHICS_PaintRectangle	25	2	729	0	0	Error: Cannot compute a colour from “nada”. | Script line 4 not performed or completed: | « Paint rectangle: "nada", 0.0, 1.0, 0.0, 1.0 »
+GRAPHICS_DrawRoundedRectangle	23	2	675	0	0	Error: Argument “Radius” must be greater than 0.0. | Script line 4 not performed or completed: | « Draw rounded rectangle: 0.0, 1.0, 0.0, 1.0, 0 »
+GRAPHICS_PaintRoundedRectangle	26	4	810	0	0	Error: Argument “Radius” must be greater than 0.0. | Script line 4 not performed or completed: | « Paint rounded rectangle: 0.5, 0.0, 1.0, 0.0, 1.0, 0 »
+GRAPHICS_DrawArc	17	2	513	0	0	Error: Argument “Radius” must be greater than 0.0. | Script line 4 not performed or completed: | « Draw arc: 0.0, 0.0, 0, 0.0, 90.0 »
+GRAPHICS_DrawEllipse	22	0	594	0	0	
+GRAPHICS_PaintEllipse	25	2	729	0	0	Error: Cannot compute a colour from “nada”. | Script line 4 not performed or completed: | « Paint ellipse: "nada", 0.0, 1.0, 0.0, 1.0 »
+GRAPHICS_DrawCircle	11	2	351	0	0	Error: Argument “Radius” must be greater than 0.0. | Script line 4 not performed or completed: | « Draw circle: 0.0, 0.0, 0 »
+GRAPHICS_PaintCircle	14	4	486	0	0	Error: Argument “Radius” must be greater than 0.0. | Script line 4 not performed or completed: | « Paint circle: 0.5, 0.0, 0.0, 0 »
+GRAPHICS_DrawCircle_mm	11	2	351	0	0	Error: Argument “Diameter” must be greater than 0.0. | Script line 4 not performed or completed: | « Draw circle (mm): 0.0, 0.0, 0 »
+GRAPHICS_PaintCircle_mm	14	4	486	0	0	Error: Argument “Diameter” must be greater than 0.0. | Script line 4 not performed or completed: | « Paint circle (mm): 0.5, 0.0, 0.0, 0 »
+GRAPHICS_InsertPictureFromFile	26	0	702	0	0	
+GRAPHICS_InsertPictureFromFile_embedded	26	0	702	0	0	
+GRAPHICS_Axes	20	2	594	0	0	Error: Left and right should not be equal. | Script line 4 not performed or completed: | « Axes: 0.0, 0, 0.0, 1.0 »
+GRAPHICS_DrawInnerBox	1	0	27	0	0	
+GRAPHICS_TextLeft	2	0	54	0	0	
+GRAPHICS_TextRight	2	0	54	0	0	
+GRAPHICS_TextTop	2	0	54	0	0	
+GRAPHICS_TextBottom	2	0	54	0	0	
+GRAPHICS_MarksLeftEvery	6	4	270	0	0	Error: Argument “Units” must be greater than 0.0. | Script line 4 not performed or completed: | « Marks left every: 0, 0.1, "yes", "yes", "yes" »
+GRAPHICS_MarksRightEvery	6	4	270	0	0	Error: Argument “Units” must be greater than 0.0. | Script line 4 not performed or completed: | « Marks right every: 0, 0.1, "yes", "yes", "yes" »
+GRAPHICS_MarksBottomEvery	6	4	270	0	0	Error: Argument “Units” must be greater than 0.0. | Script line 4 not performed or completed: | « Marks bottom every: 0, 0.1, "yes", "yes", "yes" »
+GRAPHICS_MarksTopEvery	6	4	270	0	0	Error: Argument “Units” must be greater than 0.0. | Script line 4 not performed or completed: | « Marks top every: 0, 0.1, "yes", "yes", "yes" »
+GRAPHICS_MarksLeft	6	2	216	0	0	Error: Argument “Number of marks” should be a positive whole number. | Script line 4 not performed or completed: | « Marks left: 0, "yes", "yes", "yes" »
+GRAPHICS_MarksRight	6	2	216	0	0	Error: Argument “Number of marks” should be a positive whole number. | Script line 4 not performed or completed: | « Marks right: 0, "yes", "yes", "yes" »
+GRAPHICS_MarksBottom	6	2	216	0	0	Error: Argument “Number of marks” should be a positive whole number. | Script line 4 not performed or completed: | « Marks bottom: 0, "yes", "yes", "yes" »
+GRAPHICS_MarksTop	6	2	216	0	0	Error: Argument “Number of marks” should be a positive whole number. | Script line 4 not performed or completed: | « Marks top: 0, "yes", "yes", "yes" »
+GRAPHICS_LogarithmicMarksLeft	5	2	189	0	0	Error: Argument “Marks per decade” should be a positive whole number. | Script line 4 not performed or completed: | « Logarithmic marks left: 0, "yes", "yes", "
+GRAPHICS_LogarithmicMarksRight	5	2	189	0	0	Error: Argument “Marks per decade” should be a positive whole number. | Script line 4 not performed or completed: | « Logarithmic marks right: 0, "yes", "yes", 
+GRAPHICS_LogarithmicMarksBottom	5	2	189	0	0	Error: Argument “Marks per decade” should be a positive whole number. | Script line 4 not performed or completed: | « Logarithmic marks bottom: 0, "yes", "yes",
+GRAPHICS_LogarithmicMarksTop	5	2	189	0	0	Error: Argument “Marks per decade” should be a positive whole number. | Script line 4 not performed or completed: | « Logarithmic marks top: 0, "yes", "yes", "y
+GRAPHICS_OneMarkLeft	6	1	189	0	0	Error: "Position" must be between -3 and 9.2. | Script line 4 not performed or completed: | « One mark left: 1e6, "yes", "yes", "yes", "" »
+GRAPHICS_OneMarkRight	6	1	189	0	0	Error: "Position" must be between -3 and 9.2. | Script line 4 not performed or completed: | « One mark right: 1e6, "yes", "yes", "yes", "" »
+GRAPHICS_OneMarkTop	6	8	378	0	0	Error: "Position" must be between 1.5 and 5. | Script line 4 not performed or completed: | « One mark top: 0, "yes", "yes", "yes", "" »
+GRAPHICS_OneMarkBottom	6	8	378	0	0	Error: "Position" must be between 1.5 and 5. | Script line 4 not performed or completed: | « One mark bottom: 0, "yes", "yes", "yes", "" »
+GRAPHICS_OneLogarithmicMarkLeft	5	2	189	0	0	Error: "Position" must be between 0.001 and 1584893192.4611108. | Script line 4 not performed or completed: | « One logarithmic mark left: 0, "yes", "yes", "yes
+GRAPHICS_OneLogarithmicMarkRight	5	2	189	0	0	Error: "Position" must be between 0.001 and 1584893192.4611108. | Script line 4 not performed or completed: | « One logarithmic mark right: 0, "yes", "yes", "ye
+GRAPHICS_OneLogarithmicMarkTop	7	7	378	0	0	Error: "Position" must be between 31.622776601683793 and 100000. | Script line 4 not performed or completed: | « One logarithmic mark top: 0, "yes", "yes", "yes
+GRAPHICS_OneLogarithmicMarkBottom	7	7	378	0	0	Error: "Position" must be between 31.622776601683793 and 100000. | Script line 4 not performed or completed: | « One logarithmic mark bottom: 0, "yes", "yes", "
+GRAPHICS_HorizontalMmToWorldCoordinates	4	0	108	0	0	
+GRAPHICS_HorizontalWorldCoordinatesToMm	4	0	108	0	0	
+GRAPHICS_VerticalMmToWorldCoordinates	4	0	108	0	0	
+GRAPHICS_VerticalWorldCoordinatesToMm	4	0	108	0	0	
+GRAPHICS_TextWidth_worldCoordinates	1	0	27	0	0	
+GRAPHICS_TextWidth_mm	1	0	27	0	0	
+GRAPHICS_PostScriptTextWidth_worldCoordinates	2	0	54	0	0	
+GRAPHICS_PostScriptTextWidth_mm	2	0	54	0	0	
+GRAPHICS_Picture_settings_report	1	0	27	0	0	

@@ -1,0 +1,13 @@
+File type = "ooTextFile"
+Object class = "Diagonalizer"
+
+2
+"p"
+"q"
+2
+"a"
+2
+0.1
+"b"
+-0.3
+1

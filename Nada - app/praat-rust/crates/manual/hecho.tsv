@@ -1,0 +1,15 @@
+fuente	función	Rust	estado	comprobación
+sys/ManPages.cpp	ManPages_getTitles	ManPages.rs	idéntico	Praat.exe, «Go to manual page:»: 1953 títulos que existen y 374 que no, 2327 de 2327
+sys/ManPages.cpp	grind	ManPages.rs	idéntico	enlaces sin página: 0 en Praat.exe y 0 aquí; el orden entre dos títulos iguales no se puede pedir a Praat.exe
+sys/ManPages.cpp	v1_readText, readOnePage_man, readOnePage_notebook, resolveLinks, extractLink, lookUp_unsorted	ManPages.rs	idéntico	Praat.exe, «Read from file:» de páginas al azar: 1190 de 1190 (1730 avisos de sonidos y guiones que faltan y 249 errores, con el mismo texto y orden)
+sys/ManPages.cpp	ManPages_addPage, ManPages_addPagesFromNotebookText, ManPages_uniqueLinksHither, ManPages_lookUp	ManPages.rs	igual que docs/manual	HTML
+sys/ManPages.cpp	ManPages_addPagesFromNotebookReader	ManPages.rs	sin comparar	solo la usa el editor de cuadernos
+sys/ManPages_toHtml.cpp	writeOneToHtmlFile, writeAllToHtmlDir (texto)	ManPages_toHtml.rs	igual que docs/manual	1943 de 1955 páginas iguales byte a byte al HTML que Praat 7.0.04 trae en docs/manual; ver PENDIENTE.md para las 12. Los trozos que escriben (35 páginas) usan salidas de Praat.exe
+sys/ManPages_toHtml.cpp	los PNG	ManPages_toHtml.rs, rasgo Dibujante	sin hacer	faltan las funciones de dibujo
+sys/ManPage.cpp	ManPage_runAllChunksToCache	ManPage.rs, rasgo Interprete	sin comparar	el armazón está; quien ejecuta es ../ordenes
+sys/ManPage_enums.h	kManPage_type	ManPage.rs	idéntico	con la lectura de archivos ManPages (21 nombres de los 37)
+sys/Manual.cpp	v_draw, print, searchToken, search, v_goToPage, v_goToPage_number, Manual_create	Manual.rs	sin comparar	necesitan ventana
+sys/HyperPage.cpp	HyperPage_any y los estilos, formula, picture, script, initSheetOfPaper, saveHistory, do_back, do_forth, páginas y desplazamiento	HyperPage.rs, Manual.rs	sin comparar	necesitan ventana o papel
+manual_*.cpp (38)	las páginas	paginas/, generar/genera.py	completo	generar/cuenta.py: 2084793 letras y 1946 títulos, 0 faltas
+praat_*.cpp	124 órdenes HELP (130 filas de cobertura) y 891 formularios con página de ayuda	ayuda.rs, ayudas.rs	sin comparar	por lotes Praat solo dice «Cannot view manual from batch.»
+sys/praat.cpp	helpProc	ayuda.rs	sin comparar	necesita ventana

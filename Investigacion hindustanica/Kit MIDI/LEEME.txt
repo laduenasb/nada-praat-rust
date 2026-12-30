@@ -1,0 +1,17 @@
+KIT RAGA PARA PROBAR EN TU PROGRAMA DE MUSICA
+
+Kamod.mid, Yaman.mid, Bhairav.mid, Malkauns.mid
+  Frases documentadas por Rajan Parrikar (parrikar.org), una tras otra, con marcadores.
+  Cada frase es UNA nota sostenida (Do 48 = Sa) y toda la melodia va en el pitch bend:
+  meend, notas de gracia y andolan quedan continuos.
+  IMPORTANTE: pon el rango de pitch bend del sintetizador en 24 semitonos, arriba y abajo.
+  Si suena casi plana o desafinada, ese rango es la causa.
+  Las duraciones y la forma del andolan son mias; ajustalas de oido.
+
+sa-proporciones-justas.scl
+  Afinacion para tocar TU con teclado. Fija la nota base en Do.
+  No la uses con los .mid: ya traen esa afinacion.
+
+NOTACION
+  En los marcadores, M es Ma natural y m es Ma agudo (como en parrikar.org).
+  En el Atlas Raga es al reves: m natural y M elevada.

@@ -1,0 +1,6 @@
+// Cuántas veces se encuentra lo pedido, y cuánto tarda. node rinde.cjs [min]
+const M=require('./cargar.cjs').todo(),min=+(process.argv[2]||30);const r=M.azar('rinde'+min),sem=()=>'q'+Math.floor(r()*1e9).toString(36);
+const T={};for(const f in M.FORMAS)for(const g of (process.argv[3]||"Yaman,Marwa").split(",")){const S=M.obra(M.nuevaSesion(g,f,min,'r1'));
+ for(const p of['otra','calma','viva','grave','aguda']){S.partes.forEach((q,i)=>{if(['tanpura','silencio'].includes(q.id))return;const t0=performance.now(),x=M.busca(S,{op:'parte',i},p,sem),k='parte '+p,o=T[k]=T[k]||{n:0,si:0,ms:[],no:{}};o.n++;o.ms.push(performance.now()-t0);if(x)o.si++;else o.no[q.id]=(o.no[q.id]||0)+1});
+  const U=M.trozos(S).filter(u=>!u.fijo);for(let k=0;k<4;k++){const u=r.de(U),t0=performance.now(),x=M.busca(S,{op:'frase',t:u.a},p,sem),kk='frase '+p,o=T[kk]=T[kk]||{n:0,si:0,ms:[],no:{}};o.n++;o.ms.push(performance.now()-t0);const id=S.partes[u.i].id;if(x)o.si++;else o.no[id]=(o.no[id]||0)+1}}}
+for(const k in T){const o=T[k];o.ms.sort((a,b)=>a-b);console.log(k.padEnd(14),`${o.si}/${o.n}`,(100*o.si/o.n).toFixed(0)+'%','ms mediana',o.ms[o.ms.length>>1].toFixed(0),'peor',o.ms[o.ms.length-1].toFixed(0),JSON.stringify(o.no))}

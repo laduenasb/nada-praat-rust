@@ -1,0 +1,3 @@
+# Praat para Windows se compila con FMA de máquina; sin esto cada mul_add es una llamada a una función. Rust no funde nada por su cuenta: los números no cambian.
+[target.x86_64-pc-windows-gnullvm]
+rustflags = ["-C", "target-feature=+fma"]

@@ -1,0 +1,10 @@
+File type = "ooTextFile"
+Object class = "AffineTransform"
+
+2
+1.5
+-0.5
+2
+0.3
+-0.1
+1.2

@@ -1,0 +1,2 @@
+// notas de 1,5 s o más por minuto en la partitura misma
+const c=require('./carga.cjs');for(const s of[null,'compositor.js']){const M=c.M0(s),R={};for(const r in M.RAGAS)for(const[f,P]of[['khayal',['bada','madhya','drut']],['dhrupad',['chautal']]]){const S=M.componer(M.nuevaSesion(r,f,30,'a0'));for(const p of P){const k=S.partes.findIndex(x=>x.id===p),a=S.partes[k].t,b=S.partes[k+1].t;(R[p]=R[p]||[]).push(S.notas.filter(n=>n.t>=a&&n.t<b&&n.d>=1.5).length/(b-a)*60)}}console.log(s||'original',Object.entries(R).map(([k,v])=>k+' '+c.med(v).toFixed(1)).join('  '))}

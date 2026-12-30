@@ -1,0 +1,28 @@
+File type = "ooTextFile"
+Object class = "ExperimentMFC 3"
+
+"cabeza"
+"cola"
+""
+""
+0.1
+0.2
+2
+"uno"
+"dos"
+2
+10
+<PermuteBalanced>
+"a"
+"b"
+"c"
+"d"
+1
+0
+0.5
+0
+0.5
+"r"
+"k"
+"n"
+0

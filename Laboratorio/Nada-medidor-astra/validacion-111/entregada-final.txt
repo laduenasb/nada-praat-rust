@@ -1,0 +1,10 @@
+vídeos no usados para ajustar (102)
+  entregada  firme: cubre 83.3 %, a <50 c 99.23 %, a <20 c 95.32 %, octava 0.08 % | todo lo dibujado: cubre 93.6 %, a <50 c 98.11 %, octava 0.43 % | en silencio 2.0 %
+  con Praat  firme: cubre 79.8 %, a <50 c 98.97 %, a <20 c 95.12 %, octava 0.25 % | todo lo dibujado: cubre 92.8 %, a <50 c 98.15 %, octava 0.46 % | en silencio 2.0 %
+  diferencia (95 %): firme cubre +2.8 a +4.1 · acierto firme +0.14 a +0.39 · acierto de todo -0.09 a +0.01
+  piezas en que acierta más la entregada: 81 de 102 | peor pieza 90.9 % frente a 91.0 %
+banco de notas conocidas (12)
+  entregada  firme: cubre 62.4 %, a <50 c 97.28 %, a <20 c 93.49 %, octava 1.08 % | todo lo dibujado: cubre 81.4 %, a <50 c 89.67 %, octava 3.37 % | en silencio 0.5 %
+  con Praat  firme: cubre 59.7 %, a <50 c 96.64 %, a <20 c 93.05 %, octava 1.05 % | todo lo dibujado: cubre 81.0 %, a <50 c 89.22 %, octava 3.98 % | en silencio 0.7 %
+  diferencia (95 %): firme cubre -1.9 a +7.4 · acierto firme -0.53 a +2.20 · acierto de todo -0.04 a +1.08
+  piezas en que acierta más la entregada: 7 de 12 | peor pieza 88.4 % frente a 88.2 %

@@ -1,0 +1,264 @@
+# paginas/dwtools_HMM.txt, sacado de dwtools/manual_HMM.cpp de Praat 7.0.04 por generar/genera.py. No editar a mano.
+#
+# manual_HMM.cpp
+#
+# Copyright (C) 2011-2019,2023,2025 David Weenink
+#
+# This code is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or (at
+# your option) any later version.
+#
+# This code is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this work. If not, see <http://www.gnu.org/licenses/>.
+P	expectation-maximization	© djmw 20111130
+p	NORMAL	0.0	0.0	-	Expectation-maximization (EM) is an iterative method used to find maximum likelihood estimates of parameters in probabilistic models, where the model depends on unobserved, also called %%latent%, variables. EM alternates between performing an expectation (E) step, which computes an expectation of the likelihood by including the latent variables as if they were observed, and a maximization (M) step, which computes the maximum likelihood estimates of the parameters by maximizing the expected likelihood found in the E step. The parameters found on the M step are then used to start another E step, and the process is repeated until some criterion is satisfied. EM is frequently used for data clustering like for example in @@TableOfReal: To GaussianMixture...|Gaussian mixtures@ or in the @@HMM & HMMObservationSequences: Learn...|Baum-Welch training@ of a Hidden Markov Model.
+P	GaussianMixture	© djmw 20230718
+p	INTRO	0.0	0.0	-	A Gaussian mixture is a probability density function (p.d.f.). It is a combination of several Gaussian densities.
+p	NORMAL	0.0	0.0	-	The GaussianMixture’s p.d.f. is defined as the weighted sum of %K multivariate Gaussian p.d.f.s:
+p	EQUATION	0.0	0.0	-	pdf(#x) = \\Si__%i=1_^%K %p_%i %N(#x; #\\mu_%i, #\\Si_%i)
+p	NORMAL	0.0	0.0	-	where each %N(#x; #\\mu_%i, #\\Si_%i) is a multivariate p.d.f. with mean vector #\\mu_%i and covariance matrix #\\Si_%i. The coefficients %p_%i sum to 1.
+p	NORMAL	0.0	0.0	-	For an introduction to Gaussian mixtures see for example @@Bishop (2006)@.
+P	GaussianMixture: Draw concentration ellipses...	© djmw 20101101
+p	INTRO	0.0	0.0	-	Draws the concentration ellipse for each component in the @@GaussianMixture@.
+p	NORMAL	0.0	0.0	-	The principal component plane will be determined from @@GaussianMixture: To PCA@.
+p	NORMAL	0.0	0.0	-	You might also use another @PCA and to combine it with a GaussianMixture for drawing (@@GaussianMixture & PCA: Draw concentration ellipses...@).
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Number of sigmas
+p	DEFINITION	0.0	0.0	-	determines the @@concentration ellipse|data coverage@.
+p	TERM	0.0	0.0	-	##Principal component plane
+p	DEFINITION	0.0	0.0	-	determines whether the principal component plane is used or not for drawing.
+P	GaussianMixture: Get probability at position	© djmw 20101103
+p	INTRO	0.0	0.0	-	Evaluate the pdf of the @@GaussianMixture@ at the given position.
+P	GaussianMixture & PCA: Draw concentration ellipses...	© djmw 20101101
+p	INTRO	0.0	0.0	-	Draws the concentration ellipse for each component in the @@GaussianMixture@ in the plane spanned by the selected @PCA.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Number of sigmas
+p	DEFINITION	0.0	0.0	-	determines the @@concentration ellipse|data coverage@.
+P	GaussianMixture: Draw marginal pdf...	© djmw 20101122
+p	INTRO	0.0	0.0	-	A command to draw the marginal p.d.f. (probability density function) of the selected @GaussianMixture.
+p	NORMAL	0.0	0.0	-	A marginal distribution is the projection of the (multivariate) p.d.f. on one dimension or direction. This direction may also be externally defined by selecting a @PCA and a GaussianMixture together.
+P	GaussianMixture: Split component...	© djmw 20230801
+p	INTRO	0.0	0.0	-	Splits one component of the selected  @GaussianMixture into two components.
+p	NORMAL	0.0	0.0	-	The selected component is split on the basis of a @PCA analysis of its covariance matrix. The new means are situated around the old components mean, 1%\\si apart in the first principal components direction, and the new covariances are constructed with information from the old covariance matrix. 
+p	NORMAL	0.0	0.0	-	The details of the algorithm are described in @@Zhang et al. (2003)@.
+P	GaussianMixture: To PCA	© djmw 20101030
+p	INTRO	0.0	0.0	-	Creates a @PCA from the selected  @GaussianMixture.
+p	NORMAL	0.0	0.0	-	The PCA is calculated from the @@GaussianMixture: To Covariance (total)|total covariance matrix@ of the GaussianMixture.
+P	GaussianMixture & PCA: To Matrix (density)...	© djmw 20101101
+p	INTRO	0.0	0.0	-	Represent the @@GaussianMixture@ p.d.f. on the plane spanned by @@PCA@. This makes it possible to draw the p.d.f. as grey values with one of the special @@Matrix@ image drawing methods.
+p	NORMAL	0.0	0.0	-	For each cell in the matrix of dimension %%numberOfRows% \\xx %%numberOfColumns%, the p.d.f. will be evaluated.
+P	GaussianMixture: To Covariance (between)	© djmw 20101030
+p	INTRO	0.0	0.0	-	The covariance between the centers of the components of the @@GaussianMixture@ is calculated; each center is weighted according to its mixing probability.
+P	GaussianMixture: To Covariance (within)	© djmw 20101120
+p	INTRO	0.0	0.0	-	The covariances of the components of the @@GaussianMixture@ are pooled.
+P	GaussianMixture: To Covariance (total)	© djmw 20101030
+p	INTRO	0.0	0.0	-	The sum of the @@GaussianMixture: To Covariance (within)|within@ and @@GaussianMixture: To Covariance (between)|between@ covariances of the @@GaussianMixture@ is calculated.
+P	GaussianMixture: To TableOfReal (random sampling)...	© djmw 20101030
+p	INTRO	0.0	0.0	-	The selected @@GaussianMixture@ is used as a generator of data.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Number of data points
+p	DEFINITION	0.0	0.0	-	determines how many random data point have to be generated.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	For each data point to be generated:
+p	NORMAL	0.0	0.0	-	1. A random number decides to which component in the mixture the data point will belong.
+p	NORMAL	0.0	0.0	-	2. According to the procedure described in @@Covariance: To TableOfReal (random sampling)...@, one data point will be generated.
+P	TableOfReal: To GaussianMixture...	© djmw 20150930
+p	INTRO	0.0	0.0	-	Creates a @@GaussianMixture@ from the selected @@TableOfReal@ by an @@expectation-maximization|expectation-maximization@ procedure.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Number of components
+p	DEFINITION	0.0	0.0	-	defines the number of Gaussians in the mixture.
+p	TERM	0.0	0.0	-	##Tolerance of minimizer
+p	DEFINITION	0.0	0.0	-	defines when to stop optimizing. If the relative difference between the likelihoods at two successive iteration steps differs by less then the tolerance we stop, i.e. when |(%L(%i-1)-%L(%i))/%L(%i)| < %tolerance.
+p	TERM	0.0	0.0	-	##Maximum number of iterations
+p	DEFINITION	0.0	0.0	-	defines another stopping criterion. The EM iteration will stop when either the tolerance is reached or the maximum number of iterations. If zero is chosen, no iteration will be performed and the GaussianMixture will be initialized with the initial guess.
+p	TERM	0.0	0.0	-	##Stability coefficient lambda
+p	DEFINITION	0.0	0.0	-	defines the fraction of the total covariance that will be added to the each of the mixture covariance matrices during the EM iteration. This may prevent one or more of these matrices to become singular.
+p	TERM	0.0	0.0	-	##Covariance matrices are
+p	DEFINITION	0.0	0.0	-	defines whether the complete covariance matrices in the mixture have to be calculated or only the diagonal.
+p	TERM	0.0	0.0	-	##Criterion based on
+p	DEFINITION	0.0	0.0	-	defines how the @@GaussianMixture & TableOfReal: Get likelihood value...|likelihood of the data given the model is calculated@.
+p	ENTRY	0.0	0.0	-	Expectation\\--Maximization Algorithm
+p	NORMAL	0.0	0.0	-	The Expectation\\--Maximization (EM) algorithm is an iterative procedure to maximize the likelihood of the data given a model. For a GaussianMixture, the parameters in the model are the centers and the covariances of all components in the mixture and their mixing probabilities.
+p	NORMAL	0.0	0.0	-	The number of parameters depends on the number of components in the mixture and the dimension of the data. For a full covariance matrix we have to find %dimension%(%dimension%+1)/2 matrix elements and another %dimension vector elements for its center. This makes the total number of parameters that have to be estimated for a mixture with ##Number of components# components equal to %numberOfComponents \\.c %dimension%(%dimension%+3)/2 + %numberOfComponents.
+p	NORMAL	0.0	0.0	-	For diagonal covariance matrices the number of parameters reduces considerably.
+p	NORMAL	0.0	0.0	-	The EM iteration has to start with a sensible initial guess for all the parameters. For the initial guess, we derive our centers from positions on the 1-\\si ellipse in the plane spanned by the first two principal components. We then make all covariance matrices equal to a scaled-down version of the total covariance matrix, where the scaling factor depends on the number of components and the quotient of the between and within variance. Initially all mixing probabilities will be chosen equal.
+p	NORMAL	0.0	0.0	-	How to proceed from the initial guess with the EM to find the optimal values for all the parameters in the Gaussian mixture is explained in great detail by @@Bishop (2006)@.
+P	GaussianMixture & TableOfReal: Get likelihood value...	© djmw 20190711
+p	INTRO	0.0	0.0	-	Calculates how well the @GaussianMixture model fits the data according to a criterion.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Maximum likelihood
+p	EQUATION	0.0	0.0	-	ML = \\Si__%i=1..%n_ log (\\Si__%m=1..%k_ \\al__%k_ %p__%%ik%_)
+p	TERM	0.0	0.0	-	##Minimum message length
+p	EQUATION	0.0	0.0	-	DL = ML - 0.5(N\\.c\\Si__%m=1..%k_ log(%n\\al__%m_/12) -%k\\.clog(%n/12) -%k(%N+1))
+p	TERM	0.0	0.0	-	##Bayes information
+p	EQUATION	0.0	0.0	-	BIC = 2\\.cML - k\\.cN\\.clog(n)
+p	TERM	0.0	0.0	-	##Akaike information
+p	EQUATION	0.0	0.0	-	AIC = 2(ML - k\\.cN) 
+p	TERM	0.0	0.0	-	##Akaike corrected
+p	EQUATION	0.0	0.0	-	AICc = 2(ML - k\\.cN\\.cn/(n-k\\.cN-1))
+p	TERM	0.0	0.0	-	##Complete-data ML
+p	EQUATION	0.0	0.0	-	\\Si__%i=1..%n_\\Si__%m=1..%k_ \\ga__%%im%_ log (\\ga__%%im%_)
+p	NORMAL	0.0	0.0	-	In these formulas, %n is the number of data points, %k is the number of mixture components, %N is the number of parameters in one component (i.e. %d + %d(%d+1)/2 for a full covariance matrix of dimension %d with means), \\al__%k_ are the %%mixing probabilities%, and %p__%%ik%_ are the %%multinormal probabilities% for the %i-th data vector in the %k-th component. The %%responsibilities% \\ga__%%im%_ are defined as 
+p	EQUATION	0.0	0.0	-	\\ga__%%im%_= \\al__%m_\\.c%p__%%im%_ /(\\Si__%j=1..%k_ \\al__%j_\\.c%p__%%ij%_).
+P	GaussianMixture & TableOfReal: Improve likelihood...	© djmw 20230801
+p	INTRO	0.0	0.0	-	Try to improve the likelihood of the parameters in the @@GaussianMixture@ by an @@expectation-maximization@ algorithm.
+p	ENTRY	0.0	0.0	-	Settings & EM Algorithm
+p	NORMAL	0.0	0.0	-	As described in @@TableOfReal: To GaussianMixture...@.
+P	GaussianMixture & TableOfReal: To Correlation (columns)	© djmw 20101111
+p	INTRO	0.0	0.0	-	Create a @Correlation matrix from the selected @TableOfReal and the @GaussianMixture.
+p	NORMAL	0.0	0.0	-	We start by calculating the ClassificationTable @@GaussianMixture & TableOfReal: To ClassificationTable|from the data and the GaussianMixture@.
+p	NORMAL	0.0	0.0	-	Nex we calculate correlations between the %%columns% of the ClassificationTable: cell [%i,%j] of the correlation matrix will then contain the value:
+p	EQUATION	0.0	0.0	-	%p[%i] \\.c %p[%j] / (||%p[%i]||\\.c ||%p[%j]||), 
+p	NORMAL	0.0	0.0	-	where %p[%i] is the data in the %i-th column of the classification table and ||%p[%i]|| is its Euclidean norm. The index %i runs from 1 to the number of components in the mixture.
+p	NORMAL	0.0	0.0	-	Because all the elements in a column are positive numbers, i.e. probabilities, all correlations will be positive numbers too.
+P	GaussianMixture & TableOfReal: To ClassificationTable	© djmw 20101122
+p	INTRO	0.0	0.0	-	Create a @ClassificationTable from the selected @TableOfReal and the @GaussianMixture.
+p	NORMAL	0.0	0.0	-	The classification table is a matrix with the same number of rows as the selected #TableOfReal object. The number of columns equals the number of components in the mixture. Cell [%i,%j] of the classification table contains the probability that the data in row %i of the TableOfReal belongs to component %j of the mixture.
+P	GaussianMixture & TableOfReal: To GaussianMixture (CEMM)...	© djmw 20230801
+p	INTRO	0.0	0.0	-	Find the best @@GaussianMixture@ from the data according to an iterative Component-wise @@expectation-maximization|Expectation-Maximization@ for Mixtures algorithm by which components may be deleted.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Minimum number of components
+p	DEFINITION	0.0	0.0	-	defines the minimum number of components that have to survive the minimization process. If a value of zero is chosen, all components will survive and no deletions will take place.
+p	TERM	0.0	0.0	-	##Tolerance of minimizer
+p	DEFINITION	0.0	0.0	-	defines when to stop optimizing. If the relative difference between the likelihoods at two successive iteration steps differs by less then the tolerance we stop, i.e. when |(%L(%i-1)-%L(%i))/%L(%i)| < %%tolerance%. 
+p	TERM	0.0	0.0	-	##Maximum number of iterations
+p	DEFINITION	0.0	0.0	-	defines another stop criterion. Iteration stops whenever the number of iterations reaches this value.
+p	TERM	0.0	0.0	-	##Stability coefficient lambda
+p	DEFINITION	0.0	0.0	-	defines the fraction of the total covariance that is added to the covariance of each component to prevent these matrices from becoming singular.
+p	TERM	0.0	0.0	-	##Criterion based on
+p	DEFINITION	0.0	0.0	-	defines whether the function to be optimized is the log likelihood or the related mininum description length.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The component-wise optimization algorithm is described in @@Figueiredo & Jain (2002)@ where the function to be optimized is the minimum description length defined as:
+p	EQUATION	0.0	0.0	-	%L(\\te,%Y) = %N/2 \\Si__%m=1_^^%k^ ln(%n\\al__%k_/12) + %k/2 ln(%n/12) + %k(%N+1)/2 - ln %p(%Y|\\te),
+p	NORMAL	0.0	0.0	-	where %k is the number of components, %N is the number of parameters of one component (i.e. %d+%d(%d+1)/2 for a full covariance matrix of dimension %d with means and %d+%d for a diagonal matrix with means), and %n is the number of data vectors. The term ln %p(%Y|\\te) is the log likelihood of the data given the model.
+p	NORMAL	0.0	0.0	-	For the optimization we either optimize the complete function %L(\\te,%Y) or only the likelihood ln %p(%Y|\\te) term.
+P	GaussianMixture & TableOfReal: To Table (BHEP normality tests)...	© djmw 20190728
+p	INTRO	0.0	0.0	-	Tests the data in the @TableOfReal that belong to the components of the @GaussianMixture for normality according to an adapted version of the @@BHEP multivariate normality test@.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Beta
+p	DEFINITION	0.0	0.0	-	determines the smoothing parameter of the data. If %beta equals zero the smoothing is determined automatically for each component of the mixture separately as: 
+p	EQUATION	0.0	0.0	-	%beta = 1/(\\Vr2) (2%p+1)^^1/(%p+4)^ %n^^1/(%p+4)^,
+p	NORMAL	0.0	0.0	-	where %n is the effective number of elements in the component, and %p is the dimension of the data.
+P	TableOfReal: To GaussianMixture (row labels)...	© djmw 20101101
+p	INTRO	0.0	0.0	-	Creates a @@GaussianMixture@ from the selected @TableOfReal. The number of mixture components is determined by the number of different row labels.
+p	ENTRY	0.0	0.0	-	Setting
+p	TERM	0.0	0.0	-	##Covariance matrices are
+p	DEFINITION	0.0	0.0	-	defines whether the complete covariance matrices in the mixture have to be calculated or only the diagonal.
+P	HMMObservationSequence	© djmw 20140117
+p	INTRO	0.0	0.0	-	An HMMObservationSequence models a sequence of observations. The observation sequence can be generated by the @HMM or it can be used to train a model.
+P	HMMStateSequence	© djmw 20101010
+p	INTRO	0.0	0.0	-	An HMMStateSequence models the sequence of states that an @HMM has traversed.
+P	HMM	© djmw 20130410
+p	INTRO	0.0	0.0	-	A HMM is a Hidden Markov Model. Markov models are often used to model observation sequences. The fundamental assumption in a Markov model is that the probability of an observation (event) can only depend on the previous observation. A HMM can be visualised as a graph with a number of %%states%. If two states are connected, the graph has a line that connects them. The following picture shows a HMM with two states, labeled "Rainy" and "Sunny". Each state can emit three symbols (these are not visible in the graph).
+p	SCRIPT	5.0	5.0	-	Create simple HMM: "weather", "no", "Rainy Sunny", "Walk Shop Clean"\nDraw: "no"\nRemove\n
+p	INTRO	0.0	0.0	-	For an introduction into HMM's see @@Rabiner (1989)@.
+P	HMM: Create simple HMM...	© djmw 20101009
+p	INTRO	0.0	0.0	-	Creates a @@HMM|Hidden Markov Model@ from given states and observation symbols.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Name
+p	DEFINITION	0.0	0.0	-	determines the name (for the list of objects).
+p	TERM	0.0	0.0	-	##States
+p	DEFINITION	0.0	0.0	-	determines the number of and the names of the states.
+p	TERM	0.0	0.0	-	##Symbols
+p	DEFINITION	0.0	0.0	-	determines the number and the names of the observation symbols.
+p	NORMAL	0.0	0.0	-	You can define a (not hidden) Markov model by leaving either the States or the Symbols field empty.
+p	NORMAL	0.0	0.0	-	The model is initialised with equal probabilities for all the transitions and emissions.
+P	HMM: Extract transition probabilities	© djmw 20101020
+p	INTRO	0.0	0.0	-	Extract the transition probabilities of the selected @@HMM@ as a @@TableOfReal@.
+p	NORMAL	0.0	0.0	-	The row label shows the %%from% state and the column label the %%to% state, therefore the cell element in row  %i and column  %j shows the probability of making a transition from state  %i to state  %j.
+P	HMM: Extract emission probabilities	© djmw 20101020
+p	INTRO	0.0	0.0	-	Extract the emission probabilities of the selected @@HMM@ as a @@TableOfReal@.
+p	NORMAL	0.0	0.0	-	The row label shows the %%from% state and the column label the %%to% symbol, therefore the cell element in row  %i and column  %j shows the probability of emitting symbol  %j from state  %i.
+P	HMM & HMM: Get cross-entropy...	© djmw 20101017
+p	INTRO	0.0	0.0	-	Calculates the cross-entropy between the two selected @@HMM@ models based on observation sequences.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Observation length
+p	DEFINITION	0.0	0.0	-	defines the number of observations that have to generated.
+p	TERM	0.0	0.0	-	##Symmetric
+p	DEFINITION	0.0	0.0	-	defines whether the symmetric formula is used in the calculation.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The cross-entropy is a measure of the distance between two models  \\la__1_ and \\la__2_. It is defined as
+p	EQUATION	0.0	0.0	-	%D(\\la__1_,\\la__2_) = 1/%N (log %p(%O__2_|\\la__1_) - log %p(%O__2_|\\la__2_)),
+p	NORMAL	0.0	0.0	-	where %O__2_ is an observation sequence of length  %N generated by model  \\la__2_.
+p	NORMAL	0.0	0.0	-	The symmetrized version is:
+p	EQUATION	0.0	0.0	-	%D__%s_(\\la__1_,\\la__2_) = (%D(\\la__1_,\\la__2_) + %D(\\la__2_,\\la__1_))/2.
+P	HMM & HMMObservationSequence: Get cross-entropy	© djmw 20101017
+p	INTRO	0.0	0.0	-	Calculates the cross-entropy between the selected @@HMM@ model and the @@HMMObservationSequence@.
+p	NORMAL	0.0	0.0	-	The cross-entropy is a useful upper bound for the entropy of a model. An approximation to the cross-entropy for a model on a observation sequence  %O of length %N is: 
+p	EQUATION	0.0	0.0	-	%H(%O) = -1/%N log %p(%O),
+p	NORMAL	0.0	0.0	-	where %p(%O) is the probability of the observation sequence given the model.
+P	HMM & HMM & HMMObservationSequence: Get cross-entropy	© djmw 20101017
+p	INTRO	0.0	0.0	-	Get the (symmetric) cross-entropy for the two selected @HMM models and an observation sequence.
+p	NORMAL	0.0	0.0	-	See @@HMM & HMM: Get cross-entropy...@.
+P	HMM: To HMMObservationSequence...	© djmw 20101010
+p	INTRO	0.0	0.0	-	Use the selected @HMM as a generator for an observation sequence.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Start state
+p	DEFINITION	0.0	0.0	-	defines the state in which the HMM starts. If a zero is given the start state is randomly chosen according to the start probabilities.
+p	TERM	0.0	0.0	-	##Number of observations
+p	DEFINITION	0.0	0.0	-	defines the number of observations to generate. For models of %%finite% duration such as left-to-right models, the HMM generator may stop before this number is reached.
+P	HMM: Get transition probability...	© djmw 20101010
+p	INTRO	0.0	0.0	-	For the selected @HMM get the probability to make a transition from one state to the other.
+P	HMM: Get emission probability...	© djmw 20101010
+p	INTRO	0.0	0.0	-	For the selected @HMM get the probability that in a given state a particular symbol will be emitted.
+P	HMM: Get start probability...	© djmw 20101010
+p	INTRO	0.0	0.0	-	For the selected @HMM get the probabilities that the model will start in a particular state.
+P	HMM: Get p (time, state)...	© djmw 20101010
+p	INTRO	0.0	0.0	-	For the selected @HMM get the probability that after a given number of time steps the HMM will be in a particular state.
+P	HMM: Get p (time, state, symbol)...	© djmw 20101010
+p	INTRO	0.0	0.0	-	For the selected @HMM get the probability that after a given number of time steps the HMM will be in a particular state and emits a certain symbol.
+p	NORMAL	0.0	0.0	-	This probability is the product of the %%probability being in particular state at that time (index)% and the %%probability of emitting a certain symbol in that state%.
+P	HMM: Get probability staying in state...	© djmw 20101010
+p	INTRO	0.0	0.0	-	For the selected @HMM get the probability that it stays exactly the given number of times in that state.
+p	NORMAL	0.0	0.0	-	This probability is %\\al__%%ii%_^^numberOfTimes-1^(1 - %\\al__%%ii%_),\nwhere \\al__%%ii%_ is the probability of staying in state %i.
+P	HMM: Get expected duration in state...	© djmw 20101010
+p	INTRO	0.0	0.0	-	For the selected @HMM get the number of time units that the system is expected to stay in that state.
+P	HMM & HMMStateSequence: Get probability	© djmw 20101010
+p	INTRO	0.0	0.0	-	Get the natural logarithm of the probability that the selected @@HMMStateSequence|state sequence@ was generated by the selected @HMM.
+P	HMM & HMMObservationSequence: Get probability	© djmw 20101010
+p	INTRO	0.0	0.0	-	Get the natural logarithm of the probability that the selected @@HMMObservationSequence|state sequence@ was generated by the selected @HMM.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	Viterbi
+P	HMM: Set transition probabilities...	© djmw 20101010
+p	INTRO	0.0	0.0	-	Sets the probabilities for making a transition from one state to all other states.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Probabilities
+p	DEFINITION	0.0	0.0	-	the list of transition probabilities from the given state. The values given will be scaled as probabilities. A zero is used to mark a transition that will never occur. 
+p	ENTRY	0.0	0.0	-	Examples
+p	NORMAL	0.0	0.0	-	For a three state model the input "1 3 7" will result in the same probabilities as the input "0.1 0.3 0.7".
+P	HMM: Set emission probabilities...	© djmw 20101010
+p	INTRO	0.0	0.0	-	Sets the probabilities for emitting the symbols from the state.
+p	NORMAL	0.0	0.0	-	The values given will be scaled as probabilities. 
+p	ENTRY	0.0	0.0	-	Examples
+p	NORMAL	0.0	0.0	-	For an HMM with four symbols the input "1 3 3 3" will result in the same probabilities as the input "0.1 0.3 0.3 0.3".
+P	HMM: Set start probabilities...	© djmw 20101010
+p	INTRO	0.0	0.0	-	Sets the probabilities that the model starts in the particular states.
+p	NORMAL	0.0	0.0	-	The values given will be scaled as probabilities. 
+P	HMM & HMMObservationSequence: To TableOfReal (bigrams)...	© djmw 20101019
+p	INTRO	0.0	0.0	-	Get a table with bigrams and marginals form the selected @HMMObservationSequence and the @HMM.
+p	NORMAL	0.0	0.0	-	The entry at row %i and column %j shows how often the %j-th symbol follows the %i-th symbol in the observation sequence.
+p	ENTRY	0.0	0.0	-	Remark
+p	NORMAL	0.0	0.0	-	The row and colum marginals for the first and the last element in the obsevation sequence will not be equal because there is no transition to the first and no transition from the last one.
+P	HMMObservationSequence: To TableOfReal (bigrams)...	© djmw 20101019
+p	INTRO	0.0	0.0	-	Get a table with bigrams form the selected @HMMObservationSequence.
+p	NORMAL	0.0	0.0	-	See also @@HMM & HMMObservationSequence: To TableOfReal (bigrams)...@.
+P	HMM & HMMObservationSequences: Learn...	© djmw 20111130
+p	INTRO	0.0	0.0	-	Train the transition and emission probabilities of the @HMM from the observations.
+p	ENTRY	0.0	0.0	-	Algorithm
+p	NORMAL	0.0	0.0	-	The Baum-Welch @@expectation-maximization@ procedure. It uses the forward and backward procedures to (re)estimate the parameters until convergence is reached.
+P	Bishop (2006)	© djmw 20101026
+p	NORMAL	0.0	0.0	-	C.M. Bishop (2006): %%Pattern recognition and machine learning%. Springer.
+P	Figueiredo & Jain (2002)	© djmw 20101229
+p	NORMAL	0.0	0.0	-	Mario A.T. Figueiredo & Anil K. Jain (2002): "Unsupervised learning of finite mixture models." %%IEEE Transactions on Pattern Analysis and Machine Intelligence% ##24(3)#: 381\\--396.
+P	Rabiner (1989)	© djmw 20101017
+p	NORMAL	0.0	0.0	-	L.R. Rabiner (1989): "A tutorial on Hidden Markov Models and selected applications in speech recognition." %%Proceedings of the IEEE% #77: 257\\--286.
+P	Tenreiro (2009)	© djmw 20101113
+p	NORMAL	0.0	0.0	-	C. Tenreiro (2009): "On the choice of the smoothing parameter for the BHEP goodness-of-fit test." %%Computational Statistics and Data Analysis% #53: 1038\\--1053.
+P	Zhang et al. (2003)	© djmw 20101122
+p	NORMAL	0.0	0.0	-	Zhihua Zhang & Chibiao Chen & Jian Sun & Kap Luk Chan (2003): "EM algorithms for Gaussian mixtures with split-and-merge operation." %%Pattern Recognition% #36: 1973\\--1983.

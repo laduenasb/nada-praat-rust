@@ -1,0 +1,13 @@
+[package]
+name = "nada-praat"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+[workspace]
+[dependencies]
+rustfft = "6.4.1"
+tao = "0.38.0"
+wry = "0.58.2"
+serde_json = "1.0.157"
+[profile.release]
+strip = true

@@ -1,0 +1,413 @@
+# paginas/stat_statistics.txt, sacado de stat/manual_statistics.cpp de Praat 7.0.04 por generar/genera.py. No editar a mano.
+#
+# manual_statistics.cpp
+#
+# Copyright (C) 1992-2007,2009-2011,2013-2017,2021,2023,2025 Paul Boersma
+#
+# This code is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or (at
+# your option) any later version.
+#
+# This code is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this work. If not, see <http://www.gnu.org/licenses/>.
+Q	309
+################################################################################
+"Statistics"
+© Paul Boersma 20060506
+
+This is the tutorial about basic statistical techniques in Praat, which work
+with the @Table object or even directly from the @Goodies menu. It assumes that you are familiar with the @Intro.
+
+(Under construction..................)
+
+Goodies menu:
+	• @@Difference of two proportions
+
+For a selected Table:
+	• @@Logistic regression
+
+For more sophisticated techniques, see:
+	• @@Principal component analysis
+	• @@Multidimensional scaling
+	• @@Discriminant analysis
+
+################################################################################
+"Create Corpus..."
+© Paul Boersma 2023
+
+A command in the @@New menu@, to create a #Corpus object.
+
+################################################################################
+"Create TableOfReal"
+© Paul Boersma 2023
+
+A command in the #Tables submenu of the @@New menu@, to create a @TableOfReal object
+with the given number of rows and columns.
+
+################################################################################
+"Create iris data set"
+© Paul Boersma 2023
+
+A command in the ##Datasets from the literature# submenu of the #Tables submenu of the @@New menu@,
+to create a @TableOfReal object with data from the @@iris data set@.
+
+################################################################################
+"Table"
+© Paul Boersma 2003,2023
+
+One of the @@types of objects@ in Praat. See the @Statistics tutorial.
+
+In the @@New menu@:
+• @@Create Table with column names...
+• @@Create Table without column names...
+• @@Create H1H2 table (Keating & Esposito 2006)
+• @@Create Table (Ganong 1980)
+
+In the @@Open menu@:
+• @@Read Table from tab-separated file...
+• @@Read Table from comma-separated file...
+• @@Read Table from semicolon-separated file...
+• @@Read Table from whitespace-separated file...
+• @@Read TableOfReal from headerless spreadsheet file...
+
+In the @@Save menu@ when you select a Table:
+• @@Table: Save as tab-separated file...
+• @@Table: Save as comma-separated file...
+• @@Table: Save as semicolon-separated file...
+
+In the @@Draw menu@ when you select one or more Tables:
+• @@Table: Scatter plot...
+
+In the Query menu when you select a Table:
+• @@Table: Get quantile...
+• @@Table: Get minimum...
+• @@Table: Get maximum...
+• @@Table: Get sum...
+• @@Table: Get mean...
+• @@Table: Get group mean...
+• @@Table: Get standard deviation...
+• @@Table: Get median absolute deviation...
+• @@Table: Report mean (Student t)...
+• @@Table: Report group mean (Student t)...
+
+In the Modify menu when you select one or more Tables:
+• @@Table: Formula...
+• @@Table: Formula (column range)...
+• @@Table: Sort rows...
+
+In the Extract menu when you select one or more Tables:
+• @@Table: Extract rows where column (number)...
+• @@Table: Extract rows where column (text)...
+• @@Table: Extract rows where...
+• @@Table: Collapse rows...
+• @@Table: Rows to columns...
+
+################################################################################
+"Create Table with column names..."
+© Paul Boersma 2023
+
+A command in the #Tables submenu of the @@New menu@,
+to create an empty Table with the given names for the columns.
+
+################################################################################
+"Create Table without column names..."
+© Paul Boersma 2023
+
+A command in the #Tables submenu of the @@New menu@,
+to create an empty Table.
+
+################################################################################
+"Create H1H2 table (Keating & Esposito 2006)"
+© Paul Boersma 2023
+
+A command in the ##Datasets from the literature# submenu of the #Tables submenu of the @@New menu@,
+to create a Table from @@Keating & Esposito (2006)@.
+
+################################################################################
+"Create Table (Ganong 1980)"
+© Paul Boersma 2023
+
+A command in the ##Datasets from the literature# submenu of the #Tables submenu of the @@New menu@,
+to create a Table from @@Ganong (1980)@.
+
+################################################################################
+"Read Table from tab-separated file..."
+© Paul Boersma 2023
+
+A command in the @@Open menu@,
+to read a Table from disk.
+
+################################################################################
+"Read Table from comma-separated file..."
+© Paul Boersma 2023
+
+A command in the @@Open menu@,
+to read a Table from disk.
+
+################################################################################
+"Read Table from semicolon-separated file..."
+© Paul Boersma 2023
+
+A command in the @@Open menu@,
+to read a Table from disk.
+
+################################################################################
+"Read TableOfReal from headerless spreadsheet file..."
+© Paul Boersma 2023
+
+A command in the @@Open menu@,
+to read a TableOfReal from disk.
+
+################################################################################
+"Read Table from whitespace-separated file..."
+© Paul Boersma 2023
+
+A command in the @@Open menu@,
+to read a Table from disk.
+
+Each contiguous stretch of horizontal whitespace (e.g. spaces and tab)
+is considered a single separator. This entails, for instance, that you
+cannot read cells from such a file that contain spaces.
+
+################################################################################
+"Table: Collapse rows..."
+© Paul Boersma 2006,2007,2023
+
+A command that becomes available in the Extract submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Extract rows where column (number)..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Extract submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Extract rows where column (text)..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Extract submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Extract rows where..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Extract submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Formula..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Modify submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Formula (column range)..."
+© Paul Boersma 2007,2023
+
+A command that becomes available in the Modify submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Get group mean..."
+© Paul Boersma 2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the mean of the values in the specified column,
+for the specified group.
+
+################################################################################
+"Table: Get maximum..."
+© Paul Boersma 2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the maximum of the values in the specified column.
+
+################################################################################
+"Table: Get mean..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the mean of the values in the specified column.
+
+################################################################################
+"Table: Get median absolute deviation..."
+© Paul Boersma 2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the median absolute deviation of the values in the specified column.
+
+################################################################################
+"Table: Get minimum..."
+© Paul Boersma 2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the minimum of the values in the specified column.
+
+################################################################################
+"Table: Get quantile..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the specified quantile of the values in the specified column.
+
+For details, see the @@quantile algorithm@.
+
+################################################################################
+"Table: Get standard deviation..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the standard deviation of the values in the specified column.
+
+################################################################################
+"Table: Get sum..."
+© Paul Boersma 2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the sum of the values in the specified column.
+
+################################################################################
+"Table: Report mean (Student t)..."
+© Paul Boersma 2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the statistical significance of a column mean.
+
+################################################################################
+"Table: Report group mean (Student t)..."
+© Paul Boersma 2007,2023
+
+A command that becomes available in the Query submenu when you select a @Table object,
+to get information about the statistical significance of a column mean,
+for the specified group.
+
+################################################################################
+"Table: Rows to columns..."
+© Paul Boersma 2007,2023
+
+A command that becomes available in the Extract submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Save as comma-separated file..."
+© Paul Boersma 2023
+
+A command in the @@Save menu@,
+to write a Table to disk.
+
+################################################################################
+"Table: Save as semicolon-separated file..."
+© Paul Boersma 2023
+
+A command in the @@Save menu@,
+to write a Table to disk.
+
+################################################################################
+"Table: Save as tab-separated file..."
+© Paul Boersma 2023
+
+A command in the @@Save menu@,
+to write a Table to disk.
+
+################################################################################
+"Table: Scatter plot..."
+© Paul Boersma 2023
+
+A command that becomes available in the Draw submenu when you select one or more @Table objects.
+
+################################################################################
+"Table: Sort rows..."
+© Paul Boersma 2006,2023
+
+A command that becomes available in the Modify submenu when you select one or more @Table objects.
+
+################################################################################
+
+P	TableOfReal	© ppgb 20030316
+p	INTRO	0.0	0.0	-	One of the @@types of objects@ in Praat.
+p	NORMAL	0.0	0.0	-	A TableOfReal object contains a number of %cells. Each cell belongs to a %row and a %column. For instance, a TableOfReal with 10 rows and 3 columns has 30 cells.
+p	NORMAL	0.0	0.0	-	Each row and each column may be labeled with a %title.
+p	ENTRY	0.0	0.0	-	Creating a TableOfReal from data in a text file
+p	NORMAL	0.0	0.0	-	Suppose you have F1 and F2 data for vowels. You can create a simple text file like the following:
+p	CODE	0.0	0.0	-	"ooTextFile"  ! The line by which Praat can recognize your file
+p	CODE	0.0	0.0	-	"TableOfReal" ! The line that tells Praat about the contents
+p	CODE	0.0	0.0	-	2   "F1"  "F2"      ! Number of columns, and column labels
+p	CODE	0.0	0.0	-	3                   ! Number of rows
+p	CODE	0.0	0.0	-	"a" 800 1100         ! Row label (vowel), F1 value, F2 value
+p	CODE	0.0	0.0	-	"i" 280 2800         ! Row label (vowel), F1 value, F2 value
+p	CODE	0.0	0.0	-	"u" 260  560         ! Row label (vowel), F1 value, F2 value
+p	NORMAL	0.0	0.0	-	Praat is rather forgiving about the use of spaces, tabs, and newlines. See @@Save as text file...@ for general information.
+p	NORMAL	0.0	0.0	-	You will often have your data in a file with a self-describing format, i.e. in which the number of values on a line equals the number of columns of the table:
+p	CODE	0.0	0.0	-	800 1100
+p	CODE	0.0	0.0	-	280 2800
+p	CODE	0.0	0.0	-	260 560
+p	NORMAL	0.0	0.0	-	Such a file can be read with @@Read Matrix from raw text file...@. This creates a Matrix object, which can be cast to a TableOfReal object by @@Matrix: To TableOfReal@. The resulting TableOfReal does not have any row or column labels yet. You could add column labels with:
+p	CODE	0.0	0.0	-	Set column label (index): 1, “F1”
+p	CODE	0.0	0.0	-	Set column label (index): 2, “F2”
+p	NORMAL	0.0	0.0	-	Of course, if the row labels contain crucial information, and the number of rows is large, this is not a feasible method.
+P	TableOfReal: Set value...	© ppgb 19980105
+p	INTRO	0.0	0.0	-	A command to change the value of one table cell in each selected @TableOfReal object.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Row number
+p	DEFINITION	0.0	0.0	-	the number of the row of the cell whose value you want to change.
+p	TERM	0.0	0.0	-	##Column number
+p	DEFINITION	0.0	0.0	-	the number of the column of the cell whose value you want to change.
+p	TERM	0.0	0.0	-	##New value
+p	DEFINITION	0.0	0.0	-	the value that you want the specified cell to have.
+P	Difference of two proportions	© ppgb 20090717
+p	INTRO	0.0	0.0	-	This page explains how you compute the significance of a difference between two proportions with a %\\ci^2 (chi-square) test.
+p	ENTRY	0.0	0.0	-	1. Example of normal use
+p	NORMAL	0.0	0.0	-	Suppose that you are interested in proving that for a certain experimental participant Task B is easier than Task A.You let the participant perform Task A 110 times, and she turns out to perform this task correctly 71 times. You also let her perform Task B 120 times, and she performs this task correctly 93 times. The following table summarizes the results of your experiment:
+p	CODE1	0.0	0.0	-	\t\tCorrect\tIncorrect
+p	CODE1	0.0	0.0	-	\tTask A\t71\t39
+p	CODE1	0.0	0.0	-	\tTask B\t93\t27
+p	NORMAL	0.0	0.0	-	The null hypothesis is that both tasks are equally difficult for the participant and that the probability that she performs Task A correctly is equal to the probability that she performs Task B correctly.
+p	NORMAL	0.0	0.0	-	To compute the probability that the observed proportions are at least as different as 93/120 and 71/110 if the null hypothesis is true, go to ##Report difference of two proportions# in the @Goodies menu and fill in the four values 71, 39, 93, and 27. The resulting two-tailed %p is 0.04300, suggesting that the null hypothesis can be rejected and the two tasks are not equally difficult for the participant (if the possibility that Task A is easier for her than Task B can be ruled out a priori, then the resulting one-tailed %p is 0.02150).
+p	ENTRY	0.0	0.0	-	2. Example of incorrect use: areal features
+p	NORMAL	0.0	0.0	-	An anonymous linguist once proposed that there was a causal relation between blood groups and the incidence of dental fricatives. He noticed that dental fricatives occurred mainly in languages whose speakers predominantly had blood group O. To prove his point, he tabulated 100 languages:
+p	CODE1	0.0	0.0	-	\t\t\tHas /θ/ or /ð/\t\tNo dental fricatives
+p	CODE1	0.0	0.0	-	\tGroup O\t\t24\t\t11
+p	CODE1	0.0	0.0	-	\tGroup A or B\t\t29\t\t36
+p	NORMAL	0.0	0.0	-	Since %p < 0.05, the linguist regarded his hypothesis as being supported by the facts. However, this %χ^2 test assumes that the 100 languages are independent, but they are not. Two adjacent languages tend to correlate in their probability of having dental fricatives, and their speakers tend to correlate in their blood groups. Both are %%areal features%, which undermine the independence assumed by the %χ^2 test. The actual null hypothesis that the test rejected was the combined hypothesis that dental fricatives correlate with blood group %and that the 100 languages are independent.
+p	NORMAL	0.0	0.0	-	Another anonymous linguist proposed that those Limburgian dialects that had lost their tone contrast compensated this by having larger vowel inventories. He drew up a table of the dialects of 100 villages:
+p	CODE1	0.0	0.0	-	\t\t\tHas tone\t\tHas no tone
+p	CODE1	0.0	0.0	-	\tHas over 25 vowels\t\t10\t\t7
+p	CODE1	0.0	0.0	-	\tHas under 25 vowels\t\t80\t\t3
+p	NORMAL	0.0	0.0	-	This result is very significant (%p < 10^^-4^), but only shows that %either there is a relation between tone and the number of vowels %or that the dialects are not independent. And since adjacent dialects are arguably dependent both with respect to tone and the number of vowels, the statistical significance does not allow us to draw any conclusion about the relationship between tone and the number of vowels.
+p	ENTRY	0.0	0.0	-	3. Example of problematic use: pooling participants
+p	NORMAL	0.0	0.0	-	An anonymous student decided to do the Task A versus Task B experiment described above, but did not let one participant perform all the 230 tasks. Instead, she let 5 participants perform 46 tasks each (22 times task A, 24 times Task B). The pooled data were:
+p	CODE1	0.0	0.0	-	\t\tCorrect\tIncorrect
+p	CODE1	0.0	0.0	-	\tTask A\t71\t39
+p	CODE1	0.0	0.0	-	\tTask B\t104\t16
+p	NORMAL	0.0	0.0	-	The resulting %p is 0.00016. So what is the conclusion, if the measurements can clearly be dependent? Well, if the null hypothesis is that all five participants are equally good at Task A as at Task B, then this hypothesis can be rejected. The conclusion must be that %%these five participants% have on average more trouble with Task A than with Task B. The student incorrectly concluded, however, that Task A was more difficult for the average population than Task B. In order to be able to draw such a conclusion, however, a different test would be required, namely one that takes into account that the five participants form a random sample from the total population. The simplest such test would be a sign test over the participants: count those participants who score better on Task A than on Task B and see whether this number is reliably less than 50 percent of all participants. For five participants, such a sign test would %never reach significance at a two-tailed 5 percent level (2·0.5^5 = 0.0625).
+p	ENTRY	0.0	0.0	-	4. Example of problematic use: pooling participants
+p	NORMAL	0.0	0.0	-	Our purpose was to disprove the null hypothesis that listeners' perception does not depend on the language they think they hear. However, certain vowel tokens acoustically in between the Dutch /ɑ/ and the Dutch /ɔ/ were perceived 50 percent of the time as /ɑ/ and 50 percent of the time as /ɔ/ when Dutch learners of Spanish thought they were hearing Dutch, but 60 percent of the time as /ɔ/ when they thought they were hearing Spanish. The responses of 40 listeners, all of whom underwent both language modes, is combined in the following table:
+p	CODE1	0.0	0.0	-	\t\t/ɑ/\t/ɔ/
+p	CODE1	0.0	0.0	-	\tDutch mode\t200\t200
+p	CODE1	0.0	0.0	-	\tSpanish mode\t160\t240
+p	NORMAL	0.0	0.0	-	The result was %p = 0.0056, which reliably showed that these 40 listeners on average shifted their category boundary toward /ɑ/ when they thought that the language they were listening to was Spanish. The conclusion is that not all listeners were indifferent to the language mode, so that mode-dependent perception must exist. The explanation in this case was that the Spanish /a/ (which Dutch learners of Spanish identify with their /ɑ/) is more auditorily front than Dutch /ɑ/; in order to reject the null hypothesis that language modes exist but that their direction is random for each learner, i.e. the population average of the shift is zero, a separate test was required to show that the observed shift is representative of the population of Dutch learners of Spanish (this is easier to accomplish for 40 participants than for 5).
+P	Logistic regression	© ppgb 20141001
+p	INTRO	0.0	0.0	-	This page explains how you do logistic regression with Praat. You start by saving a table in a text file (if it contains non-ASCII symbols such as æ or ɛ, use the UTF-8 or UTF-16 format). The following example contains natural stimuli (female speaker) with measured F1 and duration values, and the responses of a certain listener who is presented each stimulus 10 times.
+p	CODE1	0.0	0.0	-	 F1    Dur   /æ/   /ɛ/
+p	CODE1	0.0	0.0	-	 764    87    2     8
+p	CODE1	0.0	0.0	-	 674   104    3     7
+p	CODE1	0.0	0.0	-	 574   126    0    10
+p	CODE1	0.0	0.0	-	 566    93    1     9
+p	CODE1	0.0	0.0	-	 618   118    1     9
+p	CODE1	0.0	0.0	-	1025   147   10     0
+p	CODE1	0.0	0.0	-	 722   117    7     3
+p	CODE1	0.0	0.0	-	 696   169    9     1
+p	CODE1	0.0	0.0	-	1024   124   10     0
+p	CODE1	0.0	0.0	-	 752    92    6     4
+p	NORMAL	0.0	0.0	-	In this table we see 10 different stimuli, each characterized by a certain combination of the factors (independent variables) %F1 (first formant in Hertz) and %Dur (duration in milliseconds). The first row of the table means that there was a stimulus with an F1 of 764 Hz and a duration of 87 ms, and that the listener responded to this stimulus 2 times with the response category /æ/, and the remaining 8 times with the category /ɛ/.
+p	NORMAL	0.0	0.0	-	A table as above can be typed into a text file. The columns can be separated with spaces and/or tab stops. The file can be read into Praat with ##Read Table from table file...#. The command ##To logistic regression...# will become available in the #Statistics menu.
+p	ENTRY	0.0	0.0	-	What does it do?
+p	NORMAL	0.0	0.0	-	The logistic regression method will find values %α, %%β__F1_% and %%β__dur_% that optimize
+p	EQUATION	0.0	0.0	-	%α + %β__%F1_ %F1_%k + %β__%dur_ %Dur_%k = ln (%p_%k(/ɛ/)/%p_%k(/æ/))
+p	NORMAL	0.0	0.0	-	where %k runs from 1 to 10, and %p_%k(/æ/) + %p_%k(/ɛ/) = 1.
+p	NORMAL	0.0	0.0	-	The optimization criterion is %%maximum likelihood%, i.e. those %α, %β__%F1_ and %β__%dur_ will be chosen that lead to values for %p_%k(/æ/) and %p_%k(/ɛ/) that make the observations in the table most likely.
+p	NORMAL	0.0	0.0	-	Praat will create an object of type #LogisticRegression in the list. When you then click the #Info button, Praat will write the values of %α (the %intercept), %β__%F1_ and %β__%dur_ into the Info window (as well as much other information).
+p	NORMAL	0.0	0.0	-	The number of factors does not have to be 2; it can be 1 or more. The number of dependent categories is always 2.

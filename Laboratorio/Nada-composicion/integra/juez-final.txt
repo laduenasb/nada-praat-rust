@@ -1,0 +1,122 @@
+
+=== C:\Users\Usuario\AppData\Local\Temp\claude\s\508051374889\scratchpad\j\fin ===
+Juez A (melodía), khayal: separación 0.78 [0.70–0.85], d 1.11 | a tamaño de un intérprete 0.80, d 1.21 | SUELO humano 0.62, d 0.45 (de 0.45 a 0.74) | mismo raga 0.71 (n=12) | alap 0.91 lento 0.79 vivo 0.72
+         distancia 1.41 [1.23–1.58]  frente a humano 1.12 [1.07–1.17]; variedad entre piezas 1.04 de la real
+         por forma: contemplativa alap 1.39 [1.13–1.67]; instrumental alap 1.28 [0.99–1.58]; khayal alap 1.55 [1.28–1.83]; instrumental lento 1.72 [1.50–1.97]; khayal lento 1.5 [1.32–1.72]; instrumental vivo 1.38 [1.21–1.53]; khayal vivo 1.07 [0.98–1.17]; dhrupad dhr-alap 1.87 [1.74–2.01]; dhrupad dhr-tala 2.4 [2.23–2.56]; (Bhawalkar frente a sí mismo 1.22)
+Juez B (curva y tiempo), khayal: separación 0.99 [0.97–1.00], d 3.23 | a tamaño de un intérprete 0.99, d 3.26 | SUELO humano 0.78, d 1.19 (de 0.49 a 0.91) | mismo raga 1.00 (n=12) | alap 0.99 lento 0.99 vivo 0.99
+         distancia 1.61 [1.55–1.68]  frente a humano 1.20 [1.11–1.33]; variedad entre piezas 0.71 de la real
+         por forma: contemplativa alap 1.38 [1.28–1.49]; instrumental alap 1.32 [1.24–1.41]; khayal alap 1.43 [1.37–1.49]; instrumental lento 2.04 [1.87–2.21]; khayal lento 1.75 [1.65–1.88]; instrumental vivo 1.69 [1.60–1.79]; khayal vivo 1.52 [1.47–1.57]; dhrupad dhr-alap 2.96 [2.75–3.11]; dhrupad dhr-tala 2.9 [2.65–3.11]; (Bhawalkar frente a sí mismo 1.17)
+Juez C (raga): primero 90 % [76–98] de 69 candidatos, 95 % sin contar parientes; margen 0.514; orden de notas 9.0 sigmas sobre barajado (n=162)
+Juez D (copia): mediana 26.2 bits, máximo 36.7; avisos 1, copias 0 de 162 | entre grabaciones reales: mediana 26.2, p95 34.8, máximo 41.8
+         revisar: Marwa|khayal|z2|lento 36.7 bits, 11 notas
+Juez E dentro_lento: repite 16 % [12–19]; real 16 % (p10-p90 [7–26])
+Juez E dentro_vivo: repite 13 % [9–18]; real 17 % (p10-p90 [8–29])
+Juez E entre semillas: comparten 17 % [12–20] de giros de 5 notas; dos intérpretes del mismo raga 14 %
+Auditor propio de Nāda: 63/63
+
+Distancia A/B por raga y forma (menos es más humano)
+raga           contemplativa         dhrupad    instrumental          khayal   C 1.º  margen
+Bhairav          0.85 / 1.66     1.93 / 2.16     1.12 / 1.86     1.13 / 1.83     83 % 0.19  Gunakri, Ramkali
+Bhimpalasi       1.48 / 1.63     1.87 / 2.92     1.49 / 1.78     1.26 / 1.72    100 % 0.34  
+Bhoopali         1.79 / 1.35     2.07 / 3.17     1.36 / 1.61     1.45 / 1.58    100 % 0.51  
+Deshkar          1.63 / 1.36     2.35 / 3.19     1.98 / 1.75     1.72 / 1.64     78 % 0.07  Kalavati
+Kamod            2.19 / 1.42     2.39 / 2.97     1.86 / 1.72     1.94 / 1.66    100 % 0.39  
+Malkauns         1.13 / 1.30     2.12 / 3.08     1.38 / 1.61     1.36 / 1.55    100 % 0.49  
+Marwa            1.59 / 1.30     1.87 / 3.18     1.60 / 1.59     1.54 / 1.54    100 % 1.71  
+Todi             0.94 / 1.12     1.91 / 2.75     1.26 / 1.64     1.22 / 1.48    100 % 0.78  
+Yaman            0.86 / 1.29     1.94 / 3.00     1.08 / 1.58     1.05 / 1.51     44 % 0.16  Yaman kalyan
+
+Lo que más delata a Nāda (z frente a los vídeos reales; * = fuera del rango de todos los intérpretes)
+ -4.6* vivo  b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    1.94  real    3.45 [3.21–3.73]
+ -4.2* lento b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    2.01  real    3.44 [3.05–3.70]
+ -3.9* alap  b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    1.95  real    3.36 [3.21–3.64]
+ +2.8* lento a_repite      repite la misma nota                         Nāda    0.29  real    0.17 [0.14–0.21]
+ -2.8* lento b_entrada     entrada de la frase desde lejos (st)         Nāda    1.55  real    2.58 [2.16–3.02]
+ -2.6* lento b_ondula      ondulacion 3-8 Hz en la nota (log2 c)        Nāda    2.72  real    3.09 [2.88–3.21]
+ -2.5* lento b_fraseVaria  variedad de frases                           Nāda    1.11  real    1.79 [1.44–2.30]
+ +2.4* vivo  a_finLargo    la frase acaba en su nota mas larga          Nāda    0.47  real    0.25 [0.19–0.32]
+ +2.3* alap  a_domina      peso de la nota principal                    Nāda    0.45  real    0.33 [0.29–0.37]
+ +2.0* alap  a_repite      repite la misma nota                         Nāda    0.40  real    0.24 [0.16–0.36]
+ -2.0* vivo  b_ondula      ondulacion 3-8 Hz en la nota (log2 c)        Nāda    2.68  real    3.13 [2.78–3.30]
+ +1.9* alap  b_pausaVaria  variedad de pausas                           Nāda    1.32  real    0.87 [0.62–1.09]
+ -1.8* vivo  b_ioiSalto    brusquedad del ritmo                         Nāda    0.92  real    1.00 [0.96–1.03]
+ -1.6* vivo  b_fraseVaria  variedad de frases                           Nāda    1.15  real    1.76 [1.21–2.30]
+ +1.6* lento a_finLargo    la frase acaba en su nota mas larga          Nāda    0.37  real    0.23 [0.18–0.30]
+ -1.6* alap  b_entrada     entrada de la frase desde lejos (st)         Nāda    1.38  real    2.49 [1.73–2.79]
+ +1.5* vivo  b_ioi         tiempo entre ataques (log2 s)                Nāda   -1.97  real   -2.24 [-2.40–-2.06]
+ -1.4* vivo  b_rapidas     notas muy rapidas (<0,2 s)                   Nāda    0.37  real    0.47 [0.38–0.52]
+ +1.4* lento b_frase       duracion de frase (log2 s)                   Nāda    1.55  real    1.08 [0.70–1.34]
+ +1.4* alap  a_intervalo   tamano medio del intervalo (st)              Nāda    2.06  real    1.71 [1.57–1.97]
+ +1.3* lento a_finAltura   altura del final frente a la frase           Nāda   -0.12  real   -0.79 [-1.11–-0.59]
+ +1.3  lento b_pausa       pausas (log2 s)                              Nāda   -0.05  real   -0.25 [-0.37–0.07]
+
+=== C:\Users\Usuario\AppData\Local\Temp\claude\s\508051374889\scratchpad\j\orig ===
+Juez A (melodía), khayal: separación 0.86 [0.80–0.90], d 1.58 | a tamaño de un intérprete 0.81, d 1.45 | SUELO humano 0.62, d 0.45 (de 0.45 a 0.74) | mismo raga 0.79 (n=12) | alap 0.95 lento 0.91 vivo 0.75
+         distancia 1.84 [1.74–1.94]  frente a humano 1.12 [1.07–1.17]; variedad entre piezas 1.16 de la real
+         por forma: contemplativa alap 1.8 [1.58–2.02]; instrumental alap 1.71 [1.45–2.01]; khayal alap 1.89 [1.68–2.16]; instrumental lento 1.58 [1.44–1.76]; khayal lento 1.99 [1.92–2.06]; instrumental vivo 1.4 [1.12–1.64]; khayal vivo 1.47 [1.33–1.63]; dhrupad dhr-alap 2.11 [1.93–2.27]; dhrupad dhr-tala 2.36 [1.97–2.71]; (Bhawalkar frente a sí mismo 1.22)
+Juez B (curva y tiempo), khayal: separación 0.99 [0.98–1.00], d 3.62 | a tamaño de un intérprete 0.99, d 3.49 | SUELO humano 0.78, d 1.19 (de 0.49 a 0.91) | mismo raga 0.98 (n=12) | alap 0.96 lento 0.99 vivo 0.99
+         distancia 1.87 [1.80–1.94]  frente a humano 1.20 [1.11–1.33]; variedad entre piezas 0.89 de la real
+         por forma: contemplativa alap 1.36 [1.24–1.48]; instrumental alap 1.29 [1.16–1.41]; khayal alap 1.44 [1.34–1.54]; instrumental lento 1.87 [1.76–1.97]; khayal lento 2.16 [2.10–2.24]; instrumental vivo 1.8 [1.64–1.99]; khayal vivo 1.73 [1.55–1.91]; dhrupad dhr-alap 3.17 [2.96–3.35]; dhrupad dhr-tala 3.35 [3.19–3.50]; (Bhawalkar frente a sí mismo 1.17)
+Juez C (raga): primero 81 % [62–94] de 69 candidatos, 85 % sin contar parientes; margen 0.424; orden de notas 6.7 sigmas sobre barajado (n=161)
+Juez D (copia): mediana 25.7 bits, máximo 35.5; avisos 0, copias 0 de 162 | entre grabaciones reales: mediana 26.2, p95 34.8, máximo 41.8
+Juez E dentro_lento: repite 20 % [16–24]; real 16 % (p10-p90 [7–26])
+Juez E dentro_vivo: repite 9 % [5–15]; real 17 % (p10-p90 [8–29])
+Juez E entre semillas: comparten 16 % [12–20] de giros de 5 notas; dos intérpretes del mismo raga 14 %
+Auditor propio de Nāda: 63/63
+
+Distancia A/B por raga y forma (menos es más humano)
+raga           contemplativa         dhrupad    instrumental          khayal   C 1.º  margen
+Bhairav          1.14 / 1.46     2.12 / 2.62     1.15 / 1.60     1.70 / 1.82     41 % -0.01  Gunakri, Lalit, Ramkali
+Bhimpalasi       2.03 / 1.74     2.07 / 3.06     1.44 / 1.75     1.73 / 2.00     89 % 0.20  Bahar, Jog
+Bhoopali         2.00 / 1.38     2.11 / 3.50     1.69 / 1.83     1.96 / 1.93    100 % 0.42  
+Deshkar          1.92 / 1.41     2.73 / 3.56     1.81 / 1.70     1.84 / 2.02     78 % 0.08  Kalavati
+Kamod            2.26 / 1.33     2.53 / 3.36     1.95 / 1.61     2.01 / 1.88     94 % 0.22  Nat bhairav
+Malkauns         1.46 / 1.28     2.19 / 3.47     1.72 / 1.93     1.76 / 1.97    100 % 0.45  
+Marwa            2.29 / 1.40     2.49 / 3.18     1.89 / 1.60     2.14 / 1.79    100 % 1.83  
+Todi             1.63 / 1.02     1.90 / 3.12     1.16 / 1.35     1.73 / 1.73     94 % 0.63  Gujari todi
+Yaman            1.48 / 1.18     1.55 / 3.19     1.24 / 1.50     1.66 / 1.74     28 % -0.03  Hansadhvani, Yaman kalyan
+
+Lo que más delata a Nāda (z frente a los vídeos reales; * = fuera del rango de todos los intérpretes)
+ +4.7* lento a_repite      repite la misma nota                         Nāda    0.40  real    0.17 [0.14–0.21]
+ +4.5* lento b_pausaVaria  variedad de pausas                           Nāda    1.57  real    0.95 [0.78–1.16]
+ -4.5* vivo  b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    2.33  real    3.45 [3.21–3.73]
+ -3.8* lento b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    2.13  real    3.44 [3.05–3.70]
+ -3.4* alap  b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    2.19  real    3.36 [3.21–3.64]
+ +3.2* alap  a_domina      peso de la nota principal                    Nāda    0.51  real    0.33 [0.29–0.37]
+ -3.2* lento b_entrada     entrada de la frase desde lejos (st)         Nāda    1.41  real    2.58 [2.16–3.02]
+ -2.6* lento b_fraseVaria  variedad de frases                           Nāda    1.09  real    1.79 [1.44–2.30]
+ -2.6  lento b_suena       parte del tiempo que suena                   Nāda    0.61  real    0.73 [0.61–0.79]
+ -2.4* lento b_ondula      ondulacion 3-8 Hz en la nota (log2 c)        Nāda    2.75  real    3.09 [2.88–3.21]
+ -2.3* vivo  b_quieta      tiempo en nota quieta                        Nāda    0.31  real    0.50 [0.40–0.59]
+ +2.3* vivo  b_vel         velocidad del deslizamiento (log2)           Nāda   10.48  real   10.02 [9.73–10.27]
+ +2.3* lento a_idayvuelta  va y vuelve a la misma nota                  Nāda    0.51  real    0.29 [0.21–0.37]
+ +2.2* alap  a_finMismo    acaba donde acabo la anterior                Nāda    0.43  real    0.17 [0.06–0.24]
+ +2.1  lento b_pausa       pausas (log2 s)                              Nāda    0.07  real   -0.25 [-0.37–0.07]
+ +2.1* vivo  a_ambito      ambito del minuto (st)                       Nāda   11.75  real    8.98 [7.46–10.10]
+ +2.0* alap  a_repite      repite la misma nota                         Nāda    0.40  real    0.24 [0.16–0.36]
+ +1.9* lento b_frase       duracion de frase (log2 s)                   Nāda    1.71  real    1.08 [0.70–1.34]
+ -1.8* alap  a_entropia    reparto entre las notas                      Nāda    0.69  real    0.87 [0.75–0.91]
+ +1.8* lento a_finAltura   altura del final frente a la frase           Nāda    0.09  real   -0.79 [-1.11–-0.59]
+ +1.8* vivo  a_finAltura   altura del final frente a la frase           Nāda    0.46  real   -0.62 [-1.31–0.03]
+ -1.7* alap  b_entrada     entrada de la frase desde lejos (st)         Nāda    1.25  real    2.49 [1.73–2.79]
+
+=== diferencia emparejada (segunda menos primera; negativo = más cerca de lo humano en A y B; en C, positivo = mejor) ===
+A: +0.431 IC95 [0.296–0.540] (n=144, remuestreo por raga)
+B: +0.262 IC95 [0.171–0.332] (n=144, remuestreo por raga)
+C: -0.115 IC95 [-0.187–-0.036] (n=107, remuestreo por raga)
+rasgos que más se acercan (z antes -> después):
+  +2.4 -> +1.2  vivo  la frase acaba en su nota mas larga
+  -1.2 -> +0.1  alap  variacion de afinacion (c)
+  -1.8 -> -0.7  vivo  brusquedad del ritmo
+  +1.6 -> +0.5  lento la frase acaba en su nota mas larga
+  +1.5 -> -0.5  vivo  tiempo entre ataques (log2 s)
+  -1.4 -> +0.5  vivo  notas muy rapidas (<0,2 s)
+y que más se alejan:
+  +0.2 -> +4.5  lento variedad de pausas
+  -0.5 -> -2.6  lento parte del tiempo que suena
+  +0.3 -> +2.3  vivo  velocidad del deslizamiento (log2)
+  +2.8 -> +4.7  lento repite la misma nota
+  -0.6 -> -2.3  vivo  tiempo en nota quieta
+  -0.2 -> +1.7  vivo  variedad de pausas
+
+101 s

@@ -1,0 +1,1198 @@
+archivo	líneas	Rust que lo cita (total o parcialmente)
+melder/abcio.cpp	2081	crates/melder/src/abcio.rs, crates/melder/src/writefile.rs
+melder/abcio.h	182	
+melder/abcio_enums.h	34	crates/objetos/src/enums.rs
+melder/complex.cpp	48	
+melder/complex.h	91	
+melder/enums.h	37	
+melder/enums_getText.h	32	
+melder/enums_getValue.h	35	
+melder/macport_off.h	25	
+melder/macport_on.h	25	
+melder/MAT.cpp	899	crates/numeros/src/mat.rs
+melder/MAT.h	527	
+melder/melder.cpp	60	
+melder/melder.h	164	
+melder/melder_alloc.cpp	332	
+melder/melder_alloc.h	98	
+melder/melder_app.cpp	78	
+melder/melder_app.h	41	
+melder/melder_assert.h	62	
+melder/melder_atof.cpp	160	crates/melder/src/ftoa.rs
+melder/melder_atof.h	43	
+melder/melder_audio.cpp	1457	crates/editores/src/ajustes_audio.rs, crates/editores/src/preferencias.rs, crates/editores/src/reproduccion.rs, crates/editores/src/waveout.rs
+melder/melder_audio.h	156	
+melder/melder_audiofiles.cpp	2361	crates/audio/src/lib.rs, crates/audio/src/polyphone.rs, crates/ordenes/src/audio.rs, crates/ordenes/src/guarda.rs
+melder/melder_audiofiles.h	81	
+melder/melder_casual.cpp	23	
+melder/melder_casual.h	40	
+melder/melder_colour.cpp	198	crates/graficos/src/picture.rs
+melder/melder_colour.h	87	
+melder/melder_console.cpp	177	
+melder/melder_console.h	37	
+melder/melder_debug.cpp	287	
+melder/melder_debug.h	68	
+melder/melder_enums.h	138	crates/editores/src/ajustes_audio.rs, crates/numeros/src/search.rs, crates/ordenes/src/guarda.rs
+melder/melder_error.cpp	194	crates/melder/src/error.rs, crates/ventanas/src/sys/Gui_messages.rs
+melder/melder_error.h	103	
+melder/melder_files.cpp	1315	crates/melder/src/readtext.rs
+melder/melder_files.h	209	
+melder/melder_ftoa.cpp	745	crates/melder/src/ftoa.rs, crates/numeros/src/str_.rs, crates/ordenes/src/dw/puentes.rs
+melder/melder_ftoa.h	177	
+melder/melder_ftoi.h	114	
+melder/melder_help.cpp	46	crates/ordenes/src/manual.rs
+melder/melder_help.h	27	
+melder/melder_info.cpp	91	
+melder/melder_info.h	90	
+melder/melder_int.h	262	
+melder/melder_kar.h	333	crates/interprete/src/kar.rs, crates/numeros/src/kar.rs
+melder/melder_play.cpp	106	
+melder/melder_play.h	35	
+melder/melder_pointer.h	26	
+melder/melder_progress.cpp	60	
+melder/melder_progress.h	169	
+melder/melder_quantity.cpp	34	
+melder/melder_quantity.h	33	
+melder/melder_real.h	123	
+melder/melder_require.h	189	
+melder/melder_search.cpp	152	crates/numeros/src/search.rs
+melder/melder_search.h	40	
+melder/melder_sort.cpp	123	crates/numeros/src/sort.rs
+melder/melder_sort.h	39	
+melder/melder_sprint.h	45	
+melder/melder_str32.cpp	364	crates/numeros/src/str32.rs
+melder/melder_str32.h	178	
+melder/melder_string32.h	161	
+melder/melder_strvec.h	287	
+melder/melder_sysenv.cpp	349	
+melder/melder_sysenv.h	36	
+melder/melder_templates.h	96	
+melder/melder_tensor.h	1501	crates/melder/src/tensor.rs
+melder/melder_tensorio.cpp	157	
+melder/melder_tensorio.h	81	
+melder/melder_textencoding.cpp	676	crates/melder/src/tablas.rs, crates/ordenes/src/guarda.rs, crates/ventanas/src/base.rs
+melder/melder_textencoding.h	95	
+melder/melder_time.cpp	153	crates/numeros/src/time.rs
+melder/melder_time.h	51	
+melder/melder_trust.cpp	59	
+melder/melder_trust.h	43	
+melder/melder_warning.cpp	40	
+melder/melder_warning.h	75	
+melder/MelderArg.h	75	
+melder/MelderCat.cpp	24	
+melder/MelderCat.h	36	
+melder/MelderFile.cpp	231	crates/melder/src/writefile.rs
+melder/MelderFile.h	65	
+melder/MelderReadText.cpp	260	crates/melder/src/readtext.rs
+melder/MelderReadText.h	85	
+melder/MelderString.cpp	225	
+melder/MelderString.h	120	
+melder/MelderThread.cpp	177	
+melder/MelderThread.h	370	
+melder/NUM.cpp	914	crates/interprete/src/x87.rs, crates/numeros/src/num.rs
+melder/NUM.h	381	src/pitchtier.rs
+melder/NUMear.cpp	81	crates/numeros/src/numear.rs, src/pitch2.rs
+melder/NUMear.h	37	
+melder/NUMfilter.cpp	60	
+melder/NUMfilter.h	31	
+melder/NUMinterpol.cpp	556	crates/numeros/src/numinterpol.rs, src/num.rs
+melder/NUMinterpol.h	58	
+melder/NUMlinprog.cpp	129	crates/algoritmos/src/numlinprog.rs, crates/numeros/src/numvarios.rs
+melder/NUMlinprog.h	33	
+melder/NUMmath.cpp	37	
+melder/NUMmath.h	119	crates/numeros/src/nummath.rs
+melder/NUMmetrics.cpp	34	
+melder/NUMmetrics.h	35	
+melder/NUMrandom.cpp	831	crates/numeros/src/numrandom.rs, crates/numeros/src/numrandom_datos.rs
+melder/NUMrandom.h	62	
+melder/NUMspecfunc.cpp	272	crates/numeros/src/numspecfunc.rs
+melder/NUMspecfunc.h	47	
+melder/PAIRWISE_SUM.h	551	crates/numeros/src/largo.rs
+melder/regularExp.cpp	3857	crates/numeros/src/regular_exp.rs
+melder/regularExp.h	112	
+melder/STR.cpp	466	crates/numeros/src/str_.rs
+melder/STR.h	76	
+melder/STRVEC.cpp	323	crates/numeros/src/strvec.rs
+melder/STRVEC.h	67	
+melder/VEC.cpp	427	crates/numeros/src/vec.rs
+melder/VEC.h	409	
+melder/winport_off.h	22	
+melder/winport_on.h	22	
+sys/ButtonEditor.cpp	340	crates/editores/src/sys/ButtonEditor.rs
+sys/ButtonEditor.h	42	crates/editores/src/sys/ButtonEditor.rs
+sys/Collection.cpp	235	
+sys/Collection.h	811	crates/ordenes/src/fon/virtuales.rs, src/pitchtier.rs, src/pulsos.rs, src/shimmer.rs
+sys/Data.cpp	454	crates/objetos/src/data.rs, crates/objetos/src/describe.rs, crates/ordenes/src/archivos.rs, crates/ordenes/src/guarda.rs
+sys/Data.h	383	crates/interprete/src/atributos.rs, crates/objetos/src/describe.rs
+sys/DataEditor.cpp	887	crates/editores/src/sys/DataEditor.rs
+sys/DataEditor.h	107	crates/editores/src/sys/DataEditor.rs
+sys/DataGui.cpp	100	crates/editores/src/sys/DataGui.rs
+sys/DataGui.h	104	crates/editores/src/sys/DataGui.rs
+sys/DataGui_enums.h	25	
+sys/DataGui_prefs.h	26	
+sys/DemoEditor.cpp	486	crates/editores/src/sys/DemoEditor.rs
+sys/DemoEditor.h	83	crates/editores/src/sys/DemoEditor.rs
+sys/Editor.cpp	704	crates/editores/src/preferencias.rs, crates/editores/src/sys/Editor.rs
+sys/Editor.h	245	crates/editores/src/sys/Editor.rs
+sys/Editor_prefs.h	26	
+sys/EditorM.h	635	crates/editores/src/sys/EditorM.rs
+sys/Formula.cpp	9646	crates/interprete/src/ejecucion.rs, crates/interprete/src/ejecucion_objetos.rs, crates/interprete/src/formula.rs, crates/interprete/src/pausa.rs, crates/interprete/src/simbolos.rs, crates/ventanas/src/sys/conector.rs
+sys/Formula.h	195	
+sys/Graphics.cpp	356	crates/graficos/src/lib.rs, crates/ventanas/src/sys/Graphics.rs
+sys/Graphics.h	371	
+sys/Graphics_altitude.cpp	198	crates/graficos/src/altitude.rs
+sys/Graphics_colour.cpp	274	crates/ventanas/src/sys/Graphics_colour.rs
+sys/Graphics_enums.h	100	
+sys/Graphics_grey.cpp	504	crates/graficos/src/grey.rs
+sys/Graphics_image.cpp	989	crates/graficos/src/image.rs, crates/graficos/src/image_ps.rs, crates/ventanas/src/sys/Graphics_image.rs
+sys/Graphics_linesAndAreas.cpp	1183	crates/graficos/src/curve.rs, crates/graficos/src/draw.rs, crates/ventanas/src/sys/Graphics_linesAndAreas.rs
+sys/Graphics_record.cpp	577	crates/graficos/src/record.rs, crates/ventanas/src/sys/Graphics.rs
+sys/Graphics_surface.cpp	126	crates/graficos/src/surface.rs
+sys/Graphics_text.cpp	2415	crates/graficos/src/layout.rs, crates/graficos/src/screen.rs, crates/graficos/src/text.rs, crates/ventanas/src/sys/Graphics_text.rs
+sys/Graphics_utils.cpp	993	crates/graficos/src/log.rs, crates/graficos/src/utils.rs
+sys/GraphicsP.h	217	
+sys/GraphicsPostscript.cpp	285	
+sys/GraphicsScreen.cpp	684	crates/graficos/src/output.rs, crates/graficos/src/png.rs, crates/ventanas/src/sys/GraphicsScreen.rs
+sys/Gui.cpp	151	crates/ventanas/src/sys/Gui.rs
+sys/Gui.h	1211	crates/ventanas/src/sys/Gui_h.rs
+sys/Gui_messages.cpp	447	crates/ventanas/src/sys/Gui_messages.rs
+sys/GuiButton.cpp	243	crates/ventanas/src/sys/GuiButton.rs
+sys/GuiCheckButton.cpp	172	crates/ventanas/src/sys/GuiCheckButton.rs
+sys/GuiControl.cpp	235	crates/ventanas/src/sys/GuiControl.rs
+sys/GuiDialog.cpp	228	crates/ventanas/src/sys/GuiDialog.rs
+sys/GuiDrawingArea.cpp	874	crates/ventanas/src/sys/GuiDrawingArea.rs
+sys/GuiFileSelect.cpp	249	crates/ventanas/src/sys/GuiFileSelect.rs
+sys/GuiForm.cpp	64	crates/ventanas/src/sys/GuiControl.rs
+sys/GuiLabel.cpp	173	crates/ventanas/src/sys/GuiLabel.rs
+sys/GuiList.cpp	543	crates/ventanas/src/sys/GuiList.rs
+sys/GuiMenu.cpp	667	crates/ventanas/src/sys/GuiMenu.rs
+sys/GuiMenuItem.cpp	477	crates/ventanas/src/sys/GuiMenuItem.rs
+sys/GuiObject.cpp	74	crates/ventanas/src/sys/GuiThing.rs
+sys/GuiOptionMenu.cpp	182	crates/ventanas/src/sys/GuiOptionMenu.rs
+sys/GuiP.h	204	crates/ventanas/src/sys/Gui_h.rs
+sys/GuiProgressBar.cpp	110	crates/ventanas/src/sys/GuiScale.rs
+sys/GuiRadioButton.cpp	291	crates/ventanas/src/sys/GuiRadioButton.rs
+sys/GuiScale.cpp	119	crates/ventanas/src/sys/GuiScale.rs
+sys/GuiScrollBar.cpp	346	crates/ventanas/src/sys/GuiScrollBar.rs
+sys/GuiScrolledWindow.cpp	109	crates/ventanas/src/sys/GuiScrolledWindow.rs
+sys/GuiShell.cpp	251	crates/ventanas/src/sys/GuiShell.rs
+sys/GuiText.cpp	1451	crates/ventanas/src/sys/GuiText.rs
+sys/GuiThing.cpp	125	crates/ventanas/src/sys/GuiThing.rs
+sys/GuiTrust.cpp	109	crates/ventanas/src/sys/GuiTrust.rs
+sys/GuiTrust.h	33	
+sys/GuiWindow.cpp	252	crates/ventanas/src/sys/GuiWindow.rs
+sys/HyperPage.cpp	1068	crates/editores/src/sys/HyperPage.rs, crates/manual/src/HyperPage.rs, crates/manual/src/Manual.rs
+sys/HyperPage.h	135	crates/editores/src/sys/HyperPage.rs, crates/manual/src/HyperPage.rs
+sys/HyperPage_prefs.h	26	
+sys/InfoEditor.cpp	118	crates/editores/src/sys/InfoEditor.rs
+sys/InfoEditor.h	39	crates/editores/src/sys/InfoEditor.rs
+sys/Interpreter.cpp	3959	crates/editores/src/sys/ScriptEditor.rs, crates/interprete/src/interprete.rs, crates/interprete/src/pausa.rs
+sys/Interpreter.h	269	
+sys/machine.cpp	174	crates/ventanas/src/sys/Gui_h.rs
+sys/machine.h	30	
+sys/ManPage.cpp	194	crates/manual/src/ManPage.rs, crates/ordenes/src/manual.rs
+sys/ManPage.h	73	crates/manual/src/ManPage.rs
+sys/ManPage_enums.h	61	crates/manual/src/ManPage.rs
+sys/ManPages.cpp	1141	crates/manual/src/ManPages.rs, crates/objetos/src/manual.rs
+sys/ManPages.h	74	crates/manual/src/ManPages.rs
+sys/ManPages_toHtml.cpp	972	crates/manual/src/ManPages_toHtml.rs
+sys/ManPagesM.h	178	
+sys/Manual.cpp	534	crates/editores/src/sys/Manual.rs, crates/manual/src/Manual.rs
+sys/Manual.h	74	crates/editores/src/sys/Manual.rs
+sys/motifEmulator.cpp	2932	crates/ventanas/src/sys/motifEmulator.rs
+sys/motifEmulator_resources.h	72	crates/ventanas/src/sys/Gui_h.rs
+sys/Notebook.cpp	46	
+sys/Notebook.h	37	
+sys/NotebookEditor.cpp	251	crates/editores/src/sys/NotebookEditor.rs
+sys/NotebookEditor.h	64	crates/editores/src/sys/NotebookEditor.rs
+sys/oo.h	244	
+sys/oo_CAN_WRITE_AS_ENCODING.h	148	
+sys/oo_COPY.h	167	
+sys/oo_DESCRIPTION.h	181	crates/objetos/src/describe.rs
+sys/oo_DESTROY.h	142	
+sys/oo_EQUAL.h	192	
+sys/oo_READ_BINARY.h	179	
+sys/oo_READ_TEXT.h	195	
+sys/oo_undef.h	67	
+sys/oo_WRITE_BINARY.h	162	
+sys/oo_WRITE_TEXT.h	190	
+sys/Picture.cpp	453	crates/ventanas/src/sys/Picture.rs
+sys/Picture.h	115	
+sys/praat.cpp	2744	crates/editores/src/ordenes.rs, crates/editores/src/preferencias.rs, crates/editores/src/sys/Manual.rs, crates/manual/src/ayuda.rs, crates/ordenes/src/anfitrion.rs, crates/ordenes/src/manual.rs, crates/ventanas/src/sys/praat.rs
+sys/praat.h	277	crates/ventanas/src/sys/praatP.rs
+sys/praat_actions.cpp	1014	crates/ventanas/src/sys/praat_actions.rs
+sys/praat_library.cpp	60	
+sys/praat_logo.cpp	92	
+sys/praat_menuCommands.cpp	618	crates/ventanas/src/sys/praat_menuCommands.rs
+sys/praat_objectMenus.cpp	956	crates/editores/src/ordenes.rs, crates/ordenes/src/a_mano/sistema.rs, crates/ordenes/src/manual.rs, crates/ventanas/src/sys/praat_objectMenus.rs
+sys/praat_picture.cpp	2068	crates/graficos/src/picture.rs, crates/objetos/src/praat_picture.rs, crates/ordenes/src/dibujo.rs, crates/ventanas/src/sys/praat_picture.rs
+sys/praat_script.cpp	952	crates/interprete/src/praat_script.rs
+sys/praat_script.h	42	
+sys/praat_statistics.cpp	386	crates/ordenes/src/a_mano/memoria.rs, crates/ordenes/src/a_mano/sistema.rs
+sys/praatM.h	1390	crates/ordenes/src/contexto.rs, crates/ventanas/src/sys/praat_formularios.rs
+sys/praatP.h	208	crates/ventanas/src/sys/praatP.rs
+sys/Preferences.cpp	219	crates/editores/src/preferencias.rs
+sys/Preferences.h	158	crates/editores/src/nucleo.rs
+sys/Prefs_copyToInstance.h	84	
+sys/Prefs_define.h	91	
+sys/Prefs_install.h	89	
+sys/Printer.cpp	407	crates/ventanas/src/sys/Printer.rs
+sys/Printer.h	49	
+sys/Script.cpp	46	
+sys/Script.h	37	
+sys/ScriptEditor.cpp	463	crates/editores/src/sys/ScriptEditor.rs
+sys/ScriptEditor.h	73	crates/editores/src/sys/ScriptEditor.rs
+sys/Simple.cpp	68	
+sys/Simple.h	32	
+sys/Simple_def.h	37	
+sys/site.cpp	34	
+sys/site.h	27	
+sys/Strings.cpp	206	crates/ordenes/src/fon/Strings.rs, crates/ordenes/src/guarda.rs, crates/ordenes/src/lectores.rs
+sys/Strings_.h	42	
+sys/Strings_def.h	52	
+sys/StringsEditor.cpp	131	crates/editores/src/sys/StringsEditor.rs
+sys/StringsEditor.h	41	crates/editores/src/sys/StringsEditor.rs
+sys/TextEditor.cpp	949	crates/editores/src/sys/TextEditor.rs
+sys/TextEditor.h	61	crates/editores/src/sys/TextEditor.rs
+sys/TextEditor_prefs.h	25	
+sys/Thing.cpp	244	
+sys/Thing.h	572	crates/ventanas/src/base.rs
+sys/Ui.cpp	3316	crates/ordenes/src/ui.rs, crates/ventanas/src/sys/Ui.rs
+sys/Ui.h	409	crates/ordenes/src/registro.rs
+sys/Ui_enums.h	45	
+sys/UiFile.cpp	133	
+sys/UiP.h	28	
+sys/UiPause.cpp	381	crates/interprete/src/pausa.rs, crates/ventanas/src/sys/UiPause.rs
+sys/UiPause.h	61	
+dwsys/BinaryIndexedTree.h	71	
+dwsys/ChebyshevSeries.cpp	144	crates/algoritmos/src/dwsys/ChebyshevSeries.rs
+dwsys/ChebyshevSeries.h	49	
+dwsys/Collection_extensions.cpp	225	crates/algoritmos/src/dwsys/Index.rs
+dwsys/Collection_extensions.h	64	
+dwsys/Command.cpp	84	crates/editores/src/sys/CategoriesEditor.rs
+dwsys/Command.h	100	
+dwsys/DataStore.cpp	36	
+dwsys/DataStore.h	123	
+dwsys/DoublyLinkedList.cpp	221	
+dwsys/DoublyLinkedList.h	64	
+dwsys/Eigen.cpp	664	crates/algoritmos/src/dwsys/Eigen.rs, crates/graficos/src/dwsys/Eigen.rs
+dwsys/Eigen.h	127	
+dwsys/Eigen_def.h	104	
+dwsys/ExtendedReal.cpp	76	
+dwsys/ExtendedReal.h	56	
+dwsys/ExtendedReal_def.h	68	
+dwsys/FileInMemory.cpp	1345	crates/ordenes/src/a_mano/memoria.rs, crates/ordenes/src/dw/FileInMemory.rs, crates/voz/src/archivos.rs, crates/voz/src/espeak_ng/apoyo.rs
+dwsys/FileInMemory.h	110	
+dwsys/FileInMemory_def.h	52	
+dwsys/FunctionSeries.cpp	313	crates/algoritmos/src/dwsys/FunctionSeries.rs, crates/graficos/src/dwsys/FunctionSeries.rs
+dwsys/FunctionSeries.h	73	
+dwsys/FunctionSeries_def.h	48	
+dwsys/Graphics_extensions.cpp	266	crates/graficos/src/dwsys/Graphics_extensions.rs
+dwsys/Graphics_extensions.h	241	
+dwsys/Graphics_extensions_enums.h	34	
+dwsys/Index.cpp	214	crates/algoritmos/src/dwsys/Index.rs
+dwsys/Index.h	61	
+dwsys/Index_def.h	47	
+dwsys/LegendreSeries.cpp	160	crates/algoritmos/src/dwsys/LegendreSeries.rs
+dwsys/LegendreSeries.h	41	
+dwsys/MAT_numerics.cpp	288	crates/algoritmos/src/dwsys/Eigen.rs, crates/numeros/src/svd.rs
+dwsys/MAT_numerics.h	62	
+dwsys/MATTypes_enums.h	26	
+dwsys/NMF.cpp	498	crates/algoritmos/src/dwsys/NMF.rs, crates/graficos/src/dwsys/NMF.rs, crates/ordenes/src/dw/nmf.rs
+dwsys/NMF.h	82	
+dwsys/NMF_def.h	38	
+dwsys/NMF_enums.h	24	
+dwsys/NUM2.cpp	2973	crates/numeros/src/num2.rs, crates/numeros/src/numear.rs, crates/numeros/src/numrandom.rs, crates/numeros/src/numspecfunc.rs, src/formant.rs, src/num.rs, src/pitch2.rs
+dwsys/NUM2.h	1123	
+dwsys/NUMcomplex.cpp	279	crates/numeros/src/numcomplex.rs
+dwsys/NUMcomplex.h	36	
+dwsys/NUMfft_core.h	1351	crates/numeros/src/fft/gen.rs
+dwsys/NUMFourier.cpp	118	crates/numeros/src/fft/mod.rs
+dwsys/NUMFourier.h	133	
+dwsys/NUMFourierTable_def.h	31	
+dwsys/NUMhuber.cpp	96	
+dwsys/NUMlapack.h	1419	crates/numeros/src/lapack/mod.rs
+dwsys/NUMmachar.cpp	70	
+dwsys/NUMmachar.h	46	
+dwsys/NUMmathlib.cpp	616	crates/numeros/src/nummathlib.rs
+dwsys/NUMselect.cpp	113	
+dwsys/NUMselect.h	84	crates/numeros/src/numvarios.rs
+dwsys/NUMsorting.cpp	87	
+dwsys/NUMsorting.h	266	crates/numeros/src/sort.rs
+dwsys/NUMstring.cpp	122	
+dwsys/Permutation.cpp	706	crates/algoritmos/src/dwsys/Permutation.rs, crates/graficos/src/dwsys/Permutation.rs
+dwsys/Permutation.h	129	
+dwsys/Permutation_and_Index.cpp	67	crates/algoritmos/src/dwsys/Index.rs
+dwsys/Permutation_and_Index.h	31	
+dwsys/Permutation_def.h	35	
+dwsys/PermutationInversionCounter.cpp	222	crates/algoritmos/src/dwsys/PermutationInversionCounter.rs
+dwsys/PermutationInversionCounter.h	101	
+dwsys/Polynomial.cpp	520	crates/algoritmos/src/dwsys/Polynomial.rs
+dwsys/Polynomial.h	112	
+dwsys/Roots.cpp	387	crates/algoritmos/src/dwsys/Roots.rs, crates/graficos/src/dwsys/Roots.rs, src/formant.rs
+dwsys/Roots.h	68	
+dwsys/Roots_def.h	52	
+dwsys/SlopeSelector.cpp	508	crates/algoritmos/src/dwsys/SlopeSelector.rs, src/cepstrum.rs
+dwsys/SlopeSelector.h	152	
+dwsys/SlopeSelector_enums.h	25	
+dwsys/Spline.cpp	344	crates/algoritmos/src/dwsys/Spline.rs, crates/graficos/src/dwsys/Spline.rs
+dwsys/Spline.h	59	
+dwsys/Spline_def.h	38	
+dwsys/strings_sorting_enums.h	25	
+dwsys/SVD.cpp	500	crates/algoritmos/src/dwsys/SVD.rs, crates/numeros/src/svd.rs
+dwsys/SVD.h	141	
+dwsys/SVD_def.h	80	
+dwsys/WorkvectorPool.cpp	66	
+dwsys/WorkvectorPool.h	28	
+dwsys/WorkvectorPool_def.h	74	
+stat/Distributions.cpp	153	crates/ordenes/src/stat/Distributions.rs
+stat/Distributions.h	42	
+stat/Distributions_and_Strings.cpp	102	crates/algoritmos/src/dwtools/ClassificationTable.rs, crates/ordenes/src/stat/Distributions_and_Strings.rs
+stat/Distributions_and_Strings.h	26	
+stat/LogisticRegression.cpp	354	crates/graficos/src/stat/LogisticRegression.rs, crates/ordenes/src/stat/LogisticRegression.rs
+stat/LogisticRegression.h	34	
+stat/LogisticRegression_def.h	35	
+stat/manual_statistics.cpp	521	
+stat/PairDistribution.cpp	335	crates/ordenes/src/stat/PairDistribution.rs
+stat/PairDistribution.h	52	
+stat/PairDistribution_def.h	45	
+stat/praat_Stat.cpp	1314	
+stat/praat_TableOfReal.cpp	593	
+stat/praat_TableOfReal.h	34	
+stat/Regression.cpp	143	crates/ordenes/src/stat/Regression.rs
+stat/Regression.h	37	
+stat/Regression_def.h	51	
+stat/Table.cpp	2321	crates/algoritmos/src/dwtools/Table_extensions.rs, crates/algoritmos/src/tabla.rs, crates/graficos/src/stat/Table.rs, crates/ordenes/src/guarda.rs, crates/ordenes/src/lectores.rs, crates/ordenes/src/stat/Table.rs
+stat/Table.h	138	
+stat/Table_def.h	100	
+stat/TableEditor.cpp	343	crates/editores/src/sys/TableEditor.rs
+stat/TableEditor.h	58	crates/editores/src/sys/TableEditor.rs
+stat/TableEditor_prefs.h	25	
+stat/TableOfReal.cpp	1161	crates/algoritmos/src/stat.rs, crates/graficos/src/stat/TableOfReal.rs, crates/ordenes/src/guarda.rs, crates/ordenes/src/lectores.rs, crates/ordenes/src/stat/TableOfReal.rs
+stat/TableOfReal.h	88	
+stat/TableOfReal_def.h	66	
+fon/AmplitudeTier.cpp	421	crates/algoritmos/src/sensors/Electroglottogram.rs, crates/ordenes/src/fon/AmplitudeTier.rs, src/periodic.rs, src/shimmer.rs
+fon/AmplitudeTier.h	62	
+fon/AnyTier.cpp	255	crates/algoritmos/src/dwtools/KlattGrid.rs, crates/ordenes/src/fon/AnyTier.rs
+fon/AnyTier.h	67	crates/ordenes/src/fon/virtuales.rs
+fon/Cochleagram.cpp	115	crates/graficos/src/fon/Cochleagram.rs, crates/ordenes/src/fon/Cochleagram.rs
+fon/Cochleagram.h	80	
+fon/Cochleagram_and_Excitation.cpp	42	crates/ordenes/src/fon/Cochleagram_and_Excitation.rs
+fon/Cochleagram_and_Excitation.h	24	
+fon/Corpus.cpp	300	crates/ordenes/src/corpus.rs
+fon/Corpus.h	109	
+fon/Corpus_def.h	39	
+fon/Distributions_and_Transition.cpp	182	crates/ordenes/src/fon/Distributions_and_Transition.rs
+fon/Distributions_and_Transition.h	29	
+fon/DurationTier.cpp	71	crates/ordenes/src/fon/DurationTier.rs
+fon/DurationTier.h	43	
+fon/Excitation.cpp	120	crates/ordenes/src/fon/Excitation.rs
+fon/Excitation.h	39	
+fon/Excitation_to_Formant.cpp	61	crates/ordenes/src/fon/Excitation_to_Formant.rs
+fon/Excitation_to_Formant.h	24	
+fon/Experiment_enums.h	30	
+fon/ExperimentMFC.cpp	500	crates/editores/src/foned/RunnerMFC.rs, crates/ordenes/src/a_mano/mfc.rs
+fon/ExperimentMFC.h	51	
+fon/ExperimentMFC_def.h	227	
+fon/Formant.cpp	593	crates/algoritmos/src/lpc/Formant_extensions.rs, crates/algoritmos/src/lpc/LPC_and_Formant.rs, crates/graficos/src/fon/Formant.rs, crates/ordenes/src/fon/Formant.rs
+fon/Formant.h	104	
+fon/Formant_def.h	75	
+fon/Formant_enums.h	24	
+fon/FormantGrid.cpp	447	crates/ordenes/src/fon/FormantGrid.rs
+fon/FormantGrid.h	89	
+fon/FormantGrid_def.h	45	
+fon/FormantTier.cpp	327	crates/graficos/src/fon/FormantTier.rs, crates/ordenes/src/fon/FormantTier.rs
+fon/FormantTier.h	45	
+fon/FormantTier_def.h	44	
+fon/FujisakiPitch.cpp	120	
+fon/FujisakiPitch.h	35	
+fon/FujisakiPitch_def.h	43	
+fon/Function.cpp	187	crates/ordenes/src/fon/Function.rs, src/point_process.rs
+fon/Function.h	156	
+fon/Function_def.h	62	
+fon/H1minusH2Tier.cpp	92	crates/ordenes/src/fon/H1minusH2Tier.rs
+fon/H1minusH2Tier.h	43	
+fon/Harmonicity.cpp	117	crates/ordenes/src/fon/Harmonicity.rs
+fon/Harmonicity.h	62	
+fon/Harmonics.h	45	
+fon/Harmonics_def.h	36	
+fon/Image.cpp	47	
+fon/Image.h	74	
+fon/Image_def.h	34	
+fon/Intensity.cpp	124	crates/graficos/src/fon/Intensity.rs, crates/ordenes/src/fon/Intensity.rs
+fon/Intensity.h	71	
+fon/IntensityTier.cpp	134	crates/ordenes/src/fon/IntensityTier.rs
+fon/IntensityTier.h	48	
+fon/Label.cpp	97	crates/objetos/src/manual.rs
+fon/Label.h	104	
+fon/LongSound.cpp	738	crates/editores/src/longsound_audio.rs, crates/editores/src/preferencias.rs, crates/ordenes/src/fon/LongSound.rs, crates/ordenes/src/guarda.rs
+fon/LongSound.h	93	crates/objetos/src/longsound.rs
+fon/Ltas.cpp	478	crates/ordenes/src/fon/Ltas.rs
+fon/Ltas.h	102	
+fon/Ltas_to_SpectrumTier.cpp	30	crates/ordenes/src/fon/Ltas_to_SpectrumTier.rs
+fon/Ltas_to_SpectrumTier.h	24	
+fon/Manipulation.cpp	722	crates/editores/src/reproducir.rs, crates/ordenes/src/fon/Manipulation.rs, crates/ordenes/src/guarda.rs
+fon/Manipulation.h	83	
+fon/Manipulation_def.h	95	
+fon/manual_annotation.cpp	458	
+fon/manual_commands.cpp	593	
+fon/manual_demoWindow.cpp	317	
+fon/manual_exampleSound.cpp	2627	
+fon/manual_exampleSound.h	28	
+fon/manual_ExperimentMFC.cpp	808	
+fon/manual_Fon.cpp	1665	
+fon/manual_formant.cpp	645	
+fon/manual_formulas.cpp	1079	
+fon/manual_functions.cpp	5573	
+fon/manual_glossary.cpp	660	
+fon/manual_licenses.cpp	2227	
+fon/manual_Manual.cpp	342	
+fon/manual_Picture.cpp	1398	crates/ordenes/src/figuras.rs
+fon/manual_pitch.cpp	1539	
+fon/manual_pointProcess.cpp	918	
+fon/manual_programming.cpp	579	
+fon/manual_references.cpp	408	
+fon/manual_Sampling.cpp	176	
+fon/manual_scripting.cpp	3823	
+fon/manual_sound.cpp	2541	
+fon/manual_soundFiles.cpp	451	
+fon/manual_spectrum.cpp	928	
+fon/manual_SpeechRecognizer.cpp	1236	
+fon/manual_tutorials.cpp	2356	
+fon/manual_voice.cpp	393	
+fon/manual_whatsnew.cpp	3488	
+fon/Matrix.cpp	835	crates/editores/src/pelicula.rs, crates/graficos/src/fon/Matrix.rs, crates/graficos/src/matrix.rs, crates/ordenes/src/a_mano/formulas.rs, crates/ordenes/src/fon/Matrix.rs, crates/ordenes/src/guarda.rs, crates/ordenes/src/lectores.rs
+fon/Matrix.h	287	
+fon/Matrix_and_Pitch.cpp	78	crates/ordenes/src/fon/Matrix_and_Pitch.rs
+fon/Matrix_and_Pitch.h	26	
+fon/Matrix_and_PointProcess.cpp	50	crates/ordenes/src/fon/Matrix_and_PointProcess.rs
+fon/Matrix_and_PointProcess.h	46	
+fon/Matrix_and_Polygon.cpp	64	crates/ordenes/src/fon/Matrix_and_Polygon.rs
+fon/Matrix_and_Polygon.h	51	
+fon/Matrix_def.h	64	
+fon/Movie.cpp	119	crates/graficos/src/fon/Movie.rs
+fon/Movie.h	39	
+fon/Movie_def.h	36	
+fon/ParamCurve.cpp	150	crates/graficos/src/fon/ParamCurve.rs, crates/ordenes/src/fon/ParamCurve.rs
+fon/ParamCurve.h	74	
+fon/ParamCurve_def.h	35	
+fon/Photo.cpp	505	crates/graficos/src/photo.rs, crates/ordenes/src/fon/Photo.rs
+fon/Photo.h	113	
+fon/Photo_def.h	65	
+fon/Pitch.cpp	1010	crates/graficos/src/fon/Pitch.rs, crates/ordenes/src/fon/Pitch.rs, src/pitch.rs
+fon/Pitch.h	218	
+fon/Pitch_AnyTier_to_PitchTier.cpp	81	crates/ordenes/src/fon/Pitch_AnyTier_to_PitchTier.rs
+fon/Pitch_AnyTier_to_PitchTier.h	26	
+fon/Pitch_def.h	114	
+fon/Pitch_enums.h	31	
+fon/Pitch_Intensity.cpp	146	crates/graficos/src/fon/Pitch_Intensity.rs, crates/ordenes/src/fon/Pitch_Intensity.rs
+fon/Pitch_Intensity.h	30	
+fon/Pitch_to_PitchTier.cpp	136	crates/graficos/src/fon/Pitch_to_PitchTier.rs, crates/ordenes/src/fon/Pitch_to_PitchTier.rs
+fon/Pitch_to_PitchTier.h	35	
+fon/Pitch_to_PointProcess.cpp	411	crates/ordenes/src/fon/Pitch_to_PointProcess.rs, src/periodic.rs
+fon/Pitch_to_PointProcess.h	29	
+fon/Pitch_to_Sound.cpp	91	crates/editores/src/reproducir.rs, crates/ordenes/src/fon/Pitch_to_Sound.rs
+fon/Pitch_to_Sound.h	37	
+fon/PitchTier.cpp	163	crates/ordenes/src/fon/PitchTier.rs, crates/ordenes/src/guarda.rs, src/pulsos.rs
+fon/PitchTier.h	58	
+fon/PitchTier_to_PointProcess.cpp	160	crates/algoritmos/src/dwtools/KlattGrid.rs, crates/ordenes/src/fon/PitchTier_to_PointProcess.rs, src/pitchtier.rs, src/pulsos.rs
+fon/PitchTier_to_PointProcess.h	39	
+fon/PitchTier_to_Sound.cpp	106	crates/editores/src/reproducir.rs, crates/ordenes/src/fon/PitchTier_to_Sound.rs
+fon/PitchTier_to_Sound.h	36	
+fon/PointProcess.cpp	511	crates/algoritmos/src/dwtools/KlattGrid.rs, crates/graficos/src/tiers.rs, crates/ordenes/src/fon/PointProcess.rs, src/periodic.rs, src/pitchtier.rs, src/point_process.rs
+fon/PointProcess.h	58	
+fon/PointProcess_and_Sound.cpp	211	crates/editores/src/reproducir.rs, crates/ordenes/src/fon/PointProcess_and_Sound.rs
+fon/PointProcess_and_Sound.h	50	
+fon/PointProcess_def.h	41	
+fon/Polygon.cpp	379	crates/graficos/src/polygon.rs, crates/ordenes/src/fon/Polygon.rs
+fon/Polygon.h	77	
+fon/Polygon_def.h	47	
+fon/praat_ExperimentMFC.cpp	154	crates/ordenes/src/a_mano/mfc.rs
+fon/praat_ExperimentMFC.h	32	
+fon/praat_Matrix.cpp	954	crates/editores/src/ordenes.rs, crates/editores/src/pelicula.rs
+fon/praat_Matrix.h	36	
+fon/praat_Sound.cpp	2705	crates/editores/src/ajustes_audio.rs, crates/editores/src/ordenes.rs, crates/ordenes/src/a_mano/voz.rs
+fon/praat_Sound.h	32	
+fon/praat_SpeechRecognizer.cpp	120	crates/ordenes/src/a_mano/voz.rs
+fon/praat_SpeechRecognizer.h	24	
+fon/Praat_tests.cpp	809	crates/ordenes/src/a_mano/pruebas_de_praat.rs
+fon/Praat_tests.h	28	
+fon/Praat_tests_enums.h	72	
+fon/praat_TextGrid_init.cpp	2237	crates/editores/src/ordenes.rs, crates/ordenes/src/a_mano/voz.rs, crates/ordenes/src/corpus.rs
+fon/praat_TextGrid_init.h	32	
+fon/praat_Tiers.cpp	2247	crates/editores/src/ordenes.rs, crates/editores/src/reproducir.rs, src/pulsos.rs
+fon/praat_Tiers.h	37	
+fon/praat_TimeFrameSampled.cpp	74	
+fon/praat_TimeFrameSampled.h	27	
+fon/praat_TimeFunction.cpp	116	
+fon/praat_TimeFunction.h	42	
+fon/praat_TimeTier.cpp	119	crates/ordenes/src/a_mano/tiempo.rs
+fon/praat_TimeTier.h	35	
+fon/praat_TimeVector.h	43	
+fon/praat_uvafon_init.cpp	3809	crates/editores/src/ordenes.rs, crates/editores/src/reproducir.rs
+fon/praat_uvafon_init.h	27	
+fon/RealTier.cpp	671	crates/algoritmos/src/dwtools/KlattGrid.rs, crates/ordenes/src/fon/RealTier.rs, src/pitchtier.rs, src/pulsos.rs, src/shimmer.rs
+fon/RealTier.h	91	crates/ordenes/src/fon/virtuales.rs
+fon/RealTier_def.h	72	
+fon/Sampled.cpp	870	crates/graficos/src/fon/Sampled.rs, crates/ordenes/src/fon/Sampled.rs, src/num.rs
+fon/Sampled.h	161	src/num.rs
+fon/Sampled_def.h	74	
+fon/SampledXY.cpp	105	crates/ordenes/src/fon/SampledXY.rs
+fon/SampledXY.h	54	
+fon/SampledXY_def.h	68	
+fon/Sound.cpp	1353	crates/escucha/src/TextGrid.rs, crates/graficos/src/sound.rs, crates/ordenes/src/fon/Sound.rs, src/formant.rs, src/pitch2.rs
+fon/Sound.h	358	
+fon/Sound_and_Spectrogram.cpp	233	crates/ordenes/src/fon/Sound_and_Spectrogram.rs, src/spectrogram.rs
+fon/Sound_and_Spectrogram.h	40	
+fon/Sound_and_Spectrogram_enums.h	32	
+fon/Sound_and_Spectrum.cpp	198	crates/ordenes/src/fon/Sound_and_Spectrum.rs, src/num.rs
+fon/Sound_and_Spectrum.h	34	
+fon/Sound_audio.cpp	555	crates/editores/src/reproduccion.rs
+fon/Sound_enhance.cpp	131	crates/ordenes/src/fon/Sound_enhance.rs
+fon/Sound_enums.h	47	
+fon/Sound_files.cpp	572	crates/ordenes/src/audio.rs, crates/ordenes/src/guarda.rs
+fon/Sound_PointProcess.cpp	56	crates/ordenes/src/fon/Sound_PointProcess.rs
+fon/Sound_PointProcess.h	24	
+fon/Sound_to_Cochleagram.cpp	211	crates/ordenes/src/fon/Sound_to_Cochleagram.rs
+fon/Sound_to_Cochleagram.h	28	
+fon/Sound_to_Formant.cpp	414	crates/ordenes/src/fon/Sound_to_Formant.rs, src/formant.rs
+fon/Sound_to_Formant.h	40	
+fon/Sound_to_Harmonicity.cpp	66	crates/ordenes/src/fon/Sound_to_Harmonicity.rs, src/pitch.rs
+fon/Sound_to_Harmonicity.h	34	
+fon/Sound_to_Harmonicity_GNE.cpp	163	crates/ordenes/src/fon/Sound_to_Harmonicity_GNE.rs
+fon/Sound_to_Intensity.cpp	148	crates/ordenes/src/fon/Sound_to_Intensity.rs
+fon/Sound_to_Intensity.h	50	
+fon/Sound_to_Pitch.cpp	618	crates/ordenes/src/fon/Sound_to_Pitch.rs, src/pitch.rs
+fon/Sound_to_Pitch.h	103	
+fon/Sound_to_PointProcess.cpp	127	crates/ordenes/src/fon/Sound_to_PointProcess.rs, src/periodic.rs
+fon/Sound_to_PointProcess.h	33	
+fon/SoundSet.cpp	89	crates/ordenes/src/dw/SoundSet.rs
+fon/SoundSet.h	37	
+fon/Spectrogram.cpp	1422	crates/algoritmos/src/lpc/LPC_to_Spectrogram.rs, crates/graficos/src/fon/Spectrogram.rs, crates/graficos/src/fon/colores.rs, crates/ordenes/src/fon/Spectrogram.rs
+fon/Spectrogram.h	114	
+fon/Spectrogram_enums.h	36	
+fon/Spectrum.cpp	544	crates/algoritmos/src/lpc/LPC_to_Spectrum.rs, crates/graficos/src/fon/Spectrum.rs, crates/ordenes/src/fon/Spectrum.rs, src/spectrum.rs
+fon/Spectrum.h	106	
+fon/Spectrum_and_Spectrogram.cpp	61	crates/ordenes/src/fon/Spectrum_and_Spectrogram.rs
+fon/Spectrum_and_Spectrogram.h	52	
+fon/Spectrum_def.h	43	
+fon/Spectrum_to_Excitation.cpp	67	crates/ordenes/src/fon/Spectrum_to_Excitation.rs
+fon/Spectrum_to_Excitation.h	28	
+fon/Spectrum_to_Formant.cpp	71	crates/ordenes/src/fon/Spectrum_to_Formant.rs
+fon/Spectrum_to_Formant.h	24	
+fon/SpectrumTier.cpp	91	crates/ordenes/src/fon/SpectrumTier.rs
+fon/SpectrumTier.h	54	
+fon/SpeechRecognizer.cpp	1028	crates/escucha/src/SpeechRecognizer.rs, crates/escucha/src/lib.rs
+fon/SpeechRecognizer.h	192	
+fon/SpeechRecognizer_def.h	39	
+fon/SpellingChecker.cpp	234	crates/ordenes/src/fon/SpellingChecker.rs
+fon/SpellingChecker.h	38	
+fon/SpellingChecker_def.h	60	
+fon/TextGrid.cpp	1622	crates/escucha/src/TextGrid.rs, crates/ordenes/src/fon/TextGrid.rs, crates/voz/src/textgrid.rs
+fon/TextGrid.h	227	
+fon/TextGrid_def.h	106	
+fon/TextGrid_files.cpp	1148	crates/ordenes/src/etiquetas.rs, crates/ordenes/src/guarda.rs
+fon/TextGrid_Sound.cpp	1510	crates/escucha/src/TextGrid.rs, crates/escucha/src/TextGrid_Sound.rs, crates/graficos/src/fon/TextGrid_Sound.rs, crates/ordenes/src/etiquetas.rs, crates/ordenes/src/fon/TextGrid_Sound.rs
+fon/TextGrid_Sound.h	59	
+fon/Transition.cpp	228	crates/graficos/src/fon/Transition.rs, crates/ordenes/src/fon/Transition.rs
+fon/Transition.h	39	
+fon/Transition_def.h	36	
+fon/Vector.cpp	493	crates/algoritmos/src/dwtools/Sound_extensions.rs, crates/graficos/src/vector.rs, crates/ordenes/src/fon/Vector.rs
+fon/Vector.h	90	
+fon/Vector_enums.h	35	
+fon/VocalTract.cpp	163	crates/graficos/src/fon/VocalTract.rs, crates/ordenes/src/fon/VocalTract.rs
+fon/VocalTract.h	84	
+fon/VocalTract_to_Spectrum.cpp	133	crates/ordenes/src/fon/VocalTract_to_Spectrum.rs
+fon/VocalTract_to_Spectrum.h	26	
+fon/VoiceAnalysis.cpp	375	crates/ordenes/src/fon/VoiceAnalysis.rs, src/point_process.rs
+fon/VoiceAnalysis.h	55	
+fon/WordList.cpp	260	crates/ordenes/src/fon/WordList.rs
+fon/WordList.h	31	
+fon/WordList_def.h	38	
+foned/AmplitudeTierArea.cpp	30	crates/editores/src/foned/AmplitudeTierArea.rs
+foned/AmplitudeTierArea.h	44	crates/editores/src/foned/AmplitudeTierArea.rs
+foned/AmplitudeTierArea_prefs.h	26	
+foned/AmplitudeTierEditor.cpp	54	crates/editores/src/foned/AmplitudeTierEditor.rs
+foned/AmplitudeTierEditor.h	49	crates/editores/src/foned/AmplitudeTierEditor.rs
+foned/CorpusEditor.cpp	73	crates/editores/src/foned/CorpusEditor.rs
+foned/CorpusEditor.h	35	crates/editores/src/foned/CorpusEditor.rs
+foned/DurationTierArea.cpp	39	crates/editores/src/foned/DurationTierArea.rs
+foned/DurationTierArea.h	49	crates/editores/src/foned/DurationTierArea.rs
+foned/DurationTierArea_prefs.h	26	
+foned/DurationTierEditor.cpp	52	crates/editores/src/foned/DurationTierEditor.rs
+foned/DurationTierEditor.h	49	crates/editores/src/foned/DurationTierEditor.rs
+foned/FormantGridArea.cpp	245	crates/editores/src/foned/FormantGridArea.rs
+foned/FormantGridArea.h	75	crates/editores/src/foned/FormantGridArea.rs
+foned/FormantGridArea_prefs.h	42	
+foned/FormantGridEditor.cpp	23	crates/editores/src/foned/FormantGridEditor.rs
+foned/FormantGridEditor.h	55	crates/editores/src/foned/FormantGridEditor.rs
+foned/FunctionArea.cpp	160	crates/editores/src/foned/FunctionArea.rs
+foned/FunctionArea.h	273	crates/editores/src/foned/FunctionArea.rs
+foned/FunctionArea_prefs.h	27	
+foned/FunctionEditor.cpp	1759	crates/editores/src/foned/FunctionEditor.rs
+foned/FunctionEditor.h	330	crates/editores/src/foned/FunctionEditor.rs
+foned/FunctionEditor_prefs.h	29	
+foned/IntensityTierArea.cpp	30	crates/editores/src/foned/IntensityTierArea.rs
+foned/IntensityTierArea.h	44	crates/editores/src/foned/IntensityTierArea.rs
+foned/IntensityTierArea_prefs.h	26	
+foned/IntensityTierEditor.cpp	54	crates/editores/src/foned/IntensityTierEditor.rs
+foned/IntensityTierEditor.h	52	crates/editores/src/foned/IntensityTierEditor.rs
+foned/LongSoundArea.h	31	crates/editores/src/foned/SoundArea.rs
+foned/ManipulationEditor.cpp	605	crates/editores/src/foned/ManipulationEditor.rs
+foned/ManipulationEditor.h	135	crates/editores/src/foned/ManipulationEditor.rs
+foned/ManipulationEditor_enums.h	24	
+foned/ManipulationEditor_prefs.h	27	
+foned/MovieArea.cpp	35	crates/editores/src/foned/MovieArea.rs
+foned/MovieArea.h	33	crates/editores/src/foned/MovieArea.rs
+foned/MovieWindow.cpp	38	crates/editores/src/foned/MovieWindow.rs
+foned/MovieWindow.h	71	crates/editores/src/foned/MovieWindow.rs
+foned/PitchArea.cpp	317	crates/editores/src/foned/PitchArea.rs
+foned/PitchArea.h	37	crates/editores/src/foned/PitchArea.rs
+foned/PitchEditor.cpp	44	crates/editores/src/foned/PitchEditor.rs
+foned/PitchEditor.h	45	crates/editores/src/foned/PitchEditor.rs
+foned/PitchTierArea.cpp	30	crates/editores/src/foned/PitchTierArea.rs
+foned/PitchTierArea.h	48	crates/editores/src/foned/PitchTierArea.rs
+foned/PitchTierArea_prefs.h	26	
+foned/PitchTierEditor.cpp	51	crates/editores/src/foned/PitchTierEditor.rs
+foned/PitchTierEditor.h	68	crates/editores/src/foned/PitchTierEditor.rs
+foned/PointArea.cpp	279	crates/editores/src/foned/PointArea.rs
+foned/PointArea.h	41	crates/editores/src/foned/PointArea.rs
+foned/PointArea_prefs.h	28	
+foned/PointEditor.cpp	51	crates/editores/src/foned/PointEditor.rs
+foned/PointEditor.h	60	crates/editores/src/foned/PointEditor.rs
+foned/RealTierArea.cpp	312	crates/editores/src/foned/RealTierArea.rs
+foned/RealTierArea.h	94	crates/editores/src/foned/RealTierArea.rs
+foned/RealTierArea_prefs.h	26	
+foned/RealTierEditor.cpp	37	crates/editores/src/foned/RealTierEditor.rs
+foned/RealTierEditor.h	63	crates/editores/src/foned/RealTierEditor.rs
+foned/RunnerMFC.cpp	516	crates/editores/src/foned/RunnerMFC.rs
+foned/RunnerMFC.h	47	crates/editores/src/foned/RunnerMFC.rs
+foned/SoundAnalysisArea.cpp	2946	crates/editores/src/foned/SoundAnalysisArea.rs
+foned/SoundAnalysisArea.h	130	crates/editores/src/foned/SoundAnalysisArea.rs
+foned/SoundAnalysisArea_enums.h	52	
+foned/SoundAnalysisArea_prefs.h	132	
+foned/SoundArea.cpp	1081	crates/editores/src/foned/SoundArea.rs
+foned/SoundArea.h	168	crates/editores/src/foned/SoundArea.rs
+foned/SoundArea_enums.h	27	
+foned/SoundArea_prefs.h	35	
+foned/SoundEditor.cpp	51	crates/editores/src/foned/SoundEditor.rs
+foned/SoundEditor.h	77	crates/editores/src/foned/SoundEditor.rs
+foned/SoundRecorder.cpp	1235	crates/editores/src/foned/SoundRecorder.rs, crates/editores/src/preferencias.rs
+foned/SoundRecorder.h	150	crates/editores/src/foned/SoundRecorder.rs
+foned/SoundRecorder_enums.h	24	
+foned/SoundRecorder_prefs.h	29	
+foned/SpectrogramArea.cpp	73	crates/editores/src/foned/SpectrogramArea.rs
+foned/SpectrogramArea.h	37	crates/editores/src/foned/SpectrogramArea.rs
+foned/SpectrogramEditor.cpp	34	crates/editores/src/foned/SpectrogramEditor.rs
+foned/SpectrogramEditor.h	39	crates/editores/src/foned/SpectrogramEditor.rs
+foned/SpectrumArea.cpp	198	crates/editores/src/foned/SpectrumArea.rs
+foned/SpectrumArea.h	69	crates/editores/src/foned/SpectrumArea.rs
+foned/SpectrumArea_prefs.h	27	
+foned/SpectrumEditor.cpp	51	crates/editores/src/foned/SpectrumEditor.rs
+foned/SpectrumEditor.h	67	crates/editores/src/foned/SpectrumEditor.rs
+foned/SpectrumEditor_prefs.h	28	
+foned/TextGridArea.cpp	2230	crates/editores/src/foned/TextGridArea.rs
+foned/TextGridArea.h	83	crates/editores/src/foned/TextGridArea.rs
+foned/TextGridArea_enums.h	25	
+foned/TextGridArea_prefs.h	54	
+foned/TextGridEditor.cpp	84	crates/editores/src/foned/TextGridEditor.rs
+foned/TextGridEditor.h	123	crates/editores/src/foned/TextGridEditor.rs
+foned/TextGridEditor_prefs.h	27	
+dwtools/ActivationList.cpp	68	crates/algoritmos/src/dwtools/ActivationList.rs
+dwtools/ActivationList.h	52	
+dwtools/AffineTransform.cpp	117	crates/algoritmos/src/dwtools/Procrustes.rs
+dwtools/AffineTransform.h	40	
+dwtools/AffineTransform_def.h	36	
+dwtools/AnalyticSound.cpp	114	crates/algoritmos/src/dwtools/AnalyticSound.rs, crates/ordenes/src/dw/AnalyticSound.rs
+dwtools/AnalyticSound.h	40	
+dwtools/Categories.cpp	132	crates/algoritmos/src/dwtools/Categories.rs, crates/graficos/src/dwtools/Categories.rs, crates/objetos/src/manual.rs
+dwtools/Categories.h	46	
+dwtools/Categories_and_Strings.cpp	62	crates/algoritmos/src/dwtools/Categories.rs
+dwtools/Categories_and_Strings.h	33	
+dwtools/Categories_def.h	29	
+dwtools/CategoriesEditor.cpp	689	crates/editores/src/sys/CategoriesEditor.rs
+dwtools/CategoriesEditor.h	46	crates/editores/src/sys/CategoriesEditor.rs
+dwtools/CC.cpp	224	crates/algoritmos/src/dwtools/CC.rs, crates/algoritmos/src/lpc/LPC_and_LFCC.rs, crates/graficos/src/dwtools/CC.rs
+dwtools/CC.h	61	
+dwtools/CC_def.h	59	
+dwtools/CCA.cpp	430	crates/algoritmos/src/dwtools/CCA.rs, crates/graficos/src/dwtools/CCA.rs
+dwtools/CCA.h	128	
+dwtools/CCA_and_Correlation.cpp	117	crates/algoritmos/src/dwtools/CCA.rs
+dwtools/CCA_and_Correlation.h	49	
+dwtools/CCA_def.h	58	
+dwtools/CCs_to_DTW.cpp	151	crates/algoritmos/src/dwtools/CCs_to_DTW.rs
+dwtools/CCs_to_DTW.h	52	
+dwtools/ClassificationTable.cpp	125	crates/algoritmos/src/dwtools/ClassificationTable.rs
+dwtools/ClassificationTable.h	46	
+dwtools/ComplexSpectrogram.cpp	267	crates/ordenes/src/dw/ComplexSpectrogram.rs
+dwtools/ComplexSpectrogram.h	41	
+dwtools/ComplexSpectrogram_def.h	29	
+dwtools/Configuration.cpp	477	crates/algoritmos/src/dwtools/Configuration.rs, crates/graficos/src/dwtools/Configuration.rs
+dwtools/Configuration.h	121	
+dwtools/Configuration_AffineTransform.cpp	173	
+dwtools/Configuration_AffineTransform.h	39	
+dwtools/Configuration_and_Procrustes.cpp	41	
+dwtools/Configuration_and_Procrustes.h	35	
+dwtools/Configuration_def.h	35	
+dwtools/Confusion.cpp	532	crates/algoritmos/src/dwtools/ClassificationTable.rs, crates/graficos/src/dwtools/Confusion.rs
+dwtools/Confusion.h	107	
+dwtools/ConstantQSpectrograms.cpp	175	crates/graficos/src/dwtools/ConstantQSpectrograms.rs, crates/ordenes/src/dw/ConstantQSpectrograms.rs
+dwtools/ConstantQSpectrograms.h	62	
+dwtools/ContingencyTable.cpp	166	crates/algoritmos/src/dwtools/ContingencyTable.rs
+dwtools/ContingencyTable.h	47	
+dwtools/Corpus_extensions.cpp	199	
+dwtools/Correlation.cpp	211	crates/algoritmos/src/dwtools/Correlation.rs
+dwtools/Correlation.h	53	
+dwtools/Covariance.cpp	796	crates/algoritmos/src/dwtools/Covariance.rs
+dwtools/Covariance.h	130	
+dwtools/DataModeler.cpp	2017	crates/algoritmos/src/dwtools/DataModeler.rs, crates/graficos/src/dwtools/DataModeler.rs
+dwtools/DataModeler.h	193	
+dwtools/DataModeler_def.h	85	
+dwtools/DataModeler_enums.h	55	
+dwtools/Discriminant.cpp	376	crates/algoritmos/src/dwtools/Discriminant.rs, crates/graficos/src/dwtools/Discriminant.rs
+dwtools/Discriminant.h	76	
+dwtools/Discriminant_def.h	55	
+dwtools/Discriminant_PatternList_Categories.cpp	48	
+dwtools/Discriminant_PatternList_Categories.h	36	
+dwtools/Distance.cpp	74	crates/algoritmos/src/dwtools/Distance.rs, crates/graficos/src/dwtools/Distance.rs
+dwtools/Distance.h	43	
+dwtools/DTW.cpp	1440	crates/algoritmos/src/dwtools/DTW.rs, crates/graficos/src/dwtools/DTW.rs
+dwtools/DTW.h	126	
+dwtools/DTW_and_TextGrid.cpp	277	crates/algoritmos/src/dwtools/DTW_and_TextGrid.rs
+dwtools/DTW_and_TextGrid.h	41	
+dwtools/DTW_def.h	75	
+dwtools/EditDistanceTable.cpp	539	crates/graficos/src/dwtools/EditDistanceTable.rs, crates/ordenes/src/dw/EditDistanceTable.rs
+dwtools/EditDistanceTable.h	85	
+dwtools/EditDistanceTable_def.h	63	
+dwtools/EEG_extensions.cpp	280	crates/ordenes/src/dw/EEG_extensions.rs
+dwtools/EEG_extensions.h	51	
+dwtools/Eigen_and_Matrix.cpp	78	crates/algoritmos/src/dwtools/Eigen_and_Matrix.rs
+dwtools/Eigen_and_Matrix.h	39	
+dwtools/Eigen_and_Procrustes.cpp	44	crates/algoritmos/src/dwtools/PCA.rs
+dwtools/Eigen_and_Procrustes.h	31	
+dwtools/Eigen_and_SSCP.cpp	56	crates/algoritmos/src/dwtools/PCA.rs
+dwtools/Eigen_and_SSCP.h	37	
+dwtools/Eigen_and_TableOfReal.cpp	42	crates/algoritmos/src/dwtools/TableOfReal_and_SVD.rs
+dwtools/Eigen_and_TableOfReal.h	36	
+dwtools/Excitations.cpp	109	crates/ordenes/src/dw/Excitations.rs
+dwtools/Excitations.h	47	
+dwtools/FilterBank.cpp	1048	crates/graficos/src/dwtools/FilterBank.rs, crates/ordenes/src/dw/FilterBank.rs
+dwtools/FilterBank.h	204	
+dwtools/FormantGrid_extensions.cpp	94	crates/graficos/src/dwtools/FormantGrid_extensions.rs
+dwtools/FormantGrid_extensions.h	34	
+dwtools/GaussianMixture.cpp	1269	crates/algoritmos/src/dwtools/GaussianMixture.rs, crates/graficos/src/dwtools/GaussianMixture.rs, crates/ordenes/src/dw/cemm.rs
+dwtools/GaussianMixture.h	161	
+dwtools/GaussianMixture_def.h	35	
+dwtools/GaussianMixture_enums.h	33	
+dwtools/HMM.cpp	1680	crates/algoritmos/src/dwtools/HMM.rs, crates/graficos/src/dwtools/HMM.rs
+dwtools/HMM.h	199	
+dwtools/HMM_def.h	90	
+dwtools/HMM_enums.h	25	
+dwtools/ICA.cpp	828	crates/ordenes/src/dw/ICA.rs
+dwtools/ICA.h	129	
+dwtools/Intensity_extensions.cpp	157	crates/ordenes/src/dw/Intensity_extensions.rs
+dwtools/Intensity_extensions.h	51	
+dwtools/KlattGrid.cpp	3035	crates/algoritmos/src/dwtools/KlattGrid.rs, crates/editores/src/reproducir.rs, crates/graficos/src/dwtools/KlattGrid.rs, crates/ordenes/src/a_mano/klattgrid.rs
+dwtools/KlattGrid.h	233	
+dwtools/KlattGrid_CollisionPhaseTierArea_prefs.h	26	
+dwtools/KlattGrid_DecibelTierArea_prefs.h	26	
+dwtools/KlattGrid_def.h	262	
+dwtools/KlattGrid_DoublePulsingTierArea_prefs.h	26	
+dwtools/KlattGrid_enums.h	36	
+dwtools/KlattGrid_FlutterTierArea_prefs.h	26	
+dwtools/KlattGrid_FricationBypassTierArea_prefs.h	26	
+dwtools/KlattGrid_IntensityTierArea_prefs.h	26	
+dwtools/KlattGrid_OpenPhaseTierArea_prefs.h	26	
+dwtools/KlattGrid_PitchTierArea_prefs.h	26	
+dwtools/KlattGrid_Power1TierArea_prefs.h	26	
+dwtools/KlattGrid_Power2TierArea_prefs.h	26	
+dwtools/KlattGrid_SpectralTiltTierArea_prefs.h	26	
+dwtools/KlattGridAreas.cpp	29	
+dwtools/KlattGridAreas.h	280	crates/editores/src/foned/KlattGridEditors.rs
+dwtools/KlattGridEditors.cpp	427	
+dwtools/KlattGridEditors.h	313	crates/editores/src/foned/KlattGridEditors.rs
+dwtools/KlattTable.cpp	2599	crates/algoritmos/src/dwtools/KlattTable.rs, crates/ordenes/src/a_mano/klattgrid.rs
+dwtools/KlattTable.h	108	
+dwtools/LFCC.cpp	41	
+dwtools/LFCC.h	37	
+dwtools/LongSound_extensions.cpp	249	crates/ordenes/src/fon/LongSound.rs
+dwtools/LongSound_extensions.h	33	
+dwtools/Ltas_extensions.cpp	47	crates/ordenes/src/dw/Ltas_extensions.rs
+dwtools/Ltas_extensions.h	25	
+dwtools/manual_BSS.cpp	390	
+dwtools/manual_DataModeler.cpp	129	
+dwtools/manual_dwtools.cpp	6752	crates/ordenes/src/figuras.rs
+dwtools/manual_HMM.cpp	447	
+dwtools/manual_KlattGrid.cpp	448	
+dwtools/manual_MDS.cpp	1970	
+dwtools/manual_Permutation.cpp	476	
+dwtools/Matrix_and_NMF.cpp	84	crates/algoritmos/src/dwtools/Matrix_and_NMF.rs
+dwtools/Matrix_and_NMF.h	34	
+dwtools/Matrix_Categories.cpp	43	
+dwtools/Matrix_Categories.h	32	
+dwtools/Matrix_extensions.cpp	600	crates/algoritmos/src/dwtools/Eigen_and_Matrix.rs, crates/algoritmos/src/dwtools/Matrix_extensions.rs, crates/algoritmos/src/dwtools/TableOfReal_and_SVD.rs, crates/graficos/src/dwtools/Matrix_extensions.rs, crates/ordenes/src/otros_lectores.rs
+dwtools/Matrix_extensions.h	85	
+dwtools/MDS.cpp	2560	crates/algoritmos/src/dwtools/MDS.rs, crates/graficos/src/dwtools/MDS.rs
+dwtools/MDS.h	468	
+dwtools/MDS_enums.h	54	
+dwtools/MDSVec.cpp	106	crates/algoritmos/src/dwtools/MDSVec.rs
+dwtools/MDSVec.h	42	
+dwtools/MDSVec_def.h	35	
+dwtools/MFCC.cpp	225	crates/algoritmos/src/dwtools/MFCC.rs
+dwtools/MFCC.h	76	
+dwtools/Minimizers.cpp	421	crates/algoritmos/src/dwtools/Minimizers.rs, crates/graficos/src/dwtools/Minimizers.rs
+dwtools/Minimizers.h	149	
+dwtools/MixingMatrix.cpp	257	crates/algoritmos/src/dwtools/MixingMatrix.rs
+dwtools/MixingMatrix.h	40	
+dwtools/MultiSampled_def.h	34	
+dwtools/MultiSampledSpectrogram.cpp	261	crates/algoritmos/src/dwtools/MultiSampledSpectrogram.rs, crates/graficos/src/dwtools/MultiSampledSpectrogram.rs, crates/ordenes/src/dw/MultiSampledSpectrogram.rs
+dwtools/MultiSampledSpectrogram.h	61	
+dwtools/MultiSampledSpectrogram_def.h	45	
+dwtools/NavigationContext.cpp	262	crates/ordenes/src/dw/NavigationContext.rs
+dwtools/NavigationContext.h	59	
+dwtools/NavigationContext_def.h	45	
+dwtools/NavigationContext_enums.h	39	
+dwtools/OptimalCeilingTier.cpp	44	crates/graficos/src/dwtools/OptimalCeilingTier.rs
+dwtools/OptimalCeilingTier.h	40	
+dwtools/OptimalCeilingTierArea.cpp	30	crates/editores/src/foned/OptimalCeilingTierArea.rs
+dwtools/OptimalCeilingTierArea.h	44	crates/editores/src/foned/OptimalCeilingTierArea.rs
+dwtools/OptimalCeilingTierArea_prefs.h	26	
+dwtools/OptimalCeilingTierEditor.cpp	53	crates/editores/src/foned/OptimalCeilingTierEditor.rs
+dwtools/OptimalCeilingTierEditor.h	49	crates/editores/src/foned/OptimalCeilingTierEditor.rs
+dwtools/PatternList.cpp	121	crates/algoritmos/src/dwtools/PatternList.rs, crates/graficos/src/datos.rs
+dwtools/PatternList.h	59	
+dwtools/PCA.cpp	323	crates/algoritmos/src/dwtools/PCA.rs
+dwtools/PCA.h	72	
+dwtools/PCA_def.h	38	
+dwtools/Pitch_extensions.cpp	190	crates/ordenes/src/dw/Pitch_extensions.rs, src/pitch2.rs
+dwtools/Pitch_extensions.h	45	
+dwtools/Polygon_extensions.cpp	1211	crates/algoritmos/src/dwtools/Polygon_extensions.rs, crates/graficos/src/dwtools/Polygon_extensions.rs
+dwtools/Polygon_extensions.h	106	
+dwtools/Polynomial_to_Spectrum.cpp	56	crates/algoritmos/src/dwtools/Polynomial_to_Spectrum.rs
+dwtools/Polynomial_to_Spectrum.h	22	
+dwtools/praat_BSS_init.cpp	619	crates/editores/src/reproducir.rs, crates/ordenes/src/a_mano/varios.rs
+dwtools/praat_DataModeler_init.cpp	1361	
+dwtools/praat_David_init.cpp	10790	crates/editores/src/reproducir.rs, crates/ordenes/src/a_mano/dw.rs, crates/ordenes/src/dw/puentes.rs
+dwtools/praat_HMM_init.cpp	855	
+dwtools/praat_KlattGrid_init.cpp	1372	crates/algoritmos/src/dwtools/KlattGrid.rs, crates/editores/src/reproducir.rs, crates/ordenes/src/a_mano/klattgrid.rs
+dwtools/praat_MDS_init.cpp	1740	crates/ordenes/src/a_mano/algo.rs
+dwtools/praat_MultiSampledSpectrogram.cpp	204	
+dwtools/Procrustes.cpp	90	
+dwtools/Procrustes.h	33	
+dwtools/Procrustes_def.h	36	
+dwtools/Proximity.cpp	154	crates/algoritmos/src/dwtools/Proximity.rs
+dwtools/Proximity.h	67	
+dwtools/Proximity_and_Distance.cpp	72	crates/algoritmos/src/dwtools/Proximity_and_Distance.rs
+dwtools/Proximity_and_Distance.h	31	
+dwtools/Resonator.cpp	153	crates/algoritmos/src/dwtools/Resonator.rs
+dwtools/Resonator.h	82	
+dwtools/Roots_to_Spectrum.cpp	42	crates/algoritmos/src/dwtools/Roots_to_Spectrum.rs
+dwtools/Roots_to_Spectrum.h	26	
+dwtools/Sound_and_MixingMatrix.cpp	124	crates/ordenes/src/dw/Sound_and_MixingMatrix.rs
+dwtools/Sound_and_MixingMatrix.h	39	
+dwtools/Sound_and_MultiSampledSpectrogram.cpp	96	crates/ordenes/src/dw/Sound_and_MultiSampledSpectrogram.rs
+dwtools/Sound_and_MultiSampledSpectrogram.h	40	
+dwtools/Sound_and_PCA.cpp	114	crates/ordenes/src/dw/Sound_and_PCA.rs
+dwtools/Sound_and_PCA.h	35	
+dwtools/Sound_and_Spectrogram_extensions.cpp	375	crates/algoritmos/src/dwtools/Sound_and_Spectrogram_extensions.rs, crates/ordenes/src/dw/Sound_and_Spectrogram_extensions.rs
+dwtools/Sound_and_Spectrogram_extensions.h	56	
+dwtools/Sound_and_Spectrum_dft.cpp	77	crates/algoritmos/src/dwtools/Sound_and_Spectrum_dft.rs
+dwtools/Sound_and_Spectrum_dft.h	33	
+dwtools/Sound_and_TextGrid_extensions.cpp	158	crates/escucha/src/TextGrid_Sound.rs, crates/ordenes/src/dw/Sound_and_TextGrid_extensions.rs
+dwtools/Sound_and_TextGrid_extensions.h	40	
+dwtools/Sound_extensions.cpp	2740	crates/algoritmos/src/dwtools/Sound_extensions.rs, crates/audio/src/mp3_guarda.rs, crates/editores/src/reproducir.rs, crates/graficos/src/dwtools/Sound_extensions.rs, crates/ordenes/src/dw/Sound_extensions.rs, crates/ordenes/src/otros_lectores.rs, src/pitch2.rs
+dwtools/Sound_extensions.h	210	
+dwtools/Sound_extensions_enums.h	36	
+dwtools/Sound_to_MFCC.cpp	37	
+dwtools/Sound_to_MFCC.h	33	
+dwtools/Sound_to_Pitch2.cpp	277	crates/ordenes/src/dw/Sound_to_Pitch2.rs, src/pitch2.rs
+dwtools/Sound_to_Pitch2.h	38	
+dwtools/Sound_to_SPINET.cpp	117	crates/ordenes/src/dw/Sound_to_SPINET.rs, src/pitch2.rs
+dwtools/Sound_to_SPINET.h	34	
+dwtools/SoundFrameIntoSampledFrame.h	46	
+dwtools/SoundFrames.cpp	438	crates/algoritmos/src/dwtools/SoundFrames.rs, src/cepstrum.rs
+dwtools/SoundFrames.h	108	
+dwtools/Sounds_to_DTW.cpp	46	
+dwtools/Sounds_to_DTW.h	31	
+dwtools/Spectrogram_extensions.cpp	689	crates/algoritmos/src/dwtools/Spectrogram_extensions.rs, crates/graficos/src/dwtools/Spectrogram_extensions.rs
+dwtools/Spectrogram_extensions.h	154	
+dwtools/Spectrum_and_AnalyticSound.cpp	71	crates/ordenes/src/dw/Spectrum_and_AnalyticSound.rs
+dwtools/Spectrum_and_AnalyticSound.h	28	
+dwtools/Spectrum_and_MultiSampledSpectrogram.cpp	182	crates/ordenes/src/dw/Spectrum_and_MultiSampledSpectrogram.rs
+dwtools/Spectrum_and_MultiSampledSpectrogram.h	37	
+dwtools/Spectrum_extensions.cpp	424	crates/algoritmos/src/dwtools/Spectrum_extensions.rs, crates/graficos/src/dwtools/Spectrum_extensions.rs
+dwtools/Spectrum_extensions.h	65	
+dwtools/SpeechSynthesizer.cpp	1076	crates/editores/src/reproducir.rs, crates/ordenes/src/a_mano/voz.rs, crates/ordenes/src/dw/SpeechSynthesizer.rs, crates/voz/src/lib.rs, crates/voz/src/salida.rs, crates/voz/src/sintesis.rs, crates/voz/src/textgrid.rs
+dwtools/SpeechSynthesizer.h	81	
+dwtools/SpeechSynthesizer_and_TextGrid.cpp	831	crates/ordenes/src/dw/SpeechSynthesizer_and_TextGrid.rs
+dwtools/SpeechSynthesizer_and_TextGrid.h	48	
+dwtools/SpeechSynthesizer_def.h	90	
+dwtools/SPINET.cpp	167	crates/graficos/src/dwtools/SPINET.rs, crates/ordenes/src/dw/SPINET.rs
+dwtools/SPINET.h	42	
+dwtools/SPINET_def.h	37	
+dwtools/SPINET_to_Pitch.cpp	132	crates/ordenes/src/dw/SPINET_to_Pitch.rs
+dwtools/SPINET_to_Pitch.h	32	
+dwtools/SSCP.cpp	850	crates/algoritmos/src/dwtools/SSCP.rs, crates/graficos/src/dwtools/SSCP.rs
+dwtools/SSCP.h	123	
+dwtools/SSCP_def.h	49	
+dwtools/SSCP_enums.h	25	
+dwtools/Strings_extensions.cpp	238	crates/algoritmos/src/dwtools/Strings_extensions.rs, crates/ordenes/src/fon/Strings.rs, crates/ordenes/src/fon/Strings_extensions.rs
+dwtools/Strings_extensions.h	65	
+dwtools/Table_dataSets.cpp	6571	crates/algoritmos/src/dwtools/Table_dataSets.rs
+dwtools/Table_extensions.cpp	1705	crates/algoritmos/src/dwtools/Table_extensions.rs, crates/graficos/src/dwtools/Table_extensions.rs, crates/ordenes/src/dw/FileInMemory.rs, crates/ordenes/src/xlsx.rs
+dwtools/Table_extensions.h	149	
+dwtools/TableOfReal_and_Discriminant.cpp	438	
+dwtools/TableOfReal_and_Discriminant.h	41	
+dwtools/TableOfReal_and_Permutation.cpp	74	crates/algoritmos/src/dwtools/TableOfReal_and_Permutation.rs
+dwtools/TableOfReal_and_Permutation.h	42	
+dwtools/TableOfReal_and_SVD.cpp	88	crates/algoritmos/src/dwtools/TableOfReal_and_SVD.rs
+dwtools/TableOfReal_and_SVD.h	41	
+dwtools/TableOfReal_extensions.cpp	1628	crates/algoritmos/src/dwtools/TableOfReal_extensions.rs, crates/graficos/src/dwtools/TableOfReal_extensions.rs
+dwtools/TableOfReal_extensions.h	253	
+dwtools/TextGrid_and_DurationTier.cpp	99	crates/ordenes/src/dw/TextGrid_and_DurationTier.rs
+dwtools/TextGrid_and_DurationTier.h	34	
+dwtools/TextGrid_and_PitchTier.cpp	295	crates/ordenes/src/dw/TextGrid_and_PitchTier.rs
+dwtools/TextGrid_and_PitchTier.h	30	
+dwtools/TextGrid_extensions.cpp	556	crates/ordenes/src/fon/TextGrid_extensions.rs
+dwtools/TextGrid_extensions.h	82	
+dwtools/TextGridNavigator.cpp	705	crates/ordenes/src/dw/TextGridNavigator.rs
+dwtools/TextGridNavigator.h	153	
+dwtools/TextGridNavigator_def.h	32	
+dwtools/TextGridTierNavigator.cpp	552	crates/ordenes/src/dw/TextGridTierNavigator.rs
+dwtools/TextGridTierNavigator.h	103	
+dwtools/TextGridTierNavigator_def.h	61	
+dwtools/TextGridTierNavigator_enums.h	43	
+dwtools/TIMITCorpus.cpp	229	crates/ordenes/src/corpus.rs
+dwtools/TIMITCorpus.h	45	
+dwtools/Vector_extensions.cpp	87	crates/algoritmos/src/dwtools/Vector_extensions.rs, crates/ordenes/src/dw/Vector_extensions.rs
+dwtools/Vector_extensions.h	27	
+dwtools/Vector_extensions_enums.h	25	
+dwtools/VowelEditor.cpp	1430	
+dwtools/VowelEditor.h	70	
+dwtools/VowelEditor_enums.h	37	
+dwtools/VowelEditor_prefs.h	57	
+LPC/Cepstrogram.cpp	45	crates/algoritmos/src/lpc/Cepstrogram.rs
+LPC/Cepstrogram.h	52	
+LPC/Cepstrum.cpp	103	crates/algoritmos/src/lpc/Cepstrum.rs, crates/graficos/src/datos.rs
+LPC/Cepstrum.h	58	
+LPC/Cepstrum_and_Spectrum.cpp	135	crates/algoritmos/src/lpc/Cepstrum_and_Spectrum.rs
+LPC/Cepstrum_and_Spectrum.h	35	
+LPC/Cepstrum_enums.h	53	
+LPC/Cepstrumc.cpp	191	crates/algoritmos/src/lpc/Cepstrumc.rs, crates/algoritmos/src/lpc/LPC_and_Cepstrumc.rs, crates/ordenes/src/dw/Cepstrumc.rs
+LPC/Cepstrumc.h	67	
+LPC/Cepstrumc_def.h	62	
+LPC/CPP.cpp	152	crates/algoritmos/src/lpc/CPP.rs, crates/graficos/src/datos.rs
+LPC/CPP.h	81	
+LPC/Formant_extensions.cpp	250	crates/algoritmos/src/lpc/Formant_extensions.rs, crates/ordenes/src/otros_lectores.rs
+LPC/Formant_extensions.h	40	
+LPC/Formant_extensions_enums.h	26	
+LPC/FormantModeler.cpp	1208	crates/algoritmos/src/lpc/FormantModeler.rs, crates/graficos/src/lpc/FormantModeler.rs
+LPC/FormantModeler.h	203	
+LPC/FormantModeler_def.h	34	
+LPC/FormantModeler_enums.h	32	
+LPC/FormantModelerList.cpp	331	crates/graficos/src/lpc/FormantModelerList.rs
+LPC/FormantModelerList.h	56	
+LPC/FormantModelerList_def.h	65	
+LPC/FormantPath.cpp	822	crates/algoritmos/src/lpc/FormantPath.rs, crates/graficos/src/lpc/FormantPath.rs
+LPC/FormantPath.h	130	
+LPC/FormantPath_def.h	62	
+LPC/FormantPath_to_IntervalTier.cpp	66	
+LPC/FormantPath_to_IntervalTier.h	26	
+LPC/FormantPathArea.cpp	288	
+LPC/FormantPathArea.h	76	
+LPC/FormantPathArea_prefs.h	44	
+LPC/FormantPathEditor.cpp	517	
+LPC/FormantPathEditor.h	131	
+LPC/FormantPathEditor_prefs.h	37	
+LPC/LineSpectralFrequencies.cpp	133	crates/algoritmos/src/lpc/LineSpectralFrequencies.rs, crates/graficos/src/lpc/LineSpectralFrequencies.rs
+LPC/LineSpectralFrequencies.h	65	
+LPC/LineSpectralFrequencies_def.h	51	
+LPC/LPC.cpp	197	crates/algoritmos/src/lpc/LPC.rs, crates/graficos/src/lpc/LPC.rs
+LPC/LPC.h	79	
+LPC/LPC_and_Cepstrumc.cpp	91	crates/algoritmos/src/lpc/LPC_and_Cepstrumc.rs
+LPC/LPC_and_Cepstrumc.h	37	
+LPC/LPC_and_Formant.cpp	172	crates/algoritmos/src/lpc/LPC_and_Formant.rs
+LPC/LPC_and_Formant.h	50	
+LPC/LPC_and_LFCC.cpp	102	crates/algoritmos/src/lpc/LPC_and_LFCC.rs
+LPC/LPC_and_LFCC.h	58	
+LPC/LPC_and_LineSpectralFrequencies.cpp	275	crates/algoritmos/src/lpc/LPC_and_LineSpectralFrequencies.rs
+LPC/LPC_and_LineSpectralFrequencies.h	35	
+LPC/LPC_and_Polynomial.cpp	61	crates/algoritmos/src/lpc/LPC_and_Polynomial.rs
+LPC/LPC_and_Polynomial.h	30	
+LPC/LPC_and_Tube.cpp	236	crates/algoritmos/src/lpc/LPC_and_Tube.rs
+LPC/LPC_and_Tube.h	47	
+LPC/LPC_def.h	67	
+LPC/LPC_enums.h	30	
+LPC/LPC_to_Spectrogram.cpp	54	crates/algoritmos/src/lpc/LPC_to_Spectrogram.rs
+LPC/LPC_to_Spectrogram.h	34	
+LPC/LPC_to_Spectrum.cpp	119	crates/algoritmos/src/lpc/LPC_to_Spectrum.rs
+LPC/LPC_to_Spectrum.h	38	
+LPC/manual_LPC.cpp	1257	
+LPC/PowerCepstrogram.cpp	497	crates/algoritmos/src/lpc/PowerCepstrogram.rs, crates/graficos/src/lpc/PowerCepstrogram.rs, src/cepstrum.rs
+LPC/PowerCepstrogram.h	104	
+LPC/PowerCepstrum.cpp	701	crates/algoritmos/src/lpc/PowerCepstrum.rs, crates/graficos/src/lpc/PowerCepstrum.rs, src/cepstrum.rs
+LPC/PowerCepstrum.h	124	
+LPC/PowerCepstrumWorkspace.h	84	
+LPC/praat_LPC_init.cpp	2178	crates/ordenes/src/a_mano/dw.rs, crates/ordenes/src/a_mano/varios.rs
+LPC/Roots_and_Formant.cpp	59	crates/algoritmos/src/lpc/Roots_and_Formant.rs
+LPC/Roots_and_Formant.h	26	
+LPC/Sound_and_Cepstrum.cpp	128	crates/algoritmos/src/lpc/Sound_and_Cepstrum.rs
+LPC/Sound_and_Cepstrum.h	35	
+LPC/Sound_and_LPC.cpp	955	crates/algoritmos/src/lpc/Sound_and_LPC.rs
+LPC/Sound_and_LPC.h	232	
+LPC/Sound_to_CPP.cpp	41	crates/algoritmos/src/lpc/Sound_to_CPP.rs
+LPC/Sound_to_CPP.h	31	
+LPC/Sound_to_Formant_mt.cpp	158	crates/algoritmos/src/lpc/Sound_to_Formant_mt.rs
+LPC/Sound_to_Formant_mt.h	69	
+LPC/Sound_to_PowerCepstrogram.cpp	186	crates/algoritmos/src/lpc/Sound_to_PowerCepstrogram.rs, src/cepstrum.rs
+LPC/Sound_to_PowerCepstrogram.h	29	
+LPC/Tube.cpp	119	crates/algoritmos/src/lpc/Tube.rs
+LPC/Tube.h	60	
+LPC/Tube_def.h	46	
+LPC/VocalTractTier.cpp	168	crates/algoritmos/src/lpc/VocalTractTier.rs, crates/graficos/src/lpc/VocalTractTier.rs
+LPC/VocalTractTier.h	42	
+LPC/VocalTractTier_def.h	37	
+EEG/EEG.cpp	756	crates/ordenes/src/dw/EEG.rs, crates/ordenes/src/otros_lectores.rs
+EEG/EEG.h	72	
+EEG/EEG_def.h	43	
+EEG/EEGAnalysisArea.cpp	30	
+EEG/EEGAnalysisArea.h	39	
+EEG/EEGAnalysisArea_prefs.h	38	
+EEG/EEGArea.cpp	30	
+EEG/EEGArea.h	40	
+EEG/EEGArea_prefs.h	28	
+EEG/EEGWindow.cpp	85	
+EEG/EEGWindow.h	88	
+EEG/EEGWindow_prefs.h	29	
+EEG/ERP.cpp	146	crates/graficos/src/datos.rs, crates/ordenes/src/dw/ERP.rs
+EEG/ERP.h	51	
+EEG/ERP_def.h	29	
+EEG/ERPAnalysisArea.h	38	
+EEG/ERPAnalysisArea_prefs.h	38	
+EEG/ERPArea.cpp	35	
+EEG/ERPArea.h	36	
+EEG/ERPArea_prefs.h	28	
+EEG/ERPTier.cpp	326	crates/ordenes/src/dw/ERPTier.rs
+EEG/ERPTier.h	51	
+EEG/ERPTier_def.h	48	
+EEG/ERPWindow.cpp	409	crates/graficos/src/eeg/ERPWindow.rs
+EEG/ERPWindow.h	55	
+EEG/ERPWindow_prefs.h	29	
+EEG/manual_EEG.cpp	114	
+EEG/praat_EEG.cpp	833	crates/ordenes/src/a_mano/varios.rs
+gram/CubeGrid.cpp	132	crates/algoritmos/src/gram/CubeGrid.rs, crates/graficos/src/gram/CubeGrid.rs
+gram/CubeGrid.h	34	
+gram/CubeGrid_def.h	52	
+gram/CubeGridArea.cpp	55	crates/editores/src/foned/CubeGridArea.rs
+gram/CubeGridArea.h	35	crates/editores/src/foned/CubeGridArea.rs
+gram/CubeGridEditor.cpp	78	crates/editores/src/foned/CubeGridEditor.rs
+gram/CubeGridEditor.h	72	crates/editores/src/foned/CubeGridEditor.rs
+gram/CubeGridEditor_prefs.h	26	
+gram/Layer.cpp	49	crates/algoritmos/src/gram/Net.rs
+gram/Layer.h	30	
+gram/Layer_def.h	49	
+gram/Layer_enums.h	24	
+gram/manual_gram.cpp	1355	crates/ordenes/src/figuras.rs
+gram/Net.cpp	614	crates/algoritmos/src/gram/Net.rs
+gram/Net.h	68	
+gram/Net_def.h	108	
+gram/Network.cpp	566	crates/algoritmos/src/gram/Network.rs, crates/graficos/src/gram/Network.rs
+gram/Network.h	83	
+gram/Network_def.h	137	
+gram/Network_enums.h	28	
+gram/NoulliGrid.cpp	161	crates/algoritmos/src/gram/NoulliGrid.rs, crates/graficos/src/gram/NoulliGrid.rs
+gram/NoulliGrid.h	37	
+gram/NoulliGrid_def.h	50	
+gram/NoulliGridArea.cpp	56	crates/editores/src/foned/NoulliGridArea.rs
+gram/NoulliGridArea.h	35	crates/editores/src/foned/NoulliGridArea.rs
+gram/NoulliGridEditor.cpp	173	crates/editores/src/foned/NoulliGridEditor.rs
+gram/NoulliGridEditor.h	80	crates/editores/src/foned/NoulliGridEditor.rs
+gram/NoulliGridEditor_enums.h	26	
+gram/NoulliGridEditor_prefs.h	28	
+gram/OTGrammar.cpp	3201	crates/algoritmos/src/gram/OTGrammar.rs, crates/graficos/src/gram/OTGrammar.rs
+gram/OTGrammar.h	155	
+gram/OTGrammar_def.h	140	
+gram/OTGrammar_enums.h	66	
+gram/OTGrammar_ex_metrics.cpp	534	crates/algoritmos/src/gram/OTGrammar_ex_metrics.rs
+gram/OTGrammar_ex_NoCoda.cpp	62	crates/algoritmos/src/gram/OTGrammar_ex_NoCoda.rs
+gram/OTGrammar_ex_NPA.cpp	93	crates/algoritmos/src/gram/OTGrammar_ex_NPA.rs
+gram/OTGrammar_ex_tongueRoot.cpp	163	crates/algoritmos/src/gram/OTGrammar_ex_tongueRoot.rs
+gram/OTGrammarEditor.cpp	255	crates/editores/src/sys/OTGrammarEditor.rs
+gram/OTGrammarEditor.h	45	crates/editores/src/sys/OTGrammarEditor.rs
+gram/OTMulti.cpp	1486	crates/algoritmos/src/gram/OTMulti.rs, crates/graficos/src/gram/OTMulti.rs
+gram/OTMulti.h	74	
+gram/OTMulti_def.h	89	
+gram/OTMulti_ex_metrics.cpp	530	crates/algoritmos/src/gram/OTMulti_ex_metrics.rs
+gram/OTMultiEditor.cpp	226	crates/editores/src/sys/OTMultiEditor.rs
+gram/OTMultiEditor.h	49	crates/editores/src/sys/OTMultiEditor.rs
+gram/praat_gram.cpp	2049	crates/ordenes/src/a_mano/gram.rs
+FFNet/FFNet.cpp	776	crates/algoritmos/src/ffnet/FFNet.rs, crates/graficos/src/ffnet/FFNet.rs
+FFNet/FFNet.h	232	
+FFNet/FFNet_ActivationList_Categories.cpp	94	crates/algoritmos/src/ffnet/FFNet_ActivationList_Categories.rs
+FFNet/FFNet_ActivationList_Categories.h	38	
+FFNet/FFNet_def.h	111	
+FFNet/FFNet_Eigen.cpp	173	crates/graficos/src/ffnet/FFNet_Eigen.rs
+FFNet/FFNet_Eigen.h	39	
+FFNet/FFNet_Matrix.cpp	78	crates/algoritmos/src/ffnet/FFNet_Matrix.rs
+FFNet/FFNet_Matrix.h	47	
+FFNet/FFNet_PatternList.cpp	33	crates/graficos/src/ffnet/FFNet_PatternList.rs
+FFNet/FFNet_PatternList.h	32	
+FFNet/FFNet_PatternList_ActivationList.cpp	192	crates/algoritmos/src/ffnet/FFNet_PatternList_ActivationList.rs
+FFNet/FFNet_PatternList_ActivationList.h	48	
+FFNet/FFNet_PatternList_Categories.cpp	93	crates/algoritmos/src/ffnet/FFNet_PatternList_Categories.rs
+FFNet/FFNet_PatternList_Categories.h	49	
+FFNet/manual_FFNet.cpp	465	crates/ordenes/src/figuras.rs
+FFNet/praat_FFNet.h	27	
+FFNet/praat_FFNet_init.cpp	691	crates/ordenes/src/a_mano/algo.rs
+artsynth/Art_Speaker.cpp	422	crates/algoritmos/src/artsynth/Art_Speaker.rs, crates/graficos/src/artsynth/Art_Speaker.rs
+artsynth/Art_Speaker.h	52	
+artsynth/Art_Speaker_Delta.cpp	90	crates/algoritmos/src/artsynth/Art_Speaker_Delta.rs
+artsynth/Art_Speaker_Delta.h	25	
+artsynth/Art_Speaker_to_VocalTract.cpp	43	crates/algoritmos/src/artsynth/Art_Speaker_to_VocalTract.rs
+artsynth/Art_Speaker_to_VocalTract.h	25	
+artsynth/Articulation.cpp	51	crates/algoritmos/src/artsynth/Articulation.rs
+artsynth/Articulation.h	42	
+artsynth/Articulation_def.h	29	
+artsynth/Articulation_enums.h	61	
+artsynth/Artword.cpp	154	crates/algoritmos/src/artsynth/Artword.rs, crates/graficos/src/artsynth/Artword.rs
+artsynth/Artword.h	78	
+artsynth/Artword_def.h	45	
+artsynth/Artword_Speaker.cpp	45	crates/editores/src/pelicula.rs, crates/graficos/src/artsynth/Artword_Speaker.rs
+artsynth/Artword_Speaker.h	27	
+artsynth/Artword_Speaker_Sound.cpp	62	crates/editores/src/pelicula.rs
+artsynth/Artword_Speaker_Sound.h	26	
+artsynth/Artword_Speaker_to_Sound.cpp	436	crates/algoritmos/src/artsynth/Artword_Speaker_to_Sound.rs
+artsynth/Artword_Speaker_to_Sound.h	29	
+artsynth/Artword_to_Art.cpp	31	crates/algoritmos/src/artsynth/Artword_to_Art.rs
+artsynth/Artword_to_Art.h	27	
+artsynth/ArtwordEditor.cpp	155	crates/editores/src/sys/ArtwordEditor.rs
+artsynth/ArtwordEditor.h	43	crates/editores/src/sys/ArtwordEditor.rs
+artsynth/Delta.cpp	39	crates/algoritmos/src/artsynth/Delta.rs
+artsynth/Delta.h	75	
+artsynth/manual_Artsynth.cpp	184	
+artsynth/praat_Artsynth.cpp	416	crates/ordenes/src/a_mano/artsynth.rs, crates/ventanas/src/sys/praat_objectMenus.rs
+artsynth/Speaker.cpp	137	crates/algoritmos/src/artsynth/Speaker.rs
+artsynth/Speaker.h	32	
+artsynth/Speaker_def.h	176	
+artsynth/Speaker_to_Delta.cpp	366	crates/algoritmos/src/artsynth/Speaker_to_Delta.rs
+artsynth/Speaker_to_Delta.h	24	
+sensors/Electroglottogram.cpp	320	crates/algoritmos/src/sensors/Electroglottogram.rs, crates/graficos/src/sensors/Electroglottogram.rs, crates/ordenes/src/dw/Electroglottogram.rs
+sensors/Electroglottogram.h	70	
+sensors/Electroglottogram_enums.h	29	
+sensors/EMA.cpp	182	crates/algoritmos/src/sensors/EMA.rs
+sensors/EMA.h	32	
+sensors/EMA_def.h	52	
+sensors/EMArawData.cpp	147	crates/algoritmos/src/sensors/EMArawData.rs
+sensors/EMArawData.h	30	
+sensors/EMArawData_def.h	49	
+sensors/praat_sensors_init.cpp	157	
+sensors/praat_sensors_init.h	26	
+kar/ipaSerifRegularPS.cpp	2227	
+kar/longchar.cpp	749	crates/graficos/src/tabla.rs, crates/graficos/src/text.rs, crates/numeros/src/kar_datos.rs, crates/numeros/src/longchar.rs, crates/ventanas/src/sys/Graphics_text.rs, crates/ventanas/src/sys/longchar_tabla.rs
+kar/longchar.h	117	
+kar/UCD_features_generated.h	390205	crates/interprete/src/kar.rs, crates/melder/src/tablas.rs, crates/numeros/src/kar_datos.rs
+kar/UnicodeData.h	80155	crates/numeros/src/kar_datos.rs
+kar/wctype_portable.cpp	50	crates/voz/src/espeak_ng/apoyo.rs
+kar/wctype_portable.h	60	
+main/main_Praat.cpp	120	crates/editores/src/bin/praat.rs, crates/ventanas/src/bin/praat.rs
+main/main_Praat.h	33	

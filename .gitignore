@@ -1,0 +1,61 @@
+# Solo código, documentación y pruebas. Todo lo demás se ignora salvo lo que se incluye aquí.
+/*
+!/.gitignore
+!/.gitattributes
+!/*.md
+!/Nada - Raga electronico.html
+!/INICIO.html
+!/Nada - app/
+!/Nada - codigo/
+!/Investigacion hindustanica/
+!/Laboratorio/
+
+# El código de Praat y las herramientas de terceros no se copian (Praat: commit 8909a1f7, véase praat-rust/LEEME.md).
+/Laboratorio/praat-fuente/
+/Laboratorio/Herramientas/
+
+# Grabaciones, vídeos, medidas masivas, programas compilados y archivos temporales.
+*.mp3
+*.mp4
+*.wav
+*.ogg
+*.opus
+*.m4a
+*.flac
+*.webm
+*.npz
+*.npy
+*.pcm
+*.f32
+*.exe
+*.msi
+*.dll
+*.zip
+*.tar
+*.gz
+*.7z
+*.pdf
+*.pyc
+*.log
+*.pma
+*.db*
+target/
+__pycache__/
+node_modules/
+.venv/
+EBWebView/
+Datos/
+# (en Windows la regla anterior también tapa «datos/»: los de la traducción de Praat son fuente)
+!/Nada - app/praat-rust/**/datos/
+.env*
+
+# De Laboratorio entran los programas y las notas; no los datos medidos ni las imágenes, que se vuelven a generar.
+/Laboratorio/**/*.json
+/Laboratorio/**/*.html
+/Laboratorio/**/*.png
+/Laboratorio/**/*.csv
+/Laboratorio/**/*.tsv
+/Laboratorio/**/*.a
+/Laboratorio/**/*.diff
+/Laboratorio/**/.flujo-local/
+/Laboratorio/**/tmp/

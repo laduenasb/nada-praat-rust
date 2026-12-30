@@ -1,0 +1,6 @@
+// banco.cjs : fragmentos de Nāda con altura conocida, por capas
+const fs=require('fs'),R=process.argv[2]+'/Nada - codigo',M=require(R+'/prueba ciega/guia.cjs'),sr=44100,D=20,[r,ini,k,ins,forma]=process.argv.slice(3);
+const S=M.componer(M.nuevaSesion(r,forma,30,'praat'+k,ins)),I=M.interpretar(S,ins),a=+ini;let bk=null,sa;const P={tanpura:.8,melodia:.85,tabla:.8,simpaticas:.5};
+for(const [nom,c] of [['solo',['melodia']],['tan',['melodia','tanpura','simpaticas']],['todo',Object.keys(P)]]){const s=new M.Sinte(sr,M.ajustes(r,ins),bk);bk=s.b;s.cargar(I);const z={brillo:.5,sala:nom==='solo'?0:.5,electronica:0};for(const q in P)z[q]=c.includes(q)?P[q]:0;s.mez={...z};s.act={...z};s.ir(a-6);const N=sr*(D+6),L=new Float32Array(N),Q=new Float32Array(N);s.render(L,Q,N);M.wav(`b/${r}_${k}_${nom}.wav`,L.subarray(6*sr),Q.subarray(6*sr));sa=s.sa*(s.o.oct||1)}
+const v=[];for(let i=0;i<D*100;i++){const t=a+i/100,n=I.notas.filter(n=>n.t<=t&&n.t+n.d>t).pop();if(!n){v.push(null);continue}const y=t-n.t,A=n.p;let j=0;while(j<A.length-2&&A[j+1][0]<y)j++;const p=A[j],q=A[j+1]||p;v.push(+(p[1]+(q[1]-p[1])*Math.min(1,Math.max(0,(y-p[0])/((q[0]-p[0])||1)))).toFixed(1))}
+fs.writeFileSync(`b/${r}_${k}.json`,JSON.stringify({sa,v}));

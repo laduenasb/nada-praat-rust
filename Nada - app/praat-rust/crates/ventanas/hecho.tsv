@@ -1,0 +1,796 @@
+fuente	función	Rust	estado	comprobación
+Graphics.cpp	colour	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	wdx	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	wdy	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	computeTrafo	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_init	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_create	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_getResolution	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_setWsViewport	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_resetWsViewport	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_inqWsViewport	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_setWsWindow	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_inqWsWindow	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_DCtoWC	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_WCtoDC	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_setViewport	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_setInner	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_unsetInner	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_setWindow	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_inqViewport	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_inqWindow	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_insetViewport	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_resetViewport	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	arriba	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_dxMMtoWC	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_dyMMtoWC	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_dxWCtoMM	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_dyWCtoMM	src/sys/Graphics.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics.cpp	Graphics_distanceWCtoMM	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	graba	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	graba_texto	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	lee_texto	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_startRecording	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_stopRecording	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_clearRecording	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_markGroup	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_undoGroup	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	Graphics_play	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	matriz	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	ejecuta	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	anade_grabacion	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics.cpp	numeros_de	src/sys/Graphics.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	_GraphicsWindows_tryToInitializeGdiPlus	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	plumas	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	Graphics_destroy	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	pixeles_de	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	guarda_png	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	Graphics_clearWs	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	Graphics_updateWs	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	Graphics_beginMovieFrame	src/sys/GraphicsScreen.rs	traducido	sin probar: ninguna prueba pasa por ella
+GraphicsScreen.cpp	Graphics_endMovieFrame	src/sys/GraphicsScreen.rs	traducido	sin probar: ninguna prueba pasa por ella
+GraphicsScreen.cpp	GraphicsScreen_init	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	pantalla	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	Graphics_create_screen	src/sys/GraphicsScreen.rs	traducido	sin probar: ninguna prueba pasa por ella
+GraphicsScreen.cpp	Graphics_create_screenPrinter	src/sys/GraphicsScreen.rs	traducido	sin probar: ninguna prueba pasa por ella
+GraphicsScreen.cpp	Graphics_create_xmdrawingarea	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+GraphicsScreen.cpp	Graphics_create_pngfile	src/sys/GraphicsScreen.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	byte	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	pinta_con	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	_Graphics_setColour	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	Graphics_setColour	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	Graphics_setColourScale	src/sys/Graphics_colour.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_colour.cpp	Graphics_setGrey	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	resalta	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	dc	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	Graphics_highlight	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	Graphics_highlight2	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	Graphics_xorOn	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	Graphics_xorOff	src/sys/Graphics_colour.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_colour.cpp	Graphics_inqColour	src/sys/Graphics_colour.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_colour.cpp	Graphics_inqColourScale	src/sys/Graphics_colour.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_image.cpp	_autoSize	src/sys/Graphics_image.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_image.cpp	_celdas	src/sys/Graphics_image.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_image.cpp	gris	src/sys/Graphics_image.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_image.cpp	_GraphicsScreen_cellArrayOrImage	src/sys/Graphics_image.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_image.cpp	cabecera	src/sys/Graphics_image.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_image.cpp	Graphics_imageFromFile	src/sys/Graphics_image.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_image.cpp	_GraphicsScreen_imageFromFile	src/sys/Graphics_image.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_image.cpp	Graphics_imageFromFile_embedded	src/sys/Graphics_image.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	grueso	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	ordena	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	MY_BRUSH	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	DEFAULT	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	rayas	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	winPrepareLine	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	punto	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_polyline	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_fillArea	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Rectangulo	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_rectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_fillRectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Circulo	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_circle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_fillCircle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Elipse	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_ellipse	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_fillEllipse	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_arc	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_button	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_roundedRectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	v_fillRoundedRectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	wd	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	puntos	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	graba_puntos	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_polyline	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_polyline_closed	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillArea	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_line	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	puntos_de_funcion	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_function	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_function16	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	mm	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_rectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillRectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_roundedRectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillRoundedRectangle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_button	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	Graphics_innerRectangle	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	Graphics_circle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_circle_mm	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillCircle	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillCircle_mm	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_speckle	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	caja_mm	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_rectangle_mm	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillRectangle_mm	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_ellipse	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillEllipse	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_arc	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_fillArc	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	v_arrowHead	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	flecha	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_arrow	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_doubleArrow	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_arcArrow	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_setLineType	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_setLineWidth	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_setArrowSize	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_setSpeckleSize	src/sys/Graphics_linesAndAreas.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_linesAndAreas.cpp	Graphics_inqLineType	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	Graphics_inqLineWidth	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	Graphics_inqArrowSize	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_linesAndAreas.cpp	Graphics_inqSpeckleSize	src/sys/Graphics_linesAndAreas.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	pon_cjkFontStyle	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Longchar_getInfo	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Longchar_getInfoFromNative	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	enlace	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	otro_enlace	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_getLinks	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	letra	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	hay_letra	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	existe	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	nombre_de_letra	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	loadFont	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	fuente	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	charSize	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	unidades	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	charDraw	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	charSizes	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	textWidth	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	corta	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	drawOneCell	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	drawCells	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	k	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	nombre_largo	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	cadena	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	parseTextIntoCellsLinesRuns	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_textWidth	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_rectangleText_wrapAndTruncate	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	nonrecorded_Graphics_text	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_text	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_rectangleText_maximalFit	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_inqTextX	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_inqTextY	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_setTextAlignment	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_setFont	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_setFontSize	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_setFontStyle	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	estilo	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_setItalic	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_setBold	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_setCode	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_setTextRotation	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_setWrapWidth	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_setSecondIndent	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_inqFont	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Graphics_text.cpp	Graphics_inqFontSize	src/sys/Graphics_text.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Graphics_text.cpp	Graphics_inqFontStyle	src/sys/Graphics_text.rs	traducido	sin probar: ninguna prueba pasa por ella
+Gui.cpp	Gui_getResolution	src/sys/Gui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Gui.cpp	Gui_getWindowPositioningBounds	src/sys/Gui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Gui.cpp	una_vez	src/sys/Gui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Gui.cpp	theWinGuiNormalLabelFont	src/sys/Gui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Gui.cpp	theWinGuiBoldLabelFont	src/sys/Gui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Gui.cpp	RGB	src/sys/Gui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Gui.cpp	theWinGuiBackgroundBrush	src/sys/Gui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiButton.cpp	_GuiWinButton_destroy	src/sys/GuiButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiButton.cpp	activa	src/sys/GuiButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiButton.cpp	_GuiWinButton_handleClick	src/sys/GuiButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiButton.cpp	_GuiWinButton_tryToHandleShortcutKey	src/sys/GuiButton.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiButton.cpp	GuiButton_create	src/sys/GuiButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiButton.cpp	GuiButton_createShown	src/sys/GuiButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiButton.cpp	GuiButton_setText	src/sys/GuiButton.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiCheckButton.cpp	_GuiWinCheckButton_destroy	src/sys/GuiCheckButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiCheckButton.cpp	_GuiWinCheckButton_handleClick	src/sys/GuiCheckButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiCheckButton.cpp	GuiCheckButton_create	src/sys/GuiCheckButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiCheckButton.cpp	GuiCheckButton_createShown	src/sys/GuiCheckButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiCheckButton.cpp	GuiCheckButton_getValue	src/sys/GuiCheckButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiCheckButton.cpp	GuiCheckButton_setValue	src/sys/GuiCheckButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiControl.cpp	v_positionInForm	src/sys/GuiControl.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiControl.cpp	v_positionInScrolledWindow	src/sys/GuiControl.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiControl.cpp	GuiControl_getX	src/sys/GuiControl.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiControl.cpp	GuiControl_getY	src/sys/GuiControl.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiControl.cpp	GuiControl_getWidth	src/sys/GuiControl.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiControl.cpp	GuiControl_getHeight	src/sys/GuiControl.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiControl.cpp	GuiControl_move	src/sys/GuiControl.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiControl.cpp	GuiControl_setSize	src/sys/GuiControl.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiControl.cpp	olvida	src/sys/GuiControl.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiControl.cpp	GuiForm_createInScrolledWindow	src/sys/GuiControl.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiDialog.cpp	GuiDialog_create	src/sys/GuiDialog.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiDialog.cpp	GuiDialog_setDefaultCallback	src/sys/GuiDialog.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiDialog.cpp	enumWindowsProc	src/sys/GuiDialog.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiDialog.cpp	otras_ventanas	src/sys/GuiDialog.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiDialog.cpp	GuiDialog_run	src/sys/GuiDialog.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiDrawingArea.cpp	isClick	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	isDrag	src/sys/GuiDrawingArea.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiDrawingArea.cpp	isDrop	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	isLeftBottomFunctionKeyPressed	src/sys/GuiDrawingArea.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiDrawingArea.cpp	isRightBottomFunctionKeyPressed	src/sys/GuiDrawingArea.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiDrawingArea.cpp	llama	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	_GuiWinDrawingArea_destroy	src/sys/GuiDrawingArea.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiDrawingArea.cpp	_GuiWinDrawingArea_update	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	_GuiWinDrawingArea_handleMouse	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	_GuiWinDrawingArea_handleKey	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	_GuiWinDrawingArea_shellResize	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	_GuiWinDrawingArea_handleZoom	src/sys/GuiDrawingArea.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiDrawingArea.cpp	nueva	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	atrae_foco	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	GuiDrawingArea_create	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	GuiDrawingArea_createShown	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	GuiDrawingArea_createInScrolledWindow	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	GuiDrawingArea_createShownInScrolledWindow	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	GuiDrawingArea_setSwipable	src/sys/GuiDrawingArea.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiDrawingArea.cpp	GuiDrawingArea_setExposeCallback	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	GuiDrawingArea_setMouseCallback	src/sys/GuiDrawingArea.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiDrawingArea.cpp	GuiDrawingArea_setResizeCallback	src/sys/GuiDrawingArea.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiDrawingArea.cpp	GuiDrawingArea_setZoomCallback	src/sys/GuiDrawingArea.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiFileSelect.cpp	duenna	src/sys/GuiFileSelect.rs	traducido	sin probar: cuadro modal
+GuiFileSelect.cpp	separa_archivos	src/sys/GuiFileSelect.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiFileSelect.cpp	GuiFileSelect_getInfileNames	src/sys/GuiFileSelect.rs	traducido	sin probar: cuadro modal
+GuiFileSelect.cpp	GuiFileSelect_getOutfileName	src/sys/GuiFileSelect.rs	traducido	sin probar: cuadro modal
+GuiFileSelect.cpp	GuiFileSelect_getFolderName	src/sys/GuiFileSelect.rs	traducido	sin probar: cuadro modal
+GuiLabel.cpp	_GuiWinLabel_destroy	src/sys/GuiLabel.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiLabel.cpp	GuiLabel_create	src/sys/GuiLabel.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiLabel.cpp	GuiLabel_createShown	src/sys/GuiLabel.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiLabel.cpp	GuiLabel_setText	src/sys/GuiLabel.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	_GuiWinList_destroy	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	_GuiWinList_map	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	_GuiWinList_handleClick	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_create	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_createShown	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	envia	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_deleteAllItems	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_deleteItem	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_deselectAllItems	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_deselectItem	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_getSelectedPositions	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_getBottomPosition	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_getNumberOfItems	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_getTopPosition	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_insertItem	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_replaceItem	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_selectItem	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_setTopPosition	src/sys/GuiList.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiList.cpp	GuiList_setSelectionChangedCallback	src/sys/GuiList.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiList.cpp	GuiList_setDoubleClickCallback	src/sys/GuiList.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiList.cpp	GuiList_setScrollCallback	src/sys/GuiList.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiMenu.cpp	_guiMotifMenu_destroyCallback	src/sys/GuiMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenu.cpp	v_setSensitive	src/sys/GuiMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenu.cpp	nuevo	src/sys/GuiMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenu.cpp	acaba	src/sys/GuiMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenu.cpp	GuiMenu_createInWindow	src/sys/GuiMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenu.cpp	GuiMenu_createInMenu	src/sys/GuiMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenu.cpp	GuiMenu_createInForm	src/sys/GuiMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	keyString	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	textoDeMenu	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	_GuiWinMenuItem_setText	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	_guiMotifMenuItem_activateCallback	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	atajoDeBanderas	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	GuiMenu_addItem	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	GuiMenu_addSeparator	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	GuiMenuItem_check	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiMenuItem.cpp	GuiMenuItem_setText	src/sys/GuiMenuItem.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiOptionMenu.cpp	GuiOptionMenu_init	src/sys/GuiOptionMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiOptionMenu.cpp	GuiOptionMenu_create	src/sys/GuiOptionMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiOptionMenu.cpp	GuiOptionMenu_createShown	src/sys/GuiOptionMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiOptionMenu.cpp	cb_optionChanged	src/sys/GuiOptionMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiOptionMenu.cpp	GuiOptionMenu_addOption	src/sys/GuiOptionMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiOptionMenu.cpp	GuiOptionMenu_getValue	src/sys/GuiOptionMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiOptionMenu.cpp	GuiOptionMenu_setValue	src/sys/GuiOptionMenu.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	_GuiRadioButton_getPosition	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	_GuiWinRadioButton_destroy	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	_GuiWinRadioButton_handleClick	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	GuiRadioGroup_begin	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	GuiRadioGroup_end	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	GuiRadioButton_create	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	GuiRadioButton_createShown	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	GuiRadioButton_getValue	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiRadioButton.cpp	GuiRadioButton_set	src/sys/GuiRadioButton.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiScale.cpp	_GuiWinScale_destroy	src/sys/GuiScale.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiScale.cpp	escala	src/sys/GuiScale.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScale.cpp	GuiScale_create	src/sys/GuiScale.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScale.cpp	GuiScale_createShown	src/sys/GuiScale.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScale.cpp	GuiScale_setValue	src/sys/GuiScale.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScale.cpp	GuiProgressBar_create	src/sys/GuiScale.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScale.cpp	GuiProgressBar_createShown	src/sys/GuiScale.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScale.cpp	GuiProgressBar_setValue	src/sys/GuiScale.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrollBar.cpp	_GuiWinScrollBar_destroy	src/sys/GuiScrollBar.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiScrollBar.cpp	_GuiMotifScrollBar_valueChangedCallback	src/sys/GuiScrollBar.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrollBar.cpp	GuiScrollBar_create	src/sys/GuiScrollBar.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrollBar.cpp	GuiScrollBar_createShown	src/sys/GuiScrollBar.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrollBar.cpp	GuiScrollBar_set	src/sys/GuiScrollBar.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrollBar.cpp	GuiScrollBar_getValue	src/sys/GuiScrollBar.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrollBar.cpp	GuiScrollBar_getSliderSize	src/sys/GuiScrollBar.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrolledWindow.cpp	_GuiWinScrolledWindow_destroy	src/sys/GuiScrolledWindow.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrolledWindow.cpp	GuiScrolledWindow_create	src/sys/GuiScrolledWindow.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiScrolledWindow.cpp	GuiScrolledWindow_createShown	src/sys/GuiScrolledWindow.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiShell.cpp	GuiShell_getShellWidth	src/sys/GuiShell.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiShell.cpp	GuiShell_getShellHeight	src/sys/GuiShell.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiShell.cpp	GuiShell_setTitle	src/sys/GuiShell.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiShell.cpp	GuiShell_drain	src/sys/GuiShell.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiShell.cpp	goAway	src/sys/GuiShell.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	fuentes	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	_GuiText_handleFocusReception	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	_GuiText_handleFocusLoss	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	_GuiText_setTheTextFocus	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	_GuiText_handleValueChanged	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	_GuiText_unmanage	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	_GuiWinText_destroy	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	_GuiWinText_map	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	NativeText_getSelectionRange	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	todo	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	actualiza	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_create	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_createShown	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	edita	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_copy	src/sys/GuiText.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiText.cpp	GuiText_cut	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_paste	src/sys/GuiText.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiText.cpp	GuiText_remove	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_getSelection	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_getString	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_getStringAndSelectionPosition	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_replace	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_scrollToSelection	src/sys/GuiText.rs	traducido	sin probar: ninguna prueba pasa por ella
+GuiText.cpp	GuiText_setChangedCallback	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_setFontSize	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_setSelection	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_setString	src/sys/GuiText.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiText.cpp	GuiText_undo	src/sys/GuiText.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiText.cpp	GuiText_redo	src/sys/GuiText.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiText.cpp	GuiText_setUndoItem	src/sys/GuiText.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiText.cpp	GuiText_setRedoItem	src/sys/GuiText.rs	traducido	sin medir (constante, macro o genérica sin usar)
+GuiThing.cpp	GuiThing_hide	src/sys/GuiThing.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiThing.cpp	GuiThing_setSensitive	src/sys/GuiThing.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiThing.cpp	GuiThing_show	src/sys/GuiThing.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiThing.cpp	_GuiObject_setUserData	src/sys/GuiThing.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiThing.cpp	GuiObject_destroy	src/sys/GuiThing.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiTrust.cpp	GuiTrust_createDialog	src/sys/GuiTrust.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiTrust.cpp	GuiTrust_get	src/sys/GuiTrust.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+GuiWindow.cpp	GuiWindow_create	src/sys/GuiWindow.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiWindow.cpp	GuiWindow_addMenuBar	src/sys/GuiWindow.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+GuiWindow.cpp	GuiWindow_setDirty	src/sys/GuiWindow.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Gui.h	Machine_getMenuBarTop	src/sys/Gui_h.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Gui.h	Machine_getMenuBarBottom	src/sys/Gui_h.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui.h	Machine_getTitleBarHeight	src/sys/Gui_h.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Gui.h	Machine_getScrollBarWidth	src/sys/Gui_h.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Gui.h	Machine_getTextHeight	src/sys/Gui_h.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Gui.h	Machine_getButtonHeight	src/sys/Gui_h.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Gui.h	default	src/sys/Gui_h.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui.h	es	src/sys/Gui_h.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui.h	theGui	src/sys/Gui_h.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui.h	GuiMenu_DEPTH	src/sys/Gui_h.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui.h	GuiMenu_DEPRECATED_	src/sys/Gui_h.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Gui_messages.cpp	casual	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	MessageBox	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	pon_cuadro	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	Melder_flushError	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	Melder_warning	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	waitWhileProgress	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	_Melder_dia_init	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	toca	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	gui_progress	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	gui_monitor	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	gui_crash	src/sys/Gui_messages.rs	traducido	sin probar: ninguna prueba pasa por ella
+Gui_messages.cpp	gui_error	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	gui_warning	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	textos_de_permiso	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Gui_messages.cpp	gui_trust	src/sys/Gui_messages.rs	traducido	sin probar: ninguna prueba pasa por ella
+Gui_messages.cpp	Gui_injectMessageProcs	src/sys/Gui_messages.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Picture.cpp	drawMarkers	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	marco	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	gui_drawingarea_cb_expose	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	gui_drawingarea_cb_mouse	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	Picture_create	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	Picture_setSelectionChangedCallback	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	Picture_setMouseSelectsInnerViewport	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	Picture_peekGraphics	src/sys/Picture.rs	traducido	sin probar: ninguna prueba pasa por ella
+Picture.cpp	Picture_erase	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	Picture_setSelection	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	copyToMetafile	src/sys/Picture.rs	traducido	sin probar: ninguna prueba pasa por ella
+Picture.cpp	Picture_copyToClipboard	src/sys/Picture.rs	traducido	sin probar: ninguna prueba pasa por ella
+Picture.cpp	Picture_writeToWindowsMetafile	src/sys/Picture.rs	traducido	sin probar: ninguna prueba pasa por ella
+Picture.cpp	Picture_writeToPngFile	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Picture.cpp	Picture_print	src/sys/Picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+Printer.cpp	AbortFunc	src/sys/Printer.rs	traducido	sin probar: imprime
+Printer.cpp	Printer_nextPage	src/sys/Printer.rs	traducido	sin probar: imprime
+Printer.cpp	Printer_pageSetup	src/sys/Printer.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Printer.cpp	papel_de	src/sys/Printer.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+Printer.cpp	Printer_print	src/sys/Printer.rs	traducido	sin probar: imprime
+Ui.cpp, UiFile.cpp	de_nombre	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	esRotulado	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	esComentario	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	esVector	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	esAncho	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	Ui_prefs	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	pon_Ui_prefs	src/sys/Ui.rs	traducido	sin probar: ninguna prueba pasa por ella
+Ui.cpp, UiFile.cpp	pon_evaluador	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	pon_ayuda	src/sys/Ui.rs	traducido	sin medir (constante, macro o genérica sin usar)
+Ui.cpp, UiFile.cpp	Melder_help	src/sys/Ui.rs	traducido	sin probar: ninguna prueba pasa por ella
+Ui.cpp, UiFile.cpp	Ui_setAllowExecutionHook	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	evalua	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	numericExpression	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiHistory_write	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	comillas	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiHistory_write_expandQuotes	src/sys/Ui.rs	traducido	sin probar: ninguna prueba pasa por ella
+Ui.cpp, UiFile.cpp	UiHistory_write_colonize	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiHistory_get	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiHistory_clear	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	formatNumericMatrix	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	formatStringArray	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_create	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_destroy	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setPauseForm	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_destroyWhenUnmanaged	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_getClickedContinueButton	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addField	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addTexto	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addVector	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addRealMatrix	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addStringArray	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addComentario	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addBoolean	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addOpciones	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addOption	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_addList	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiField_setDefault	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiField_widgetToValue	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	gui_button_cb_revert	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	gui_button_cb_cancel	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	sensibles	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	enHistoria	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_okOrApply	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	multiLineTextHeight	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	conDosPuntos	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	alturas	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_finish	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_do	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	busca	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	fatalField	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setReal	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setInteger	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setString	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setBoolean	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setOption	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setOptionAsString	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setList	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_setColourAsGreyValue	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_getValor_check	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_valores	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_stackels	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiForm_variables	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiFile_getFile	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiInfile_create	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiInfile_do	src/sys/Ui.rs	traducido	sin probar: ninguna prueba pasa por ella
+Ui.cpp, UiFile.cpp	UiInfile_con	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiOutfile_create	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+Ui.cpp, UiFile.cpp	UiOutfile_do	src/sys/Ui.rs	traducido	sin probar: ninguna prueba pasa por ella
+Ui.cpp, UiFile.cpp	UiOutfile_con	src/sys/Ui.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+UiPause.cpp	isInSecondPass	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	pon_isInSecondPass	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	lineNumber	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	optionalDynamicEnvironmentEditor	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	optionalDynamicEditorEnvironmentClassName	src/sys/UiPause.rs	traducido	sin probar: ninguna prueba pasa por ella
+UiPause.cpp	haltAll	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	resumeFromTop	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	Interpreter_stop	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	addVariables	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_formulario	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	referencia	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	pon_referencia	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	esconde	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_interpreterGoesAway	src/sys/UiPause.rs	traducido	sin probar: ninguna prueba pasa por ella
+UiPause.cpp	editorCerrado	src/sys/UiPause.rs	traducido	sin probar: ninguna prueba pasa por ella
+UiPause.cpp	thePauseFormOkCallback	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	thePauseFormCancelCallback	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	libre	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	abierto	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_begin	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_real	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_positive	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_integer	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_natural0	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_natural1	src/sys/UiPause.rs	traducido	sin probar: ninguna prueba pasa por ella
+UiPause.cpp	UiPause_natural	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_word	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_sentence	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_text	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_infile	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_outfile	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_folder	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_boolean	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_realvector	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_positivevector	src/sys/UiPause.rs	traducido	sin probar: ninguna prueba pasa por ella
+UiPause.cpp	UiPause_integervector	src/sys/UiPause.rs	traducido	sin probar: ninguna prueba pasa por ella
+UiPause.cpp	UiPause_naturalvector	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_choice	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_optionmenu	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_option	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_heading	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_comment	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_caption	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	enseña	src/sys/UiPause.rs	traducido	sin medir (constante, macro o genérica sin usar)
+UiPause.cpp	UiPause_end	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_pauseScript	src/sys/UiPause.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+UiPause.cpp	UiPause_cleanUp	src/sys/UiPause.rs	traducido	sin probar: ninguna prueba pasa por ella
+(unión con praat-ordenes)	propia	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	praat_doAction	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	praat_doMenuCommand	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	objetos	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	selecciona	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	elimina	src/sys/conector.rs	traducido	sin probar: ninguna prueba pasa por ella
+(unión con praat-ordenes)	escribe_info	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	vacia_info	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	aviso	src/sys/conector.rs	traducido	sin probar: ninguna prueba pasa por ella
+(unión con praat-ordenes)	efectos_permitidos	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	pide_confianza	src/sys/conector.rs	traducido	sin probar: ninguna prueba pasa por ella
+(unión con praat-ordenes)	new	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	instala	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	con_praat	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	ejecuta	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	guion	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	clase	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+(unión con praat-ordenes)	con_dibujo	src/sys/conector.rs	comprobado	contra la fuente, sin comparar con Praat.exe: la recorren tests/*.rs
+motifEmulator.cpp	Gui_setQuitApplicationCallback	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	Gui_runQuitApplicationCallback	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	XMapRaised	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	WidthOfScreen	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	HeightOfScreen	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	_Gui_callCallbacks	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	valueChanged	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	drag	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	_GuiWin_getDrawingAreaClassName	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	theWindowClassName	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	Gui_getNumberOfMotifWidgets	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	cb_scroll	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	Native_titleWidth	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeLabel_preferredWidth	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeButton_preferredWidth	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeToggleButton_preferredWidth	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeButton_preferredHeight	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_Gui_initializeWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativeControl_check	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativeControl_getCheck	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativeControl_destroy	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativeControl_show	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativeControl_hide	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativeControl_setSensitive	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	SetWindowFont	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiWin_expandAmpersands	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativeControl_setTitle	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_XmScrollBar_check	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeScrollBar_set	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeMenuItem_delete	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeMenuItem_getPosition	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeMenuItem_check	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	gris	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	NativeMenuItem_setSensitive	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	crea_ventana	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	nuevo_menu	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_GuiNativizeWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	createWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	Native_move	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	arrastre	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	posicion	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	shellResizeWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	resizeWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtVaSetValues	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_Gui_manageScrolledWindow	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_motif_manage	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtAddCallback	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtAddWorkProc	src/sys/motifEmulator.rs	traducido	sin medir (constante, macro o genérica sin usar)
+motifEmulator.cpp	XtRemoveWorkProc	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	XtAddTimeOut	src/sys/motifEmulator.rs	traducido	sin medir (constante, macro o genérica sin usar)
+motifEmulator.cpp	XtRemoveTimeOut	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	Gui_addWorkProc	src/sys/motifEmulator.rs	traducido	sin medir (constante, macro o genérica sin usar)
+motifEmulator.cpp	libera_numero	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtDestroyWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtIsManaged	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtIsShell	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	XtMapWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	mapWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtManageChild	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtManageChildren	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	XtSetSensitive	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtUnmanageChild	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtUnmanageChildren	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	GuiWin_initialize1	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	GuiWin_initialize2	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	GuiApp_setApplicationShell	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtVaCreateWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmAddWMProtocolCallback	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmCreateDialogShell	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmCreateBulletinBoardDialog	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	XmCreateFormDialog	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	XmCreateRadioBox	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmScaleGetValue	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmScaleSetValue	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmScrollBarGetValues	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmScrollBarSetValues	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmToggleButtonGadgetGetState	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XmToggleButtonGadgetSetState	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	_motif_inspectTextWidgets	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	_motif_getNextTextWidget	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	on_scroll	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	mensaje_vacio	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	processWorkProcsAndTimeOuts	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	GuiNextEvent	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	_motif_findDrawingArea	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	tecla	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	win_shell_processKeyboardEquivalent	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	win_processKeyboardEquivalent	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	pulsada	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	widget_de	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	atajo	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	XtDispatchEvent	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	GuiMainLoop	src/sys/motifEmulator.rs	traducido	sin probar: ninguna prueba pasa por ella
+motifEmulator.cpp	GuiWin_winMain	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	on_close	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	findItem	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	on_command	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	on_mouseWheel	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	on_keyOrChar	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	loword	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	hiword	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	xy	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	windowProc	src/sys/motifEmulator.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+motifEmulator.cpp	motif_win_setUserMessageCallback	src/sys/motifEmulator.rs	traducido	sin medir (constante, macro o genérica sin usar)
+praat.cpp	praat_listaDeObjetos	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praatP_menuBar	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_numberOfSelected	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_updateSelection	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	seleccion_en_lista	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	dataChanged	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	destruye	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	editores_de	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	mismo	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_installEditor	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_Editor_destruction	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_Editor_dataChanged	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_dataChanged	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_background	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_foreground	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	gui_cb_list_selectionChanged	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	nombrePorOmision	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_write_do	src/sys/praat.rs	traducido	sin probar: ninguna prueba pasa por ella
+praat.cpp	praat_botones	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	pon_salida	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	pon_sinGuardar	src/sys/praat.rs	traducido	sin probar: ninguna prueba pasa por ella
+praat.cpp	praat_exit	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	DO_Quit	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_init	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_run	src/sys/praat.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat.cpp	praat_olvida	src/sys/praat.rs	traducido	sin probar: ninguna prueba pasa por ella
+praatP.h	completo	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	conId	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	objetos	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	selecciona	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	ejecuta	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	guion	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	clase	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	con_dibujo	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	cosa	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	titulo	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	rotulo	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	esGuion	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	praatP_phase	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	topShell	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	batch	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	Melder_backgrounding	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	pon_programa	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	programa	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	rutaCompleta	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	compara	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatP.h	alternativas	src/sys/praatP.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_actions	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_getNumberOfActions	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_getAction	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_menuSave	src/sys/praat_actions.rs	traducido	sin probar: ninguna prueba pasa por ella
+praat_actions.cpp	olvida_acciones	src/sys/praat_actions.rs	traducido	sin probar: ninguna prueba pasa por ella
+praat_actions.cpp	fixSelectionSpecification	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	lookUpMatchingAction	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	nombre	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_addAction4__	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_addAction_	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	deleteDynamicMenu	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	updateDynamicMenu	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	clasesDe	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_addActionScript	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	listaDeClases	src/sys/praat_actions.rs	traducido	sin probar: ninguna prueba pasa por ella
+praat_actions.cpp	praat_removeAction	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_removeAction_classNames	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	oculta	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_hideAction_classNames	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_showAction_classNames	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_sortActions	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	encaja	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	allowExecutionHook	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	do_menu	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_actions_show	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_actions_createWriteMenu	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_actions_createDynamicMenu	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	oVacio	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_saveAddedActions	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_actions.cpp	praat_saveToggledActions	src/sys/praat_actions.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	texto	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	filas	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	lee	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	formulario	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	formularios	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	praat_formularioDe	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	olvida_formularios	src/sys/praat_formularios.rs	traducido	sin probar: ninguna prueba pasa por ella
+praatM.h	calculado	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	textosDeC	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	matrizDeC	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	omision	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	lista_de	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	UiForm_deFormulario	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	ajusta	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	hazla	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	praat_llama	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praatM.h	lee_archivo	src/sys/praat_formularios.rs	traducido	sin probar: ninguna prueba pasa por ella
+praatM.h	nombre_fijo	src/sys/praat_formularios.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_menuCommands	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_getNumberOfMenuCommands	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_getMenuCommand	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	olvida_ordenes	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_sortMenuCommands	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	lookUpMatchingMenuCommand_0	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	do_menu	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	windowMenuToWidget	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	inserta	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	padre	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_addMenuCommand__	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_addMenuCommand_	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_addMenuCommandScript	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	oculta	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_hideMenuCommand	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_showMenuCommand	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_saveAddedMenuCommands	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_saveToggledMenuCommands	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_addFixedButtonCommand_	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_sensitivizeFixedButtonCommand	src/sys/praat_menuCommands.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_menuCommands.cpp	praat_addCommandsToEditor	src/sys/praat_menuCommands.rs	traducido	sin medir (constante, macro o genérica sin usar)
+praat_objectMenus.cpp	praat_objects_resolveMenu	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_objectMenus.cpp	repasa	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_objectMenus.cpp	praat_addMenus	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_objectMenus.cpp	praat_addFixedButtons	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_objectMenus.cpp	praat_uvafon_init	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_objectMenus.cpp	praat_addMenus2	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_objectMenus.cpp	praat_show	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_objectMenus.cpp	praat_orden_propia	src/sys/praat_objectMenus.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar.py y comparar_tipos.py
+praat_picture.cpp	praat_thePicture	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_thePictureWindow	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_picture_resolveMenu	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_picture_estado	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	marca	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	updateFontMenu	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	updateSizeMenu	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	updateViewportMenu	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	updatePenMenu	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_picture_actualiza	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	cb_selectionChanged	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_picture_exit	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_picture_ajusta	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_picture_orden	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py
+praat_picture.cpp	praat_picture_init	src/sys/praat_picture.rs	comprobado	la recorren tests/*.rs; lo que enseña este archivo, comparado con Praat.exe: pruebas/comparar_dibujo.py

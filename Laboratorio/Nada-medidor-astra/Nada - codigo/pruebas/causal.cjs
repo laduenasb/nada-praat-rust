@@ -1,0 +1,5 @@
+// node pruebas/causal.cjs [ragas] [formas] : un gesto hecho poco antes de un sam al que la melodía no llega no puede cambiar nada anterior a t+1,1 s (error que encontró Astra)
+const M=require('./cargar.cjs')(['ragas.js','compositor.js']);let mal=0,n=0,ef=0;
+for(const r of(process.argv[2]||Object.keys(M.RAGAS).join()).split(','))for(const f of(process.argv[3]||'khayal,instrumental,dhrupad').split(',')){const s=M.nuevaSesion(r,f,30,'z'),A=M.componer(s),X=A.pulsos.filter(p=>p.m===0&&!A.sams.some(q=>Math.abs(q-p.t)<.01));
+ for(let i=0;i<X.length;i+=Math.ceil(X.length/14))for(const d of[.1,.6,1.05,1.2,1.7,2.4,3.5])for(const g of['silencio','fuego']){const t=X[i].t-d,B=M.componer({...s,gestos:[{t,tipo:g}]}),k=S=>JSON.stringify([S.notas.filter(q=>q.t<t+1.1),S.perc.filter(q=>q.t<t+1.1)]);n++;if(k(A)!==k(B))mal++;if(JSON.stringify(A.notas)!==JSON.stringify(B.notas))ef++}}
+console.log(`${n} gestos antes de un sam sin llegada: ${mal} alteran lo ya sonado; ${ef} tienen efecto`);process.exit(mal?1:0)

@@ -1,0 +1,66 @@
+
+=== C:\Users\Usuario\Documents\Codex\Indian Classic Music\Nada - codigo\src ===
+Juez A (melodía), khayal: separación 0.86 [0.80–0.90], d 1.59 | a tamaño de un intérprete 0.83, d 1.47 | SUELO humano 0.62, d 0.45 (de 0.45 a 0.74) | mismo raga 0.80 (n=12) | alap 0.94 lento 0.91 vivo 0.76
+         distancia 1.86 [1.73–1.97]  frente a humano 1.12 [1.07–1.17]; variedad entre piezas 1.19 de la real
+         por forma: contemplativa alap 1.81 [1.60–2.02]; instrumental alap 1.78 [1.56–2.00]; khayal alap 1.82 [1.63–2.04]; instrumental lento 1.69 [1.46–1.93]; khayal lento 2.07 [1.93–2.19]; instrumental vivo 1.3 [1.13–1.48]; khayal vivo 1.47 [1.31–1.65]; dhrupad dhr-alap 2.2 [2.04–2.34]; dhrupad dhr-tala 2.2 [1.92–2.50]; (Bhawalkar frente a sí mismo 1.22)
+Juez B (curva y tiempo), khayal: separación 0.99 [0.96–1.00], d 3.54 | a tamaño de un intérprete 0.99, d 3.69 | SUELO humano 0.78, d 1.19 (de 0.49 a 0.91) | mismo raga 0.99 (n=12) | alap 0.97 lento 0.99 vivo 0.99
+         distancia 1.88 [1.80–1.95]  frente a humano 1.20 [1.11–1.33]; variedad entre piezas 0.84 de la real
+         por forma: contemplativa alap 1.39 [1.30–1.50]; instrumental alap 1.27 [1.17–1.34]; khayal alap 1.39 [1.32–1.48]; instrumental lento 1.85 [1.72–1.98]; khayal lento 2.19 [2.13–2.25]; instrumental vivo 1.73 [1.61–1.87]; khayal vivo 1.73 [1.54–1.92]; dhrupad dhr-alap 3.13 [2.91–3.34]; dhrupad dhr-tala 3.37 [3.23–3.50]; (Bhawalkar frente a sí mismo 1.17)
+Juez C (raga): primero 81 % [62–95] de 69 candidatos, 82 % sin contar parientes; margen 0.437; orden de notas 7.0 sigmas sobre barajado (n=108)
+Juez D (copia): mediana 25.4 bits, máximo 33.5; avisos 0, copias 0 de 108 | entre grabaciones reales: mediana 26.2, p95 34.8, máximo 41.8
+Juez E dentro_lento: repite 18 % [15–22]; real 16 % (p10-p90 [7–26])
+Juez E dentro_vivo: repite 9 % [6–14]; real 17 % (p10-p90 [8–29])
+Juez E entre semillas: comparten 16 % [13–20] de giros de 5 notas; dos intérpretes del mismo raga 14 %
+Auditor propio de Nāda: 45/45
+
+Distancia A/B por raga y forma (menos es más humano)
+raga           contemplativa         dhrupad    instrumental          khayal   C 1.º  margen
+Bhairav          1.31 / 1.52     2.25 / 2.64     1.24 / 1.54     1.83 / 1.82     42 % -0.04  Gunakri, Lalit
+Bhimpalasi       1.75 / 1.62     1.94 / 3.16     1.58 / 1.72     1.61 / 1.98     92 % 0.17  Bahar
+Bhoopali         2.03 / 1.54     2.12 / 3.48     1.65 / 1.76     1.91 / 2.00    100 % 0.40  
+Deshkar          1.99 / 1.35     2.72 / 3.64     1.83 / 1.65     1.94 / 1.99     75 % 0.08  Kalavati
+Kamod            2.28 / 1.53     2.27 / 3.45     1.78 / 1.60     2.15 / 1.90     83 % 0.31  Nat bhairav
+Malkauns         1.50 / 1.34     2.04 / 3.31     1.66 / 1.65     1.86 / 1.97    100 % 0.50  
+Marwa            2.33 / 1.27     2.40 / 3.18     1.83 / 1.59     2.14 / 1.75    100 % 1.78  
+Todi             1.53 / 1.14     2.07 / 2.84     1.56 / 1.56     1.61 / 1.69    100 % 0.66  
+Yaman            1.56 / 1.25     1.97 / 3.19     1.21 / 1.46     1.67 / 1.78     33 % 0.07  Yaman kalyan
+
+Lo que más delata a Nāda (z frente a los vídeos reales; * = fuera del rango de todos los intérpretes)
+ +4.7* lento a_repite      repite la misma nota                         Nāda    0.41  real    0.17 [0.14–0.21]
+ -4.5* vivo  b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    2.35  real    3.45 [3.21–3.73]
+ +4.4* lento b_pausaVaria  variedad de pausas                           Nāda    1.60  real    0.95 [0.78–1.16]
+ -3.9* lento b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    2.14  real    3.44 [3.05–3.70]
+ -3.6* alap  b_notaMovida  movimiento dentro de la nota (log2 c)        Nāda    2.05  real    3.36 [3.21–3.64]
+ -3.5* lento b_entrada     entrada de la frase desde lejos (st)         Nāda    1.27  real    2.58 [2.16–3.02]
+ +3.0* alap  a_domina      peso de la nota principal                    Nāda    0.50  real    0.33 [0.29–0.37]
+ +2.6* lento a_idayvuelta  va y vuelve a la misma nota                  Nāda    0.55  real    0.29 [0.21–0.37]
+ -2.5* lento b_ondula      ondulacion 3-8 Hz en la nota (log2 c)        Nāda    2.73  real    3.09 [2.88–3.21]
+ -2.5  lento b_suena       parte del tiempo que suena                   Nāda    0.62  real    0.73 [0.61–0.79]
+ -2.4* lento b_fraseVaria  variedad de frases                           Nāda    1.13  real    1.79 [1.44–2.30]
+ -2.3* vivo  b_quieta      tiempo en nota quieta                        Nāda    0.31  real    0.50 [0.40–0.59]
+ +2.2* vivo  b_vel         velocidad del deslizamiento (log2)           Nāda   10.46  real   10.02 [9.73–10.27]
+ +2.1* lento b_pausa       pausas (log2 s)                              Nāda    0.08  real   -0.25 [-0.37–0.07]
+ +2.1* alap  a_repite      repite la misma nota                         Nāda    0.41  real    0.24 [0.16–0.36]
+ +2.1* lento a_finAltura   altura del final frente a la frase           Nāda    0.26  real   -0.79 [-1.11–-0.59]
+ +2.0* vivo  a_ambito      ambito del minuto (st)                       Nāda   11.69  real    8.98 [7.46–10.10]
+ +2.0* alap  a_finMismo    acaba donde acabo la anterior                Nāda    0.41  real    0.17 [0.06–0.24]
+ +2.0* lento b_frase       duracion de frase (log2 s)                   Nāda    1.74  real    1.08 [0.70–1.34]
+ -1.8* alap  b_entrada     entrada de la frase desde lejos (st)         Nāda    1.23  real    2.49 [1.73–2.79]
+ -1.7* vivo  b_ondula      ondulacion 3-8 Hz en la nota (log2 c)        Nāda    2.74  real    3.13 [2.78–3.30]
+ +1.7* alap  b_pausaVaria  variedad de pausas                           Nāda    1.27  real    0.87 [0.62–1.09]
+
+--- validación del juez ---
+solo huellas del medidor  cruda: 1.00 d 4.48 D 3.62 | vent: 0.94 d 2.55 D 2.86 | doble: 1.00 d 4.67 D 4.49 | real solo e==1: 0.99 d 2.40 D 1.57
+A                         cruda: 0.86 d 1.61 D 1.86 | vent: 0.86 d 1.61 D 1.86 | doble: 0.87 d 1.71 D 1.86 | real solo e==1: 0.82 d 1.33 D 1.72
+B                         cruda: 0.98 d 3.25 D 1.95 | vent: 0.98 d 3.31 D 1.88 | doble: 0.97 d 3.06 D 1.69 | real solo e==1: 0.98 d 3.53 D 1.91
+B solo con altura fina (ondula, notaMovida, afinaVaria, entrada): 0.96; sin ello 0.96
+B solo con deslizamiento (vel, velAlta, seMueve, quieta, ondaLenta): 0.89; sin ello 0.98
+B solo con frases y pausas: 0.93; sin ello 0.98
+B solo con ritmo de notas: 0.84; sin ello 0.98
+control nulo A (10 vídeos reales al azar): 0.44 ± 0.07
+control nulo B (10 vídeos reales al azar): 0.38 ± 0.11
+C real (vídeo apartado, otro del mismo raga en el modelo, n=37): primero 89%, entre 3 97%, orden 16.4 sigmas, margen 0.385
+C contraejemplos: {'original': 0.83, 'cambiada_sigue_diciendo_el_viejo': 0.1, 'cambiada_dice_el_nuevo': 0.39, 'barajada_orden_z': -0.15, 'n': [54, 108]}
+D positiva: {"notas": {"6": {"aviso": 0, "copia": 0, "mediana_bits": 20.25}, "8": {"aviso": 0.05, "copia": 0, "mediana_bits": 28.7}, "10": {"aviso": 0.4666666666666667, "copia": 0.21666666666666667, "mediana_bits": 35.7}, "12": {"aviso": 0.65, "copia": 0.5166666666666667, "mediana_bits": 42.150000000000006}, "15": {"aviso": 0.9333333333333333, "copia": 0.9, "mediana_bits": 57.25}, "20": {"aviso": 0.9833333333333333, "copia": 0.95, "mediana_bits": 66.6}}, "curva": {"4 s": {"aviso": 0, "copia": 0, "mediana_bits": 18.15, "notas": 4}, "8 s": {"aviso": 0.16666666666666666, "copia": 0.125, "mediana_bits": 22.799999999999997, "notas": 7}, "12 s": {"aviso": 0.625, "copia": 0.375, "mediana_bits": 38.3, "notas": 11.5}, "20 s": {"aviso": 0.875, "copia": 0.8333333333333334, "mediana_bits": 55.15, "notas": 18}}}
+
+49 s

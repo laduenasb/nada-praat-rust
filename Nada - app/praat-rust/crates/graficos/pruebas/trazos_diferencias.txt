@@ -1,0 +1,13 @@
+DISTINTO GRAPHICS_EACH__DataModeler_drawEstimatedTrack Draw estimated track... 0.0, 0.0, 0.0, 0.0, "yes"   8d1a301f463f8e3ae6ae: solo cifras, máx. dif. relativa 9.5e-01; operación 13 de 90/90
+     P LINE 1 0.7375371 1 0.7375371 
+     R LINE 1 0.7375371 2 0.7870256 
+DISTINTO GRAPHICS_EACH__FormantModeler_drawEstimatedTracks Draw estimated tracks... 0.0, 0.0, 5500.0, 1, 3, 3, "yes"   0735106a4380591e543a: solo cifras, máx. dif. relativa 7.5e-01; operación 14 de 177/177
+     P LINE 0.11 277.666 0.09999999 277.066 
+     R LINE 0.11 277.666 0.12 271.0655 
+--
+DISTINTO GRAPHICS_EACH__PowerCepstrum_drawTrendLine Draw trend line... 0.0, 0.0, 0.0, 0.0, 0.001, 1e6, "Straight", "Least squares"   a17ff04f413554621f2a: solo cifras, máx. dif. relativa 3.7e-01; operación 12 de 16/16
+     P SET_WINDOW 0 0.512 -51.40998 104.4652 
+     R SET_WINDOW 0 0.512 -51.40998 65.35942 
+DISTINTO GRAPHICS_EACH__FormantModeler_drawTracks Draw tracks... 0.0, 0.0, 5500.0, 1, 3, "yes"   d94e5e2be5599539bb84: solo cifras, máx. dif. relativa 7.5e-01; operación 14 de 177/177
+     P LINE 0.11 266.0292 0.09999999 266.1102 
+     R LINE 0.11 266.0292 0.12 266.9205 

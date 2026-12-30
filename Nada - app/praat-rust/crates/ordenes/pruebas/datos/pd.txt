@@ -1,0 +1,16 @@
+File type = "ooTextFile"
+Object class = "PairDistribution"
+
+4
+"pa"
+"ba"
+30
+"pa"
+"pa"
+70
+"ta"
+"da"
+0
+"ka"
+"ga"
+5.5

@@ -1,0 +1,3 @@
+{const o=objetivo();if(o&&!ini){const a=Math.max(x0,xt(o.a)),b=Math.min(w,xt(o.b));if(b>a){X.globalAlpha=sel?.17:.08;X.fillStyle='#fdf3e3';X.fillRect(a,64,b-a,h-98)}}}
+ for(let i=desde(S.pulsos,t-V);i<S.pulsos.length&&S.pulsos[i].t<t+V;i++){const p=S.pulsos[i],x=xt(p.t),K=Object.values(TALAS).find(k=>k.n===p.n);if(x<x0||ini)continue;const sam=!p.m,ta=K.tali.includes(p.m),kh=K.khali.includes(p.m);if(!sam&&p.T*px<7&&!ta&&!kh)continue;
+  X.globalAlpha=sam?.9:ta||kh?.45:.16;X.strokeStyle=sam?'#ffc94d':'#fdf3e3';X.lineWidth=sam?2.5:1;X.setLineDash(kh?[3,5]:[]);X.beginPath();X.moveTo(x,64);X.lineTo(x,h-34);X.stroke();X.setLineDash([]);if(sam&&p.n*p.T*px>44){X.globalAlpha=1;X.fillStyle='#ffc94d';X.fillText('sam',x+6,72)}}

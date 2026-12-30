@@ -1,0 +1,13 @@
+[package]
+name = "praat-voz"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "praat_voz"
+
+[workspace]
+[dependencies]
+praat-melder = { path = "../melder" }
+praat-numeros = { path = "../numeros" }

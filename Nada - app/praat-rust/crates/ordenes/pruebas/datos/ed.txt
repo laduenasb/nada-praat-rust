@@ -1,0 +1,23 @@
+File type = "ooTextFile"
+Object class = "EditDistanceTable"
+
+3
+"p"
+"q"
+"r"
+3
+"a"
+0
+1
+2
+"b"
+1
+0
+1
+"c"
+2
+1
+1
+<absent>
+0
+<absent>

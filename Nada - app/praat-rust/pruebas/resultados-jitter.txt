@@ -1,0 +1,10 @@
+312 casos, 24 trenes de pulsos
+periodos: 312 definidos, 0 indefinidos en Praat, diferencia absoluta maxima 0
+media: 219 definidos, 93 indefinidos en Praat, diferencia absoluta maxima 0
+desviacion: 209 definidos, 103 indefinidos en Praat, diferencia absoluta maxima 0
+local: 178 definidos, 134 indefinidos en Praat, diferencia absoluta maxima 0
+local_absoluto: 181 definidos, 131 indefinidos en Praat, diferencia absoluta maxima 0
+rap: 163 definidos, 149 indefinidos en Praat, diferencia absoluta maxima 0
+ppq5: 137 definidos, 175 indefinidos en Praat, diferencia absoluta maxima 0
+ddp: 163 definidos, 149 indefinidos en Praat, diferencia absoluta maxima 0
+Coinciden todos los casos

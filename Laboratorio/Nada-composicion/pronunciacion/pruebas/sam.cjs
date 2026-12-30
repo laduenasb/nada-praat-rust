@@ -1,0 +1,4 @@
+// node pruebas/sam.cjs: cuándo está la voz a menos de 30 cents de la nota del sam, respecto al sam
+const M=require('./cargar.cjs')(['ragas.js','compositor.js','auditor.js','interprete.js']),L=[];
+for(const r in M.RAGAS)for(const ins of['bansuri','voz','sarangi','sitar'])for(let s=0;s<2;s++){const S=M.componer(M.nuevaSesion(r,'khayal',30,'s'+s,ins)),I=M.interpretar(S,ins);for(const n of S.notas){if(!(n.r==='sam'||n.r==='tihai'&&n.z))continue;const N=I.notas.find(q=>q.f===n.f),y=M.centsR(M.RAGAS[r],n.s);let t=null;for(let u=n.t-.15;u<n.t+.8;u+=.005){const x=u-N.t;let i=N.p.findIndex(p=>p[0]>x);if(i<1)continue;const a=N.p[i-1],b=N.p[i],c=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]||1);if(Math.abs(c-y)<30){t=u-n.t;break}}L.push(t==null?9:t)}}
+L.sort((a,b)=>a-b);console.log('sams',L.length,'mediana',(1000*L[L.length>>1]).toFixed(0),'ms p95',(1000*L[Math.floor(L.length*.95)]).toFixed(0),'máx',(1000*L[L.length-1]).toFixed(0),'más de 80 ms tarde',L.filter(x=>x>.08).length);

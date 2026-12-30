@@ -1,0 +1,1270 @@
+x = foo + 1
+---
+writeInfoLine: 1 +
+---
+writeInfoLine: "abc
+---
+Foo bar
+---
+Foo bar...
+---
+Foo bar: 1, "a"
+---
+Foo bar:1
+---
+Foo bar : 1
+---
+Foo bar... 1 2 
+---
+Foo bar 
+---
+Var = 3
+---
+_x = 3
+---
+ARGS a b
+---
+"ooTextFile"
+---
+if 1
+ writeInfoLine: "a"
+---
+if 0
+ writeInfoLine: "a"
+---
+if undefined
+endif
+---
+if 1 / 0
+endif
+---
+if "a"
+endif
+---
+if 0
+elsif 0
+else
+ writeInfoLine: "else"
+endif
+if 2
+ appendInfoLine: "dos"
+elsif foo
+else
+endif
+if 0
+elif 1
+ appendInfoLine: "elif"
+endif
+if 0 ; comentario
+elsif 1 ; otro
+ if 1
+  appendInfoLine: "dentro"
+ endif ; x
+endif
+---
+if 0
+elsif 0
+ writeInfoLine: "a"
+---
+if 1
+else x
+endif
+---
+if 0
+endif x
+---
+else
+---
+elsif 1
+---
+endfor
+---
+endwhile
+---
+until 0
+---
+endproc
+---
+for i from 1
+endfor
+---
+for to 3
+endfor
+---
+for i to 0
+---
+for i from 3 to 5
+ appendInfoLine: i
+endfor
+appendInfoLine: i
+for i to 3
+ for j to i
+  appendInfo: i, j, " "
+ endfor
+endfor
+for i from 5 to 1
+ appendInfoLine: "nunca"
+endfor
+appendInfoLine: i
+n = 3
+for k to n
+ n = 2
+ appendInfoLine: k
+endfor
+---
+for i to 2
+endfor x
+---
+i = 0
+while i < 3
+ i += 1
+ appendInfoLine: i
+endwhile
+repeat
+ i -= 1
+ appendInfoLine: i
+until i = 0
+while 0
+ while 1
+ endwhile
+endwhile
+appendInfoLine: "fin"
+---
+while 0
+---
+procedure x
+---
+@noexiste
+---
+@noexiste: 1
+---
+@
+---
+call noexiste
+---
+call
+---
+call p 1
+procedure p
+endproc
+---
+call p
+procedure p a
+endproc
+---
+call p 1+2 hola "dos  palabras" resto de todo
+procedure p a b$ c$ d$
+ appendInfoLine: a, "|", b$, "|", c$, "|", d$
+endproc
+---
+call p(3)
+procedure p(a)
+ appendInfoLine: a
+endproc
+---
+call p 3 4
+procedure p .a .b
+ .c = .a + .b
+endproc
+appendInfoLine: p.c, p.a
+---
+@p(1, 2)
+@p: 3, 4
+@p (5, 6)
+@ p: 7, 8
+procedure p (.a, .b)
+ appendInfoLine: .a, " ", .b
+endproc
+---
+@p: { 1, 2 }, {{ 1, 2 }, { 3, 4 }}, { "a", "b" }, "x""y"
+procedure p: .v#, .m##, .s$#, .t$
+ appendInfoLine: .v#, .m##, .s$#, .t$
+endproc
+appendInfoLine: p.v#
+---
+@p: 1
+procedure p: .a, .b
+ appendInfoLine: .a, .b
+endproc
+---
+@p: 1, 2
+procedure p: .a
+ appendInfoLine: .a
+endproc
+---
+@p: "a"
+procedure p: .a
+endproc
+---
+@p: “curva”
+procedure p: .a$
+ appendInfoLine: .a$
+endproc
+---
+@p: 1 +
+procedure p: .a
+endproc
+---
+@p: 3
+procedure p: .n
+ appendInfoLine: .n
+ if .n > 0
+  @p: .n - 1
+ endif
+endproc
+---
+procedure p
+ @p
+endproc
+@p
+---
+@p x
+procedure p
+endproc
+---
+procedure a
+endproc
+procedure a
+endproc
+writeInfoLine: 1
+---
+label a
+label a
+---
+goto fin
+writeInfoLine: "no"
+label fin
+appendInfoLine: "sí"
+---
+i = 0
+label otra
+i += 1
+appendInfoLine: i
+goto otra i < 3
+---
+goto nada
+---
+goto  1
+---
+label = 3
+---
+writeInfoLine: 1
+exit
+appendInfoLine: 2
+---
+exit mensaje de salida
+---
+exitScript: "adiós ", 3
+---
+exitScript ()
+---
+exitScript: 
+---
+exit
+---
+assert 1 = 1
+assert 1 = 2
+---
+assert undefined
+---
+asserterror Unknown variable
+x = foo
+writeInfoLine: "bien"
+---
+asserterror otra cosa
+x = foo
+---
+asserterror nada
+x = 1
+x = 2
+---
+nocheck Foo
+writeInfoLine: "sigue"
+x = nocheck Foo
+appendInfoLine: x
+x$ = nocheck Foo
+appendInfoLine: "[", x$, "]"
+---
+nowarn Foo
+---
+noprogress Foo
+---
+x = 1
+... + 2
+... + 3
+writeInfoLine: x
+---
+x = 1
+... + foo
+---
+x# = { 1, 2,
+...3 }
+writeInfoLine: x#
+---
+echo hola 'x'
+print abc
+printline
+printline def
+printtab
+print 'tab$'z'newline$'
+x = 1/3
+printline 'x' 'x:2' 'x:3%' 'x:0'
+s$ = "texto"
+printline <'s$'> 'noexiste' it's 'x
+---
+x = 5
+inc x
+inc x
+dec x
+writeInfoLine: x
+---
+x += 1
+---
+x = 3
+x += 1
+x -= 2
+x *= 10
+x /= 4
+writeInfoLine: x
+x /= 0
+appendInfoLine: x
+x += 1
+appendInfoLine: x
+---
+x$ += "a"
+---
+x$ = "a"
+x$ += "b"
+writeInfoLine: x$
+x$ = 3
+---
+x = "a"
+---
+x$ = 
+---
+x = 
+---
+x$ + "a"
+---
+x$ "a"
+---
+x "a"
+---
+x
+---
+x$
+---
+x#
+---
+x# "a"
+---
+x##
+---
+x$#
+---
+e = 3
+---
+pi = 3
+---
+undefined = 3
+---
+stopwatch = 3
+---
+all = 3
+---
+for = 3
+---
+a [1] = 5
+a [2, 3] = 6
+a ["x"] = 7
+a$ ["y", 1] = "ocho"
+writeInfoLine: a [1], a [2, 3], a ["x"], a$ ["y", 1]
+a [1] += 2
+appendInfoLine: a [1]
+appendInfoLine: a [9]
+---
+a [1 = 5
+---
+a [{ 1, 2 }] = 5
+---
+a [1]
+---
+a [1] =
+---
+a$ [1] = 5
+---
+v# = { 1, 2, 3 }
+v# [2] = 20
+v# [3] += 1
+v# [1] *= 7
+v# [1] -= 1
+v# [2] /= 4
+writeInfoLine: v#
+v# += 1
+appendInfoLine: v#
+v# -= { 1, 1, 1 }
+appendInfoLine: v#
+v# *= 2
+v# /= 3
+appendInfoLine: v#
+v# ~ self * 10 + col
+appendInfoLine: v#
+v# ~ if col = 1 then 0 else self [col - 1] + 1 fi
+appendInfoLine: v#
+---
+v# = { 1, 2 }
+v# *= { 1, 2 }
+---
+v# = { 1, 2 }
+v# += { 1, 2, 3 }
+---
+v# = { 1, 2 }
+v# -= { 1, 2, 3 }
+---
+v# = { 1, 2 }
+v# += "a"
+---
+v# = { 1, 2 }
+v# ~ foo
+---
+v# = { 1, 2 }
+v# ~
+---
+v# ~ 3
+---
+v# += 3
+---
+v# = { 1, 2 }
+v# [0] = 1
+---
+v# = { 1, 2 }
+v# [3] = 1
+---
+v# = { 1, 2 }
+v# ["a"] = 1
+---
+v# = { 1, 2 }
+v# [1.4] = 9
+v# [1.5] = 8
+writeInfoLine: v#
+v# [undefined] = 1
+---
+v# [1] = 1
+---
+v# = { 1, 2 }
+v# [1] 3
+---
+v# = { 1, 2 }
+v# [1] =
+---
+v# = { 1, 2 }
+v# [1 = 3
+---
+v# = 3
+---
+v# = "a"
+---
+v# = {{ 1 }}
+---
+m## = {{ 1, 2, 3 }, { 4, 5, 6 }}
+m## [1, 2] = 20
+m## [2, 3] += 0.5
+m## [2, 1] *= 2
+m## [1, 1] -= 9
+m## [1, 3] /= 7
+writeInfoLine: m##
+m## += 1
+m## -= m##
+appendInfoLine: m##
+m## ~ row * 10 + col
+appendInfoLine: m##
+m## *= m##
+appendInfoLine: m##
+m## /= 10
+appendInfoLine: m##
+appendInfoLine: m## [1, 2], m##[2,3]
+---
+m## = {{ 1, 2 }, { 3 }}
+---
+m## = {{ 1, 2 }}
+m## += {{ 1 }}
+---
+m## = {{ 1, 2 }}
+m## -= {{ 1 }}
+---
+m## = {{ 1, 2 }}
+m## *= {{ 1 }}
+---
+m## = {{ 1, 2 }}
+m## /= {{ 1 }}
+---
+m## = {{ 1, 2 }}
+m## [2, 1] = 1
+---
+m## = {{ 1, 2 }}
+m## [1, 3] = 1
+---
+m## = {{ 1, 2 }}
+m## [0, 3] = 1
+---
+m## = {{ 1, 2 }}
+m## [1] = 1
+---
+m## = {{ 1, 2 }}
+m## [1, "a"] = 1
+---
+m## [1, 1] = 1
+---
+m## ~ 1
+---
+m## += 1
+---
+m## = {{ 1, 2 }}
+m## += { 1, 2 }
+---
+m## = 3
+---
+s$# = { "a", "bc" }
+s$# [2] = "z"
+writeInfoLine: s$#, s$# [1], size (s$#)
+s$# [3] = "x"
+---
+s$# = { "a" }
+s$# [0] = "x"
+---
+s$# = { "a" }
+s$# [1] = 3
+---
+s$# [1] = "a"
+---
+s$# = { 1, 2 }
+---
+s$# = "a"
+---
+s$# += "a"
+---
+s$# = { "a", 2 }
+---
+v# = { 1, "a" }
+---
+v# = { }
+---
+v# = zero# (0)
+writeInfoLine: "[", v#, "]", size (v#)
+---
+form a
+endform
+writeInfoLine: 1
+---
+form a
+---
+form a
+ real x 1
+---
+form a
+ cosa x 1
+endform
+---
+form a
+ real
+endform
+---
+form a
+ real x 1
+endform
+writeInfoLine: x
+---
+form: "a"
+ comment: "nada"
+endform
+writeInfoLine: 1
+---
+form: a
+endform
+---
+form: "a
+endform
+---
+form: "a" b
+endform
+---
+form: "a"
+ real: x, 1
+endform
+---
+form: "a"
+ real: "x, 1
+endform
+---
+form: "a"
+ real: "x" 1
+endform
+---
+form: "a"
+ real: "x", 1
+endform
+---
+form: "a"
+ real: 3, "x", "1"
+endform
+---
+form: "a"
+ text: 3 "x", "1"
+endform
+---
+form: "a"
+ choice: "x", "1"
+endform
+---
+form: "a"
+ real: "x", "1" z
+endform
+---
+form: "a"
+ realvector: "x", "1", "2 3"
+endform
+---
+form: "a"
+ realvector: "x", (whitespace-separated), "2 3"
+endform
+---
+form: "a"
+ realvector x 1 2 3
+endform
+---
+form: "a"
+ real: "x", "1
+endform
+---
+evaluate ("3")
+---
+x = evaluate ("3 + 4")
+writeInfoLine: x
+x$ = evaluate$ ("""a"" + ""b""")
+appendInfoLine: x$
+x# = evaluate# ("{ 1, 2 }")
+appendInfoLine: x#
+x## = evaluate## ("{{ 1, 2 }}")
+appendInfoLine: x##
+x$# = evaluate$# ("{ ""p"", ""q"" }")
+appendInfoLine: x$#
+x = evaluate_nocheck ("foo")
+appendInfoLine: x
+x = evaluate ("foo")
+---
+x = evaluate ("""a""")
+---
+x$ = evaluate$ ("3")
+---
+runScript: "noexiste.praat"
+---
+include noexiste.praat
+---
+execute noexiste.praat 1 2
+---
+select all
+minus all
+---
+select 5
+---
+select Sound abc
+---
+select Foo abc
+---
+select Sound
+---
+plus 3
+---
+minus 3
+---
+.Sound a
+---
+selectObject: 3
+---
+selectObject: "Sound a"
+---
+selectObject: "Sound"
+---
+selectObject ()
+writeInfoLine: numberOfSelected ()
+appendInfoLine: selected ()
+---
+removeObject: 1
+---
+plusObject: "Sound x"
+---
+x = selected ("Sound")
+---
+x$ = selected$ ()
+---
+x$ = selected$ ("Sound")
+---
+x# = selected# ()
+writeInfoLine: "[", x#, "]"
+---
+x# = selected# ("Sound")
+writeInfoLine: numberOfSelected ("Sound")
+x = numberOfSelected ("Foo")
+---
+x = object [3].nx
+---
+x = object ["Sound a"].nx
+---
+x = Sound_a.nx
+---
+x = Sound_a [3]
+---
+x = object [1, 2]
+---
+x = self
+---
+x = self [1]
+---
+x = col
+---
+x = nrow
+---
+x = x
+---
+x = y$
+---
+x$ = y$
+---
+x = y [1]
+---
+x = y# [1]
+---
+v# = { 1, 2 }
+x = v# [3]
+---
+v# = { 1, 2 }
+x = v# [0]
+---
+v# = { 1, 2 }
+x = v# ["a"]
+---
+v# = { 1, 2 }
+x = v# [1, 2]
+---
+m## = {{ 1, 2 }}
+x = m## [3, 1]
+---
+m## = {{ 1, 2 }}
+x = m## [1, 3]
+---
+m## = {{ 1, 2 }}
+x = m## [1]
+---
+m## = {{ 1, 2 }}
+x = m## [0, 1]
+---
+s$# = { "a" }
+x$ = s$# [2]
+---
+s$# = { "a" }
+x$ = s$# [0]
+---
+s$# = { "a" }
+x$ = s$# [1, 2]
+---
+x = 3 $
+---
+x = 3 4
+---
+x = (3
+---
+x = 3)
+---
+x = 3, 4
+---
+x = if 1 then 2
+---
+x = if 1 then 2 else 3
+---
+x = foo (3)
+---
+x = sin 3
+---
+x = sin
+---
+x = sin (3
+---
+x = sin (1, 2)
+---
+x = "a" + 1
+---
+x = 1 + "a"
+---
+x$ = "a" * 2
+---
+x$ = "a" - 1
+---
+x = "a" < 1
+---
+x = not "a"
+---
+x = - "a"
+---
+x = @a
+---
+x = 3 @ 4
+---
+x = 3 & 4
+---
+x = 3 | 4
+---
+x = 1..2
+---
+x = 1.2.3
+---
+x = 1e
+---
+x = 1e5x
+---
+x = .5
+---
+x = 5.
+writeInfoLine: x
+---
+x = Foo
+---
+x = foo.bar
+---
+x = object
+---
+x = 'a'
+---
+x = "a" "b"
+---
+x = a b
+---
+x$ = "a""b"
+writeInfoLine: x$
+---
+x$ = “a "b" c”
+writeInfoLine: x$
+---
+x$ = “abc
+---
+writeFile: "x.txt", 1
+---
+appendFileLine: "x.txt", 1
+---
+writeFileLine: "x.txt", 1
+---
+deleteFile: "x.txt"
+---
+createFolder: "x"
+---
+runSystem: "echo hola"
+---
+runSystem_nocheck: "echo hola"
+---
+x$ = runSystem$: "echo hola"
+---
+runSubprocess: "cmd.exe", "/c", "echo"
+---
+x$ = runSubprocess$ ("cmd.exe", "/c", "echo")
+---
+writeFile: 3
+---
+stopwatch
+x = stopwatch
+writeInfoLine: x < 1
+---
+x$ < noexiste.txt
+---
+x$ = readFile$ ("noexiste.txt")
+---
+x$# = readLinesFromFile$# ("noexiste.txt")
+---
+x = readFile ("noexiste.txt")
+---
+x# = readFile# ("noexiste.txt")
+---
+x## = readFile## ("noexiste.txt")
+---
+Read from file: "noexiste.Sound"
+---
+Read from file... noexiste.Sound
+---
+x$ = Foo bar
+---
+x# = Foo bar
+---
+x$# = Foo bar
+---
+x## = Foo bar
+---
+x = Foo bar
+---
+writeInfo: "a"
+appendInfo: "b", 1, 2.5, undefined
+appendInfoLine ()
+appendInfoLine: { 1, 2 }, "x", {{ 1, 2 }, { 3, 4 }}, "y", { "a", "b" }
+writeInfoLine ()
+writeInfoLine: info$ ()
+clearinfo
+appendInfoLine: "z"
+appendInfoLine: "[", info$ (), "]"
+---
+writeInfoLine: praatVersion, praatVersion$, windows, unix, macintosh, praat_64bit, praat_32bit, left, right, mono, stereo, all, average, newline$, "|", tab$, "|"
+appendInfoLine: homeDirectory$, preferencesDirectory$, temporaryDirectory$
+---
+writeInfoLine: appName$ (), appVersion$ (), appVersion (), appYear (), appMonth$ (), appMonth (), appDay ()
+---
+writeInfoLine: variableExists ("x")
+x = 3
+appendInfoLine: variableExists ("x")
+x$ = "a"
+appendInfoLine: variableExists ("x$"), variableExists ("x#")
+---
+x = 3
+Rename: "a"
+---
+editor
+---
+editor abc
+---
+endeditor
+---
+filedelete
+---
+execute
+---
+text$ = "it''s"
+writeInfoLine: text$
+a = 5
+b$ = "'a'"
+appendInfoLine: b$, 'a' + 1
+c$ = "a"
+appendInfoLine: 'c$'
+---
+# comentario
+! otro
+; otro
+x = 3 ; con comentario
+writeInfoLine: x
+writeInfoLine: "a;b" ; c
+---
+x = 3
+  x = x + 1
+	x = x + 1
+writeInfoLine: x
+---
+x.y = 3
+x.y$ = "a"
+.z = 4
+writeInfoLine: x.y, x.y$, .z
+---
+Écoute = 3
+---
+él = 3
+writeInfoLine: él
+---
+x = 1 ; ok
+if x = 1 and foo = 2
+endif
+---
+x = 0
+if x = 1 and foo = 2
+endif
+---
+nombre$ = "x"
+'nombre$' = 7
+writeInfoLine: x
+---
+asynchronous Foo
+---
+sort: 3
+---
+x = random_initializeWithSeedUnsafelyButPredictably (5)
+writeInfoLine: randomUniform (0, 1), " ", randomGauss (0, 1), " ", randomInteger (1, 100), " ", randomPoisson (4), " ", randomBernoulli (0.5), " ", randomGamma (2, 3), " ", randomBinomial (0.3, 20)
+a# = randomGauss# (5, 0, 1)
+appendInfoLine: a#
+appendInfoLine: shuffle# ({ 1, 2, 3, 4, 5 })
+appendInfoLine: randomUniform## (2, 2, 0, 1)
+appendInfoLine: randomInteger# (5, 1, 10)
+appendInfoLine: shuffle$# ({ "a", "b", "c", "d" })
+---
+x = do ("Foo...", 1)
+---
+x$ = do$ ("Foo")
+---
+do ()
+---
+do (3)
+---
+do: 3, 4
+---
+writeInfoLine: 1 + evaluate ("3")
+---
+x = 3 + evaluate ("""a""")
+---
+writeInfoLine: evaluate$ ("foo$")
+---
+x$ = "Foo"
+'x$'
+---
+x = 3
+'x' = 4
+---
+x# = { 1, 2, 3 }
+for i to size (x#)
+ appendInfoLine: x# [i], if x# [i] > 1 then " sí" else " no" fi
+endfor
+---
+if 1
+ for i to 2
+  if i = 1
+   goto fuera
+  endif
+ endfor
+endif
+label fuera
+appendInfoLine: i
+---
+i = 0
+while 1
+ i = i + 1
+ if i > 5
+  goto fin
+ endif
+endwhile
+label fin
+appendInfoLine: i
+---
+if 1 
+ appendInfoLine: "a"
+endif 
+for i to 2 
+endfor 
+---
+for i to 2;c
+ appendInfoLine: i
+endfor
+---
+for i to "a"
+endfor
+---
+for i$ to 3
+endfor
+---
+while undefined
+ appendInfoLine: "x"
+ exit
+endwhile
+---
+x$ = "áé" + newline$ + tab$ + "ñ"
+writeInfoLine: x$, length (x$)
+---
+writeInfoLine: fixed$ ({ 1.25, 2 }, 1), string$ ({ 1, 2 })
+---
+writeInfoLine: 1;2
+---
+writeInfoLine: "a" ; "b"
+---
+writeInfoLine: 0x1F, " ", 1e3, " ", 1E+3, " ", 007
+---
+writeInfoLine: Foo_bar
+---
+Foo_bar [1] = 3
+---
+@p: 1; comentario
+procedure p: .a
+ appendInfoLine: .a
+endproc ; fin
+---
+@p: 1, 2,
+procedure p: .a, .b
+ appendInfoLine: .a, .b
+endproc
+---
+@p.q: 1
+procedure p.q: .a
+ appendInfoLine: .a, p.q.a
+endproc
+---
+procedure p: a$, .b
+ appendInfoLine: a$, .b
+endproc
+@p: "x", 1
+appendInfoLine: a$
+---
+procedure
+endproc
+@p
+---
+form a
+ word x
+ sentence y
+ positive z -1
+ integer w 1.5
+endform
+---
+include
+---
+nocheck
+---
+nocheck  Foo
+---
+clearinfo x
+---
+printline: 3
+---
+echo
+---
+print
+---
+writeInfoLine
+---
+writeInfoLine "a"
+---
+appendInfoLine "a"
+---
+x =: 3
+---
+x == 3
+---
+x = = 3
+---
+x# [1, 2] = 3
+---
+x# = { 1, 2 }
+y# = x#
+y# [1] = 9
+writeInfoLine: x#, "|", y#
+x# = x# + y#
+appendInfoLine: x#
+---
+x## = zero## (2, 2)
+y## = x##
+y## += 1
+writeInfoLine: x##
+writeInfoLine: y##
+---
+a$ = "x"
+a$ [a$] = "y"
+writeInfoLine: a$ ["x"], a$ [a$]
+---
+a$ [3] += "y"
+---
+a$ [3] = "x"
+a$ [3] += "y"
+writeInfoLine: a$ [3]
+---
+writeInfoLine: "a"
+runScriptWithForm: "noexiste.praat"
+---
+runScriptWithForm: 3
+---
+runScriptWithForm: "a", 2
+---
+runNotebook ()
+---
+runNotebook: 3
+---
+appendFile: "x.txt", 1
+---
+createDirectory: "x"
+---
+moveAndOrRenameFile: "x", "y"
+---
+moveAndOrRenameFile: "x"
+---
+setWorkingDirectory: "noexiste"
+---
+setWorkingDirectory: ".."
+writeInfoLine: fileNames$# ("*.noexiste"), "|"
+---
+x = tryToAppendFile ("x")
+---
+x$ > x.txt
+---
+x$ = "a"
+x$ < 
+---
+writeInfoLine: clock () > 0, " ", length (date_utc_iso$ ()), " ", size (date_utc# ()), " ", clock (1)
+---
+x = random_initializeWithSeedUnsafelyButPredictably (7)
+writeInfoLine: randomUniform# (3, 0, 1), "|", randomBernoulli# (6, 0.5), "|", randomInteger## (2, 3, 1, 9), "|", randomGauss## (2, 2, 0, 1), "|", randomGamma# (3, 2, 1), "|", randomGamma## (2, 2, 0.5, 1), "|", randomImax ({ 0.1, 5, 0.3 })
+x = random_initializeSafelyAndUnpredictably ()
+---
+writeInfoLine: randomGamma (-1, 2)
+---
+writeInfoLine: randomUniform# (-1, 0, 1)
+---
+writeInfoLine: chooseReadFile$ ()
+---
+askForTrust (1)
+beginPause: "x"
+option: "a"
+---
+beginPause: "x"
+nocheck option: "a"
+real: "A", 1
+---
+beginPause: "x"
+choice: "C", 5
+option: "a"
+b = endPause: "Si", 1
+appendInfoLine: b
+---
+beginPause: "x"
+real: "C", "1"
+option: "z"
+---
+beginPause: "x"
+heading: "h"
+comment: "c"
+boolean: "b", "yes"
+text: 0, "C", "1"
+realvector: -1, "C", "(formula)", "1"
+naturalvector: "C", "(ranges)", {1, 2}
+optionmenu: "o", 1
+option: "p"
+option: "q"
+writeInfoLine: 3
+---
+beginPause: "x"
+beginPause: "y"
+---
+beginPause: 3
+---
+beginPause ("a", "b")
+---
+heading: "h"
+---
+nocheck endPause: "Si", 1
+writeInfoLine: 2
+---
+appendInfoLine: "antes"
+beginPause: "x"
+nocheck endPause: "Si", 1
+appendInfoLine: "tras"
+---
+for i to 3
+beginPause: "x"
+appendInfoLine: i
+if endPause ("a", 1) = 1
+appendInfoLine: 9
+endif
+endfor
+---
+procedure p: .x
+beginPause: "x"
+appendInfoLine: .x
+.b = endPause: "a", "b", 2, 0
+appendInfoLine: .b
+endproc
+@p: 4
+appendInfoLine: "no"
+---
+beginPause: "x"
+endPause: "a", 1, 2, 3
+---
+pauseScript: "x", 1, {1, 2}
+pause hola
+pause
+writeInfoLine: "sigue"
+---

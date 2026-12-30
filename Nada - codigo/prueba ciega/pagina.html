@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prueba a ciegas de Nāda</title>
+<style>
+:root{--bg:#28345c;--deep:#10172f;--cr:#fdf3e3;--or:#ffc94d;--ln:color-mix(in srgb,var(--cr) 24%,transparent);--sv:color-mix(in srgb,var(--cr) 76%,transparent);--t:"Palatino Linotype","Book Antiqua",Palatino,"Noto Serif",serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--deep);color:var(--cr);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid var(--ln);border-radius:8px;min-height:46px;padding:9px 18px}button:hover:not(:disabled){background:color-mix(in srgb,var(--cr) 10%,transparent)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}[hidden]{display:none!important}
+main{max-width:760px;margin:0 auto;padding:28px 24px 56px}h1{font:400 34px/1.15 var(--t);margin:0 0 20px}h2{font:400 25px/1.25 var(--t);margin:0 0 10px}h3{font:400 20px/1.3 var(--t);margin:26px 0 8px}p{margin:0 0 12px;max-width:62ch}
+.pri{background:var(--or);color:#2a1408;font-weight:600;border:0;padding:12px 28px}.pri:hover:not(:disabled){background:#ffd673}
+.sv{color:var(--sv)}#caja{background:var(--bg);border-radius:14px;padding:26px 28px}.fila{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.fila button[aria-pressed=true]{background:var(--cr);color:var(--deep);border-color:var(--cr)}
+#pista{height:8px;border-radius:4px;background:var(--ln);margin:16px 0 4px;overflow:hidden}#pista i{display:block;height:100%;width:0;background:var(--or)}
+.pie{display:flex;justify-content:space-between;gap:12px;margin-top:26px;align-items:center;flex-wrap:wrap}textarea{width:100%;background:var(--deep);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;min-height:64px}
+#num{font:400 60px/1 var(--t);margin:0 0 6px}ol{padding:0;margin:0;list-style:none}li{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;border-top:1px solid var(--ln);padding:10px 0}li small{display:block;color:var(--sv)}li button{padding:6px 0;width:46px;min-height:44px}
+@media(max-width:520px){main{padding:20px 14px 40px}#caja{padding:20px 16px}.fila.dosb button{flex:1 1 100%}}
+</style></head><body><main><h1>Prueba a ciegas</h1><div id="caja" aria-live="polite"></div></main>
+<script id="datos" type="application/json">/*DATOS*/</script>
+<script>
+const D=JSON.parse(document.getElementById('datos').textContent),C=document.getElementById('caja'),clave=JSON.parse(atob(D.k).split('').map((c,i)=>String.fromCharCode(c.charCodeAt(0)^(37+i%11))).join(''));
+const mez=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const LL='nada-ciega-'+D.v;let E;try{E=JSON.parse(localStorage.getItem(LL))}catch(e){}
+if(!E||!Array.isArray(E.o)||E.o.some(i=>!D.a[i]))E={o:[...mez(Object.keys(D.a).filter(i=>D.p[i]===1)),...mez(Object.keys(D.a).filter(i=>D.p[i]===2))],r:{},n:-1};
+const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(E))}catch(e){}},au=new Audio();let son=null;
+const url={};const src=i=>url[i]||(url[i]=URL.createObjectURL(new Blob([Uint8Array.from(atob(D.a[i]),c=>c.charCodeAt(0))],{type:'audio/mpeg'})));
+const el=(h)=>{C.innerHTML=h;scrollTo(0,0)},$=s=>C.querySelector(s),n1=E.o.filter(i=>D.p[i]===1).length,n2=E.o.length-n1;
+const para=()=>{au.pause();son=null};
+function inicio(){para();el(`<h2>¿Se nota quién toca?</h2><p>Vas a oír ${E.o.length} fragmentos cortos. Unos vienen de una persona y otros los ha calculado Nāda. Usa auriculares.</p>
+<h3>Primero, ${n1} fragmentos de flauta</h3><p>La flauta es la misma en todos y siempre es artificial. Lo que cambia es el fraseo: unas veces sale de {{un cantante real||grabaciones de maestros, como Pandit Jasraj o Bhimsen Joshi}} y otras de Nāda. Fíjate en cómo se mueve la melodía.</p>
+<h3>Después, ${n2} fragmentos tal cual</h3><p>{{Trozos de grabaciones reales y de Nāda, igualados en volumen. Las grabaciones llevan voz humana y Nāda no, así que aquí adivinar es fácil. Importa más lo que te hacen sentir.||Rudra veena, unas veces grabada y otras calculada por Nāda. Todos llevan el mismo volumen y el mismo soplo de cinta. Aquí se compara el sonido entero.}}</p>
+<p class="sv">Son unos diez minutos. Puedes parar y seguir luego: se guarda en este navegador.</p><div class="pie"><button class="pri" id="va">${E.n>=0?'Seguir':'Empezar'}</button></div>`);$('#va').onclick=()=>{if(E.n<0)E.n=0;guarda();paso()}}
+const MOT=['Nota demasiado quieta','Demasiado regular','Adorno extraño','Corte brusco','Se siente vivo','Respira','Llega bien a las notas'];
+function paso(){para();if(E.n>=E.o.length)return fin();const i=E.o[E.n],p=D.p[i],r=E.r[i]||(E.r[i]={esc:0,mot:[]}),k=p===1?E.n+1:E.n+1-n1,N=p===1?n1:n2;
+ el(`<p class="sv">${p===1?'Flauta':'Tal cual'} · ${k} de ${N}</p><h2>${p===1?'¿De quién es este fraseo?':'¿Esto es una grabación o lo ha generado Nāda?'}</h2><button class="pri" id="oir">Escuchar</button><div id="pista"><i></i></div>
+ <div id="preg" ${r.esc||r.q!=null?'':'hidden'}><h3>Tu respuesta</h3><div class="fila dosb" id="q"><button data-v="1">${p===1?'De una persona':'Grabación real'}</button><button data-v="0">De Nāda</button></div>
+ <h3>¿Cómo de seguro estás?</h3><div class="fila" id="s"><button data-v="0">Lo adivino</button><button data-v="1">Me inclino</button><button data-v="2">Seguro</button></div>
+ ${p===2?'<h3>¿Cuánto te lleva a la India?</h3><div class="fila" id="i">'+[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} de 5">${v}</button>`).join('')+'</div><p class="sv">1 es nada; 5, del todo.</p>':''}
+ <h3>¿Qué te lo dijo? (opcional)</h3><div class="fila" id="m">${MOT.map((t,j)=>`<button data-v="${j}">${t}</button>`).join('')}</div><textarea id="t" aria-label="Notas" placeholder="Por ejemplo: en el segundo 6 la nota suena congelada"></textarea></div>
+ <div class="pie"><button id="at" ${E.n?'':'disabled'}>Anterior</button><button class="pri" id="sg" disabled>Siguiente</button></div>`);
+ const b=$('#oir');b.onclick=()=>{if(son){para();b.textContent='Escuchar otra vez';return}au.src=src(i);son=i;au.play();b.textContent='Parar'};
+ au.ontimeupdate=()=>{const x=$('#pista i');if(x&&son===i)x.style.width=100*au.currentTime/(au.duration||1)+'%';if(son===i&&au.currentTime>5&&$('#preg').hidden)$('#preg').hidden=false};
+ au.onended=()=>{son=null;r.esc++;guarda();b.textContent='Escuchar otra vez';$('#preg').hidden=false};
+ const listo=()=>$('#sg').disabled=!(r.q!=null&&r.s!=null&&(p===1||r.i));
+ for(const id of['q','s','i']){const g=$('#'+id);if(!g)continue;const pin=()=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',r[id]!=null&&+x.dataset.v===r[id]));pin();g.onclick=e=>{if(e.target.dataset.v==null)return;r[id]=+e.target.dataset.v;guarda();pin();listo()}}
+ const pm=()=>$('#m').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',r.mot.includes(+x.dataset.v)));pm();$('#m').onclick=e=>{const v=+e.target.dataset.v;if(e.target.dataset.v==null)return;r.mot=r.mot.includes(v)?r.mot.filter(x=>x!==v):[...r.mot,v];guarda();pm()};
+ $('#t').value=r.t||'';$('#t').oninput=e=>{r.t=e.target.value;guarda()};listo();$('#at').onclick=()=>{E.n--;guarda();paso()};$('#sg').onclick=()=>{E.n++;guarda();paso()}}
+/* probabilidad de acertar k o más de n lanzando una moneda */
+const cola=(k,n)=>{let s=0;for(let j=k;j<=n;j++){let c=1;for(let q=0;q<j;q++)c=c*(n-q)/(q+1);s+=c}return s/2**n};
+function resumen(){const F=E.o.filter(i=>D.p[i]===1),G=E.o.filter(i=>D.p[i]===2),real=i=>clave[i][0]===1,ac=i=>(E.r[i].q===1)===real(i),me=(L)=>L.length?L.reduce((a,i)=>a+E.r[i].i,0)/L.length:0;
+ return{F,G,real,ac,f:F.filter(ac).length,pasa:F.filter(i=>!real(i)&&E.r[i].q===1).length,duda:F.filter(i=>real(i)&&E.r[i].q===0).length,nn:F.filter(i=>!real(i)).length,g:G.filter(ac).length,iR:me(G.filter(real)),iN:me(G.filter(i=>!real(i)))}}
+function texto(){const R=resumen();return['Prueba a ciegas de Nāda ('+D.v+')',`Flauta: ${R.f} de ${R.F.length} aciertos. Nāda pasó por persona ${R.pasa} de ${R.nn}; la persona pasó por Nāda ${R.duda} de ${R.F.length-R.nn}.`,`Tal cual: ${R.g} de ${R.G.length} aciertos. India: grabaciones ${R.iR.toFixed(1)}, Nāda ${R.iN.toFixed(1)}.`,'',...E.o.map((i,n)=>{const r=E.r[i];return`${n+1}. ${clave[i][1]} | dijo ${r.q?'persona':'Nāda'} | seguridad ${r.s}/2${r.i?' | India '+r.i:''} | escuchas ${r.esc}${r.mot.length?' | '+r.mot.map(m=>MOT[m]).join(', '):''}${r.t?' | «'+r.t.replace(/\s+/g,' ')+'»':''}`})].join('\n')}
+function fin(){para();const R=resumen(),n=R.F.length,p=cola(R.f,n),q=cola(n-R.f,n),v=p<.05?'Distingues el fraseo de Nāda del de una persona. Lo que marcaste dice qué hay que corregir.':q<.05?'Los distingues, pero al revés: el fraseo de Nāda te suena más humano.':'Con estos aciertos no se puede afirmar que los distingas: el azar también los daría.';
+ el(`<h2>Fraseo de flauta</h2><p id="num">${R.f} de ${n}</p><p>${v}</p><p>Nāda pasó por una persona ${R.pasa} de ${R.nn} veces. El cantante real pasó por Nāda ${R.duda} de ${n-R.nn}.</p><p class="sv">Al azar se aciertan ${n/2}. Hacen falta 10 o más para descartar la suerte. {{Es una sola persona y un solo raga, Malkauns.||Es la opinión de una sola persona.}}</p>
+ <h3>{{Fragmentos tal cual||Rudra veena}}</h3><p>${R.g} de ${R.G.length} aciertos.{{|| Hacen falta 7 o más para descartar la suerte.}} ¿Cuánto te llevaron a la India? Las grabaciones, ${R.iR.toFixed(1).replace('.',',')} de 5; Nāda, ${R.iN.toFixed(1).replace('.',',')}.</p>
+ <div class="fila" style="margin-top:20px"><button class="pri" id="cop">Copiar resultado</button><button id="baj">Guardar en un archivo</button><button id="otra">Repetir la prueba</button></div><p class="sv" id="msg" role="status">Pégaselo a Claude en el chat para la siguiente ronda de mejoras.</p>
+ <h3>Qué era cada uno</h3><ol>${E.o.map((i,k)=>`<li><button data-i="${i}" aria-label="Escuchar el fragmento ${k+1}">${k+1}</button><span>${clave[i][1]}<small>Dijiste: ${E.r[i].q?'persona':'Nāda'}</small></span><span>${R.ac(i)?'Acertaste':'Fallaste'}</span></li>`).join('')}</ol>`);
+ C.querySelector('ol').onclick=e=>{const i=e.target.dataset.i;if(!i)return;if(son===i)return para();au.ontimeupdate=au.onended=null;au.src=src(i);son=i;au.play()};
+ $('#cop').onclick=async()=>{try{await navigator.clipboard.writeText(texto());$('#msg').textContent='Copiado. Pégaselo a Claude en el chat.'}catch(e){$('#msg').textContent='No se pudo copiar. Usa «Guardar en un archivo».'}};
+ $('#baj').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+texto()],{type:'text/plain;charset=utf-8'}));a.download='Resultado prueba a ciegas.txt';a.click()};
+ $('#otra').onclick=()=>{if(confirm('Se borrarán tus respuestas y cambiará el orden. ¿Repetir?')){localStorage.removeItem(LL);location.reload()}}}
+inicio();
+</script></body></html>

@@ -1,0 +1,1012 @@
+# paginas/fon_Picture.txt, sacado de fon/manual_Picture.cpp de Praat 7.0.04 por generar/genera.py. No editar a mano.
+#
+# manual_Picture.cpp
+#
+# Copyright (C) 1992-2023,2025 Paul Boersma
+#
+# This code is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or (at
+# your option) any later version.
+#
+# This code is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this work. If not, see <http://www.gnu.org/licenses/>.
+Q	599
+################################################################################
+"Marks bottom every..."
+© Paul Boersma 2023
+
+See @@Marks left/right/top/bottom every...@.
+
+Examples of use:
+================
+################################################################################
+"Text bottom..."
+© Paul Boersma 2023
+
+See @@Text left/right/top/bottom...@.
+
+Examples of use:
+================
+################################################################################
+"Text top..."
+© Paul Boersma 2023
+
+See @@Text left/right/top/bottom...@.
+
+Examples of use:
+================
+
+################################################################################
+"World menu"
+© Paul Boersma 2023
+
+One of the menus of the @@Picture window@.
+
+Purpose
+=======
+To draw text, lines, curves or shapes.
+
+The coordinates for commands in the ##World menu# are to be specified as world coordinates,
+i.e. in the same coordinates as the latest drawing (e.g. seconds horizontally
+and pascals vertically) or as specified by the latest @@Axes...@ command.
+
+################################################################################
+"Draw rectangle..."
+© Paul Boersma 2023
+
+A command in the @@World menu@ of the @@Picture window@,
+to draw a rectangle bounded by the %x and %y points given,
+in the current colour and with the current line width and line type.
+
+The coordinates %x and %y are to be specified as world coordinates,
+i.e. in the same coordinates as the latest drawing (e.g. seconds horizontally
+and pascals vertically) or as specified by the latest @@Axes...@ command.
+
+################################################################################
+"Draw line..."
+© Paul Boersma 2023
+
+A command in the @@World menu@ of the @@Picture window@,
+to draw a line between the given %x and %y points,
+in the current colour and with the current line width and line type.
+
+The coordinates %x and %y are to be specified as world coordinates,
+i.e. in the same coordinates as the latest drawing (e.g. seconds horizontally
+and pascals vertically) or as specified by the latest @@Axes...@ command.
+
+################################################################################
+"Paint rectangle..."
+© Paul Boersma 2023
+
+A command in the @@World menu@ of the @@Picture window@,
+to fill a rectangle bounded by the given %x and %y points,
+with the given colour.
+
+The coordinates %x and %y are to be specified as world coordinates,
+i.e. in the same coordinates as the latest drawing (e.g. seconds horizontally
+and pascals vertically) or as specified by the latest @@Axes...@ command.
+
+################################################################################
+"Draw rounded rectangle..."
+© Paul Boersma 2023
+
+A command in the @@World menu@ of the @@Picture window@,
+to draw a rectangle bounded by the %x and %y points given,
+and with the given radius for rounding the corners (in millimetres),
+in the current colour and with the current line width and line type.
+
+The coordinates %x and %y are to be specified as world coordinates,
+i.e. in the same coordinates as the latest drawing (e.g. seconds horizontally
+and pascals vertically) or as specified by the latest @@Axes...@ command.
+
+################################################################################
+"Paint rounded rectangle..."
+© Paul Boersma 2023
+
+A command in the @@World menu@ of the @@Picture window@,
+to fill a rectangle bounded by the given %x and %y points,
+and with the given radius for rounding the corners (in millimetres),
+with the given colour.
+
+The coordinates %x and %y are to be specified as world coordinates,
+i.e. in the same coordinates as the latest drawing (e.g. seconds horizontally
+and pascals vertically) or as specified by the latest @@Axes...@ command.
+
+################################################################################
+"Black"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to black.
+
+################################################################################
+"Blue"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to blue.
+
+################################################################################
+"Colour..."
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings.
+
+You can specify the colour as one of the colour names in the Pen menu,
+or as a grey number betwene 0.0 (black) and 1.0 (white), or as a RGB sequence.
+
+In an RGB sequence you specify
+a red value between 0.0 (no red) and 1.0 (brightest red),
+a green value between 0.0 (no green) and 1.0 (brightest green),
+and a blue value between 0.0 (no blue) and 1.0 (brightest blue).
+For instance, {0,1,0} is green, {1,1,1} is white, or { 1, 0.5, 0.5 } is pink.
+
+################################################################################
+"Cyan"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to cyan.
+
+################################################################################
+"Pink"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to pink.
+
+################################################################################
+"Green"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to green.
+
+################################################################################
+"Grey"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to grey.
+
+################################################################################
+"Lime"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to lime.
+
+################################################################################
+"Magenta"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to magenta.
+
+################################################################################
+"Maroon"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to maroon.
+
+################################################################################
+"Navy"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to navy blue.
+
+################################################################################
+"Olive"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to olive green.
+
+################################################################################
+"Purple"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to purple.
+
+################################################################################
+"Red"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to red.
+
+################################################################################
+"Silver"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to silver (light grey).
+
+################################################################################
+"Teal"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to teal.
+
+################################################################################
+"Yellow"
+© Paul Boersma 2023
+
+A command in the @@Pen menu@ of the @@Picture window@,
+to set the colour of subsequent drawings to yellow.
+
+################################################################################
+"Helvetica"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font of subsequent drawings to Helvetica,
+or to s similar sans-serif font.
+
+################################################################################
+"Palatino"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font of subsequent drawings to Palatino,
+or to a similar serif font.
+
+################################################################################
+"Times"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font of subsequent drawings to Times,
+or to a similar serif font.
+
+################################################################################
+"Courier"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font of subsequent drawings to Courier,
+or to a similar fixed-width font.
+
+################################################################################
+"10"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font size of subsequent drawings to 10 points.
+
+################################################################################
+"12"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font size of subsequent drawings to 12 points.
+
+################################################################################
+"14"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font size of subsequent drawings to 14 points.
+
+################################################################################
+"18"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font size of subsequent drawings to 18 points.
+
+################################################################################
+"24"
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font size of subsequent drawings to 24 points.
+
+################################################################################
+"Font size..."
+© Paul Boersma 2023
+
+A command in the @@Font menu@ of the @@Picture window@,
+to set the font size of subsequent drawings to a specific number of points.
+
+################################################################################
+"Special symbols"
+© Paul Boersma 1997,1999,2003,2006,2007,2008,2025
+
+When drawing text into the @@Picture window@ or into the @@TextGridEditor@,
+you can use %%backslash trigraphs% to display various kinds of special symbols.
+You can usually also type the characters themselves, if your computer has an input method for them.
+
+
+European symbols
+================
+
+To get the symbol "\a^" (a-circumflex), you can type `\a^`, i.e.,
+a sequence of backslash + a + circumflex (this is three characters in total, hence the term %trigraph).
+In this way, you can get a hundred non-ASCII symbols that are used in the alphabets of many European languages:
+
+- \a^ `\a^`   \e^ `\e^`   \i^ `\i^`   \o^ `\o^`   \u^ `\u^`      \A^ `\A^`   \E^ `\E^`   \I^ `\I^`   \O^ `\O^`   \U^ `\U^`
+- \a` `\a```   \e` `\e```   \i` `\i```   \o` `\o```   \u` `\u```      \A` `\A```   \E` `\E```   \I` `\I```   \O` `\O```   \U` `\U```
+- \a" `\a"`   \e" `\e"`   \i" `\i"`   \o" `\o"`   \u" `\u"`      \A" `\A"`   \E" `\E"`   \I" `\I"`   \O" `\O"`   \U" `\U"`      \y" `\y"`   \Y" `\Y"`
+- \a' `\a'`   \e' `\e'`   \i' `\i'`   \o' `\o'`   \u' `\u'`      \A' `\A'`   \E' `\E'`   \I' `\I'`   \O' `\O'`   \U' `\U'`      \y' `\y'`   \Y' `\Y'`
+- \c' `\c'`   \n' `\n'`   \s' `\s'`   \z' `\z'`      \C' `\C'`   \N' `\N'`   \S' `\S'`   \Z' `\Z'`
+- \o: `\o:`   \u: `\u:`      \O: `\O:`   \U: `\U:`
+- \a~ `\a~`   \n~ `\n~`   \o~ `\o~`      \A~ `\A~`   \N~ `\N~`   \O~ `\O~`
+- \c< `\c<`   \d< `\d<`   \e< `\e<`   \g< `\g<`   \n< `\n<`   \r< `\r<`   \s< `\s<`   \t< `\t<`   \z< `\z<`   
+- \C< `\C<`   \D< `\D<`   \E< `\E<`   \G< `\G<`   \N< `\N<`   \R< `\R<`   \S< `\S<`   \T< `\T<`   \Z< `\Z<`
+- \d- `\d-`   \D- `\D-`
+- \ao `\ao`   \uo `\uo`      \Ao `\Ao`   \Uo `\Uo`
+- \a; `\a;`   \e; `\e;`      \A; `\A;`   \E; `\E;`
+- \c, `\c,`   \s, `\s,`   \t, `\t,`      \C, `\C,`   \S, `\S,`   \T, `\T,`
+- \ae `\ae`   \o/ `\o/`      \Ae `\Ae`   \O/ `\O/`
+- \l/ `\l/`   \ss `\ss`   \th `\th`   \z! `\z!`      \L/ `\L/`   \Th `\Th`   \Z! `\Z!`
+- \!d `\!d`   \?d `\?d`
+- \eu `\eu` %euro,   \Lp `\Lp` %%pound sterling%,   \Y= `\Y=` %yen,   \fd `\fd` %florin,   \c/ `\c/` %cent
+- \SS `\SS` %section,   \|| `\||` %pilcrow (%paragraph)
+- \co `\co` %copyright,   \re `\re` %registered,   \tm `\tm` %trademark
+- \a_ `\a_` %%feminine ordinal%,   \o_ `\o_` %%masculine ordinal%
+- \<< `\<<` %%left-pointing guillemet%,   \>> `\>>` %%right-pointing guillemet%
+
+
+Mathematical symbols
+====================
+- \.c `\.c` %%middle dot%,   \xx `\xx` %multiplication,   \:- `\:-` %division,   \/d `\/d` %%division slash%
+- \dg `\dg` %degree,   \'p `\'p` %prime (%minute),   \"p `\"p` %%double prime% (%second)
+- \-m `\-m` %minus,   \-- `\--` %%en-dash%,   \+- `\+-` %%plus-minus%
+- \<_ `\<_` %%less than or equal to%,   \>_ `\>_` %%greater than or equal to%,   \=/ `\=/` %%not equal to%
+- \no `\no` %%logical not%,   \an `\an` %%logical and%,   \or `\or` %%logical or%
+- \At `\At` %%for all%,   \Er `\Er` %%there exists%,   \.3 `\.3` %therefore
+- \oc `\oc` %%proportional to%,   \=3 `\=3` %%defined as% (or %%congruent modulo%),   \~~ `\~~` %%approximately equal to%
+- \Vr `\Vr` %%square root%
+- \<- `\<-`,   \-> `\->`,   \<> `\<>`
+- \<= `\<=`,   \=> `\=>`,   \eq `\eq`
+- \^| `\^|`,   \=~ `\=~` %%congruent to%,   \_| `\_|`
+- \NE `\NE`,   \SE `\SE`,   \SW `\SW`,   \NW `\NW`
+- \oo `\oo` %infinity,   \Tt `\Tt` %%up tack% (%%perpendicular to%)
+- \O| `\O|` %%empty set%,   \ni `\ni` %intersection, \uu `\uu` %union,   \c= `\c=` %%subset of%,   \e= `\e=` %%element of%
+- \dd `\dd` %%partial differential%
+- \ox `\ox` %%circled times%,   \o+ `\o+` %%circled plus%
+- \su `\su` %summation,   \in `\in` %integral
+
+
+Greek letters
+=============
+
+To get \ep\up\ro\et\ka\al, you type `\ep\up\ro\et\ka\al`.
+|  %alpha  | \al `\al` | \Al `\Al` 
+ |  %beta  | \be `\be` | \Be `\Be` 
+|  %gamma  | \ga `\ga` | \Ga `\Ga` 
+|  %delta  | \de `\de` | \De `\De` 
+| %epsilon | \ep `\ep` | \Ep `\Ep` 
+ |  %zeta  | \ze `\ze` | \Ze `\Ze` 
+|   %eta   | \et `\et` | \Et `\Et` 
+|  %theta  | \te `\te` | \Te `\Te` | \t2 `\t2` 
+ |  %iota  | \io `\io` | \Io `\Io` 
+|  %kappa  | \ka `\ka` | \Ka `\Ka` 
+ | %lambda | \la `\la` | \La `\La` 
+ |   %mu   | \mu `\mu` | \Mu `\Mu` 
+ |   %nu   | \nu `\nu` | \Nu `\Nu` 
+ |   %xi   | \xi `\xi` | \Xi `\Xi` 
+| %omicron | \on `\on` | \On `\On` 
+ |   %pi   | \pi `\pi` | \Pi `\Pi` | \o2 `\o2` 
+|   %rho   | \ro `\ro` | \Ro `\Ro` 
+|  %sigma  | \si `\si` | \Si `\Si` | \s2 `\s2` 
+|   %tau   | \ta `\ta` | \Ta `\Ta` 
+| %upsilon | \up `\up` | \Up `\Up` 
+|   %phi   | \fi `\fi` | \Fi `\Fi` | \f2 `\f2` 
+|   %chi   | \ci `\ci` | \Ci `\Ci` 
+|   %psi   | \ps `\ps` | \Ps `\Ps` 
+|  %omega  | \om `\om` | \Om `\Om` 
+
+
+Hebrew letters
+==============
+
+To get an alef, you type `\?+`.
+On Windows, you have to install international support to get the left-to-right order correct.
+|  %alef  | \?+ `\?+` 
+ |  %bet  | \B+ `\B+` 
+ | %gimel | \G+ `\G+` 
+ | %dalet | \D+ `\D+` 
+|   %he   | \H+ `\H+` 
+ |  %vav  | \V+ `\V+` 
+ | %zayin | \Z+ `\Z+` 
+ |  %het  | \X+ `\X+` 
+ |  %tet  | \Y+ `\Y+` 
+ |  %yod  | \J+ `\J+` 
+ |  %kaf  | \K+ `\K+` | \K% `\K%` 
+ | %lamed | \L+ `\L+` 
+ |  %mem  | \M+ `\M+` | \M% `\M%` 
+ |  %nun  | \N+ `\N+` | \N% `\N%` 
+| %samekh | \S+ `\S+` 
+|  %ayin  | \9+ `\9+` 
+|   %pe   | \P+ `\P+` | \P% `\P%` 
+ | %tsadi | \C+ `\C+` | \C% `\C%` 
+ |  %qof  | \Q+ `\Q+` 
+|  %resh  | \R+ `\R+` 
+|  %shin  | \W+ `\W+` 
+ |  %tav  | \T+ `\T+` 
+ | %hiriq | \?+\hI `\?+\hI` 
+ | %segol | \?+\sE `\?+\sE` | %tsere | \?+\cE `\?+\cE` 
+| %qamats | \?+\qA `\?+\qA` | %patah | \?+\pA `\?+\pA` 
+ | %holam | \?+\hO `\?+\hO` 
+| %qubuts | \?+\qU `\?+\qU` 
+| %dagesh or %maliq | \dq `\dq` 
+
+Combinations:
+| %%vav holam | \vO `\vO` 
+| %shuruq | \sU `\sU` 
+
+
+Phonetic symbols
+================
+
+See @@Phonetic symbols@
+
+
+Miscellaneous
+=============
+, \bs `\bs` %backslash,   \bu `\bu` %bullet
+, \cl `\cl` (%club),   \di `\di` (%diamond),   \he `\he` (%heart),   \sp `\sp` (%spade)
+, \pf `\pf` %%pointing finger%,   \f5 `\f5` %%flower-five%
+
+
+See also
+========
+
+@@Text styles@
+
+################################################################################
+"Text styles"
+© Paul Boersma 1996,2023,2025
+
+When drawing text into the @@Picture window@ or into an editor,
+you can use text styles other than regular Roman.
+
+Italic, bold, superscript, subscript
+====================================
+
+With the following symbols, you introduce stretches of text drawn in special styles:
+, `%`: the following letter will be italic.
+, `#`: the following letter will be bold.
+, `#%`: the following letter will be bold-italic.
+, `^`: the following letter will be superscript: `%m%c^2` gives %m%c^2.
+, `_`: the following letter will be subscript. Example: %F_0 is typed as `%F_0`.
+, `%%`: the following letters will be italic, until the following `%`:
+	, `Now %%you% try`   gives:   Now %%you% try.
+, The same goes for `##`, `^^`, and `__`.
+, `\s{...}`: small:
+	, `W\s{ARP}`   gives:   W\s{ARP}
+
+To draw a \%  or \#  or \^  or \_  symbol, you type “`\% `” or “`\# `” or “`\^ `” or “`\_ `”, respectively: a backslash, the symbol, and a space.
+
+See also
+========
+
+@@Special symbols@
+
+################################################################################
+"Phonetic symbols"
+© Paul Boersma 2004,2005,2007,2009,2025
+
+To draw phonetic symbols in the @@Picture window@ or in the @TextGridEditor,
+make sure that you have installed the Charis and/or Doulos SIL font, for instance from `sil.org` or from `praat.org`.
+You can either type the symbols directly (if your computer has an input method for them), or use backslash trigraphs as described in:
+
+- @@Phonetic symbols: consonants
+- @@Phonetic symbols: vowels
+- @@Phonetic symbols: diacritics
+
+################################################################################
+"Phonetic symbols: diacritics"
+© Paul Boersma 2004,2005,2006,2007,2008,2009,2011,2013,2021,2025,2026
+
+To draw phonetic diacritical symbols in the @@Picture window@ or in the @TextGridEditor,
+make sure that you have installed the Charis and/or Doulos SIL font, for instance from `sil.org` or from `praat.org`.
+You can either type the symbols directly (if your computer has an input method for them),
+or use the backslash trigraphs in the following list.
+
+Diacritics below the letter:
+, n\|v `n\|v`  (%%combining vertical line below%): syllabic consonant
+, b\0v `b\0v`  (%%combining ring below%): voiceless (e.g. lenis voiceless plosive, voiceless nasal or approximant)
+, s\vv `s\vv`  (%%combining caron below%): voiced
+, o\Tv `o\Tv`  (%%combining down tack below%, %lowering): lowered vowel; or turns a fricative into an approximant
+, o\T^ `o\T^`  (%%combining up tack below%, %raising): raised vowel; or turns an approximant into a fricative
+, o\T( `o\T(`  (%%combining left tack below%, %atr): advanced tongue root
+, o\T) `o\T)`  (%%combining right tack below%, %rtr): retracted tongue root
+, e\-v `e\-v`  (%%combining macron below%): backed
+, s\.v `s\.v`  (%%combining dot below%): apico-postalveolar (non-standard IPA retroflex, if necessary to distinguish it from apico-palatal; see @@Ladefoged & Maddieson (1996)@)
+, o\+v `o\+v`  (%%combining plus sign below%): fronted
+, o\:v `o\:v`  (%%combining diaeresis below%): breathy voice
+, o\~v `o\~v`  (%%combining tilde below%): creaky voice
+, d\Nv `d\Nv`  (%%combining bridge below%): dental (as opposed to alveolar)
+, d\Uv `d\Uv`  (%%combining inverted bridge below%): apical
+, d\Dv `d\Dv`  (%%combining square below%): laminal
+, u\nv `u\nv`  (%%combining inverted breve below%): nonsyllabic
+, e\3v `e\3v`  (%%combining right half ring below%): slightly rounded
+, u\cv `u\cv`  (%%combining left half ring below%): slightly unrounded
+, d\mv `d\mv`  (%%combining seagull below%): lingiolabial
+, a\_ub `a\_ub`  undertie (liaison, if spaces don't mean breaks in your transcription)
+
+Diacritics above the letter:
+, \gf\0^ `\gf\0^`  (%%combining ring above%): voiceless
+, \ef\'' `\ef\''`  (%%combining double acute accent%): extra high tone
+, \ef\'^ `\ef\'^`  (%%combining acute accent%): high tone
+, \ef\-^ `\ef\-^`  (%%combining macron%): mid tone (or so)
+, \ef\`^ `\ef\``^`  (%%combining grave accent%): low tone
+, \ef\`` `\ef\`````  (%%combining double grave accent%): extra low tone
+, \ef\-' `\ef\-'`  (%%combining macron\--acute%): high-rising tone
+, \ef\'- `\ef\'-`  (%%combining acute\--macron%): high-falling tone
+, \ef\`- `\ef\``-`  (%%combining grave\--macron%): low-rising tone
+, \ef\-` `\ef\-```  (%%combining macron\--grave%): low-falling tone
+, \ef\rf `\ef\rf`  (%%combining grave\--acute\--grave%): rising\--falling tone
+, \ef\fr `\ef\fr`  (%%combining acute\--grave\--acute%): falling\--rising tone
+, \ef\~^ `\ef\~^`  (%%combining tilde%): nasalized
+, \ef\v^ `\ef\v^`  (%%combining caron%, %%háček%, %wedge): rising tone
+, \ef\^^ `\ef\^^`  (%%combining circumflex accent%): falling tone
+, o\:^ `o\:^`  (%%combining diaeresis%): centralized
+, e\x^ `e\x^`  (%%combining x above%): mid-centralized
+, \ef\N^ `\ef\N^`  (%%combining breve%): extra short
+, k\lip `k\lip`,   t\lis `t\lis`   (%%combining double inverted breve%, %ligature): simultaneous articulation, or single segment
+, m\LIb `m\LIb`,   k\LIx `k\LIx`   (%%combining double breve below%, %ligature): simultaneous articulation, or single segment
+
+Diacritics struck through the letter (overlays):
+, d\// `d\//`  (%%combining long solidus overlay%): ?
+, d\-/ `d\-/`  (%%combining long stroke overlay%): ?
+, d\~/ `d\~/`  (%%combining tilde overlay%): velarized or pharyngealized, mainly used for “l”,
+  although l\~/ `l\~/` can more easily be typed as \l~ `\l~` (otherwise, velarization can more clearly be rendered
+  as e.g. d\^g `d\^g` or d\^M `d\^M` or d\^G `d\^G`, and pharyngealization as d\^9 `d\^9`).
+
+
+In-line prefixes:
+, \'1 `\'1`  primary stress
+, \'2 `\'2`  secondary stress
+, \|u `\|u`  (%%modifier letter raised up arrow): upstep
+, \|d `\|d`  (%%modifier letter raised down arrow): downstep
+, \NE `\NE`  (%%north east arrow): global rise
+, \SE `\SE`  (%%south east arrow): global fall
+
+In-line suffixes:
+, \:f `\:f`  the phonetic length sign
+, \.f `\.f`  half length
+, t\cn `t\cn`  (%%combining left angle above%, %corner): unreleased plosive
+, \er\hr `\er\hr`  (%%combining rhotic hook%): rhotacized vowel
+, p\ap `p\ap`  apostrophe (for ejectives)
+, \-5 `\-5`  extra high tone
+, \-4 `\-4`  high tone
+, \-3 `\-3`  mid tone
+, \-2 `\-2`  low tone
+, \-1 `\-1`  extra low tone
+, (these last five can be combined, e.g. \-5\-1 `\-5\-1` falling, \-3\-5 `\-3\-5` high-rising,
+  \-2\-5\-2 `\-2\-5\-2` rising\--falling, or \-2\-1\-3 `\-2\-1\-3` low falling\--rising)
+
+Other in-line symbols:
+, \|f `\|f`  the phonetic stroke
+
+Superscripts:
+, t\^h `t\^h`  aspiration
+, b\^H `b\^H`  voiced aspiration (breathiness)
+, t\^j `t\^j`  palatalization
+, t\^g `t\^g`,   t\^M `t\^M`,   t\^G `t\^G`   velarization
+, k\^w `k\^w`  rounding
+, t\^Y `t\^Y`  rounding with palatalization
+, a\^? `a\^?`  glottalization
+, t\^9 `t\^9`  pharyngealization
+, t\^l `t\^l`  lateral release
+, t\^n `t\^n`,   p\^m `p\^m`,   k\^N `k\^N`   nasal release
+, t\^s `t\^s`,   k\^x `k\^x`,   p\^f `p\^f`   affrication
+, t\^y `t\^y`  (palatalization in a deprecated Americanist notation)
+
+Digraphs:
+, \ts `\ts`  t\--s ligature
+, \tS `\tS`  tesh ligature
+, \dz `\dz`  d\--z ligature
+, \dZ `\dZ`  dezh ligature
+
+################################################################################
+
+P	Phonetic symbols: consonants	© ppgb 20090804
+p	NORMAL	0.0	0.0	-	To draw phonetic symbols for consonants in the @@Picture window@ or in the @TextGridEditor, make sure that you have installed the Charis and/or Doulos SIL font, for instance from `sil.org` or from `praat.org`. You can either type the symbols directly (if your computer has an input method for them), or use the backslash sequences in the following table.
+p	PICTURE	6.0	7.0	draw_IPA_consonant_chart	\N
+p	NORMAL	0.0	0.0	-	Other consonant symbols:
+p	LIST_ITEM	0.0	0.0	-	\\l~ \\bsl~ (%%l with tilde%): velarized %l
+p	LIST_ITEM	0.0	0.0	-	\\hj \\bshj (%%heng with hooktop%): the Swedish rounded post-alveolar & velar fricative
+p	ENTRY	0.0	0.0	-	How to remember the codes
+p	NORMAL	0.0	0.0	-	For most of the codes, the first letter tells you the most similar letter of the English alphabet. The second letter can be %t (%turned), %c (%capital or %curled), %s (%script), - (%barred), %l (%%with leg%), %i (%inverted), or %j (%%left tail%). Some phonetic symbols are similar to Greek letters but have special phonetic (%f) versions with serifs (\\ff, \\bf, \\gf) or are otherwise slightly different (\\tf, \\cf). The codes for \\ng (%engma), \\dh (%eth), \\sh (%esh), and \\zh (%yogh) are traditional alternative spellings. The retroflexes have a period in the second place, because an alternative traditional spelling is to write a dot under them. The code for \\fh is an abbreviation for %fishhook.
+P	Phonetic symbols: vowels	© ppgb 20090804
+p	NORMAL	0.0	0.0	-	To draw phonetic symbols for vowels in the @@Picture window@ or in the @TextGridEditor, make sure that you have installed the Charis and/or Doulos SIL font, for instance from `sil.org` or from `praat.org`. You can either type the symbols directly (if your computer has an input method for them), or use the backslash sequences in the following table.
+p	PICTURE	6.0	5.0	draw_IPA_vowel_chart	\N
+p	NORMAL	0.0	0.0	-	Other vowel symbols are:
+p	LIST_ITEM	0.0	0.0	-	\\sr \\bssr (%%schwa with right hook%): rhotacized schwa
+p	NORMAL	0.0	0.0	-	Not available in EPS files (i.e. only publishable with copy-paste or with PDF files):
+p	LIST_ITEM	0.0	0.0	-	\\id \\bsid syllabic dental approximant
+p	LIST_ITEM	0.0	0.0	-	\\ir \\bsir syllabic retroflex (or apico-postalveolar) approximant
+p	ENTRY	0.0	0.0	-	How to remember the codes
+p	NORMAL	0.0	0.0	-	For most of the codes, the first letter tells you the most similar letter of the English alphabet. The second letter can be %t (%turned), %c (%capital), %s (%script), %r (%reversed), - (%barred or %retracted), or / (%slashed). One symbol (\\ef) is a phonetic version of a Greek letter. The codes for \\sw, \\rh, \\hs and \\kb are abbreviations for %schwa, %%ram's horn%, %horseshoe, and %%kidney bean%.
+P	Axes...	© ppgb 20140107
+p	INTRO	0.0	0.0	-	One of the commands in the #Margins and #World menus of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To view and change the current world coordinates of the horizontal and vertical axes.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	The axes are normally changed by every drawing operation in the dynamic menu, i.e., by object-specific drawing commands with titles like ##Draw...# and ##Paint...# (the drawing commands in the Picture window, like ##Paint rectangle...#, do not change the axes).
+p	NORMAL	0.0	0.0	-	You would use the ##Axes...# command if your data are not in an object.
+p	ENTRY	0.0	0.0	-	Example
+p	NORMAL	0.0	0.0	-	The following script would draw a person's vowel triangle:
+p	CODE	0.0	0.0	-	# Put F1 (between 300 and 800 Hz) along the horizontal axis,
+p	CODE	0.0	0.0	-	# and F2 (between 600 and 3600 Hz) along the vertical axis.
+p	CODE	0.0	0.0	-	\\#{Axes:} 300, 800, 600, 3600
+p	CODE	0.0	0.0	-	# Draw a rectangle inside the current viewport (selected area),
+p	CODE	0.0	0.0	-	# with text in the margins, and tick marks in steps of 100 Hz along the F1 axis,
+p	CODE	0.0	0.0	-	# and in steps of 200 Hz along the F2 axis.
+p	CODE	0.0	0.0	-	Draw inner box
+p	CODE	0.0	0.0	-	Text top: "no", "Daniël's Dutch vowel triangle"
+p	CODE	0.0	0.0	-	Text bottom: "yes", "%F_1 (Hz)"
+p	CODE	0.0	0.0	-	Text left: "yes", "%F_2 (Hz)"
+p	CODE	0.0	0.0	-	Marks bottom every: 1, 100, "yes", "yes", "yes", ""
+p	CODE	0.0	0.0	-	Marks left every: 1, 200, "yes", "yes", "yes", ""
+p	CODE	0.0	0.0	-	# Draw large phonetic symbols at the vowel points.
+p	CODE	0.0	0.0	-	Text special: 340, "Centre", 688, "Half", "Times", 24, "0", "u"
+p	CODE	0.0	0.0	-	Text special: 481, "Centre", 1195, "Half", "Times", 24, "0", "ø"
+p	CODE	0.0	0.0	-	# Etcetera
+p	NORMAL	0.0	0.0	-	This example would draw the texts "Daniël's Dutch vowel triangle", "%F_1 (Hz)", and "%F_2 (Hz)" in the margins, and the texts "u" and "ø" at the appropriate positions inside the drawing area.
+P	Copy to clipboard	© ppgb 20120430
+p	INTRO	0.0	0.0	-	A command in the File menu of the @@Picture window@ on Windows and Macintosh.
+p	NORMAL	0.0	0.0	-	It copies the selected part of the picture to the clipboard. You can then #Paste it into any program that knows how to display pictures.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Though all the picture data will be written to the clipboard, only the part that corresponds to the selected part of the Picture window (the %viewport) will be visible.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	On Windows, if you have a PostScript printer, you may want to use @@Save as EPS file...@ instead (experiment with the results after converting to PDF or printing). If the picture is too large, e.g. a spectrogram that does not seem to fit into the clipboard, you can try @@Save as Windows metafile...@ instead.
+p	NORMAL	0.0	0.0	-	On the Mac, the picture will be put on the clipboard in PDF format, which is recognized by programs that know how to handle PDF pictures, such as Microsoft^\\re Word\\tm 2008; the quality of the picture will be exactly as good as when you use @@Save as PDF file...@ and read in the resulting PDF file. Please realize that Word will convert the PDF picture to a mediocre 300-dpi bitmap if you save the document as a ##.doc# file; therefore, you should save the document as a ##.docx# file instead. If you cannot work with ##.docx# files (for instance because your publisher does not accept that file type yet), consider using @@Save as EPS file...@ instead. In older programs, such as Microsoft^\\re Word\\tm 2004, you cannot paste Praat's PDF pictures; use @@Save as EPS file...@ instead.
+P	Draw inner box	© ppgb 19970330
+p	INTRO	0.0	0.0	-	One of the commands in the #Margins menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To draw a rectangle inside the drawing area, leaving @margins on all four sides for drawing text and marks.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The widths of the margins depend on the current font size.
+P	Encapsulated PostScript	© ppgb 20110129
+p	INTRO	0.0	0.0	-	a kind of PostScript file that can easily be imported into word processors and drawing programs. In Praat, you can create an Encapsulated PostScript (EPS) file by choosing @@Save as EPS file...@.
+P	Erase all	© ppgb 19980825
+p	INTRO	0.0	0.0	-	A command in the #Edit menu of the @@Picture window@.
+p	NORMAL	0.0	0.0	-	It erases all your drawings.
+P	Font menu	© ppgb 20101125
+p	INTRO	0.0	0.0	-	One of the menus of the @@Picture window@.
+p	NORMAL	0.0	0.0	-	It allows you to choose the font of the text to be used in subsequent drawing, as well as its size (character height).
+p	ENTRY	0.0	0.0	-	Sizes
+p	NORMAL	0.0	0.0	-	You can choose any of the sizes 10, 12, 14, 18, or 24 directly from this menu, or fill in any other size in the ##Font size...# form.
+p	NORMAL	0.0	0.0	-	The widths of the margins depend on the current font size, so if you want to change the font size, do so before making your drawing.
+p	ENTRY	0.0	0.0	-	Fonts
+p	NORMAL	0.0	0.0	-	With these commands, you set the font in which subsequent text will be drawn: Times, Helvetica, Palatino, or Courier.
+p	NORMAL	0.0	0.0	-	You can mix the Symbol and IPA alphabets with the normal Roman alphabets and use sequences of backslash + digraph for @@special symbols@ (see also @@phonetic symbols@).
+p	NORMAL	0.0	0.0	-	For instance, you can get an \\e" by typing \\bse\\" , or a \\ss by typing \\bsss; you can get an \\ep by typing \\bsep, or a \\ct, which is a turned c, by typing \\bsct.
+p	ENTRY	0.0	0.0	-	Styles
+p	NORMAL	0.0	0.0	-	There are no commands in the menu for text styles (bold, italic), but you can still use them in the Picture window: see @@text styles@.
+P	Logarithmic marks left/right/top/bottom...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	Four of the commands in the #Margins menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To draw a specified number of marks per decade into the @margins around the drawing area, along a logarithmic axis.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	%%Marks per decade
+p	DEFINITION	0.0	0.0	-	the number of marks that will be drawn for every decade.
+p	TERM	0.0	0.0	-	%%Write numbers
+p	DEFINITION	0.0	0.0	-	if on, real numbers will be written in the margin, expressed in the domain or range of your latest drawing in the horizontal or vertical direction.
+p	TERM	0.0	0.0	-	%%Draw ticks
+p	DEFINITION	0.0	0.0	-	if on, short line pieces will be drawn in the margin.
+p	TERM	0.0	0.0	-	%%Draw dotted lines
+p	DEFINITION	0.0	0.0	-	if on, dotted lines will be drawn through your drawing.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	LIST_ITEM	0.0	0.0	-	If your vertical logarithmic axis runs from 10 to 100, and %%Marks per decade% is 1, marks will only be drawn at 10 and 100;
+p	LIST_ITEM	0.0	0.0	-	if %%Marks per decade% is 2, marks will be drawn at 10, 30, and 100;
+p	LIST_ITEM	0.0	0.0	-	if it is 3, marks will be drawn at 10, 20, 50, and 100;
+p	LIST_ITEM	0.0	0.0	-	if it is 4, marks will be drawn at 10, 20, 30, 50, and 100;
+p	LIST_ITEM	0.0	0.0	-	if it is 5, marks will be drawn at 10, 20, 30, 50, 70, and 100;
+p	LIST_ITEM	0.0	0.0	-	if it is 6, marks will be drawn at 10, 15, 20, 30, 50, 70, and 100;
+p	LIST_ITEM	0.0	0.0	-	if it is 7 (the maximum), marks will be drawn at 10, 15, 20, 30, 40, 50, 70, and 100.
+P	Margins	© ppgb 19970405
+p	INTRO	0.0	0.0	-	The space around most of your drawings in the @@Picture window@.
+p	ENTRY	0.0	0.0	-	World coordinates
+p	NORMAL	0.0	0.0	-	With the commands in the #Margins menu, you draw text, ticks, numbers, or a rectangle, in the margins around the latest drawing that you made, or you draw dotted lines through or text inside this last drawing.
+p	NORMAL	0.0	0.0	-	You specify the positions of these things in world coordinates, i.e., in coordinates that refer to the natural coordinate system of your last drawing.
+p	NORMAL	0.0	0.0	-	The numbers that you can mark around your drawing also refer to these coordinates. For instance, after drawing a spectrum with ##Spectrum: Draw...#, you can draw a dotted line at 2000 Hz or at 60 dB by choosing ##One mark bottom...# or ##One mark left...# and typing "2000" or "60", respectively.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	The margin commands work with all the drawings that leave margins around themselves, such as ##Sound: Draw...#, ##Spectrogram: Paint...#, ##Polygon: Paint...#, and more. They do not work properly, however, with the commands that draw vocal tract shapes, like ##Art & Speaker: Draw...# and ##Artword & Speaker: Draw...#, because these can only be drawn correctly into a square viewport.
+p	ENTRY	0.0	0.0	-	Limited validity
+p	NORMAL	0.0	0.0	-	The margin commands work only on the latest drawing that you made (unless you @Undo that drawing).
+p	ENTRY	0.0	0.0	-	Margin size
+p	NORMAL	0.0	0.0	-	The size of the margins depends on the font size, so be sure that you have the font size of your choice before you make your drawing. You can set the font size with the @@Font menu@.
+P	Marks left/right/top/bottom...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	Four of the commands in the #Margins menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To draw any number of equally spaced marks into the @margins around the drawing area.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Number of marks
+p	DEFINITION	0.0	0.0	-	the number of equally spaced marks (2 or more) that will be drawn; there will always be marks at the beginning and end of the domain or range.
+p	TERM	0.0	0.0	-	##Write numbers
+p	DEFINITION	0.0	0.0	-	if on, real numbers will be written in the margin, expressed in the domain or range of your latest drawing in the horizontal or vertical direction.
+p	TERM	0.0	0.0	-	##Draw ticks
+p	DEFINITION	0.0	0.0	-	if on, short line pieces will be drawn in the margin.
+p	TERM	0.0	0.0	-	##Draw dotted lines
+p	DEFINITION	0.0	0.0	-	if on, dotted lines will be drawn through your drawing.
+p	ENTRY	0.0	0.0	-	Example
+p	NORMAL	0.0	0.0	-	If you draw a Sound with a domain between 0 and 1 seconds to an amplitude range between -1 and 1, choosing ##Marks left...# with a number of 3 and %%Draw dotted lines% on, will give you horizontal marks and horizontal dotted lines at -1, 0, and 1; choosing ##Marks bottom...# with a number of 6 and %%Draw dotted lines% off, will give you vertical marks at 0, 0.2, 0.4, 0.6, 0.8, and 1.
+P	Marks left/right/top/bottom every...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	Four of the commands in the #Margins menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To draw a number of equally spaced marks into the @margins around the drawing area.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Units
+p	DEFINITION	0.0	0.0	-	the units, relative to the standard units, for writing the numbers; for example, if you want time in milliseconds instead of seconds (which is always the standard), #Units should be 0.001.
+p	TERM	0.0	0.0	-	##Distance
+p	DEFINITION	0.0	0.0	-	the distance between the equally spaced marks that will be drawn, expressed in #Units; for example, if you want marks every 20 milliseconds, and %Units is 0.001, this argument should be 20.
+p	TERM	0.0	0.0	-	##Write numbers
+p	DEFINITION	0.0	0.0	-	if on, real numbers will be written in the margin, expressed in the domain or range of your latest drawing in the horizontal or vertical direction.
+p	TERM	0.0	0.0	-	##Draw ticks
+p	DEFINITION	0.0	0.0	-	if on, short line pieces will be drawn in the margin.
+p	TERM	0.0	0.0	-	##Draw dotted lines
+p	DEFINITION	0.0	0.0	-	if on, dotted lines will be drawn through your drawing.
+P	One logarithmic mark left/right/top/bottom...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	Four of the commands in the #Margins menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To draw one mark into one of the four @margins around the drawing area, along a logarithmic axis.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Position
+p	DEFINITION	0.0	0.0	-	the %x (for top or bottom) or %y (for left or right) position of the mark, expressed in the logarithmic domain or range of your latest drawing in the horizontal or vertical direction.
+p	TERM	0.0	0.0	-	##Write number
+p	DEFINITION	0.0	0.0	-	if on, a real number equal to #Position will be written in the margin, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	TERM	0.0	0.0	-	##Draw tick
+p	DEFINITION	0.0	0.0	-	if on, a short line piece will be drawn in the margin, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	TERM	0.0	0.0	-	##Draw dotted line
+p	DEFINITION	0.0	0.0	-	if on, a dotted line will be drawn through your drawing, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	TERM	0.0	0.0	-	##Draw text
+p	DEFINITION	0.0	0.0	-	if not empty, this text will be drawn in the margin, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	ENTRY	0.0	0.0	-	Example
+p	NORMAL	0.0	0.0	-	After you draw a Pitch logarithmically in a range between 100 and 400 Hz, choosing ##One logarithmic mark left...# with a position of 200 and %%Draw dotted line% on, will give you a horizontal mark "200" and a horizontal dotted line at a %y position of 200, which is exactly halfway between 100 and 400 Hz.
+P	One mark left/right/top/bottom...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	Four of the commands in the #Margins menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To draw one mark into one of the four @margins around the drawing area.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Position
+p	DEFINITION	0.0	0.0	-	the %x (for top or bottom) or %y (for left or right) position of the mark, expressed in the domain or range of your latest drawing in the horizontal or vertical direction.
+p	TERM	0.0	0.0	-	##Write number
+p	DEFINITION	0.0	0.0	-	if on, a real number equal to #Position will be written in the margin, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	TERM	0.0	0.0	-	##Draw tick
+p	DEFINITION	0.0	0.0	-	if on, a short line piece will be drawn in the margin, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	TERM	0.0	0.0	-	##Draw dotted line
+p	DEFINITION	0.0	0.0	-	if on, a dotted line will be drawn through your drawing, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	TERM	0.0	0.0	-	##Draw text
+p	DEFINITION	0.0	0.0	-	if not empty, this text will be drawn in the margin, at an %x (for top or bottom) or %y (for left or right) position equal to #Position.
+p	ENTRY	0.0	0.0	-	Example
+p	NORMAL	0.0	0.0	-	If you draw a Sound to an amplitude range between -1 and 1, choosing ##One mark left...# with a position of 0.0 and %%Draw dotted line% on, will give you a horizontal mark "0" and a horizontal dotted line at a y position of 0.
+P	Pen menu	© ppgb 20091215
+p	INTRO	0.0	0.0	-	One of the menus of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To choose the line type and @colour to be used in subsequent drawing of lines and text.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The line type used by @@Draw inner box@ (solid), and the line type of the dotted lines in the ##Mark...# commands will not be affected.
+p	NORMAL	0.0	0.0	-	The commands in the @Margins menu will always draw in black.
+P	Colour	© ppgb 20091215
+p	INTRO	0.0	0.0	-	In windows that pop up when you choose ##Colour...# from the @@Pen menu@ or any of the #Paint commands in the ##World menu#, you can see the following field:
+p	CODE	0.0	0.0	-	Colour (0-1, name, or {r,g,b})
+p	NORMAL	0.0	0.0	-	This means that you can specify here a colour in any of three ways:
+p	TERM	0.0	0.0	-	\\bu a grey value between 0 and 1:
+p	DEFINITION	0.0	0.0	-	a value of 0 means black, 1 means white, 0.5 means grey, 0.75 means silver, and so on.
+p	TERM	0.0	0.0	-	\\bu a colour name:
+p	DEFINITION	0.0	0.0	-	you can choose from Black, White, Red, Green, Blue, Yellow, Cyan, Magenta, Maroon, Lime, Navy, Teal, Purple, Olive, Pink, Silver, Grey, i.e. from any of the colours in the Pen menu. You can write these either with a capital (Red) or in lowercase (red).
+p	TERM	0.0	0.0	-	\\bu an RGB colour:
+p	DEFINITION	0.0	0.0	-	you can specify a red-green-blue value as three values between 0 and 1, enclosed within braces and separated by commas, e.g. {0.8,0.1,0.2} is something reddish.
+P	Picture window	© ppgb 20140325
+p	INTRO	0.0	0.0	-	One of the two main windows in Praat.
+p	TERM	0.0	0.0	-	File menu
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Save as PDF file...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Save as PNG file...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Save as EPS file...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Save as Windows metafile...@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Read from Praat picture file...@, @@Save as Praat picture file...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@PostScript settings...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Print...
+p	TERM	0.0	0.0	-	Edit menu
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Undo@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Copy to clipboard@
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Erase all@
+p	TERM	0.0	0.0	-	@Margins menu
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Draw inner box
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Text left/right/top/bottom...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Marks left/right/top/bottom every...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@One mark left/right/top/bottom...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Marks left/right/top/bottom...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Logarithmic marks left/right/top/bottom...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@One logarithmic mark left/right/top/bottom...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Axes...
+p	TERM	0.0	0.0	-	World menu
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Text...
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Axes...
+p	TERM	0.0	0.0	-	Select menu
+p	LIST_ITEM	0.0	0.0	-	\\bu @@Select inner viewport...@, @@Select outer viewport...@, @@Viewport text...
+p	TERM	0.0	0.0	-	@@Pen menu
+p	TERM	0.0	0.0	-	@@Font menu
+P	PostScript settings...	© ppgb 20201229
+p	INTRO	0.0	0.0	-	One of the commands in the File menus of many windows. The PostScript settings influence @Printing and saving to @@Encapsulated PostScript@ files.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##Allow direct PostScript printing# (Windows only)
+p	DEFINITION	0.0	0.0	-	this determines whether Praat prints explicit PostScript commands to your printer if it is a PostScript printer. This is what you will usually want. However, if you find that some of the options that you choose in the #Print window seem not to be supported (e.g. scaling, printing two-up...), you may switch this off; Praat will then send native Windows drawing commands, which the printer driver will try to translate to PostScript. If your printer does not support PostScript, this switch is ignored. On Macintosh, this switch is ignored, because all printing is done in PDF. On Unix, this switch is superfluous, because all printing is done directly in PostScript.
+p	TERM	0.0	0.0	-	##Grey resolution
+p	DEFINITION	0.0	0.0	-	you can choose from two image qualities:
+p	LIST_ITEM1	0.0	0.0	-	\\bu the %finest quality for grey plots (106 spots per inch), which gives the best results directly from the printer;
+p	LIST_ITEM1	0.0	0.0	-	\\bu a %photocopyable quality, which has fewer spots per inch (85) and gives the best results after photocopying.
+p	DEFINITION	0.0	0.0	-	Your choice of the grey resolution influences direct PostScript printing and saving to @@Encapsulated PostScript@ files.
+p	TERM	0.0	0.0	-	##Paper size# (Unix only)
+p	DEFINITION	0.0	0.0	-	you can choose from A4 (210 \\xx 297 mm), A3 (297 \\xx 420 mm) or US Letter (8.5 \\xx 11\\"p). This choice applies to Unix only; on Windows, you choose the paper size in the ##Print...# window; on Macintosh, you choose the paper size in the ##Page setup...# window.
+p	TERM	0.0	0.0	-	##Orientation# (Unix only)
+p	DEFINITION	0.0	0.0	-	you can choose between %portrait (e.g., 297 mm high and 210 mm wide) and %landscape (e.g., 210 mm high and 297 mm wide). This choice applies to Unix only; on Windows, you choose the orientation in the ##Print...# window; on Macintosh, you choose the orientation in the ##Page setup...# window.
+p	TERM	0.0	0.0	-	##Magnification# (Unix only)
+p	DEFINITION	0.0	0.0	-	the relative size with which your picture will be printed; normally 1.0. This choice applies to Unix only; on Windows, you choose the scaling in the ##Print...# window; on Macintosh, you choose the scaling in the ##Page setup...# window.
+p	TERM	0.0	0.0	-	##Print command# (Unix only)
+p	DEFINITION	0.0	0.0	-	When printing on Unix, a temporary PostScript^\\re file is created in the “/tmp” folder; it will have a name like “picXXXXXX”, and is automatically removed after printing. This file is sent to the printer with the print command, which will often look like `lp -c %s`, where `%s` stands for the file name.
+P	Print...	© ppgb 20001010
+p	INTRO	0.0	0.0	-	One of the commands in the File menu of the @@Picture window@.
+p	NORMAL	0.0	0.0	-	With this command, you send your entire picture immediately to the printer. See the @Printing tutorial for details.
+P	Printing	© ppgb 20120430
+p	ENTRY	0.0	0.0	-	1a. Printing on Windows
+p	NORMAL	0.0	0.0	-	On Windows, the best results will be obtained on PostScript printers, since these have built-in facilities for images (e.g. spectrograms) and rotated text. If a PostScript printer is available, Praat will usually write direct PostScript commands to that printer (see @@PostScript settings...@ if you want to switch this off). Praat also supports non-PostScript printers, such as most colour inkjet printers.
+p	NORMAL	0.0	0.0	-	If you don't have a PostScript printer, and you still want PostScript quality, you can save the picture to an EPS file (@@Save as EPS file...@). You can then view this file with the freely available GhostView^\\tm program, which you can download from `http://pages.cs.wisc.edu/~ghost/`, or convert it to PDF with either GhostView or Adobe^\\re Acrobat^\\tm Distiller^\\tm, which is more reliable than GhostView but is also expensive.
+p	ENTRY	0.0	0.0	-	1b. Printing on Macintosh
+p	NORMAL	0.0	0.0	-	On the Mac, Praat will print in PDF, both to PostScript and non-PostScript printers.
+p	ENTRY	0.0	0.0	-	1c. Printing on Linux
+p	NORMAL	0.0	0.0	-	On Linux, when you tell Praat to print a picture or manual page, Praat will write the picture to a temporary PostScript file and send this file to a printer with the %%print command%, which you can change with @@PostScript settings...@. You do not need a PostScript printer to print PostScript directly, because the #lpr program sends PostScript files through the GhostScript program, which is a part of all modern Linux distributions. The print command is typically `lpr %s`. By changing the print command (with @@PostScript settings...@), you can change it to something fancier. For instance, if you want to save the woods and print two pages on one sheet of paper, you change it to `cat %s | mpage -2 -o -f -m0 | lpr`.
+p	ENTRY	0.0	0.0	-	2. Indirect printing with your word processor
+p	NORMAL	0.0	0.0	-	If you save your picture to an EPS file, you will be able to include it as a picture in your favourite word processor (Microsoft^\\re Word^\\tm, LaTeX...). See @@Save as EPS file...@.
+p	NORMAL	0.0	0.0	-	On the Mac it is better to save your picture to a PDF file, which both Microsoft^\\re Word^\\tm (when using the `.docx` format) and LaTeX can process. See @@Save as PDF file...@.
+p	ENTRY	0.0	0.0	-	3. Indirect printing through the clipboard
+p	NORMAL	0.0	0.0	-	On Windows, pictures included in your word processor via @@Copy to clipboard@ or @@Save as Windows metafile...@ will print fine, though not as nicely as EPS files.
+p	NORMAL	0.0	0.0	-	On the Mac, pictures included in your word processor (post-2006 versions) via @@Copy to clipboard@ will print just as nicely as PDF files (use the `.docx` format in Microsoft Word).
+P	Read from Praat picture file...	© ppgb 20110129
+p	INTRO	0.0	0.0	-	One of the commands in the File menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To read a picture that you saved earlier with @@Save as Praat picture file...@.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The picture will be drawn across whatever is currently visible in the Picture window.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	With the help of this command, you can transfer a picture from a Unix machine to a Macintosh. Praat for Macintosh can write the picture to an @@Encapsulated PostScript@ file with a screen preview.
+P	Text...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	One of the commands in the #World menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To write text inside the drawing area.
+p	ENTRY	0.0	0.0	-	Scope
+p	NORMAL	0.0	0.0	-	This works with all the drawings that leave @margins around themselves.
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	%x
+p	DEFINITION	0.0	0.0	-	horizontal position, expressed in the horizontal domain of your latest drawing.
+p	TERM	0.0	0.0	-	%y
+p	DEFINITION	0.0	0.0	-	vertical position, expressed in the vertical range or domain of your latest drawing.
+p	TERM	0.0	0.0	-	%%Horizontal alignment
+p	DEFINITION	0.0	0.0	-	determines the horizontal alignment of the text relative to %x.
+p	TERM	0.0	0.0	-	%%Vertical alignment
+p	DEFINITION	0.0	0.0	-	determines the vertical alignment of the text relative to %y.
+p	TERM	0.0	0.0	-	%%Text
+p	DEFINITION	0.0	0.0	-	will be drawn in the current font and font size that you set with the @@Font menu@.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	With the ##Text...# command, you can use all @@special symbols@ and @@text styles@.
+P	Insert picture from file...	© ppgb 20140608
+p	INTRO	0.0	0.0	-	A command in the #World menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To draw a picture file (PNG; on Mac and Windows also JPEG or TIFF; other picture formats may also work) into the Picture window (or into the Demo window).
+p	ENTRY	0.0	0.0	-	Settings
+p	TERM	0.0	0.0	-	##File name
+p	DEFINITION	0.0	0.0	-	the name of the picture file. If you use this command in a script, you can use a relative path name such as `pictures/myface.png` or `~/Desktop/hello.png`.
+p	TERM	0.0	0.0	-	##From x
+p	TERM	0.0	0.0	-	##To x
+p	DEFINITION	0.0	0.0	-	The horizontal location (in world coordinates) where the picture will appear. Use the @@Axes...@ command to set world coordinates if they have not been set implicitly by an earlier #Draw or #Paint command. If you set ##From x# and ##To x# to the same value, the picture will be horizontally centred around this %x value and obtain a width that preserves the aspect ratio (width-to-height ratio) of the original picture.
+p	TERM	0.0	0.0	-	##From y
+p	TERM	0.0	0.0	-	##To y
+p	DEFINITION	0.0	0.0	-	The vertical location (in world coordinates) where the picture will appear. Use the @@Axes...@ command to set world coordinates if they have not been set implicitly by an earlier #Draw or #Paint command. If you set ##From y# and ##To y# to the same value, the picture will be vertically centred around this %y value and obtain a height that preserves the aspect ratio (width-to-height ratio) of the original picture.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	From the description above, you see that if ##From x# is unequal to ##To x# and ##From y# is unequal to ##To y#, the picture will probably obtain an aspect ratio different from the original picture. To preserve the aspect ratio, either make ##To x# equal to ##From x# or make ##To y# equal to ##From y#.
+p	NORMAL	0.0	0.0	-	To show the picture on the same number of pixels as the original, make ##To x# equal to ##From x# and ##To y# equal to ##From y#. Praat will then show the picture with the original width and height (in pixels), centred around the given %x and %y values.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	You will usually use this in a script, and often in a script that runs the @@Demo window@.
+P	Text left/right/top/bottom...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	Four of the commands in the #Margins menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To write text into the @margins around the drawing area.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	The text will be centred along the side. Text at the left or right will be turned by 90 degrees and written up and down, respectively.
+P	Undo	© ppgb 20091215
+p	INTRO	0.0	0.0	-	One of the commands in the #Edit menu of the @@Picture window@.
+p	NORMAL	0.0	0.0	-	It erases your most recently created drawing, which could have come from a command in the Objects window or from one of the drawing commands in the World and @Margins menus.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	This command will erase some drawings, but it will not change your settings in the #Pen and #Font menus (line type, line width, font, font size, and @colour).
+p	NORMAL	0.0	0.0	-	The world window will be what it was after the latest-but-one drawing, so that you can use the @Margins menu as if the latest drawing had never happened.
+P	Select inner viewport...	© ppgb 20041108
+p	INTRO	0.0	0.0	-	One of the commands in the #Select menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To determine where your next drawing will occur.
+p	ENTRY	0.0	0.0	-	The viewport
+p	NORMAL	0.0	0.0	-	The "viewport" is the part of the Picture window where your next drawing will occur. Its margins are pink.
+p	NORMAL	0.0	0.0	-	The %inner viewport does not include the margins, the %outer viewport does (see @@Select outer viewport...@).
+p	NORMAL	0.0	0.0	-	Normally, you select the viewport by dragging your mouse across the Picture window. However, you would use this explicit command:
+p	LIST_ITEM	0.0	0.0	-	\\bu from a script;
+p	LIST_ITEM	0.0	0.0	-	\\bu if you want a viewport that cannot be expressed in halves of an inch.
+P	Select outer viewport...	© ppgb 20041108
+p	INTRO	0.0	0.0	-	One of the commands in the #Select menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To determine where your next drawing will occur.
+p	ENTRY	0.0	0.0	-	The viewport
+p	NORMAL	0.0	0.0	-	The "viewport" is the part of the Picture window where your next drawing will occur. Its margins are pink.
+p	NORMAL	0.0	0.0	-	The %outer viewport includes the margins, the %inner viewport does not (see @@Select inner viewport...@).
+p	NORMAL	0.0	0.0	-	Normally, you select the viewport by dragging your mouse across the Picture window. However, you would use this explicit command:
+p	LIST_ITEM	0.0	0.0	-	\\bu from a script;
+p	LIST_ITEM	0.0	0.0	-	\\bu if you want a viewport that cannot be expressed in halves of an inch.
+P	Viewport text...	© ppgb 19970330
+p	INTRO	0.0	0.0	-	One of the commands in the #Select menu of the @@Picture window@.
+p	ENTRY	0.0	0.0	-	Purpose
+p	NORMAL	0.0	0.0	-	To write text inside the viewport, at nine different places, with a rotation between 0 to 360 degrees.
+p	ENTRY	0.0	0.0	-	Settings:
+p	TERM	0.0	0.0	-	##Horizontal alignment
+p	DEFINITION	0.0	0.0	-	determines the horizontal alignment of the text:
+p	LIST_ITEM	0.0	0.0	-	    \\bu #Left means pushed against the left edge of the viewport;
+p	LIST_ITEM	0.0	0.0	-	    \\bu #Right means pushed against the right edge of the viewport;
+p	LIST_ITEM	0.0	0.0	-	    \\bu #Centre means horizontally centred in the viewport.
+p	TERM	0.0	0.0	-	##Vertical alignment
+p	DEFINITION	0.0	0.0	-	determines the vertical alignment of the text:
+p	LIST_ITEM	0.0	0.0	-	    \\bu #Top means pushed against the top of the viewport;
+p	LIST_ITEM	0.0	0.0	-	    \\bu #Bottom means pushed against the bottom of the viewport;
+p	LIST_ITEM	0.0	0.0	-	    \\bu #Half means vertically centred in the viewport.
+p	TERM	0.0	0.0	-	##Text
+p	DEFINITION	0.0	0.0	-	will be drawn in the current font and font size that you set with the @@Font menu@.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	For rotated text, the alignment settings will not only determine the position inside the viewport, but also the alignment in the rotated coordinate system. This gives surprises now and then; so, if you want several rotated texts that align with each other, you should do this by varying the viewport, not the alignment.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	You can use all @@special symbols@ and @@text styles@.
+P	Save as EPS file...	© ppgb 20140325
+p	INTRO	0.0	0.0	-	A command in the File menu of the @@Picture window@.
+p	NORMAL	0.0	0.0	-	It saves the picture to an @@Encapsulated PostScript@ (EPS) file, which can be imported by many other programs, such as Microsoft^\\re Word^\\tm.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	EPS files are on the way out, mainly because they do not really support international text. On Macintosh and Linux, it is almost always better to use @@Save as PDF file...@ instead, or (on the Mac) to use @@Copy to clipboard@. On Windows, which does not really support PDF files yet, you may find that EPS files sometimes creates better quality than @@Copy to clipboard@; you should also check out @@Save as PNG file...@ on Windows. To import an EPS file in Word, choose #Insert \\-> #Picture \\-> ##From file...#. 
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Though all the contents of the Picture window are written to the EPS file, only the part that you selected in the Picture window (the %viewport) may become visible in Word (or another program).
+p	ENTRY	0.0	0.0	-	Settings
+p	NORMAL	0.0	0.0	-	The EPS picture is saved with the grey resolution and fonts that you specified with @@PostScript settings...@.
+P	Save as PDF file...	© ppgb 20140325
+p	INTRO	0.0	0.0	-	A command in the File menu of the @@Picture window@, on Macintosh and Linux.
+p	NORMAL	0.0	0.0	-	It saves the picture to a PDF file, which can be imported by several other programs, such as modern versions of Microsoft^\\re Word\\tm.
+p	ENTRY	0.0	0.0	-	PDF means highest possible quality
+p	NORMAL	0.0	0.0	-	With PDF pictures you can use high-quality graphics in your word-processor documents. On the Mac, the quality is the same as if you use @@Copy to clipboard@.
+p	NORMAL	0.0	0.0	-	On Windows, use @@Save as PNG file...@ or @@Save as EPS file...@ instead.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Though all the contents of the Picture window are written to the PDF file, only the part that you selected in the Picture window (the %viewport) will become visible in Word (or another program).
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	To import a PDF file in Word, choose #Insert \\-> #Picture \\-> ##From file...#. Word will create a picture with the same size as the originally selected part of the Picture window (the %viewport).
+P	Save as PNG file...	© ppgb 20140325
+p	INTRO	0.0	0.0	-	A command in the File menu of the @@Picture window@, on all platforms.
+p	NORMAL	0.0	0.0	-	It saves the picture to a PNG (“ping”) image file, which can be imported by several other programs, such as Microsoft^\\re Word\\tm. For the resolution you can choose between 600 dots per inch (very good quality even when printed) and 300 dpi (enough for all web sites, even on retina displays).
+p	ENTRY	0.0	0.0	-	Usage in text processors
+p	NORMAL	0.0	0.0	-	On Windows, PNG files may sometimes have the best quality that you can get, although you should also try @@Save as EPS file...@ and @@Copy to clipboard@. On Macintosh or Linux, @@Save as PDF file...@ or @@Copy to clipboard@ is almost always better.
+p	ENTRY	0.0	0.0	-	Usage for publication
+p	NORMAL	0.0	0.0	-	Some publishers do not accept PDF pictures. In such a case, they may accept 600-dpi or 300-dpi PNG pictures. If they accept TIFF pictures only, then you can easily convert your PNG picture to a TIFF picture with any graphics converter program.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Only the contents of the part of the Picture window that you selected (the %viewport) are written to the PNG file.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	To import a PNG file in Word, choose #Insert \\-> #Picture \\-> ##From file...#. Word will create a picture with the same size as the originally selected part of the Picture window (the %viewport).
+P	Save as Praat picture file...	© ppgb 20110129
+p	INTRO	0.0	0.0	-	A command in the File menu of the @@Picture window@.
+p	NORMAL	0.0	0.0	-	It saves a picture in a format that can be imported into Praat later with @@Read from Praat picture file...@.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	With the help of this command, you can transfer the contents of the picture window between computers or even between platforms, for instance from a Macintosh to a Windows computer.
+P	Save as Windows metafile...	© ppgb 20140325
+p	INTRO	0.0	0.0	-	A command in the File menu of the @@Picture window@, if you are on Windows.
+p	NORMAL	0.0	0.0	-	It saves the selected part of the picture in an “enhanced metafile” (.EMF) format, which can be imported by many Windows programs, like Adobe^\\re Illustrator^\\tm or Microsoft^\\re Word^\\tm.
+p	ENTRY	0.0	0.0	-	Behaviour
+p	NORMAL	0.0	0.0	-	Though all the picture data will be written to the file, only the part that you selected in the Picture window (the %viewport) may become visible in the other program.
+p	ENTRY	0.0	0.0	-	Usage
+p	NORMAL	0.0	0.0	-	You will not use this command very often, because it is usually easier to copy the selection to the clipboard with the @@Copy to clipboard@ command, and ‘Paste’ it into the other program. You may use a metafile instead of the clipboard if the clipboard is too large for the other program to read, or if you want to transfer the picture to another computer.

@@ -1,0 +1,10 @@
+File type = "ooTextFile"
+Object class = "Distributions"
+
+numberOfColumns = 3
+columnLabels []: 
+"a"	"b"	"c"	
+numberOfRows = 3
+row [1]: "x"	4	5	0	
+row [2]: "y"	1	2	3	
+row [3]: "z"	2	0	7	

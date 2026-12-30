@@ -1,0 +1,12 @@
+/* Frases y silencios: reales (lento, sin reserva), Nada en curva escrita y Nada en audio. node frases.cjs <src limpio> <semilla> etiqueta=carpeta_json ... (audio de suena.cjs: khayal 20 min, 60-360 s) */
+if(process.env.PRUEBA)globalThis.PRUEBA=JSON.parse(process.env.PRUEBA);if(process.env.EVP)globalThis.EVP=JSON.parse(process.env.EVP);
+const K=require('../juez/comun.cjs'),{fs,path}=K,[,,src,sem,...A]=process.argv,RG=['Bhairav','Deshkar','Todi','Bhimpalasi','Marwa','Yaman','Bhoopali','Kamod','Malkauns'];
+const G='SrRgGmMPdDnN',E={Bhairav:'SrGmPdN',Deshkar:'SRGPD',Todi:'SrgMPdN',Bhimpalasi:'SRgmPDn',Marwa:'SrGMDN',Yaman:'SRGMPDN',Bhoopali:'SRGPD',Kamod:'SRGmMPDN',Malkauns:'Sgmdn'},esc=r=>[...E[r]].map(x=>G.indexOf(x));
+const F=['b_frase','b_fraseVaria','b_pausa','b_pausaVaria','b_suena','a_notasFrase','b_entrada','b_seMueve','b_vel','b_velAlta','b_larga','b_quieta','a_finLargo','a_ambitoFrase','m_temblor','m_grano','b_ondula','b_notaMovida','b_toques_s','a_giro','x_ajenas','a_repite'];
+const R=JSON.parse(fs.readFileSync('../juez/cache/real.json')).filter(v=>!v.reserva),V={};
+const pv=R.map(v=>v.vent.filter(w=>w.es==='lento').map(w=>w.r)).filter(L=>L.length>2).map(L=>Object.fromEntries(F.map(f=>[f,K.media(L.map(x=>x[f]).filter(isFinite))])));
+V.real=pv;const M=K.carga(path.resolve(src)),RU=JSON.parse(fs.readFileSync('../juez/cache/ruido.json'));V.escrita=[];
+for(const r of RG){const S=M.componer(M.nuevaSesion(r,'khayal',20,sem,'voz')),q=K.curva(M.interpretar(S,'voz'),S.dur,'voz'),c=q.c.slice(6000,36000),e=q.e.slice(6000,36000),g=K.degrada(c,e,RU,r+sem),w=K.ventanas(K.mide(g.c,g.e),[[60,300,'lento']],esc(r),g.c,g.e);V.escrita.push(Object.fromEntries(F.map(f=>[f,K.media(w.map(x=>x.r[f]).filter(isFinite))])))}
+for(const a of A){const[n,d]=[a.slice(0,a.indexOf('=')),a.slice(a.indexOf('=')+1)];V[n]=[];for(const r of RG){const p=path.join(d,r+'.json');if(!fs.existsSync(p))continue;const D=K.Notas.aplica(K.Notas.abre(JSON.parse(fs.readFileSync(p))),[]),w=K.ventanas(K.mide(D.c,D.e),[[60,300,'lento']],esc(r),D.c,D.e);V[n].push(Object.fromEntries(F.map(f=>[f,K.media(w.map(x=>x.r[f]).filter(isFinite))])))}}
+const m=(L,f)=>K.media(L.map(x=>x[f]).filter(isFinite)),s=f=>K.desv(pv.map(x=>x[f]).filter(isFinite));console.log('videos',pv.length);console.log('rasgo'.padEnd(15),Object.keys(V).map(k=>k.padStart(15)).join(''));
+for(const f of F)console.log(f.padEnd(15),Object.keys(V).map(k=>(m(V[k],f).toFixed(2)+(k==='real'?` ±${s(f).toFixed(2)}`:` (${((m(V[k],f)-m(pv,f))/s(f)).toFixed(1)})`)).padStart(15)).join(''));

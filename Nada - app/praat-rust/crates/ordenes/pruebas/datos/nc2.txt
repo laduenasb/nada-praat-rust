@@ -1,0 +1,16 @@
+File type = "ooTextFile"
+Object class = "NavigationContext"
+
+<exists>
+1
+"a"
+<starts with>
+<OR>
+<absent>
+<is equal to>
+<OR>
+<absent>
+<is equal to>
+<OR>
+<no before and no after>
+<true>

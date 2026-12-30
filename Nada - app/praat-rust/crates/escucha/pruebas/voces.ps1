@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Habla de prueba con las voces de Windows, a archivos WAV (sin sonar).
+Add-Type -A System.Speech
+$d='D:\Nada-pruebas\lead-escucha\audio\'
+$t=@{ 'Microsoft David Desktop'=@('Good morning everyone. Today we are going to talk about the history of music in the south of India.','I think that is a very good question. Let me try to answer it.','The teacher sings a phrase, and the student repeats it.'); 'Microsoft Zira Desktop'=@('Hello! My name is Mary, and I have been a singer for more than twenty years.','Could you explain how the drone instrument is tuned before a concert?','Thank you. That was wonderful.'); 'Microsoft Sabina Desktop'=@('Buenos días. Hoy vamos a escuchar una grabación de voz y de tambura.','La nota fundamental se llama Sa, y todas las demás se afinan con ella.','Muchas gracias por venir.') }
+foreach($v in $t.Keys){ $i=0; foreach($x in $t[$v]){ $i++; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.SelectVoice($v); $f=New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000,[System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen,[System.Speech.AudioFormat.AudioChannel]::Mono); $s.SetOutputToWaveFile($d+$v.Split(' ')[1].ToLower()+$i+'.wav',$f); $s.Speak($x); $s.Dispose() } }

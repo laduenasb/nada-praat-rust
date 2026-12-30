@@ -1,0 +1,15 @@
+File type = "ooTextFile"
+Object class = "Label"
+
+size = 2
+item []:
+    item [1]:
+        class = "Tier"
+        name = "uno"
+        size = 0
+        item []: (empty)
+    item [2]:
+        class = "Tier"
+        name = "dos"
+        size = 0
+        item []: (empty)

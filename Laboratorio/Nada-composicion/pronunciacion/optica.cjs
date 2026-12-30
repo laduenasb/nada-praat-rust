@@ -1,0 +1,5 @@
+// comprueba la imitación del medidor en el banco de verdad conocida
+const fs=require('fs'),{optica,Notas,med,pct,RAIZ}=require('./mide.cjs');const B=RAIZ+'/Laboratorio/Nada-ragas/';
+for(const f of fs.readdirSync(B+'banco-sintetico').filter(f=>f.endsWith('.json'))){const n=f.slice(0,-5),v=JSON.parse(fs.readFileSync(B+'banco-sintetico/'+f)).v,D=Notas.aplica(Notas.abre(JSON.parse(fs.readFileSync(B+'rs/b_'+n+'.json'))),[]);const x=Float32Array.from(v,q=>q==null?NaN:q),am=Float32Array.from(v,q=>q==null?0:1),y=optica(x,am);
+ let best=null;for(let s=-6;s<=6;s++){const a=[],b=[],h=[];for(let i=20;i<Math.min(D.n,x.length)-20;i++)if(D.e[i]===1&&am[i]&&am[i+s]&&Math.abs(D.c[i]-x[i+s])<80){a.push(Math.abs(D.c[i]-x[i+s]));b.push(Math.abs(D.c[i]-y[i+s]))}if(!best||med(b)+pct(b,.9)<best.q)best={s,q:med(b)+pct(b,.9),crudo:[med(a),pct(a,.9)],opt:[med(b),pct(b,.9)],n:a.length}}
+ console.log(n,'desfase',best.s,'n',best.n,'crudo',best.crudo.map(x=>x.toFixed(1)).join('/'),'con óptica',best.opt.map(x=>x.toFixed(1)).join('/'))}
