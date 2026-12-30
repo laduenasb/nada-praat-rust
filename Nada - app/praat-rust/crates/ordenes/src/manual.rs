@@ -50,10 +50,12 @@ impl Interprete for Trozos {
         self.praat.MelderInfo_open();
         let i = self.interprete.clone().expect("empieza");
         let texto: Vec<char> = programa.chars().collect();
-        let r = match carpeta {
+        // ManPage.cpp desactiva el progreso mientras ejecuta cada trozo.
+        // La caché se usa tanto en la ventana como para generar HTML.
+        let r = praat_melder::progreso::sin_progreso(|| match carpeta {
             Some(f) => { let f = f.to_string_lossy().replace('/', "\\"); self.praat.en_carpeta(f.clone(), |p| { if !siguen { i.borrow_mut().workingDirectory = f } p.runDown_con(i, &texto, siguen) }) }
             None => self.praat.runDown_con(i, &texto, siguen),
-        };
+        });
         *info += self.praat.Melder_getInfo();
         self.dibujos.borrow_mut().insert(trozo, std::mem::take(&mut *self.ventana.dibujo.borrow_mut()).picture);
         r

@@ -51,7 +51,9 @@ De los 31 formularios que cambian sus valores al enseñarse:
 - `UiPause` está completo, pero el intérprete no sabe detenerse: ver abajo.
 ### Gui_messages.cpp
 - La ventana Info es un editor de texto (InfoEditor): `Conector::new` recibe a dónde va el texto.
-- `Gui_injectMessageProcs` conecta el progreso con melder. Se prueba el cierre por Escape en `../editores/pruebas/progreso.py`. El intérprete respeta `noprogress`. Ya emiten progreso Sound → Pitch, Spectrogram y Formant, LPC ↔ LineSpectralFrequencies, LPC → Formant y la ruta de Hillenbrand. Queda revisar el resto de las llamadas de progreso y monitor del C++.
+- `Gui_injectMessageProcs` conecta las ventanas de progreso y monitor con melder. Se prueba el cierre por Escape en `../editores/pruebas/progreso.py` y `../editores/pruebas/monitor.py`. El intérprete respeta `noprogress`. Ya emiten progreso Sound → Pitch, Spectrogram y Formant, LPC ↔ LineSpectralFrequencies, LPC → Formant, Hillenbrand, filtros y espectrogramas por bandas, reducción de ruido, DTW, ICA, mezclas gaussianas, fase, modulación, SPINET, pulsos y LTAS. Ver los criterios de interrupción y supresión en `../ordenes/tests/progreso*.rs`.
+- El monitor de síntesis articulatoria representa cada 100 muestras el área y los extremos acumulados de 78 tubos en cuatro paneles. Se probaron los datos y el ciclo de interrupción y reanudación, sin cotejar los píxeles ni la cadencia. En GNE se comprueban los avisos de Hilbert y la cancelación de Rust. Praat.exe se cerró en esta prueba de cancelación de GNE. No repetirla contra el original.
+- Quedan avisos y monitores en MDS, Minimizers, OTGrammar y OTMulti. No suponer que la presencia de un botón o de una orden en la tabla de cobertura garantiza que esté conectado todo su progreso.
 
 ## Lo que hace falta de otros crates
 ### ordenes

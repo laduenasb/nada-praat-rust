@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! fon/Ltas.cpp (Paul Boersma), sin los dibujos.
 use super::*;
+use praat_melder::progreso::{self, Progreso};
 pub fn Ltas_create(nx: i64, dx: f64) -> R<Ltas> {
     (|| -> R<Ltas> {
         let mut me = Ltas::default();
@@ -196,10 +197,15 @@ pub fn PointProcess_Sound_to_Ltas(pulses: &PointProcess, sound: &Sound, maximumF
         if numberOfPeriods < 1 {
             return throw("Cannot compute an Ltas if there are no periods in the point process.");
         }
+        let _progreso = Progreso::nuevo("PointProcess & Sound: To Ltas...")?;
         for ipulse in 2..pulses.nt {
             let leftInterval = pulses.t[u(ipulse)] - pulses.t[u(ipulse - 1)];
             let rightInterval = pulses.t[u(ipulse + 1)] - pulses.t[u(ipulse)];
             let intervalFactor = if leftInterval > rightInterval { leftInterval / rightInterval } else { rightInterval / leftInterval };
+            progreso::avisa(
+                ipulse as f64 / pulses.nt as f64,
+                &format!("Sound & PointProcess: To Ltas: pulse {ipulse} out of {}", pulses.nt),
+            )?;
             if leftInterval >= shortestPeriod && leftInterval <= longestPeriod && rightInterval >= shortestPeriod && rightInterval <= longestPeriod && intervalFactor <= maximumPeriodFactor {
                 let period = Sound_extractPart(sound, fma(-0.5, leftInterval, pulses.t[u(ipulse)]), fma(0.5, rightInterval, pulses.t[u(ipulse)]), kSound_windowShape::RECTANGULAR, 1.0, false)?;
                 let spectrum = Sound_to_Spectrum(&period, false)?;
@@ -284,10 +290,15 @@ pub fn PointProcess_Sound_to_Ltas_harmonics(pulses: &PointProcess, sound: &Sound
         if numberOfPeriods < 1 {
             return throw("There are no periods in the point process.");
         }
+        let _progreso = Progreso::nuevo("PointProcess & Sound: To LTAS (harmonics)...")?;
         for ipulse in 2..pulses.nt {
             let leftInterval = pulses.t[u(ipulse)] - pulses.t[u(ipulse - 1)];
             let rightInterval = pulses.t[u(ipulse + 1)] - pulses.t[u(ipulse)];
             let intervalFactor = if leftInterval > rightInterval { leftInterval / rightInterval } else { rightInterval / leftInterval };
+            progreso::avisa(
+                ipulse as f64 / pulses.nt as f64,
+                &format!("Sound & PointProcess: To Ltas: pulse {ipulse} out of {}", pulses.nt),
+            )?;
             if leftInterval >= shortestPeriod && leftInterval <= longestPeriod && rightInterval >= shortestPeriod && rightInterval <= longestPeriod && intervalFactor <= maximumPeriodFactor {
                 let mut localMaximumHarmonic = 0;
                 let period = Sound_extractPart(sound, fma(-0.5, leftInterval, pulses.t[u(ipulse)]), fma(0.5, rightInterval, pulses.t[u(ipulse)]), kSound_windowShape::RECTANGULAR, 1.0, false)?;

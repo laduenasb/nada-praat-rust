@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! fon/Pitch_to_PointProcess.cpp (Paul Boersma), sin los dibujos.
 use super::*;
+use praat_melder::progreso::{self, Progreso};
 pub fn Pitch_to_PointProcess(pitch: &Pitch) -> R<PointProcess> {
     (|| -> R<PointProcess> {
         let pitchTier = Pitch_to_PitchTier(pitch)?;
@@ -47,8 +48,10 @@ pub fn Pitch_getVoicedIntervalAfter(me: &Pitch, after: f64, tleft: &mut f64, tri
     }
     Ok(1)
 }
-// REVISAR: instrucción: esperaba ; y hay: d ; const double * const channel2 = ( channel2_base ? channel2_base + d; instrucción: esperaba ; y hay: { const double * const channel1 = channel1_base + d ; const double; nombre channel1; nombre channel2
 pub fn findExtremum_3(channel1_base: &[f64], channel2_base: Option<&[f64]>, d: i64, n: i64, includeMaxima: bool, includeMinima: bool) -> f64 {
+    // Al buscar el pulso siguiente el intervalo puede quedar por completo
+    // después del sonido. Praat devuelve cero sin leer ninguna muestra.
+    if n <= 0 { return 0.0 }
     let channel1 = &channel1_base[d as usize..];
     let hay = channel2_base.is_some(); let channel2 = channel2_base.map_or(&[][..], |x| &x[d as usize..]);
     let includeAll = (includeMaxima == includeMinima);
@@ -58,9 +61,7 @@ pub fn findExtremum_3(channel1_base: &[f64], channel2_base: Option<&[f64]>, d: i
     let mut minimum = 0.0;
     let mut maximum = 0.0;
     if n < 3 {
-        if n <= 0 {
-            return 0.0;
-        } else if n == 1 {
+        if n == 1 {
             return 1.0;
         } else {
             let x1 = (if hay { 0.5 * (channel1[u(1)] + channel2[u(1)]) } else { channel1[u(1)] });
@@ -201,6 +202,7 @@ pub fn Sound_Pitch_to_PointProcess_cc(sound: &Sound, pitch: &Pitch) -> R<PointPr
         let mut t = pitch.xmin;
         let mut addedRight = -1e308;
         let globalPeak = Vector_getAbsoluteExtremum(sound, sound.xmin, sound.xmax, kVector_peakInterpolation::NONE);
+        let _progreso = Progreso::nuevo("Sound & Pitch: To PointProcess (cc)...")?;
 
         while true {
             let mut tleft = 0.0;
@@ -209,6 +211,10 @@ pub fn Sound_Pitch_to_PointProcess_cc(sound: &Sound, pitch: &Pitch) -> R<PointPr
                 break;
             }
             let tmiddle = 0.5 * (tleft + tright);
+            progreso::avisa(
+                (tmiddle - sound.xmin) / (sound.xmax - sound.xmin),
+                "Sound & Pitch to PointProcess",
+            )?;
             let f0middle = Pitch_getValueAtTime(pitch, tmiddle, kPitch_unit::HERTZ, Pitch_LINEAR != 0)?;
             if isundef(f0middle) {
                 Melder_crash("Sound_Pitch_to_PointProcess_cc");
@@ -274,6 +280,7 @@ pub fn Sound_Pitch_to_PointProcess_peaks(sound: &Sound, pitch: &Pitch, includeMa
         let mut point = PointProcess_create(sound.xmin, sound.xmax, 10)?;
         let mut t = pitch.xmin;
         let mut addedRight = -1e308;
+        let _progreso = Progreso::nuevo("Sound & Pitch: To PointProcess (peaks)...")?;
 
         while true {
             let mut tleft = 0.0;
@@ -282,6 +289,10 @@ pub fn Sound_Pitch_to_PointProcess_peaks(sound: &Sound, pitch: &Pitch, includeMa
                 break;
             }
             let tmiddle = 0.5 * (tleft + tright);
+            progreso::avisa(
+                (tmiddle - sound.xmin) / (sound.xmax - sound.xmin),
+                "Sound & Pitch: To PointProcess",
+            )?;
             let f0middle = Pitch_getValueAtTime(pitch, tmiddle, kPitch_unit::HERTZ, Pitch_LINEAR != 0)?;
             let mut tmax = Sound_findExtremum(sound, tmiddle - 0.5 / f0middle, tmiddle + 0.5 / f0middle, includeMaxima != 0, includeMinima != 0)?;
             PointProcess_addPoint(&mut point, tmax)?;
