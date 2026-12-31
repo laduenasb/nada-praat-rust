@@ -1,7 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! dwtools/Minimizers.cpp (David Weenink 2001-2020). El paso conjugado es el de P. van der Smagt.
 use crate::comun::*;
+use praat_melder::progreso::{self, Monitor};
 use praat_numeros::{largo::Largo, *};
+use std::cell::Cell;
+
+type Dibujo = fn(&Minimizer) -> R<()>;
+thread_local! {
+    static DIBUJA_HISTORIA: Cell<Option<Dibujo>> = const { Cell::new(None) };
+}
+pub fn instala_dibujo_minimizador(dibujo: Option<Dibujo>) { DIBUJA_HISTORIA.set(dibujo); }
+
+fn despues_del_paso(me: &Minimizer, mostrar: bool) -> R<()> {
+    if !mostrar || me.success || !Monitor::activo() { return Ok(()) }
+    if let Some(dibuja) = DIBUJA_HISTORIA.get() { dibuja(me)?; }
+    Monitor::avisa(me.iteration as f64 / me.maximumNumberOfIterations as f64,
+        &format!("Iterations: {}, Function calls: {}, Cost: {}", me.iteration, me.numberOfFunctionCalls, d(me.minimum)))
+}
 
 /// Lo que se minimiza. `dfunc` puede apoyarse en lo que `func` acaba de calcular.
 pub trait Funcion {
@@ -67,28 +82,46 @@ impl Minimizer {
 pub fn Minimizer_getMinimum(me: &Minimizer) -> f64 { me.minimum }
 /// Un error al calcular la función termina la minimización, sin más, como en Praat.
 pub fn Minimizer_minimize(me: &mut Minimizer, f: &mut dyn Funcion, maximumNumberOfIterations: integer, tolerance: f64) {
+    minimiza(me, f, maximumNumberOfIterations, tolerance, true);
+}
+fn minimiza(me: &mut Minimizer, f: &mut dyn Funcion, maximumNumberOfIterations: integer, tolerance: f64, mostrar: bool) {
     me.tolerance = tolerance;
     if maximumNumberOfIterations <= 0 { return }
     if me.iteration + maximumNumberOfIterations > me.maximumNumberOfIterations {
         me.maximumNumberOfIterations += maximumNumberOfIterations;
         me.history.resize(me.maximumNumberOfIterations as usize, 0.0);
     }
+    let _monitor = if mostrar {
+        match Monitor::nuevo("Starting...") {
+            Ok(monitor) => Some(monitor),
+            Err(_) => { let _ = Monitor::avisa(1.0, ""); return }
+        }
+    } else { None };
     let mut metodo = std::mem::take(&mut me.metodo);
-    let _ = match &mut metodo { Metodo::SteepestDescent { eta, momentum } => baja(me, f, *eta, *momentum), Metodo::VDSmagt(v) => smagt(me, f, v) };
+    let _ = match &mut metodo { Metodo::SteepestDescent { eta, momentum } => baja(me, f, *eta, *momentum, mostrar), Metodo::VDSmagt(v) => smagt(me, f, v, mostrar) };
     me.metodo = metodo;
 }
 /// Praat copia los parámetros en la dirección contraria: al final siempre quedan los de partida. Aquí igual.
-pub fn Minimizer_minimizeManyTimes(me: &mut Minimizer, f: &mut dyn Funcion, maxIterationsPerTime: integer, numberOfTimes: integer, tolerance: f64) {
+pub fn Minimizer_minimizeManyTimes(me: &mut Minimizer, f: &mut dyn Funcion, maxIterationsPerTime: integer, numberOfTimes: integer, tolerance: f64) -> R<()> {
+    minimiza_repeticiones(me, f, maxIterationsPerTime, numberOfTimes, tolerance, |_, _| {})
+}
+pub fn minimiza_repeticiones(me: &mut Minimizer, f: &mut dyn Funcion, maxIterationsPerTime: integer, numberOfTimes: integer, tolerance: f64, informa: impl Fn(integer, &Minimizer)) -> R<()> {
     let mut fopt = me.minimum;
     let popt = me.p.clone();
-    for _ in 0..numberOfTimes {
-        Minimizer_minimize(me, f, maxIterationsPerTime, tolerance);
+    let unico = numberOfTimes == 1;
+    if !unico { progreso::avisa(0.0, "Minimize many times")?; }
+    for iter in 1..=numberOfTimes {
+        minimiza(me, f, maxIterationsPerTime, tolerance, unico);
+        informa(iter, me);
         if me.minimum < fopt { me.p.copy_from_slice(&popt); fopt = me.minimum }
         Minimizer_reset(me, &[]);
+        if !unico && progreso::avisa(iter as f64 / numberOfTimes as f64, &format!("{iter} from {numberOfTimes}")).is_err() { break }
     }
+    if !unico { progreso::avisa(1.0, "")?; }
     Minimizer_reset(me, &popt);
+    Ok(())
 }
-fn baja(me: &mut Minimizer, f: &mut dyn Funcion, eta: f64, momentum: f64) -> R<()> {
+fn baja(me: &mut Minimizer, f: &mut dyn Funcion, eta: f64, momentum: f64, mostrar: bool) -> R<()> {
     let (mut dp, mut dpp) = (vec![0.0; me.p.len()], vec![0.0; me.p.len()]);
     let mut fret = me.valor(f)?;
     while me.iteration < me.maximumNumberOfIterations {
@@ -101,12 +134,13 @@ fn baja(me: &mut Minimizer, f: &mut dyn Funcion, eta: f64, momentum: f64) -> R<(
         me.iteration += 1;
         me.history[me.iteration as usize - 1] = me.minimum;
         me.success = 2.0 * (fret - me.minimum).abs() < me.tolerance * (fret.abs() + me.minimum.abs());
+        if despues_del_paso(me, mostrar).is_err() { eprintln!("Interrupted after {} iterations.", me.iteration); break }
         if me.success { break }
         fret = me.minimum;
     }
     Ok(())
 }
-fn smagt(me: &mut Minimizer, f: &mut dyn Funcion, v: &mut VDSmagt) -> R<()> {
+fn smagt(me: &mut Minimizer, f: &mut dyn Funcion, v: &mut VDSmagt, mostrar: bool) -> R<()> {
     let n = me.numberOfParameters;
     let cero = Largo::from(0.0);
     let (mut decrease_direction_found, mut l_iteration) = (true, 1);
@@ -192,6 +226,7 @@ fn smagt(me: &mut Minimizer, f: &mut dyn Funcion, v: &mut VDSmagt) -> R<()> {
                     v.gropt = v.grc;
                     v.dalpha = -v.dalpha;
                     me.success = v.gsq < me.tolerance;
+                    if despues_del_paso(me, mostrar).is_err() { eprintln!("Interrupted after {} iterations.", me.iteration); break }
                     if me.success { return Ok(()) }
                     if (v.gropt / v.gr0).abs() < v.lineSearchGradient { break }
                 } else { v.alplim = v.alpha }

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! dwtools/GaussianMixture.cpp (David Weenink 2011-2024). Sin los dibujos ni GaussianMixture_initialGuess2, que nadie llama.
-//! Falta lo que `info` escribe en la ventana.
 use crate::comun::*;
 use crate::dwtools::{ClassificationTable::*, Covariance::*, SSCP::*, TableOfReal_extensions::*};
 use crate::fon::Matrix_create;
@@ -392,15 +391,22 @@ pub fn GaussianMixture_TableOfReal_getLikelihoodValue(me: &mut GaussianMixture, 
     GaussianMixture_getLikelihoodValue(me, &p, criterion)
 }
 pub fn TableOfReal_to_GaussianMixture_CEMM(me: &TableOfReal, minimumNumberOfComponents: integer, maximumNumberOfComponents: integer, storage: kGaussianMixtureStorage, maximumNumberOfIterations: integer, tolerance: f64) -> R<GaussianMixture> {
+    TableOfReal_to_GaussianMixture_CEMM_con_informe(me, minimumNumberOfComponents, maximumNumberOfComponents, storage, maximumNumberOfIterations, tolerance, None)
+}
+pub fn TableOfReal_to_GaussianMixture_CEMM_con_informe(me: &TableOfReal, minimumNumberOfComponents: integer, maximumNumberOfComponents: integer, storage: kGaussianMixtureStorage, maximumNumberOfIterations: integer, tolerance: f64, informe: Option<fn(&str)>) -> R<GaussianMixture> {
     (|| {
         let mut thee = GaussianMixture_create(maximumNumberOfComponents, me.numberOfColumns, storage);
         GaussianMixture_setColumnLabelsFromTableOfReal(&mut thee, me);
         GaussianMixture_initialGuess(&mut thee, me)?;
         if maximumNumberOfIterations <= 0 { return Ok(thee) }
-        GaussianMixture_TableOfReal_to_GaussianMixture_CEMM(&thee, me, minimumNumberOfComponents, maximumNumberOfIterations, tolerance)
+        GaussianMixture_TableOfReal_to_GaussianMixture_CEMM_con_informe(&thee, me, minimumNumberOfComponents, maximumNumberOfIterations, tolerance, informe)
     })().context(|| format!("{}GaussianMixture not created from TableOfReal.", messageName(me)))
 }
 pub fn GaussianMixture_TableOfReal_to_GaussianMixture_CEMM(me: &GaussianMixture, thee: &TableOfReal, minimumNumberOfComponents: integer, maxNumberOfIterations: integer, tolerance: f64) -> R<GaussianMixture> {
+    GaussianMixture_TableOfReal_to_GaussianMixture_CEMM_con_informe(me, thee, minimumNumberOfComponents, maxNumberOfIterations, tolerance, None)
+}
+
+pub fn GaussianMixture_TableOfReal_to_GaussianMixture_CEMM_con_informe(me: &GaussianMixture, thee: &TableOfReal, minimumNumberOfComponents: integer, maxNumberOfIterations: integer, tolerance: f64, informe: Option<fn(&str)>) -> R<GaussianMixture> {
     (|| {
         require(thee.numberOfColumns == me.dimension, || "The number of columns in the TableOfReal and the dimension of the model should agree.".into())?;
         require(me.numberOfComponents < thee.numberOfRows / 2, || "Not enough data points.".into())?;
@@ -418,6 +424,9 @@ pub fn GaussianMixture_TableOfReal_to_GaussianMixture_CEMM(me: &GaussianMixture,
         let _progress = Progreso::nuevo("Gaussian mixture...")?;
         let mut best = me.clone();
         let (mut iter, mut vivas, mut lmax) = (0, him.numberOfComponents, -1e308);
+        if let Some(escribe) = informe {
+            escribe(&format!("iter = 0, ML = {} {}", d(lnew / thee.numberOfRows as f64), GaussianMixture_criterionText(criterion)));
+        }
         let quita = |p: &mut MAT, r: &mut MAT, c: usize| { for i in 1..=p.nrow { p[(i, c)] = 0.0; r[(i, c)] = 0.0 } MATnormalizeRows_inplace(r, 1.0, 1.0) };
         let positivo = |x: f64| if 0.0 < x { x } else { 0.0 };
         while vivas >= minimumNumberOfComponents {
@@ -435,9 +444,14 @@ pub fn GaussianMixture_TableOfReal_to_GaussianMixture_CEMM(me: &GaussianMixture,
                     if him.mixingProbabilities[c - 1] > 0.0 {
                         GaussianMixture_updateComponent(&mut him, c as integer, &thee.data, &responsibilities)?;
                         GaussianMixture_TableOfReal_getComponentProbabilities(&mut him, thee, c as integer, &mut probabilities)?;
-                    } else if vivas > minimumNumberOfComponents { vivas -= 1; quita(&mut probabilities, &mut responsibilities, c) }
+                    } else if vivas > minimumNumberOfComponents {
+                        vivas -= 1;
+                        quita(&mut probabilities, &mut responsibilities, c);
+                        if let Some(escribe) = informe { escribe(&format!("iter = {iter}, component {c} removed.")) }
+                    }
                 }
                 lnew = GaussianMixture_getLikelihoodValue(&him, &probabilities, criterion)?;
+                if let Some(escribe) = informe { escribe(&format!("iter = {iter}, ML = {}", d(lnew))) }
                 let tol = tolerance * fabs(lnew);
                 if !(lnew > lprev && fabs(lprev - lnew) > if tol < NUMeps { NUMeps } else { tol } && iter < maxNumberOfIterations) { break }
             }
@@ -448,6 +462,7 @@ pub fn GaussianMixture_TableOfReal_to_GaussianMixture_CEMM(me: &GaussianMixture,
             him.mixingProbabilities[menor] = 0.0;
             vivas -= 1;
             quita(&mut probabilities, &mut responsibilities, menor + 1);
+            if let Some(escribe) = informe { escribe(&format!("iter = {iter}, component {} removed (after).", menor + 1)) }
         }
         GaussianMixture_removeUnsupportedComponents(&mut best);
         Ok(best)

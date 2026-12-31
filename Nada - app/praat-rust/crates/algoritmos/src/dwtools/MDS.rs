@@ -663,7 +663,7 @@ pub fn Dissimilarity_Configuration_kruskal(me: &Dissimilarity, him: &Configurati
         thee.stress_formula = stress_formula;
         thee.tiesHandling = tiesHandling;
         Configuration_setMetric(&mut thee.configuration, him.metric);
-        Minimizer_minimizeManyTimes(&mut minimizer, &mut thee, numberOfIterations, numberOfRepetitions, tolerance);
+        Minimizer_minimizeManyTimes(&mut minimizer, &mut thee, numberOfIterations, numberOfRepetitions, tolerance)?;
         thee.func(&minimizer.p)?;
         Ok(thee.configuration)
     })().context(|| format!("{}: no Configuration created.", messageName(me)))

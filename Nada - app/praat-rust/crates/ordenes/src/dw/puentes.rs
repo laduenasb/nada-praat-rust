@@ -94,15 +94,10 @@ pub fn Dissimilarity_Configuration_kruskal(me: &Dissimilarity, him: &Configurati
         k.vec = alg::Dissimilarity_to_MDSVec(me); k.stress_formula = stress; k.tiesHandling = ties;
         let mut m = alg::VDSmagtMinimizer_create(n as usize); m.p.copy_from_slice(&him.data.cells);
         alg::Configuration_setMetric(&mut k.configuration, him.metric);
-        let mut fopt = m.minimum; let popt = m.p.clone();
-        for i in 1..=numberOfRepetitions {
-            alg::Minimizer_minimize(&mut m, &mut k, numberOfIterations, tolerance);
-            if m.success { minimo(&m) }
+        alg::minimiza_repeticiones(&mut m, &mut k, numberOfIterations, numberOfRepetitions, tolerance, |i, m| {
+            if m.success { minimo(m) }
             Melder_casual(&format!("Current {i}: minimum = {}", d(m.minimum)));
-            if m.minimum < fopt { m.p.copy_from_slice(&popt); fopt = m.minimum }   // al revés, como en Praat
-            alg::Minimizer_reset(&mut m, &[]);
-        }
-        alg::Minimizer_reset(&mut m, &popt);
+        })?;
         alg::Funcion::func(&mut k, &m.p)?;
         Ok(k.configuration)
     })().context(|| format!("{}: no Configuration created.", messageName(me)))

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Praat 7.0.04, sys/Gui_messages.cpp y el reparto de mensajes de melder/melder_error.cpp. Copyright (C) 1992-2018,2020-2026 Paul Boersma, 2008 Stefan de Konink, 2010 Franz Brausse, 2013 Tom Naughton.
 //! theMessageFund, 100 000 bytes que C libera si falta memoria para poder avisar, no está: Rust aborta al quedarse sin memoria.
+#[path = "Gui_messages_minimizador.rs"]
+mod monitor_minimizador;
+
 use crate::*;
 use std::cell::{Cell, RefCell};
 use std::io::Write;
@@ -183,11 +186,26 @@ fn dibuja_tracto(minimo: &[f64; 78], maximo: &[f64; 78], area: &[f64; 78]) {
     Graphics_endMovieFrame(g, 0.0);
 }
 
+// gram/OTGrammar.cpp, Paul Boersma. Cada fotograma añade puntos al anterior.
+fn dibuja_rankings(dato: i64, total: i64, altura: f64, (ymin, ymax): (f64, f64), divisor_gris: f64, rankings: &[f64]) {
+    let g = MONITOR.get().graphics;
+    if !g.si() { return }
+    Graphics_beginMovieFrame(g, None);
+    Graphics_setWindow(g, 0.0, total as f64, ymin, ymax);
+    for (i, &ranking) in rankings.iter().enumerate() {
+        Graphics_setGrey(g, (i + 1) as f64 / divisor_gris);
+        Graphics_line(g, dato as f64, ranking, dato as f64, ranking + altura);
+    }
+    Graphics_endMovieFrame(g, 0.0);
+}
+
 pub fn Gui_injectMessageProcs(parent: GuiWindow) {
     topShell.set(parent);
     praat_melder::progreso::instala(Some(gui_progress));
     praat_melder::progreso::instala_monitor(Some(|p, mensaje| gui_monitor(p, mensaje).map(|_| ())));
+    praat_ordenes::alg::instala_dibujo_minimizador(Some(|me| monitor_minimizador::dibuja(MONITOR.get().graphics, me)));
     praat_ordenes::alg::instala_dibujo_tracto(Some(dibuja_tracto));
+    praat_ordenes::alg::instala_dibujo_rankings(Some(dibuja_rankings));
     ERROR.with(|x| *x.borrow_mut() = Some(Rc::new(gui_error)));
     AVISO.with(|x| *x.borrow_mut() = Some(Rc::new(gui_warning)));
     praat_numeros::pon_salida_avisos(gui_warning);
