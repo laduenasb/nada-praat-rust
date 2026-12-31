@@ -75,24 +75,12 @@ pub fn OTGrammar_tabulateAllCorrectRankings(me: &OTGrammar, inputs: &Strings, pa
     Melder_casual(&format!("Number of permutations: {}", Melder_bigInteger(total)));
     Ok(r)
 }
-/// ScalarProductList_Configuration_Salience_indscal (dwtools/MDS.cpp) con el informe: se repite vuelta a vuelta para saber cuántas han hecho falta.
+/// Conecta el informe de INDSCAL a la salida Info de la orden.
 pub fn DistanceList_Configuration_Salience_indscal(distances: &[&Distance], c: &Configuration, w: &Salience, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: i64, informa: bool) -> R<(Configuration, Salience, f64)> {
-    let r = alg::DistanceList_Configuration_Salience_indscal(distances, c, w, normalizeScalarProducts, tolerance, numberOfIterations)?;
-    if informa {
-        let sp = alg::DistanceList_to_ScalarProductList(distances, normalizeScalarProducts)?;
-        let (mut a, mut b, mut antes, mut iter) = (c.clone(), w.clone(), 0.0, 1);
-        while iter <= numberOfIterations {
-            let (x, y, v) = alg::ScalarProductList_Configuration_Salience_indscal(&sp, &a, &b, 0.0, 1)?; a = x; b = y;
-            if v > 1.0 - 1e-6 || (v - antes).abs() / antes < tolerance { break }
-            antes = v; iter += 1;
-        }
-        MelderInfo_writeLine(&format!("**************** INDSCAL results on Distances *******************\n\nScalarProductListnumber of objects: {}", distances.len()));
-        for x in &sp { MelderInfo_writeLine(&format!("  {}", s(&x.name))) }
-        let ceros = r.1.data.cells.iter().filter(|x| **x == 0.0).count();
-        if ceros > 0 { MelderInfo_writeLine(&format!("WARNING: {ceros} zero weight{}!", if ceros > 1 { "s" } else { "" })) }
-        MelderInfo_writeLine(&format!("\n\nVariance Accounted For = {}\nThe optimal configuration was reached in {} iterations.", d(r.2), iter.min(numberOfIterations)));
-    }
-    Ok(r)
+    alg::DistanceList_Configuration_Salience_indscal(
+        distances, c, w, normalizeScalarProducts, tolerance, numberOfIterations,
+        informa.then_some(MelderInfo_writeLine),
+    )
 }
 /// Lo que Minimizer_minimize escribe en la consola al llegar al mínimo.
 pub fn minimo(m: &alg::Minimizer) { Melder_casual(&format!("Minimizer_minimize: minimum {} reached \nafter {} iterations and {} function calls.", d(m.minimum), m.iteration, m.numberOfFunctionCalls)) }

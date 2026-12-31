@@ -308,12 +308,12 @@ fn mds(nombre: &str, a: &mut A) -> R<V> {
         "Dissimilarity_Weight_interval_mds" => o(Dissimilarity_Weight_interval_mds(d(), w, i(0), f(1), i(2), i(3), true)?),
         "Dissimilarity_Weight_monotone_mds" => o(Dissimilarity_Weight_monotone_mds(d(), w, i(0), ties(1), f(2), i(3), i(4), true)?),
         "Dissimilarity_Weight_ispline_mds" => o(Dissimilarity_Weight_ispline_mds(d(), w, i(0), i(1), i(2), f(3), i(4), i(5), true)?),
-        "DistanceList_to_Configuration_indscal" => par(DistanceList_to_Configuration_indscal(&todos(a), i(0), b(1), f(2), i(3), i(4))?, cual),
-        "DissimilarityList_indscal" => par(DissimilarityList_indscal(&todos(a), i(0), ties(1), b(2), f(3), i(4), i(5))?, cual),
-        "DistanceList_Configuration_indscal" => { let r = DistanceList_Configuration_indscal(&todos(a), c(), b(0), f(1), i(2))?; par((r.0, r.1), cual) }
-        "DissimilarityList_Configuration_indscal" => { let r = DissimilarityList_Configuration_indscal(&todos(a), c(), ties(0), b(1), f(2), i(3))?; par((r.0, r.1), cual) }
-        "DistanceList_Configuration_Salience_indscal" => { let r = DistanceList_Configuration_Salience_indscal(&todos(a), c(), uno_de(a).unwrap(), b(0), f(1), i(2))?; par((r.0, r.1), cual) }
-        "DissimilarityList_Configuration_Salience_indscal" => { let r = DissimilarityList_Configuration_Salience_indscal(&todos(a), c(), uno_de(a).unwrap(), ties(0), b(1), f(2), i(3))?; par((r.0, r.1), cual) }
+        "DistanceList_to_Configuration_indscal" => par(DistanceList_to_Configuration_indscal(&todos(a), i(0), b(1), f(2), i(3), i(4), None)?, cual),
+        "DissimilarityList_indscal" => par(DissimilarityList_indscal(&todos(a), i(0), ties(1), b(2), f(3), i(4), i(5), None)?, cual),
+        "DistanceList_Configuration_indscal" => { let r = DistanceList_Configuration_indscal(&todos(a), c(), b(0), f(1), i(2), None)?; par((r.0, r.1), cual) }
+        "DissimilarityList_Configuration_indscal" => { let r = DissimilarityList_Configuration_indscal(&todos(a), c(), ties(0), b(1), f(2), i(3), None)?; par((r.0, r.1), cual) }
+        "DistanceList_Configuration_Salience_indscal" => { let r = DistanceList_Configuration_Salience_indscal(&todos(a), c(), uno_de(a).unwrap(), b(0), f(1), i(2), None)?; par((r.0, r.1), cual) }
+        "DissimilarityList_Configuration_Salience_indscal" => { let r = DissimilarityList_Configuration_Salience_indscal(&todos(a), c(), uno_de(a).unwrap(), ties(0), b(1), f(2), i(3), None)?; par((r.0, r.1), cual) }
         "DistanceList_Configuration_vaf" => n(DistanceList_Configuration_vaf(&todos(a), c(), b(0))?),
         "DissimilarityList_Configuration_vaf" => n(DissimilarityList_Configuration_vaf(&todos(a), c(), ties(0), b(1))?),
         "DistanceList_Configuration_Salience_vaf" => n(DistanceList_Configuration_Salience_vaf(&todos(a), c(), uno_de(a).unwrap(), b(0))?),

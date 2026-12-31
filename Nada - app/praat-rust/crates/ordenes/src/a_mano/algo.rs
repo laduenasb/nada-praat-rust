@@ -15,9 +15,10 @@ fn indscal_viejo(c: &mut Ctx) -> R<()> { indscal_(c, true, true) }
 fn indscal(c: &mut Ctx) -> R<()> { let (p, i) = (c.a.b("wantSalience"), c.a.b("showProgressInfo")); indscal_(c, p, i) }
 fn indscal_(c: &mut Ctx, pesos: bool, informa: bool) -> R<()> {
     let r = { lista!(c Distance l); let (n, t, i, k) = (c.a.b("normalizeScalarProducts"), c.a.r("tolerance"), c.a.i("maximumNumberOfIterations"), c.a.i("numberOfRepetitions"));
-        let r = alg::DistanceList_to_Configuration_indscal(&l, c.a.i("numberOfDimensions"), n, t, i, k).map_err(|e| praat_melder::MelderError(e.0.replace("DistanceList: ", "Ordered: ")))?;
-        if informa && k == 1 { let (x, y) = alg::DistanceList_to_Configuration_ytl(&l, c.a.i("numberOfDimensions"), n)?; DistanceList_Configuration_Salience_indscal(&l, &x, &y, n, t, i, true)?; }
-        r };
+        alg::DistanceList_to_Configuration_indscal(
+            &l, c.a.i("numberOfDimensions"), n, t, i, k,
+            informa.then_some(crate::comun::MelderInfo_writeLine),
+        ).map_err(|e| praat_melder::MelderError(e.0.replace("DistanceList: ", "Ordered: ")))? };
     pone(c, r, "indscal", pesos)
 }
 /// my minimizer: en Praat va dentro del objeto FFNet (sin guardarse); aquí, al lado de cada objeto vivo.

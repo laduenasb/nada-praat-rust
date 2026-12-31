@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! dwtools/MDS.cpp (David Weenink 1993-2023): escalamiento multidimensional.
-//! Las listas de objetos son `&[&T]` y `Vec<T>`; sin barra de avance ni sus textos en la ventana Info.
+//! Las listas de objetos son `&[&T]` y `Vec<T>`.
 use crate::comun::*;
 use crate::dwtools::{Configuration::*, Distance::*, MDSVec::*, Minimizers::*, Proximity::*, Proximity_and_Distance::*, TableOfReal_extensions::*, ClassificationTable::TableOfReal_to_Confusion, SSCP::SSCP_to_PCA};
 use crate::stat::*;
+use praat_melder::progreso;
 use praat_numeros::{largo::Largo, svd::*, *};
 use praat_objetos::{clases::*, enums::*};
 
@@ -464,8 +465,18 @@ pub fn Distance_Weight_congruenceCoefficient(x: &Distance, y: &Distance, w: &Wei
     xy / (x2.sqrt() * y2.sqrt())
 }
 /// Cambia `conf` y devuelve la penúltima configuración con el último estrés, como en Praat.
-pub fn Dissimilarity_Configuration_Weight_Transformator_smacof(me: &Dissimilarity, conf: &mut Configuration, weight: Option<&Weight>, t: &mut Transformator, tolerance: f64, numberOfIterations: integer) -> R<(Configuration, f64)> {
-    (|| {
+// MDS.cpp cierra el progreso también cuando falla el cálculo o se interrumpe su inicio.
+fn termina_progreso<T>(mostrar: bool, resultado: R<T>) -> R<T> {
+    if mostrar {
+        let cierre = progreso::avisa(1.0, "");
+        resultado.and_then(|valor| cierre.map(|()| valor))
+    } else {
+        resultado
+    }
+}
+
+pub fn Dissimilarity_Configuration_Weight_Transformator_smacof(me: &Dissimilarity, conf: &mut Configuration, weight: Option<&Weight>, t: &mut Transformator, tolerance: f64, numberOfIterations: integer, showProgress: bool) -> R<(Configuration, f64)> {
+    let resultado = (|| {
         let n = conf.data.nrow;
         require(me.data.nrow == n && t.numberOfPoints == n as integer || weight.is_some_and(|w| w.data.nrow == n), || "Dimensions should agree.".into())?;
         let mut aw = None;
@@ -473,6 +484,7 @@ pub fn Dissimilarity_Configuration_Weight_Transformator_smacof(me: &Dissimilarit
         let mut z = copiaConf(conf);
         let vec = Dissimilarity_to_MDSVec(me);
         let mut v = MAT::zero(n, n);
+        if showProgress { progreso::avisa(0.0, "MDS analysis")?; }
         for i in 1..=n {
             let mut wsum = Largo::from(0.0);
             for j in 1..=n { if i != j { v[(i, j)] = -weight.data[(i, j)]; wsum += Largo::from(weight.data[(i, j)]) } }
@@ -480,34 +492,44 @@ pub fn Dissimilarity_Configuration_Weight_Transformator_smacof(me: &Dissimilarit
         }
         let vplus = newMATpseudoInverse(&v, 1e-6)?;
         let (mut stressp, mut stress) = (1e308, 0.0);
-        for _ in 0..numberOfIterations {
+        for iter in 1..=numberOfIterations {
             let fit = Transformator_transform(t, &vec, &Configuration_to_Distance(conf)?, weight)?;
             smacof_guttmanTransform(conf, &z, &fit, weight, &vplus)?;
             stress = Distance_Weight_stress(&fit, &Configuration_to_Distance(conf)?, weight, kMDS_stressMeasure::NORMALIZED);
             if f64::abs(stress - stressp) / stressp < tolerance { break }
             z.data = conf.data.clone();
             stressp = stress;
+            if showProgress {
+                progreso::avisa(iter as f64 / (numberOfIterations as f64 + 1.0), &format!("kruskal: stress {}", d(stress)))?;
+            }
         }
         Ok((z, stress))
-    })().context(|| format!("{}: no improved Configuration created (smacof method).", messageName(me)))
+    })();
+    termina_progreso(showProgress, resultado).context(|| format!("{}: no improved Configuration created (smacof method).", messageName(me)))
 }
-pub fn Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me: &Dissimilarity, conf: &Configuration, w: Option<&Weight>, t: &mut Transformator, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer) -> R<Configuration> {
-    (|| {
+pub fn Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me: &Dissimilarity, conf: &Configuration, w: Option<&Weight>, t: &mut Transformator, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
+    let showMulti = showProgress && numberOfRepetitions > 1;
+    let showSingle = showProgress && numberOfRepetitions == 1;
+    let resultado = (|| {
         let (mut cstart, mut cbest, mut stressmax) = (copiaConf(conf), copiaConf(conf), 1e308);
-        for _ in 0..numberOfRepetitions {
-            let (c, stress) = Dissimilarity_Configuration_Weight_Transformator_smacof(me, &mut cstart, w, t, tolerance, numberOfIterations)?;
+        if showMulti { progreso::avisa(0.0, "MDS many times")?; }
+        for iter in 1..=numberOfRepetitions {
+            let (c, stress) = Dissimilarity_Configuration_Weight_Transformator_smacof(me, &mut cstart, w, t, tolerance, numberOfIterations, showSingle)?;
             if stress < stressmax { stressmax = stress; cbest = c }
             Configuration_randomize(&mut cstart);
             TableOfReal_centreColumns(&mut cstart);
+            if showMulti {
+                progreso::avisa(iter as f64 / (numberOfRepetitions as f64 + 1.0), &format!("{iter} from {numberOfRepetitions}"))?;
+            }
         }
         Ok(cbest)
-    })().context(|| format!("{}: no improved Configuration created (smacodf method).", messageName(me)))
+    })();
+    termina_progreso(showMulti, resultado).context(|| format!("{}: no improved Configuration created (smacodf method).", messageName(me)))
 }
 pub fn Dissimilarity_Configuration_Weight_absolute_mds(me: &Dissimilarity, cstart: &Configuration, w: Option<&Weight>, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
-    let _ = showProgress;
     let n = me.numberOfRows;
     let mut t = Transformator_create(n);
-    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions)
+    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions, showProgress)
         .context(|| format!("{}: no improved Configuration created (absolute mds method).", messageName(me)))
 }
 pub fn Dissimilarity_Weight_absolute_mds(me: &Dissimilarity, w: Option<&Weight>, numberOfDimensions: integer, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
@@ -518,10 +540,9 @@ pub fn Dissimilarity_Weight_absolute_mds(me: &Dissimilarity, w: Option<&Weight>,
 }
 
 pub fn Dissimilarity_Configuration_Weight_ratio_mds(me: &Dissimilarity, cstart: &Configuration, w: Option<&Weight>, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
-    let _ = showProgress;
     let n = me.numberOfRows;
     let mut t = RatioTransformator_create(n);
-    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions)
+    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions, showProgress)
         .context(|| format!("{}: no improved Configuration created (ratio mds method).", messageName(me)))
 }
 pub fn Dissimilarity_Weight_ratio_mds(me: &Dissimilarity, w: Option<&Weight>, numberOfDimensions: integer, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
@@ -532,10 +553,9 @@ pub fn Dissimilarity_Weight_ratio_mds(me: &Dissimilarity, w: Option<&Weight>, nu
 }
 
 pub fn Dissimilarity_Configuration_Weight_interval_mds(me: &Dissimilarity, cstart: &Configuration, w: Option<&Weight>, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
-    let _ = showProgress;
     let n = me.numberOfRows;
     let mut t = ISplineTransformator_create(n, 0, 1);
-    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions)
+    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions, showProgress)
         .context(|| format!("{}: no improved Configuration created (interval mds method).", messageName(me)))
 }
 pub fn Dissimilarity_Weight_interval_mds(me: &Dissimilarity, w: Option<&Weight>, numberOfDimensions: integer, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
@@ -546,10 +566,9 @@ pub fn Dissimilarity_Weight_interval_mds(me: &Dissimilarity, w: Option<&Weight>,
 }
 
 pub fn Dissimilarity_Configuration_Weight_monotone_mds(me: &Dissimilarity, cstart: &Configuration, w: Option<&Weight>, tiesHandling: kMDS_TiesHandling, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
-    let _ = showProgress;
     let n = me.numberOfRows;
     let mut t = monotono(n, tiesHandling);
-    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions)
+    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions, showProgress)
         .context(|| format!("{}: no improved Configuration created (monotone mds method).", messageName(me)))
 }
 pub fn Dissimilarity_Weight_monotone_mds(me: &Dissimilarity, w: Option<&Weight>, numberOfDimensions: integer, tiesHandling: kMDS_TiesHandling, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
@@ -560,10 +579,9 @@ pub fn Dissimilarity_Weight_monotone_mds(me: &Dissimilarity, w: Option<&Weight>,
 }
 
 pub fn Dissimilarity_Configuration_Weight_ispline_mds(me: &Dissimilarity, cstart: &Configuration, w: Option<&Weight>, numberOfInteriorKnots: integer, order: integer, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
-    let _ = showProgress;
     let n = me.numberOfRows;
     let mut t = ISplineTransformator_create(n, numberOfInteriorKnots, order);
-    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions)
+    Dissimilarity_Configuration_Weight_Transformator_multiSmacof(me, cstart, w, &mut t, tolerance, numberOfIterations, numberOfRepetitions, showProgress)
         .context(|| format!("{}: no improved Configuration created (ispline mds method).", messageName(me)))
 }
 pub fn Dissimilarity_Weight_ispline_mds(me: &Dissimilarity, w: Option<&Weight>, numberOfDimensions: integer, numberOfInteriorKnots: integer, order: integer, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, showProgress: bool) -> R<Configuration> {
@@ -702,31 +720,48 @@ fn indscal_iteration_tenBerge(zc: &[ScalarProduct], xc: &mut Configuration, weig
 }
 /// (configuración, pesos, varianza explicada)
 pub type Indscal = (Configuration, Salience, f64);
-pub fn ScalarProductList_Configuration_Salience_indscal(sp: &[ScalarProduct], configuration: &Configuration, weights: &Salience, tolerance: f64, numberOfIterations: integer) -> R<Indscal> {
-    (|| {
+pub fn ScalarProductList_Configuration_Salience_indscal(sp: &[ScalarProduct], configuration: &Configuration, weights: &Salience, tolerance: f64, numberOfIterations: integer, informa: Option<fn(&str)>) -> R<Indscal> {
+    let resultado = (|| {
         let (mut conf, mut sal) = (copiaConf(configuration), weights.clone());
+        if informa.is_some() { progreso::avisa(0.0, "INDSCAL analysis")?; }
+        let mut iteraciones = 0;
         let (mut vafp, mut vaf) = (0.0, f64::NAN);
-        for _ in 0..numberOfIterations {
+        for iter in 1..=numberOfIterations {
+            iteraciones = iter;
             indscal_iteration_tenBerge(sp, &mut conf, &mut sal)?;
             vaf = ScalarProductList_Configuration_Salience_vaf(sp, &conf, &sal)?;
             if vaf > 1.0 - 1e-6 || f64::abs(vaf - vafp) / vafp < tolerance { break }
             vafp = vaf;
+            if informa.is_some() {
+                progreso::avisa(iter as f64 / (numberOfIterations as f64 + 1.0), &format!("indscal: varianceAccountedFor {}", d(vaf)))?;
+            }
         }
         conf.name = Some("indscal".into());
         sal.name = Some("indscal".into());
         TableOfReal_setLabelsFromCollectionItemNames(&mut sal, &nombres(&refs(sp)), true, false);
+        if let Some(escribe) = informa {
+            escribe(&format!("**************** INDSCAL results on Distances *******************\n\nScalarProductListnumber of objects: {}", sp.len()));
+            for objeto in sp { escribe(&format!("  {}", nombre(objeto).unwrap_or(""))); }
+            let ceros = sal.data.cells.iter().filter(|&&x| x == 0.0).count();
+            if ceros > 0 { escribe(&format!("WARNING: {ceros} zero weight{}!", if ceros > 1 { "s" } else { "" })); }
+            escribe(&format!("\n\nVariance Accounted For = {}\nThe optimal configuration was reached in {iteraciones} iterations.", d(vaf)));
+        }
         Ok((conf, sal, vaf))
-    })().context(|| "No indscal configuration calculated.".into())
+    })();
+    termina_progreso(informa.is_some(), resultado).context(|| "No indscal configuration calculated.".into())
 }
-pub fn DistanceList_Configuration_Salience_indscal(distances: &[&Distance], c: &Configuration, w: &Salience, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer) -> R<Indscal> {
-    DistanceList_to_ScalarProductList(distances, normalizeScalarProducts).and_then(|sp| ScalarProductList_Configuration_Salience_indscal(&sp, c, w, tolerance, numberOfIterations)).context(|| "No indscal configuration calculated.".into())
+pub fn DistanceList_Configuration_Salience_indscal(distances: &[&Distance], c: &Configuration, w: &Salience, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, informa: Option<fn(&str)>) -> R<Indscal> {
+    DistanceList_to_ScalarProductList(distances, normalizeScalarProducts).and_then(|sp| ScalarProductList_Configuration_Salience_indscal(&sp, c, w, tolerance, numberOfIterations, informa)).context(|| "No indscal configuration calculated.".into())
 }
-pub fn DissimilarityList_Configuration_Salience_indscal(dissims: &[&Dissimilarity], conf: &Configuration, weights: &Salience, ties: kMDS_TiesHandling, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer) -> R<Indscal> {
-    (|| {
+pub fn DissimilarityList_Configuration_Salience_indscal(dissims: &[&Dissimilarity], conf: &Configuration, weights: &Salience, ties: kMDS_TiesHandling, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, informa: Option<fn(&str)>) -> R<Indscal> {
+    let resultado = (|| {
         let (mut c, mut s) = (copiaConf(conf), weights.clone());
         let vecs = DissimilarityList_to_MDSVecList(dissims);
+        if informa.is_some() { progreso::avisa(0.0, "INDSCAL analysis")?; }
+        let mut iteraciones = 0;
         let (mut vafp, mut vaf) = (0.0, f64::NAN);
-        for _ in 0..numberOfIterations {
+        for iter in 1..=numberOfIterations {
+            iteraciones = iter;
             let distances = MDSVecList_Configuration_Salience_monotoneRegression(&vecs, &mut c, &s, ties)?;
             let distances = refs(&distances);
             let sp = DistanceList_to_ScalarProductList(&distances, normalizeScalarProducts)?;
@@ -734,15 +769,30 @@ pub fn DissimilarityList_Configuration_Salience_indscal(dissims: &[&Dissimilarit
             vaf = DistanceList_Configuration_Salience_vaf(&distances, &c, &s, normalizeScalarProducts)?;
             if vaf > 1.0 - 1e-6 || f64::abs(vaf - vafp) < vafp * tolerance { break }
             vafp = vaf;
+            if informa.is_some() {
+                progreso::avisa(iter as f64 / (numberOfIterations as f64 + 1.0), &format!("indscal: vaf {}", d(vaf)))?;
+            }
         }
         c.name = Some("indscal_mr".into());
         s.name = Some("indscal_mr".into());
         TableOfReal_setLabelsFromCollectionItemNames(&mut s, &nombres(dissims), true, false);
+        if let Some(escribe) = informa {
+            escribe("**************** INDSCAL with monotone regression *******************");
+            escribe("DissimilarityList");
+            escribe(&format!("Number of objects: {}", dissims.len()));
+            for &objeto in dissims { escribe(&format!("  {}", nombre(objeto).unwrap_or(""))); }
+            let ceros = s.data.cells.iter().filter(|&&x| x == 0.0).count();
+            if ceros > 0 { escribe(&format!("WARNING: {ceros} zero weight{}", if ceros > 1 { "s!" } else { "" })); }
+            escribe(&format!("Variance Accounted For: {}", d(vaf)));
+            escribe("Based on MONOTONE REGRESSION");
+            escribe(&format!("number of iterations: {iteraciones}"));
+        }
         Ok((c, s, vaf))
-    })().context(|| "No inscal configuration calculated.".into())
+    })();
+    termina_progreso(informa.is_some(), resultado).context(|| "No inscal configuration calculated.".into())
 }
-pub fn DistanceList_Configuration_indscal(dists: &[&Distance], conf: &Configuration, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer) -> R<Indscal> {
-    Salience_create(dists.len() as integer, conf.numberOfColumns).and_then(|w| DistanceList_Configuration_Salience_indscal(dists, conf, &w, normalizeScalarProducts, tolerance, numberOfIterations)).context(|| "No indscal performed.".into())
+pub fn DistanceList_Configuration_indscal(dists: &[&Distance], conf: &Configuration, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, informa: Option<fn(&str)>) -> R<Indscal> {
+    Salience_create(dists.len() as integer, conf.numberOfColumns).and_then(|w| DistanceList_Configuration_Salience_indscal(dists, conf, &w, normalizeScalarProducts, tolerance, numberOfIterations, informa)).context(|| "No indscal performed.".into())
 }
 pub fn MDSVecList_Configuration_Salience_monotoneRegression(vecs: &[MDSVec], conf: &mut Configuration, weights: &Salience, ties: kMDS_TiesHandling) -> R<Vec<Distance>> {
     let r = vecs.iter().enumerate().map(|(i, v)| {
@@ -761,30 +811,38 @@ pub fn ScalarProductList_Configuration_to_Salience(me: &[ScalarProduct], him: &C
 pub fn DissimilarityList_Configuration_to_Salience(me: &[&Dissimilarity], him: &Configuration, ties: kMDS_TiesHandling, normalizeScalarProducts: bool) -> R<Salience> {
     DissimilarityList_Configuration_monotoneRegression(me, him, ties).and_then(|d| DistanceList_Configuration_to_Salience(&refs(&d), him, normalizeScalarProducts)).context(|| "No Salience created.".into())
 }
-pub fn DissimilarityList_Configuration_indscal(dissims: &[&Dissimilarity], conf: &Configuration, ties: kMDS_TiesHandling, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer) -> R<Indscal> {
-    DissimilarityList_Configuration_to_Salience(dissims, conf, ties, normalizeScalarProducts).and_then(|w| DissimilarityList_Configuration_Salience_indscal(dissims, conf, &w, ties, normalizeScalarProducts, tolerance, numberOfIterations)).context(|| "No indscal performed.".into())
+pub fn DissimilarityList_Configuration_indscal(dissims: &[&Dissimilarity], conf: &Configuration, ties: kMDS_TiesHandling, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, informa: Option<fn(&str)>) -> R<Indscal> {
+    DissimilarityList_Configuration_to_Salience(dissims, conf, ties, normalizeScalarProducts).and_then(|w| DissimilarityList_Configuration_Salience_indscal(dissims, conf, &w, ties, normalizeScalarProducts, tolerance, numberOfIterations, informa)).context(|| "No indscal performed.".into())
 }
-fn muchas((mut cstart, mut wstart): (Configuration, Salience), numberOfRepetitions: integer, mut una: impl FnMut(&Configuration, &Salience) -> R<Indscal>) -> R<(Configuration, Salience)> {
+fn muchas((mut cstart, mut wstart): (Configuration, Salience), numberOfRepetitions: integer, informa: Option<fn(&str)>, mut una: impl FnMut(&Configuration, &Salience, Option<fn(&str)>) -> R<Indscal>) -> R<(Configuration, Salience)> {
     let mut mejor = (copiaConf(&cstart), wstart.clone());
     let mut vafmin = 0.0;
-    for _ in 0..numberOfRepetitions {
-        let (c, w, vaf) = una(&cstart, &wstart)?;
+    let showMulti = informa.is_some() && numberOfRepetitions > 1;
+    let informeIndividual = informa.filter(|_| numberOfRepetitions == 1);
+    if showMulti { progreso::avisa(0.0, "Indscal many times")?; }
+    for iter in 1..=numberOfRepetitions {
+        let (c, w, vaf) = una(&cstart, &wstart, informeIndividual)?;
         if vaf > vafmin { vafmin = vaf; mejor = (c, w) }
         Configuration_randomize(&mut cstart);
         Configuration_normalize(&mut cstart, 1.0, true);
         Salience_setDefaults(&mut wstart);
+        if showMulti {
+            progreso::avisa(iter as f64 / (numberOfRepetitions as f64 + 1.0), &format!("{iter} from {numberOfRepetitions}"))?;
+        }
     }
     Ok(mejor)
 }
-pub fn DissimilarityList_indscal(me: &[&Dissimilarity], numberOfDimensions: integer, ties: kMDS_TiesHandling, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer) -> R<(Configuration, Salience)> {
-    (|| {
+pub fn DissimilarityList_indscal(me: &[&Dissimilarity], numberOfDimensions: integer, ties: kMDS_TiesHandling, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, informa: Option<fn(&str)>) -> R<(Configuration, Salience)> {
+    let resultado = (|| {
         let distances = DissimilarityList_to_DistanceList(me, kMDS_AnalysisScale::ORDINAL)?;
         let inicio = DistanceList_to_Configuration_ytl(&refs(&distances), numberOfDimensions, normalizeScalarProducts)?;
-        muchas(inicio, numberOfRepetitions, |c, w| DissimilarityList_Configuration_Salience_indscal(me, c, w, ties, normalizeScalarProducts, tolerance, numberOfIterations))
-    })().context(|| "DissimilarityList: no indscal performed.".into())
+        muchas(inicio, numberOfRepetitions, informa, |c, w, informa| DissimilarityList_Configuration_Salience_indscal(me, c, w, ties, normalizeScalarProducts, tolerance, numberOfIterations, informa))
+    })();
+    termina_progreso(informa.is_some() && numberOfRepetitions > 1, resultado).context(|| "DissimilarityList: no indscal performed.".into())
 }
-pub fn DistanceList_to_Configuration_indscal(me: &[&Distance], numberOfDimensions: integer, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer) -> R<(Configuration, Salience)> {
-    DistanceList_to_Configuration_ytl(me, numberOfDimensions, normalizeScalarProducts).and_then(|i| muchas(i, numberOfRepetitions, |c, w| DistanceList_Configuration_Salience_indscal(me, c, w, normalizeScalarProducts, tolerance, numberOfIterations))).context(|| "DistanceList: no indscal performed.".into())
+pub fn DistanceList_to_Configuration_indscal(me: &[&Distance], numberOfDimensions: integer, normalizeScalarProducts: bool, tolerance: f64, numberOfIterations: integer, numberOfRepetitions: integer, informa: Option<fn(&str)>) -> R<(Configuration, Salience)> {
+    let resultado = DistanceList_to_Configuration_ytl(me, numberOfDimensions, normalizeScalarProducts).and_then(|i| muchas(i, numberOfRepetitions, informa, |c, w, informa| DistanceList_Configuration_Salience_indscal(me, c, w, normalizeScalarProducts, tolerance, numberOfIterations, informa)));
+    termina_progreso(informa.is_some() && numberOfRepetitions > 1, resultado).context(|| "DistanceList: no indscal performed.".into())
 }
 pub fn DissimilarityList_Configuration_Salience_vaf(me: &[&Dissimilarity], thee: &Configuration, him: &Salience, ties: kMDS_TiesHandling, normalizeScalarProducts: bool) -> R<f64> {
     DistanceList_Configuration_Salience_vaf(&refs(&DissimilarityList_Configuration_monotoneRegression(me, thee, ties)?), thee, him, normalizeScalarProducts)
