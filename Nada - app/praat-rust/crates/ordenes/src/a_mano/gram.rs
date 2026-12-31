@@ -78,11 +78,6 @@ pub fn apunta_ot(t: &mut Tabla) {
     t.insert("MODIFY_FIRST_OF_ONE_WEAK_AND_ONE_WITH_HISTORY__OTGrammar_Distributions_learnFromPartialOutputs_wrip", |c| distribuciones(c, true, true, 1));
     t.insert("MODIFY_FIRST_OF_ONE_WEAK_AND_ONE_WITH_HISTORY__OTMulti_PairDistribution_learn", |c| {
         let (o, n) = c.uno::<OTMulti>(); let (y, _) = c.uno::<PairDistribution>(); let mut h = None;
-        let (cada, datos) = (c.a.i("storeHistoryEvery"), c.a.i("numberOfPlasticities").wrapping_mul(c.a.i("replicationsPerPlasticity")));
-        if cada != 0 && 1 + datos / cada < 1 {   // OTMulti_createHistory, con un número negativo
-            let e = format!("Table: the requested row number (1) exceeds my number of rows (0).\nTable: numeric value not set.\n{0}: history not created.\n{0} & {1}: learning from partial pairs not completed.", formulas::nombre(&o), formulas::nombre(&y));
-            return con_historia(c, &o, &n, Err(praat_melder::MelderError(e)), h)
-        }
         let r = alg::OTMulti_PairDistribution_learn(&mut cambia::<OTMulti>(&o), &ver::<PairDistribution>(&y), c.a.r("evaluationNoise"), regla(c), c.a.i("direction"), c.a.r("initialPlasticity"),
             c.a.i("replicationsPerPlasticity"), c.a.r("plasticityDecrement"), c.a.i("numberOfPlasticities"), c.a.r("relativePlasticitySpreading"), c.a.i("storeHistoryEvery"), &mut h);
         con_historia(c, &o, &n, r, h)

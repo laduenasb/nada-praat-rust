@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! gram/OTMulti.cpp. Copyright (C) 2005-2025 Paul Boersma
 use crate::comun::*;
-use super::OTGrammar::{compara_marcas, con_probabilidades, modifica_marcas, peso, solo_procesados, txt, Aprendizaje, Decrece, Distributions_create, PairDistribution_peekPair};
+use super::OTGrammar::{compara_marcas, con_probabilidades, dibuja_rankings, modifica_marcas, peso, solo_procesados, txt, Aprendizaje, Decrece, Distributions_create, PairDistribution_peekPair};
 use crate::tabla::*;
+use praat_melder::progreso::Monitor;
 use praat_numeros::{NUMrandomGauss, NUMrandomUniform, exp};
 use praat_objetos::clases::{Distributions, OTGrammarConstraint, OTMulti, PairDistribution, Strings, Table};
 use praat_objetos::enums::{kOTGrammar_decisionStrategy as Estrategia, kOTGrammar_rerankingStrategy as Regla};
@@ -103,6 +104,7 @@ fn OTMulti_modifyRankings(me: &mut OTMulti, iwinner: integer, iloser: integer, a
         require(!ot, || format!("(OTGrammar_step:) Loser equals correct candidate: loser \"{}\", winner \"{}\".", txt(&pierde.string), txt(&gana.string)))?;
         Ok(None)
     };
+    // Praat fija warnIfStalled a false en OTMulti_modifyRankings, también para EDCD.
     let r = modifica_marcas(me.decisionStrategy, me.leak, &mut c, &me.index, &gana.marks, &pierde.marks, a.updateRule, a.plasticity, a.relativePlasticityNoise, false, &mut false, true, &busca);
     for (x, c) in me.constraints.iter_mut().zip(&c) { x.ranking = c.ranking }
     r.map(|_| ())
@@ -115,11 +117,16 @@ fn aprende_uno(me: &mut OTMulti, form1: &str, form2: &str, direction: integer, a
     }
     Ok(())
 }
-fn OTMulti_createHistory(me: &OTMulti, storeHistoryEvery: integer, numberOfData: integer) -> Table {
-    let mut thee = Table_createWithoutColumnNames(1 + numberOfData / storeHistoryEvery, 3 + me.numberOfConstraints);
+fn OTMulti_createHistory(me: &OTMulti, storeHistoryEvery: integer, numberOfData: integer) -> R<Table> {
+    let numberOfRows = 1 + numberOfData / storeHistoryEvery;
+    require(numberOfRows > 0, || format!(
+        "Table: the requested row number (1) exceeds my number of rows (0).\nTable: numeric value not set.\n{}: history not created.",
+        messageName(me),
+    ))?;
+    let mut thee = Table_createWithoutColumnNames(numberOfRows, 3 + me.numberOfConstraints);
     for (i, x) in ["Datum", "Form1", "Form2"].into_iter().chain(me.constraints.iter().map(|c| txt(&c.name))).enumerate() { Table_renameColumn_e(&mut thee, i as integer + 1, x) }
     fila_historia(me, &mut thee, 1, 0, "(initial)", "(initial)");
-    thee
+    Ok(thee)
 }
 fn fila_historia(me: &OTMulti, thee: &mut Table, irow: integer, idatum: integer, form1: &str, form2: &str) {
     Table_setNumericValue(thee, irow, 1, idatum as f64);
@@ -127,15 +134,34 @@ fn fila_historia(me: &OTMulti, thee: &mut Table, irow: integer, idatum: integer,
     Table_setStringValue(thee, irow, 3, form2);
     for (i, c) in me.constraints.iter().enumerate() { Table_setNumericValue(thee, irow, i as integer + 4, c.ranking) }
 }
-/// La historia va en un argumento aparte. Si el aprendizaje falla, Praat no la entrega.
+/// Si se interrumpe el monitor, Praat entrega la historia hasta el último aprendizaje.
 fn aprende_pares(me: &mut OTMulti, thee: &PairDistribution, direction: integer, mut a: Aprendizaje, d: Decrece, storeHistoryEvery: integer, history_out: &mut Option<Table>) -> R<()> {
     let (mut idatum, numberOfData) = (0, d.numberOfPlasticities * d.replicationsPerPlasticity);
     let r = (|| {
-        let mut history = (storeHistoryEvery != 0).then(|| OTMulti_createHistory(me, storeHistoryEvery, numberOfData));
+        let _monitor = Monitor::nuevo("Learning from partial pairs...")?;
+        let mut history = (storeHistoryEvery != 0)
+            .then(|| OTMulti_createHistory(me, storeHistoryEvery, numberOfData)).transpose()?;
         for _ in 0..d.numberOfPlasticities {
             for _ in 0..d.replicationsPerPlasticity {
                 let (form1, form2) = PairDistribution_peekPair(thee)?;
                 idatum += 1;
+                if Monitor::activo() {
+                    if !me.constraints.is_empty() {
+                        dibuja_rankings(idatum, numberOfData, 1.0, me.constraints.iter().map(|c| c.ranking), |rankings| {
+                            let mut suma = Largo::from(0.0);
+                            for &ranking in rankings { suma += Largo::from(ranking) }
+                            let n = rankings.len() as f64;
+                            let media = suma.f64() / n;
+                            ((media - 50.0, media + 50.0), n)
+                        });
+                    }
+                    let fraccion = idatum as f64 / numberOfData as f64;
+                    let mensaje = format!("Processing partial pair {idatum} out of {numberOfData}:\n      {form1}     {form2}");
+                    if let Err(error) = Monitor::avisa(fraccion, &mensaje) {
+                        *history_out = history;
+                        return Err(error);
+                    }
+                }
                 OTMulti_newDisharmonies(me, a.evaluationNoise)?;
                 let r = aprende_uno(me, form1, form2, direction, a);
                 if let Some(h) = &mut history { if idatum % storeHistoryEvery == 0 { fila_historia(me, h, 1 + idatum / storeHistoryEvery, idatum, form1, form2) } }

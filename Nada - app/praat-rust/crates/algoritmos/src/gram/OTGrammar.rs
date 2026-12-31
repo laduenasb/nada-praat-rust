@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! gram/OTGrammar.cpp (Paul Boersma 1997-2024), sin el dibujo. La lectura, la escritura y OTGrammar_sort están en praat_objetos.
+//! gram/OTGrammar.cpp (Paul Boersma 1997-2024). La lectura, la escritura y OTGrammar_sort están en praat_objetos.
 //! Los avisos (Melder_warning, Melder_casual) no se dan; no cambian el resultado.
 //! Praat guarda la jerarquía para restaurarla en variables globales; aquí, en `Guardado`.
 use crate::comun::*;
 use crate::stat::*;
 use crate::tabla::*;
+use praat_melder::{ftoa::big_integer, progreso::{self, Monitor, Progreso}};
 use praat_numeros::*;
 use praat_objetos::clases::*;
 use praat_objetos::enums::{kOTGrammar_decisionStrategy as Estrategia, kOTGrammar_rerankingStrategy as Regla};
@@ -12,6 +13,36 @@ pub use praat_objetos::manual::OTGrammar_sort;
 
 pub(super) fn txt(s: &Option<String>) -> &str { s.as_deref().unwrap_or("") }
 fn u(i: integer) -> usize { (i - 1) as usize }
+
+type DibujaRankings = fn(integer, integer, f64, (f64, f64), f64, &[f64]);
+thread_local! {
+    static DIBUJA_RANKINGS: std::cell::Cell<Option<DibujaRankings>> = const { std::cell::Cell::new(None) };
+}
+pub fn instala_dibujo_rankings(dibuja: Option<DibujaRankings>) { DIBUJA_RANKINGS.set(dibuja); }
+
+pub(super) fn dibuja_rankings(dato: integer, total: integer, altura: f64,
+    restricciones: impl Iterator<Item = f64>,
+    escala: impl FnOnce(&[f64]) -> ((f64, f64), f64),
+) {
+    if Monitor::activo() && dato % (total / 400 + 1) == 0 {
+        if let Some(dibuja) = DIBUJA_RANKINGS.get() {
+            let mut rankings = [0.0; 14];
+            let mut n = 0;
+            for (ranking, valor) in rankings.iter_mut().zip(restricciones) {
+                *ranking = valor;
+                n += 1;
+            }
+            let rankings = &rankings[..n];
+            let (limites_y, divisor_gris) = escala(rankings);
+            dibuja(dato, total, altura, limites_y, divisor_gris, rankings);
+        }
+    }
+}
+
+fn avisa_mide_entrada(me: &OTGrammar, itab: integer) -> R<()> {
+    progreso::avisa((itab as f64 - 0.5) / me.numberOfTableaus as f64,
+        &format!("Measuring input \"{}\"", txt(&me.tableaus[u(itab)].input)))
+}
 
 // ---------- comprobaciones de las órdenes (OTGrammar_def.h)
 pub fn checkConstraintNumber(me: &OTGrammar, n: integer) -> R<()> {
@@ -233,7 +264,9 @@ pub fn OTGrammar_to_Distribution(me: &mut OTGrammar, trialsPerInput: integer, no
     let r = (|| {
         let mut thee = tabla_de_salidas(me)?;
         let mut nout = 0;
+        let _progreso = Progreso::nuevo("OTGrammar: compute output distribution.")?;
         for itab in 1..=me.numberOfTableaus {
+            avisa_mide_entrada(me, itab)?;
             for _ in 0..trialsPerInput {
                 OTGrammar_newDisharmonies(me, noise)?;
                 let iwinner = OTGrammar_getWinner(me, itab);
@@ -250,7 +283,9 @@ pub fn OTGrammar_to_PairDistribution(me: &mut OTGrammar, trialsPerInput: integer
     let mut haz = || {
         let mut thee = PairDistribution::default();
         let mut nout = 0;
+        let _progreso = Progreso::nuevo("OTGrammar: compute output distribution.")?;
         for itab in 1..=me.numberOfTableaus {
+            avisa_mide_entrada(me, itab)?;
             let t = &me.tableaus[u(itab)];
             for c in &t.candidates { PairDistribution_add(&mut thee, txt(&t.input), txt(&c.output), 0.0) }
             for _ in 0..trialsPerInput {
@@ -285,7 +320,9 @@ pub fn OTGrammar_measureTypology_WEAK(me: &mut OTGrammar) -> R<Distributions> {
         let nperm: i64 = (1..=me.numberOfConstraints).product();
         let mut thee = tabla_de_salidas(me)?;
         let mut nout = 0;
+        let _progreso = Progreso::nuevo("Measuring typology...")?;
         for itab in 1..=me.numberOfTableaus {
+            avisa_mide_entrada(me, itab)?;
             for iperm in 0..nperm {
                 permuta(&mut me.index, iperm);
                 if honoursFixedRankings(me) { let w = OTGrammar_getWinner(me, itab); thee.data[((nout + w) as usize, 1)] += 1.0 }
@@ -498,11 +535,16 @@ pub fn PairDistribution_peekPair(me: &PairDistribution) -> R<(&str, &str)> {
 }
 fn aprende_pares(me: &mut OTGrammar, thee: &PairDistribution, mut a: Aprendizaje, d: Decrece) -> R<()> {
     let mut idatum = 0;
+    let numberOfData = d.numberOfPlasticities * d.replicationsPerPlasticity;
     let r = (|| {
+        let _monitor = Monitor::nuevo("Learning with full knowledge...")?;
         for _ in 0..d.numberOfPlasticities {
             for _ in 0..d.replicationsPerPlasticity {
                 let (input, output) = PairDistribution_peekPair(thee)?;
                 idatum += 1;
+                dibuja_rankings(idatum, numberOfData, 1.0, me.constraints.iter().map(|c| c.ranking), |_| ((50.0, 150.0), 14.0));
+                Monitor::avisa(idatum as f64 / numberOfData as f64,
+                    &format!("Processing input-output pair {idatum} out of {numberOfData}: {input} -> {output}"))?;
                 for _ in 0..a.numberOfChews { aprende_uno(me, input, output, a, true)?; }
             }
             a.plasticity *= d.plasticityDecrement;
@@ -682,12 +724,16 @@ fn aprende_distribucion(me: &mut OTGrammar, thee: &Distributions, columnNumber: 
     let numberOfData = d.numberOfPlasticities * d.replicationsPerPlasticity;
     let r = (|| {
         OTGrammar_Distributions_opt_createOutputMatching(me, thee, columnNumber)?;
+        let _monitor = Monitor::nuevo("Learning with limited knowledge...")?;
         if storeHistoryEvery != 0 { *history = Some(createHistory(&estado(me), storeHistoryEvery, numberOfData).context(|| format!("{}: history not created.", messageName(me)))?) }
         for _ in 0..d.numberOfPlasticities {
             for _ in 0..d.replicationsPerPlasticity {
                 let i = Distributions_peek(thee, columnNumber)?;
                 let partialOutput = txt(&thee.rowLabels[u(i)]);
                 idatum += 1;
+                dibuja_rankings(idatum, numberOfData, 10.0, me.constraints.iter().map(|c| c.ranking), |_| ((50.0, 150.0), 14.0));
+                Monitor::avisa(idatum as f64 / numberOfData as f64,
+                    &format!("Processing partial output {idatum} out of {numberOfData}: {partialOutput}"))?;
                 let r = OTGrammar_learnOneFromPartialOutput_opt(me, partialOutput, i, a, m);
                 if let Some(h) = history { updateHistory(&estado(me), h, storeHistoryEvery, idatum, partialOutput) }
                 r?;
@@ -830,7 +876,6 @@ fn aprendible(me: &mut OTGrammar, thee: &PairDistribution) -> R<bool> {
     let evaluationNoise = 1e-9;
     let a = Aprendizaje { evaluationNoise, updateRule: Regla::EDCD, honourLocalRankings: true, plasticity: 1.0, relativePlasticityNoise: 0.0, numberOfChews: 1, warnIfStalled: true };
     if se_contradicen(me) { return Ok(false) }
-    OTGrammar_reset(me, 100.0)?;
     for _ in 0..40 {
         let mut changed = false;
         OTGrammar_honourLocalRankings(me, 1.0, 0.0, &mut changed)?;
@@ -842,6 +887,11 @@ fn aprendible(me: &mut OTGrammar, thee: &PairDistribution) -> R<bool> {
     }
     Ok(false)
 }
+
+fn avisa_ranking(me: &OTGrammar, ipair: integer, npair: integer, mayor: integer, menor: integer) -> R<()> {
+    progreso::avisa(ipair as f64 / npair as f64, &format!("{}/{npair}: Trying ranking {} >> {}",
+        ipair + 1, txt(&me.constraints[u(mayor)].name), txt(&me.constraints[u(menor)].name)))
+}
 /// Lo que Praat escribe en la ventana de información se añade a `info`, también si hay error.
 pub fn OTGrammar_PairDistribution_listObligatoryRankings(me: &mut OTGrammar, thee: &PairDistribution, info: &mut String) -> R<()> {
     let (numero, fijadas_) = (me.numberOfFixedRankings, me.fixedRankings.clone());
@@ -850,15 +900,23 @@ pub fn OTGrammar_PairDistribution_listObligatoryRankings(me: &mut OTGrammar, the
     let nombre = |me: &OTGrammar, i: integer| txt(&me.constraints[u(i)].name).to_string();
     let r = (|| {
         me.fixedRankings.resize(numero as usize + 2, Default::default());
+        OTGrammar_reset(me, 100.0)?;
         if !aprendible(me, thee)? { info.push_str("There are no total rankings that generate these input-output pairs.\n"); return throw("") }
         me.numberOfFixedRankings += 1;
         let mut obligatory = vec![vec![false; n as usize + 1]; n as usize + 1];
         let pon = |me: &mut OTGrammar, k: integer, higher: integer, lower: integer| me.fixedRankings[(numero + k) as usize - 1] = OTGrammarFixedRanking { higher, lower };
+        let progreso = Progreso::nuevo("Finding obligatory rankings.")?;
+        let (mut ipair, mut npair) = (0, n * (n - 1));
         for icons in 1..=n { for jcons in 1..=n { if icons != jcons {
             pon(me, 1, icons, jcons);
+            OTGrammar_reset(me, 100.0)?;
+            avisa_ranking(me, ipair, npair, icons, jcons)?;
+            ipair += 1;
             if !aprendible(me, thee)? { obligatory[jcons as usize][icons as usize] = true; info.push_str(&format!("{} >> {}\n", nombre(me, jcons), nombre(me, icons))) }
         } } }
         me.numberOfFixedRankings += 1;
+        progreso::avisa(0.0, "")?;
+        npair *= npair;
         let ob = |a: integer, b: integer| obligatory[a as usize][b as usize];
         let mut list: Vec<[integer; 4]> = Vec::new();   // hi1, lo1, hi2, lo2
         for icons in 1..=n { for jcons in 1..=n { if icons != jcons && !ob(jcons, icons) {
@@ -866,9 +924,13 @@ pub fn OTGrammar_PairDistribution_listObligatoryRankings(me: &mut OTGrammar, the
             for kcons in icons..=n { for lcons in 1..=n { if kcons != lcons && !ob(lcons, kcons) {
                 if icons == kcons && jcons >= lcons || icons == lcons && jcons == kcons || jcons == kcons && ob(lcons, icons) || icons == lcons && ob(jcons, kcons) || ob(lcons, icons) && ob(jcons, kcons) { continue }
                 pon(me, 2, kcons, lcons);
+                OTGrammar_reset(me, 100.0)?;
+                progreso::avisa(ipair as f64 / npair as f64, &format!("{}/{npair}", ipair + 1))?;
+                ipair += 1;
                 if !aprendible(me, thee)? { list.push([jcons, icons, lcons, kcons]) }
             } } }
         } } }
+        progreso::avisa(1.0, "")?;
         let quita = |list: &mut Vec<[integer; 4]>, sobra: &dyn Fn(&[integer; 4], &[integer; 4]) -> bool| {
             while let Some(j) = (0..list.len()).find_map(|i| (0..list.len()).find(|j| i != *j && sobra(&list[i], &list[*j]))) { list.remove(j); }
         };
@@ -881,6 +943,7 @@ pub fn OTGrammar_PairDistribution_listObligatoryRankings(me: &mut OTGrammar, the
                 || ahi2 == bhi1 && alo2 == blo1 && ahi1 == bhi2 && blo2 == bhi1 && alo1 == alo2 || ahi2 == bhi2 && alo2 == blo2 && ahi1 == bhi1 && blo1 == bhi2 && alo1 == alo2
         });
         for [hi1, lo1, hi2, lo2] in list { info.push_str(&format!("{} >> {} OR {} >> {}\n", nombre(me, hi1), nombre(me, lo1), nombre(me, hi2), nombre(me, lo2))) }
+        drop(progreso);
         Ok(())
     })();
     me.numberOfFixedRankings = numero;
@@ -894,11 +957,18 @@ pub fn OTGrammar_Distributions_listObligatoryRankings(me: &mut OTGrammar, thee: 
     me.fixedRankings.push(Default::default());
     let a = Aprendizaje { evaluationNoise: 1e-9, updateRule: Regla::EDCD, honourLocalRankings: true, plasticity: 1.0, relativePlasticityNoise: 0.0, numberOfChews: 1, warnIfStalled: true };
     let r = (|| {
+        let _progreso = Progreso::nuevo("Finding obligatory rankings.")?;
+        let npair = me.numberOfConstraints * (me.numberOfConstraints - 1);
+        let mut ipair = 0;
         for icons in 1..=me.numberOfConstraints { for jcons in 1..=me.numberOfConstraints { if icons != jcons {
             *me.fixedRankings.last_mut().unwrap() = OTGrammarFixedRanking { higher: icons, lower: jcons };
             let circulo = se_contradicen(me);
             OTGrammar_reset(me, 100.0)?;
-            if !circulo { aprende_distribucion(me, thee, columnNumber, a, Decrece { replicationsPerPlasticity: 1000, plasticityDecrement: 0.0, numberOfPlasticities: 1 }, 0, &mut None, Remuestreo { resampleForVirtualProduction: false, compareOnlyPartialOutput: false, resampleForCorrectForm: 0 })? }
+            avisa_ranking(me, ipair, npair, icons, jcons)?;
+            ipair += 1;
+            if !circulo {
+                progreso::sin_progreso(|| aprende_distribucion(me, thee, columnNumber, a, Decrece { replicationsPerPlasticity: 1000, plasticityDecrement: 0.0, numberOfPlasticities: 1 }, 0, &mut None, Remuestreo { resampleForVirtualProduction: false, compareOnlyPartialOutput: false, resampleForCorrectForm: 0 }))?;
+            }
             if circulo || me.constraints.iter().any(|c| c.ranking < 0.0) { info.push_str(&format!("{} >> {}\n", txt(&me.constraints[u(jcons)].name), txt(&me.constraints[u(icons)].name))) }
         } } }
         Ok(())
@@ -919,7 +989,14 @@ pub fn OTGrammar_tabulateAllCorrectRankings(me: &OTGrammar, inputs: &Strings, pa
         let nombres: Vec<&str> = me.constraints.iter().map(|c| txt(&c.name)).collect();
         let mut thee = Table_createWithColumnNames(0, &nombres);
         let (mut orden, mut puestos) = (vec![0; n], vec![0; n]);
-        for iperm in 0..(1..=n as i64).product() {
+        let _progreso = Progreso::nuevo("Tabulating all correct rankings...")?;
+        let nperm: i64 = (1..=n as i64).product();
+        for iperm in 0..nperm {
+            if iperm % 1000 == 0 {
+                progreso::avisa((iperm as f64 + 0.5) / nperm as f64,
+                    &format!("Testing permutation {} out of {} ({} correct)",
+                        big_integer(iperm), big_integer(nperm), big_integer(thee.rows.at.len() as i64)))?;
+            }
             permuta(&mut orden, iperm);
             if me.numberOfFixedRankings > 0 {
                 for rank in 1..n { puestos[u(orden[rank - 1])] = rank }
