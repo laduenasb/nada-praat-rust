@@ -6,6 +6,14 @@ impl Bitmap{
  pub fn new(w:usize,h:usize)->Res<Self>{
  if w==0||h==0||w.saturating_mul(h)>64_000_000{return throw("Invalid bitmap size")}
  Ok(Self{w,h,data:vec![255;w*h*3]})}
+ /// GraphicsScreen.cpp, v_clearWs en Windows. FillRect empieza en el origen.
+ pub(super) fn clear_ws(&mut self, width: i64, height: i64) {
+    let pixel_width = (width.max(0) as usize).min(self.w);
+    let pixel_height = (height.max(0) as usize).min(self.h);
+    for row in self.data.chunks_exact_mut(3 * self.w).take(pixel_height) {
+        row[..3 * pixel_width].fill(255);
+    }
+ }
  pub fn plot(&mut self,x:i64,y:i64,c:Colour,alpha:f64){
  if x as usize>=self.w||y as usize>=self.h{return}
  let i=3*(y as usize*self.w+x as usize);

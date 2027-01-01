@@ -4,7 +4,8 @@ use super::*;
 impl Op{
  pub(crate) fn unsupported(&self)->bool{
     match self{
-        Op::Pending(140..=147|164|168,v)=>v.len()!=1,
+        Op::Pending(record::SET_STANDARD_COLOUR|140..=147|164|168,v)=>v.len()!=1,
+        Op::Pending(CLEAR_WS,v)=>!v.is_empty(),
         Op::Pending(..)=>true,
         _=>false
     }

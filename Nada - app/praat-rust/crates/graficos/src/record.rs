@@ -2,7 +2,84 @@
 // 2008 Stefan de Konink, 2010 Franz Brauße. GPL-3.0-or-later.
 use super::*;
 const INVALID:&str="Error reading graphics recordings.";
+pub(super) const SET_STANDARD_COLOUR: i32 = 126;
+
+#[test]
+fn clear_ws_has_opcode_167_and_no_arguments() {
+    let mut graphics = Graphics::Graphics_create(100).unwrap();
+    graphics.Graphics_clearWs();
+    assert!(graphics.recording().is_empty());
+    graphics.Graphics_startRecording();
+    graphics.Graphics_clearWs();
+
+    let mut bytes = 2i32.to_be_bytes().to_vec();
+    bytes.extend(167f32.to_be_bytes());
+    bytes.extend(0f32.to_be_bytes());
+    assert_eq!(graphics.Graphics_writeRecordings().unwrap(), bytes);
+    assert!(Op::unpack(CLEAR_WS, &[1.], 0.).is_err());
+}
+
+#[test]
+fn standard_colour_round_trips_legacy_bytes_and_replays_as_rgb() {
+    use crate::base::{Melder_GREY, Melder_RED, Melder_SILVER};
+
+    for (index, expected) in [(2.75f32, Melder_RED), (15., Melder_SILVER), (-1., Melder_GREY), (16., Melder_GREY)] {
+        let mut bytes = 3i32.to_be_bytes().to_vec();
+        bytes.extend(126f32.to_be_bytes());
+        bytes.extend(1f32.to_be_bytes());
+        bytes.extend(index.to_be_bytes());
+
+        let mut source = Graphics::Graphics_create(100).unwrap();
+        source.Graphics_readRecordings(&bytes, 0.).unwrap();
+        assert_eq!(source.Graphics_writeRecordings().unwrap(), bytes);
+
+        let mut target = Graphics::Graphics_create(100).unwrap();
+        target.Graphics_startRecording();
+        source.Graphics_play(&mut target).unwrap();
+        assert_eq!(target.Graphics_inqColour(), expected);
+        let [op] = target.recording() else { panic!("Expected one RGB operation") };
+        assert_eq!(op.pack(), (159, expected.to_vec(), ""));
+    }
+    assert!(Op::unpack(SET_STANDARD_COLOUR, &[], 0.).is_err());
+}
+
+#[test]
+fn standard_colour_renders_like_rgb_in_png_and_eps() {
+    let mut legacy = Graphics::Graphics_create(100).unwrap();
+    legacy.Graphics_startRecording();
+    legacy.record.push(Op::unpack(126, &[2.], 0.).unwrap());
+    legacy.Graphics_fillRectangle(0., 1., 0., 1.);
+
+    let mut modern = Graphics::Graphics_create(100).unwrap();
+    modern.Graphics_startRecording();
+    modern.Graphics_setColour(crate::base::Melder_RED);
+    modern.Graphics_fillRectangle(0., 1., 0., 1.);
+
+    let bounds = [0., 1., 0., 1.];
+    assert_eq!(
+        legacy.Graphics_create_pngfile(100, bounds).unwrap(),
+        modern.Graphics_create_pngfile(100, bounds).unwrap(),
+    );
+    let eps = String::from_utf8(legacy.Graphics_create_epsfile(100, bounds).unwrap()).unwrap();
+    assert!(eps.lines().any(|line| line == "0.865 0.034 0.026 setrgbcolor"));
+}
+
 impl Op{
+ /// Graphics_play convierte los índices de las grabaciones antiguas a RGB.
+ pub(super) fn standard_colour(&self) -> Option<Colour> {
+    use crate::base::*;
+    const PALETTE: [Colour; 16] = [
+        Melder_BLACK, Melder_WHITE, Melder_RED, Melder_GREEN, Melder_BLUE, Melder_CYAN,
+        Melder_MAGENTA, Melder_YELLOW, Melder_MAROON, Melder_LIME, Melder_NAVY, Melder_TEAL,
+        Melder_PURPLE, Melder_OLIVE, Melder_PINK, Melder_SILVER,
+    ];
+    if let Op::Pending(SET_STANDARD_COLOUR, args) = self {
+        if let [index] = args.as_slice() {
+            return Some(PALETTE.get(*index as i32 as usize).copied().unwrap_or(Melder_GREY));
+        }
+    }
+    None
+ }
  /// El código y los números de la grabación de Praat, y el texto si lo lleva.
  pub fn pack(&self)->(i32,Vec<f64>,&str){
  use Shape::*;
@@ -63,7 +140,9 @@ impl Op{
  (115|151,&[x,y,r,a,b])=>Op::Draw(Arc([x,y,r,a,b],code==151,None)),
  (116,&[x,y,r,a,b,s,t])=>Op::Draw(Arc([x,y,r,a,b],false,Some([s as i32,t as i32]))),
  (149|150,&[x,u,y,v,r])=>Op::Draw(Rounded([x,u,y,v],r,code==150)),
- (117|126|134..=136|140..=148|155|156|164|167..=168,_)=>Op::Pending(code,v.to_vec()),
+ (CLEAR_WS,[])=>Op::Pending(code,Vec::new()),
+ (SET_STANDARD_COLOUR,[_])=>Op::Pending(code,v.to_vec()),
+ (117|134..=136|140..=148|155|156|164|168,_)=>Op::Pending(code,v.to_vec()),
  _=>return throw("Unknown or malformed graphics operation")
  })}
 }

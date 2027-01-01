@@ -52,13 +52,62 @@ true setstrokeadjust
 "#;
 
 pub(super) enum Device{Screen(Bitmap),PostScript(String,TextoEps)}
+
+#[cfg(test)]
+mod clear_ws_tests {
+    use super::*;
+
+    #[test]
+    fn clear_ws_png_erases_previous_pixels_and_preserves_the_pen() {
+        let bounds = [0., 1., 0., 1.];
+        let mut recording = Graphics::Graphics_create(100).unwrap();
+        recording.Graphics_startRecording();
+        recording.Graphics_setColour([1., 0., 0.]);
+        recording.Graphics_fillRectangle(0., 1., 0., 1.);
+        recording.Graphics_clearWs();
+        recording.Graphics_fillRectangle(0., 0.5, 0., 0.5);
+
+        let bytes = recording.Graphics_writeRecordings().unwrap();
+        let mut restored = Graphics::Graphics_create(100).unwrap();
+        restored.Graphics_readRecordings(&bytes, 0.).unwrap();
+
+        let mut expected = Graphics::Graphics_create(100).unwrap();
+        expected.Graphics_startRecording();
+        expected.Graphics_setColour([1., 0., 0.]);
+        expected.Graphics_fillRectangle(0., 0.5, 0., 0.5);
+        let expected_png = expected.Graphics_create_pngfile(100, bounds).unwrap();
+        assert_eq!(restored.Graphics_create_pngfile(100, bounds).unwrap(), expected_png);
+        expected.Graphics_clearRecording();
+        assert_ne!(expected.Graphics_create_pngfile(100, bounds).unwrap(), expected_png);
+    }
+
+    #[test]
+    fn clear_ws_postscript_keeps_previous_drawing() {
+        let bounds = [0., 1., 1., 2.];
+        let mut recording = Graphics::Graphics_create(100).unwrap();
+        recording.Graphics_startRecording();
+        recording.Graphics_line(0., 0., 1., 1.);
+        let expected = recording.postscript(100, bounds, false).unwrap();
+        recording.Graphics_clearWs();
+        assert_eq!(recording.postscript(100, bounds, false).unwrap(), expected);
+    }
+}
+
 impl Graphics{
  fn replay(&self,target:&mut Graphics,device:&mut Device)->Res{
     for op in &self.record {
         if op.unsupported() {
             return throw("Unsupported graphics operation");
         }
+        let colour = op.standard_colour().map(Op::Colour);
+        let op = colour.as_ref().unwrap_or(op);
         match op {
+            Op::Pending(CLEAR_WS, _) => {
+                if let Device::Screen(bitmap) = device {
+                    let [left, right, top, bottom] = target.Graphics_inqWsViewport();
+                    bitmap.clear_ws(right - left, bottom - top);
+                }
+            }
             Op::ImageFromFile(r, path) => {
                 if target.top {
                     image::load_pixels(path, *r)?.paint(target, device)?;

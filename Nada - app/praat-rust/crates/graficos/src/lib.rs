@@ -6,6 +6,7 @@ pub type Res<T=()> = Result<T,MelderError>;
 pub use praat_melder::{throw,MelderError,R};
 pub(crate) fn er(s:&str)->MelderError{MelderError(s.into())}
 const UNIT:Rect=[0.,1.,0.,1.];
+const CLEAR_WS: i32 = 167;
 #[derive(Clone,Copy,Debug,PartialEq)]
 pub enum Font {Helvetica, Times, Courier, Palatino}
 #[derive(Clone,Debug)]
@@ -74,12 +75,19 @@ impl Graphics {
  pub fn Graphics_startRecording(&mut self)->bool{std::mem::replace(&mut self.recording,true)}
  pub fn Graphics_stopRecording(&mut self)->bool{std::mem::replace(&mut self.recording,false)}
  pub fn Graphics_clearRecording(&mut self){self.record=vec![]}
+ pub fn Graphics_clearWs(&mut self) {
+    self.apply(Op::Pending(CLEAR_WS, Vec::new()));
+ }
  pub fn Graphics_markGroup(&mut self){self.apply(Op::Mark)}
  pub fn Graphics_undoGroup(&mut self){if let Some(i)=self.record.iter().rposition(|o|matches!(o,Op::Mark)){self.record.truncate(i)}}
  pub fn Graphics_play(&self,target:&mut Self)->Res{
  for op in &self.record{
  if !target.recording && op.unsupported(){return throw("Unsupported graphics operation")}
- target.apply(op.clone())
+ if let Some(colour) = op.standard_colour() {
+    target.Graphics_setColour(colour);
+ } else {
+    target.apply(op.clone());
+ }
  }
  Ok(())}
  pub fn recording(&self)->&[Op]{&self.record}
