@@ -259,7 +259,7 @@ fn ejecuta(g: GraphicsScreen, opcode: i32, v: &[f64]) -> bool {
         (SET_TEXT_ROTATION, &[a]) => Graphics_setTextRotation(g, a),
         (SET_LINE_TYPE, &[t]) => Graphics_setLineType(g, t as i32),
         (SET_LINE_WIDTH, &[w]) => Graphics_setLineWidth(g, w),
-        (SET_STANDARD_COLOUR, &[c]) => Graphics_setColour(g, *ESTANDAR.get(c as usize).filter(|_| c >= 0.0).unwrap_or(&Melder_GREY)), // only used in old Praat picture files
+        (SET_STANDARD_COLOUR, &[c]) => Graphics_setColour(g, legacy_colour(c)),
         (SET_GREY, &[x]) => Graphics_setGrey(g, x),
         (MARK_GROUP, _) => Graphics_markGroup(g),
         (ELLIPSE, &[a, b, c, d]) => Graphics_ellipse(g, a, b, c, d),
@@ -301,11 +301,19 @@ fn ejecuta(g: GraphicsScreen, opcode: i32, v: &[f64]) -> bool {
     }
     true
 }
-/// Los colores 0 a 15 de los dibujos viejos (melder/melder_colour.cpp).
-const ESTANDAR: [MelderColour; 16] = [
-    Melder_BLACK, Melder_WHITE, Melder_RED, Melder_GREEN, Melder_BLUE, Melder_CYAN, Melder_MAGENTA, Melder_YELLOW,
-    colour(0.5, 0.0, 0.0), colour(0.0, 1.0, 0.0), colour(0.0, 0.0, 0.5), colour(0.0, 0.5, 0.5), colour(0.5, 0.0, 0.5), colour(0.5, 0.5, 0.0), colour(1.0, 0.75, 0.75), Melder_SILVER,
-];
+fn legacy_colour(index: f64) -> MelderColour {
+    let [r, g, b] = praat_graficos::standard_colour_rgb(index);
+    colour(r, g, b)
+}
+
+#[test]
+fn legacy_colour_casts_before_palette_lookup() {
+    assert_eq!(legacy_colour(-0.5), Melder_BLACK);
+    assert_eq!(legacy_colour(-1.), Melder_GREY);
+    assert_eq!(legacy_colour(2.75), Melder_RED);
+    assert_eq!(legacy_colour(15.), Melder_SILVER);
+    assert_eq!(legacy_colour(16.), Melder_GREY);
+}
 
 /// Añade a la grabación de `me` lo grabado con praat-graficos, sin perder cifras.
 pub fn anade_grabacion(mut me: GraphicsScreen, origen: &praat_graficos::Graphics) {

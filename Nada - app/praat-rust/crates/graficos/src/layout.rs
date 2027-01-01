@@ -1,11 +1,15 @@
 // sys/Graphics_text.cpp, Graphics_colour.cpp, Graphics_record.cpp, praat_picture.cpp.
 // (C) 1992-2026 Paul Boersma, 2013 Tom Naughton, 2017 David Weenink. GPL-3.0-or-later.
 use super::*;
+use record::{BUTTON, HIGHLIGHT, HIGHLIGHT2, UNHIGHLIGHT, UNHIGHLIGHT2};
 impl Op{
  pub(crate) fn unsupported(&self)->bool{
     match self{
         Op::Pending(record::SET_STANDARD_COLOUR|140..=147|164|168,v)=>v.len()!=1,
-        Op::Pending(CLEAR_WS,v)=>!v.is_empty(),
+        Op::Pending(CLEAR_WS|XOR_OFF,v)=>!v.is_empty(),
+        Op::Pending(XOR_ON,v)=>v.len()!=3,
+        Op::Pending(BUTTON|HIGHLIGHT|UNHIGHLIGHT,v)=>v.len()!=4,
+        Op::Pending(HIGHLIGHT2|UNHIGHLIGHT2,v)=>v.len()!=8,
         Op::Pending(..)=>true,
         _=>false
     }

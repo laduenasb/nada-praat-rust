@@ -1,11 +1,26 @@
 // Dispositivo propio para sys/GraphicsScreen.cpp, Graphics_linesAndAreas.cpp
 // (C) 1992-2025 Paul Boersma, 2013 Tom Naughton. GPL-3.0-or-later.
 use super::*;
-pub(super) struct Bitmap{pub(super) w:usize,pub(super) h:usize,data:Vec<u8>}
+#[path = "button.rs"]
+mod button;
+
+#[cfg(test)]
+#[test]
+fn highlight_rect_masks_existing_pixels_without_changing_red() {
+    let mut bitmap = Bitmap::new(3, 2).unwrap();
+    bitmap.plot(0, 0, [117. / 255., 85. / 255., 172. / 255.], 1.);
+    bitmap.plot(1, 0, [0.; 3], 1.);
+    bitmap.highlight_rect(-2, -1, 2, 1);
+    bitmap.highlight_rect(-2, -1, 2, 1);
+    assert_eq!(&bitmap.data[..9], &[117, 85 & 210, 172 & 210, 0, 0, 0, 255, 255, 255]);
+    assert_eq!(&bitmap.data[9..], &[255; 9]);
+}
+
+pub(super) struct Bitmap{pub(super) w:usize,pub(super) h:usize,data:Vec<u8>,pub(super) xor:bool}
 impl Bitmap{
  pub fn new(w:usize,h:usize)->Res<Self>{
  if w==0||h==0||w.saturating_mul(h)>64_000_000{return throw("Invalid bitmap size")}
- Ok(Self{w,h,data:vec![255;w*h*3]})}
+ Ok(Self{w,h,data:vec![255;w*h*3],xor:false})}
  /// GraphicsScreen.cpp, v_clearWs en Windows. FillRect empieza en el origen.
  pub(super) fn clear_ws(&mut self, width: i64, height: i64) {
     let pixel_width = (width.max(0) as usize).min(self.w);
@@ -14,9 +29,37 @@ impl Bitmap{
         row[..3 * pixel_width].fill(255);
     }
  }
+ /// Graphics_colour.cpp en Windows: Rectangle con NULL_PEN y R2_MASKPEN.
+ pub(super) fn highlight_rect(&mut self, left: i64, top: i64, right: i64, bottom: i64) {
+    // Rectangle ordena los extremos después de que Praat sume uno al segundo.
+    // Con el lápiz nulo se excluye el último píxel del intervalo ya ordenado.
+    let axis = |a: i64, b: i64| if a <= b { (a, b) }
+        else { (b.saturating_add(1), a.saturating_sub(1)) };
+    let (left, right) = axis(left, right);
+    let (top, bottom) = axis(top, bottom);
+    let x1 = left.clamp(0, self.w as i64) as usize;
+    let y1 = top.clamp(0, self.h as i64) as usize;
+    // Con NULL_PEN el último píxel relleno queda antes del límite derecho
+    // e inferior de Praat, comprobado en pruebas/resaltado.py a 300 dpi.
+    let x2 = right.clamp(0, self.w as i64) as usize;
+    let y2 = bottom.clamp(0, self.h as i64) as usize;
+    if x1 >= x2 || y1 >= y2 {
+        return;
+    }
+    for row in self.data.chunks_exact_mut(3 * self.w).take(y2).skip(y1) {
+        for pixel in row[3 * x1..3 * x2].chunks_exact_mut(3) {
+            pixel[1] &= 210;
+            pixel[2] &= 210;
+        }
+    }
+ }
  pub fn plot(&mut self,x:i64,y:i64,c:Colour,alpha:f64){
  if x as usize>=self.w||y as usize>=self.h{return}
  let i=3*(y as usize*self.w+x as usize);
+ if self.xor && alpha == 1. {
+    for k in 0..3 { self.data[i+k] ^= (c[k].clamp(0.,1.)*255.) as u8; }
+    return;
+ }
  for k in 0..3{let v=self.data[i+k] as f64;self.data[i+k]=(v+alpha*(c[k].clamp(0.,1.)*255.-v)).round() as u8}}
  fn segment(&mut self,[x,y]:Point,[u,v]:Point,p:Pen,offset:f64){
  let (dx,dy)=(u-x,v-y);let len=dx.hypot(dy);if len==0.||!len.is_finite(){return}

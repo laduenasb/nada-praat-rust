@@ -7,7 +7,7 @@ from comparar_eps import CARPETA, PRAAT, RUST, Path, TemporaryDirectory, exporta
 def main():
     with TemporaryDirectory(dir=CARPETA, prefix='nada-palette-') as tmp:
         folder = Path(tmp)
-        for index in [*range(16), -1, 16, 2.75]:
+        for index in [*range(16), -1, 16, 2.75, -0.5]:
             ops = [126, 1, index, 107, 4, 0, 0, 1, 1, 167, 0]
             (folder / 'legacy.prapic').write_bytes(
                 b'PraatPicture0060' + pack(f'>i{len(ops)}f', len(ops), *ops))
@@ -16,7 +16,7 @@ def main():
                     for program in (PRAAT, RUST)]
             assert a == b, (index, len(a), len(b))
             assert b'setrgbcolor' in b
-        print('19 grabaciones, EPS iguales salvo fecha')
+        print('20 grabaciones, EPS iguales salvo fecha')
 
 
 if __name__ == '__main__':

@@ -7,6 +7,8 @@ pub use praat_melder::{throw,MelderError,R};
 pub(crate) fn er(s:&str)->MelderError{MelderError(s.into())}
 const UNIT:Rect=[0.,1.,0.,1.];
 const CLEAR_WS: i32 = 167;
+const XOR_ON: i32 = 135;
+const XOR_OFF: i32 = 136;
 #[derive(Clone,Copy,Debug,PartialEq)]
 pub enum Font {Helvetica, Times, Courier, Palatino}
 #[derive(Clone,Debug)]
@@ -75,6 +77,12 @@ impl Graphics {
  pub fn Graphics_startRecording(&mut self)->bool{std::mem::replace(&mut self.recording,true)}
  pub fn Graphics_stopRecording(&mut self)->bool{std::mem::replace(&mut self.recording,false)}
  pub fn Graphics_clearRecording(&mut self){self.record=vec![]}
+ pub fn Graphics_xorOn(&mut self, colour: Colour) {
+    self.apply(Op::Pending(XOR_ON, colour.to_vec()));
+ }
+ pub fn Graphics_xorOff(&mut self) {
+    self.apply(Op::Pending(XOR_OFF, Vec::new()));
+ }
  pub fn Graphics_clearWs(&mut self) {
     self.apply(Op::Pending(CLEAR_WS, Vec::new()));
  }
@@ -83,6 +91,9 @@ impl Graphics {
  pub fn Graphics_play(&self,target:&mut Self)->Res{
  for op in &self.record{
  if !target.recording && op.unsupported(){return throw("Unsupported graphics operation")}
+ if matches!(op, Op::Pending(record::UNHIGHLIGHT | record::UNHIGHLIGHT2, _)) {
+    continue;
+ }
  if let Some(colour) = op.standard_colour() {
     target.Graphics_setColour(colour);
  } else {
@@ -93,6 +104,9 @@ impl Graphics {
  pub fn recording(&self)->&[Op]{&self.record}
  fn apply(&mut self,op:Op){
  match op{
+ Op::Pending(XOR_ON,ref rgb) if !self.recording && rgb.len()==3=>{
+    self.pen.colour=[1.-rgb[0],1.-rgb[1],1.-rgb[2]];
+ },
  Op::Pending(140,ref v) if v.len()==1=>self.wrap=v[0],
  Op::Pending(141,ref v) if v.len()==1=>self.indent=v[0],
  Op::Pending(k @ (142..=147|168),ref v) if v.len()==1=>self.text_flags[if k==168{6}else{k as usize-142}]=v[0]!=0.,
@@ -202,6 +216,7 @@ pub mod matrix; pub mod photo;
 
 mod curve;
 mod record;
+pub use record::standard_colour_rgb;
 mod utils; pub mod sound; pub mod tiers; pub mod vector; pub mod datos;
 pub mod comun;pub mod alg;pub mod base;
 pub mod artsynth;pub use artsynth::*;

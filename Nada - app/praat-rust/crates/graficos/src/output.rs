@@ -4,6 +4,7 @@
 use super::*;
 use std::fmt::Write;
 use png::Bitmap;
+use record::{BUTTON, HIGHLIGHT, HIGHLIGHT2, UNHIGHLIGHT, UNHIGHLIGHT2};
 use praat_melder::ftoa::percent_g;
 
 #[path = "texto_eps.rs"]
@@ -93,6 +94,135 @@ mod clear_ws_tests {
     }
 }
 
+#[cfg(test)]
+#[test]
+fn xor_on_off_record_and_replay() {
+    let mut src = Graphics::Graphics_create(100).unwrap();
+    src.Graphics_startRecording();
+    src.Graphics_xorOn([1., 0., 0.]);
+    src.Graphics_fillRectangle(0., 1., 0., 1.);
+    src.Graphics_fillRectangle(0., 1., 0., 1.);
+    src.Graphics_xorOff();
+    src.Graphics_fillRectangle(0., 0.5, 0., 0.5);
+    let bytes = src.Graphics_writeRecordings().unwrap();
+    let mut restored = Graphics::Graphics_create(100).unwrap();
+    restored.Graphics_readRecordings(&bytes, 0.).unwrap();
+    assert_eq!(restored.Graphics_writeRecordings().unwrap(), bytes);
+    let mut expected = Graphics::Graphics_create(100).unwrap();
+    expected.Graphics_startRecording();
+    expected.Graphics_setColour([0., 1., 1.]);
+    expected.Graphics_fillRectangle(0., 0.5, 0., 0.5);
+    let bounds = [0., 1., 0., 1.];
+    assert_eq!(restored.Graphics_create_pngfile(100, bounds).unwrap(),
+               expected.Graphics_create_pngfile(100, bounds).unwrap());
+}
+
+#[cfg(test)]
+#[test]
+fn legacy_highlights_round_trip_and_render_only_to_png() {
+    let outer = [0.25, 0.75, 0.25, 0.75];
+    let inner = [0.375, 0.625, 0.375, 0.625];
+    let ring_args = [outer, inner].concat();
+    let mut source = Graphics::Graphics_create(96).unwrap();
+    source.Graphics_startRecording();
+    source.Graphics_highlight2(outer, inner);
+    source.Graphics_highlight(0., 0.125, 0., 0.125);
+    source.record.push(Op::Pending(UNHIGHLIGHT2, ring_args.clone()));
+    source.record.push(Op::Pending(UNHIGHLIGHT, outer.to_vec()));
+
+    let mut expected_bytes = 32i32.to_be_bytes().to_vec();
+    for (code, args) in [
+        (155f32, ring_args.as_slice()),
+        (117., &[0., 0.125, 0., 0.125]),
+        (156., ring_args.as_slice()),
+        (134., outer.as_slice()),
+    ] {
+        expected_bytes.extend(code.to_be_bytes());
+        expected_bytes.extend((args.len() as f32).to_be_bytes());
+        for &arg in args {
+            expected_bytes.extend((arg as f32).to_be_bytes());
+        }
+    }
+    let bytes = source.Graphics_writeRecordings().unwrap();
+    assert_eq!(bytes, expected_bytes);
+
+    let mut restored = Graphics::Graphics_create(96).unwrap();
+    restored.Graphics_readRecordings(&bytes, 0.).unwrap();
+    assert_eq!(restored.Graphics_writeRecordings().unwrap(), bytes);
+
+    let mut expected = Bitmap::new(96, 96).unwrap();
+    for y in 0..96 {
+        for x in 0..96 {
+            let ring = (24..72).contains(&x) && (24..72).contains(&y)
+                && !((36..60).contains(&x) && (36..60).contains(&y));
+            if ring || (x < 12 && y >= 84) {
+                expected.plot(x, y, [1., 210. / 255., 210. / 255.], 1.);
+            }
+        }
+    }
+    let bounds = [0., 1., 0., 1.];
+    assert_eq!(restored.Graphics_create_pngfile(96, bounds).unwrap(), expected.encode(96.));
+
+    let mut target = Graphics::Graphics_create(96).unwrap();
+    let normalize_eps = |bytes| {
+        String::from_utf8(bytes).unwrap().lines()
+            .filter(|line| !line.starts_with("%%CreationDate:"))
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    assert_eq!(
+        normalize_eps(restored.Graphics_create_epsfile(96, bounds).unwrap()),
+        normalize_eps(target.Graphics_create_epsfile(96, bounds).unwrap()),
+    );
+    target.Graphics_startRecording();
+    restored.Graphics_play(&mut target).unwrap();
+    let codes: Vec<_> = target.recording().iter().map(|op| op.pack().0).collect();
+    assert_eq!(codes, [155, 117]);
+}
+
+#[test]
+fn button_recording_round_trips_and_eps_draws_a_rectangle() {
+    let mut button = Graphics::Graphics_create(96).unwrap();
+    button.Graphics_startRecording();
+    button.Graphics_setLineWidth(2.);
+    button.Graphics_button(0.25, 0.75, 0.25, 0.75);
+    let record = button.Graphics_writeRecordings().unwrap();
+    let mut expected = 9i32.to_be_bytes().to_vec();
+    for number in [125f32, 1., 2., 148., 4., 0.25, 0.75, 0.25, 0.75] {
+        expected.extend(number.to_be_bytes());
+    }
+    assert_eq!(record, expected);
+
+    let mut restored = Graphics::Graphics_create(96).unwrap();
+    restored.Graphics_readRecordings(&record, 0.).unwrap();
+    assert_eq!(restored.Graphics_writeRecordings().unwrap(), record);
+
+    let mut rectangle = Graphics::Graphics_create(96).unwrap();
+    rectangle.Graphics_startRecording();
+    rectangle.Graphics_setLineWidth(2.);
+    rectangle.Graphics_rectangle(0.25, 0.75, 0.25, 0.75);
+    let eps_without_date = |g: &Graphics| {
+        String::from_utf8(g.Graphics_create_epsfile(96, [0., 1., 0., 1.]).unwrap()).unwrap()
+            .lines()
+            .filter(|line| !line.starts_with("%%CreationDate:"))
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    assert_eq!(eps_without_date(&restored), eps_without_date(&rectangle));
+}
+
+#[cfg(windows)]
+#[test]
+fn button_png_replays_the_graphics_coordinates() {
+    let mut graphics = Graphics::Graphics_create(96).unwrap();
+    graphics.Graphics_startRecording();
+    graphics.Graphics_button(0.25, 0.75, 0.25, 0.75);
+    let png = graphics.Graphics_create_pngfile(96, [0., 1., 0., 1.]).unwrap();
+    let mut expected = Bitmap::new(96, 96).unwrap();
+    expected.button([24., 72., 24., 72.]).unwrap();
+    assert_eq!(png, expected.encode(96.));
+}
+
 impl Graphics{
  fn replay(&self,target:&mut Graphics,device:&mut Device)->Res{
     for op in &self.record {
@@ -102,6 +232,46 @@ impl Graphics{
         let colour = op.standard_colour().map(Op::Colour);
         let op = colour.as_ref().unwrap_or(op);
         match op {
+            Op::Pending(HIGHLIGHT | HIGHLIGHT2, bounds) => {
+                if let Device::Screen(bitmap) = device {
+                    // El original restablece R2_COPYPEN después del resaltado.
+                    bitmap.xor = false;
+                    let [left, top] = target.Graphics_WCtoDC(bounds[0], bounds[3]);
+                    let [right, bottom] = target.Graphics_WCtoDC(bounds[1], bounds[2]);
+                    if let [_, _, _, _, x1, x2, y1, y2] = bounds.as_slice() {
+                        let [inner_left, inner_top] = target.Graphics_WCtoDC(*x1, *y2);
+                        let [inner_right, inner_bottom] = target.Graphics_WCtoDC(*x2, *y1);
+                        bitmap.highlight_rect(left, top, right, inner_top);
+                        bitmap.highlight_rect(left, inner_top, inner_left, inner_bottom);
+                        bitmap.highlight_rect(inner_right, inner_top, right, inner_bottom);
+                        bitmap.highlight_rect(left, inner_bottom, right, bottom);
+                    } else {
+                        bitmap.highlight_rect(left, top, right, bottom);
+                    }
+                }
+            }
+            // Graphics_record.cpp sólo consume las coordenadas de las operaciones obsoletas.
+            Op::Pending(UNHIGHLIGHT | UNHIGHLIGHT2, _) => (),
+            Op::Pending(BUTTON, bounds) => {
+                let &[a, b, c, d] = bounds.as_slice() else { unreachable!() };
+                match device {
+                    Device::Screen(bitmap) => {
+                        let [x, y] = target.device(a, c);
+                        let [u, v] = target.device(b, d);
+                        bitmap.button([x.min(u), x.max(u), y.min(v), y.max(v)])?;
+                    }
+                    Device::PostScript(..) => {
+                        device.render(target, &Shape::Box([a, b, c, d], false, false))?;
+                    }
+                }
+            }
+            // Graphics_colour.cpp. En PostScript estas dos llamadas se omiten.
+            Op::Pending(code @ (XOR_ON | XOR_OFF), _) => {
+                if let Device::Screen(bitmap) = device {
+                    target.apply(op.clone());
+                    bitmap.xor = *code == XOR_ON;
+                }
+            }
             Op::Pending(CLEAR_WS, _) => {
                 if let Device::Screen(bitmap) = device {
                     let [left, right, top, bottom] = target.Graphics_inqWsViewport();

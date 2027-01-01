@@ -14,6 +14,15 @@ impl Default for Pen{fn default()->Self{Self{style:0,arrow:1.,angle:0.,colour:[0
 impl Graphics{
  pub fn Graphics_setColour(&mut self,c:Colour){self.apply(Op::Colour(c))}
  pub fn Graphics_setGrey(&mut self,c:f64){self.apply(Op::Grey(c))}
+ pub fn Graphics_highlight(&mut self, left: f64, right: f64, bottom: f64, top: f64) {
+    self.apply(Op::Pending(record::HIGHLIGHT, vec![left, right, bottom, top]));
+ }
+ pub fn Graphics_highlight2(&mut self, outer: Rect, inner: Rect) {
+    self.apply(Op::Pending(record::HIGHLIGHT2, [outer, inner].concat()));
+ }
+ pub fn Graphics_button(&mut self, left: f64, right: f64, bottom: f64, top: f64) {
+    self.apply(Op::Pending(record::BUTTON, vec![left, right, bottom, top]));
+ }
  pub fn Graphics_inqColour(&self)->Colour{self.pen.colour}
  pub fn Graphics_setLineWidth(&mut self,x:f64){self.apply(Op::Width(x))}
  pub fn Graphics_inqLineWidth(&self)->f64{self.pen.width}

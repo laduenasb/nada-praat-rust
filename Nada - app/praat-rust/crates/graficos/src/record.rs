@@ -3,6 +3,17 @@
 use super::*;
 const INVALID:&str="Error reading graphics recordings.";
 pub(super) const SET_STANDARD_COLOUR: i32 = 126;
+pub(super) const HIGHLIGHT: i32 = 117;
+pub(super) const UNHIGHLIGHT: i32 = 134;
+pub(super) const HIGHLIGHT2: i32 = 155;
+pub(super) const UNHIGHLIGHT2: i32 = 156;
+pub(super) const BUTTON: i32 = 148;
+
+#[test]
+fn xor_rejects_wrong_argument_counts() {
+    assert!(Op::unpack(XOR_ON, &[1., 0.], 0.).is_err());
+    assert!(Op::unpack(XOR_OFF, &[0.], 0.).is_err());
+}
 
 #[test]
 fn clear_ws_has_opcode_167_and_no_arguments() {
@@ -64,18 +75,22 @@ fn standard_colour_renders_like_rgb_in_png_and_eps() {
     assert!(eps.lines().any(|line| line == "0.865 0.034 0.026 setrgbcolor"));
 }
 
-impl Op{
- /// Graphics_play convierte los índices de las grabaciones antiguas a RGB.
- pub(super) fn standard_colour(&self) -> Option<Colour> {
+/// sys/Graphics_record.cpp convierte a int antes de buscar el color.
+pub fn standard_colour_rgb(index: f64) -> Colour {
     use crate::base::*;
     const PALETTE: [Colour; 16] = [
         Melder_BLACK, Melder_WHITE, Melder_RED, Melder_GREEN, Melder_BLUE, Melder_CYAN,
         Melder_MAGENTA, Melder_YELLOW, Melder_MAROON, Melder_LIME, Melder_NAVY, Melder_TEAL,
         Melder_PURPLE, Melder_OLIVE, Melder_PINK, Melder_SILVER,
     ];
+    PALETTE.get(index as i32 as usize).copied().unwrap_or(Melder_GREY)
+}
+
+impl Op{
+ pub(super) fn standard_colour(&self) -> Option<Colour> {
     if let Op::Pending(SET_STANDARD_COLOUR, args) = self {
         if let [index] = args.as_slice() {
-            return Some(PALETTE.get(*index as i32 as usize).copied().unwrap_or(Melder_GREY));
+            return Some(standard_colour_rgb(*index));
         }
     }
     None
@@ -142,7 +157,10 @@ impl Op{
  (149|150,&[x,u,y,v,r])=>Op::Draw(Rounded([x,u,y,v],r,code==150)),
  (CLEAR_WS,[])=>Op::Pending(code,Vec::new()),
  (SET_STANDARD_COLOUR,[_])=>Op::Pending(code,v.to_vec()),
- (117|134..=136|140..=148|155|156|164|168,_)=>Op::Pending(code,v.to_vec()),
+ (HIGHLIGHT|UNHIGHLIGHT,[_,_,_,_])=>Op::Pending(code,v.to_vec()),
+ (HIGHLIGHT2|UNHIGHLIGHT2,[_,_,_,_,_,_,_,_])=>Op::Pending(code,v.to_vec()),
+ (BUTTON,[_,_,_,_])=>Op::Pending(code,v.to_vec()),
+ (XOR_ON,[_,_,_])|(XOR_OFF,[])|(140..=147|164|168,_)=>Op::Pending(code,v.to_vec()),
  _=>return throw("Unknown or malformed graphics operation")
  })}
 }
