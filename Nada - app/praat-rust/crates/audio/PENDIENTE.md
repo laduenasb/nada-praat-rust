@@ -1,5 +1,11 @@
 # praat-audio, Praat 7.0.04
 
+## FLAC en memoria, enero de 2027
+
+StreamDecoder::read_metadata recorre STREAMINFO, PADDING, APPLICATION, SEEKTABLE, VORBIS_COMMENT, CUESHEET, PICTURE y bloques desconocidos. Devuelve el desplazamiento del audio. process_with_md5 verifica el PCM completo cuando la cabecera incluye una suma distinta de cero. Es una función opcional del decodificador. Las rutas de Sound y LongSound siguen sin activar la comprobación. La tabla de búsqueda se puede consultar, aunque LongSound todavía construye su índice recorriendo las cabeceras.
+
+Pasaron cinco pruebas en tests/flac_metadata.rs, con sumas válidas, ausentes e incorrectas, 18 combinaciones de canales y bits, bloques truncados, pistas e índices. pruebas/metadatos_flac.py cotejó 160 muestras de diez archivos contra Praat por la vía normal. Las pruebas pcm, pred y rotos de compara.py dieron 13 265 muestras iguales en 243 archivos y diez errores coincidentes. Estos cotejos no comprueban los callbacks de metadatos ni la suma opcional del decodificador original. Siguen pendientes la lectura incremental y el comportamiento completo ante daños.
+
 Comprobado con cargo build --release --offline --examples y python pruebas/compara.py PARTE (pcm, pred, rotos por separado, resultados en D:/Nada-pruebas/astra-audio/PARTE). PCM 74 archivos, 3409 muestras. Predictores 148 archivos, 9472 muestras. Rotos y extremos 21 archivos, 384 muestras, 10 errores iguales, ningún cierre. Se comparan avisos y mensajes del lector sin el contexto posterior del intérprete. El retorno Windows 0xffffffff con Error normal es -1.
 
 read_flac_file devuelve Audio.channels por canal, info y avisos por callback. Pendiente en flac_stream_decoder.c (FLAC__stream_decoder_process_until_end_of_stream, read_metadata_, frame_sync_, read_frame_) el búfer de E/S incremental, recuperación exacta al cruzar 8192 bytes, metadatos distintos de STREAMINFO, MD5 opcional, búsqueda absoluta y callbacks de LongSound. En flac_bitreader.c, flac_fixed.c y flac_lpc.c faltan las variantes optimizadas por CPU y replicar desbordamientos de señales malformadas. flac_metadata_iterators.c y flac_metadata_object.c no portados. La ruta Sound en memoria aborta por exceso de muestras o falta de canales y limita la reserva a 2^27 valores, para evitar escritura fuera del búfer y agotar memoria. No se ha comparado esa protección.

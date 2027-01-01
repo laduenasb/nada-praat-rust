@@ -34,6 +34,8 @@ mod bitreader;
 mod crc;
 mod fixed;
 mod lpc;
+mod metadata;
+pub use metadata::{CueTrack, Metadata, SeekPoint};
 use bitreader::Bits;
 use Error::*;
 type Result<T> = std::result::Result<T, Error>;
@@ -84,34 +86,35 @@ pub fn stream_info(data: &[u8]) -> Result<StreamInfo> {
         let len = b.raw(24)? as usize;
         if kind == 0 {
             if len<34 { return Err(BadMetadata) }
-            let mut info = StreamInfo {
-                min_block: b.raw(16)? as usize,
-                max_block: b.raw(16)? as usize,
-                min_frame: b.raw(24)? as usize,
-                max_frame: b.raw(24)? as usize,
-                rate: b.raw(20)? as u32,
-                channels: b.raw(3)? as usize+1,
-                bps: b.raw(5)? as usize+1,
-                samples: b.raw(36)?,
-                md5: [0;16]
-            };
-            for byte in &mut info.md5 { *byte = b.raw(8)? as u8 }
-            if b.pos/8+len-34>data.len() { return Err(Eof) }
-            return Ok(info)
+            let start = b.pos/8;
+            return parse_info(data.get(start..start + len).ok_or(Eof)?);
         }
         if last != 0 { return Err(BadMetadata) }
+        if len > data.len() - b.pos/8 { return Err(Eof); }
         b.pos += 8*len;
     }
 }
 
+fn parse_info(data: &[u8]) -> Result<StreamInfo> {
+    if data.len() < 34 { return Err(BadMetadata); }
+    let mut b = Bits { data, pos: 0 };
+    let mut info = StreamInfo {
+        min_block: b.raw(16)? as usize,
+        max_block: b.raw(16)? as usize,
+        min_frame: b.raw(24)? as usize,
+        max_frame: b.raw(24)? as usize,
+        rate: b.raw(20)? as u32,
+        channels: b.raw(3)? as usize+1,
+        bps: b.raw(5)? as usize+1,
+        samples: b.raw(36)?,
+        md5: [0;16]
+    };
+    for byte in &mut info.md5 { *byte = b.raw(8)? as u8 }
+    Ok(info)
+}
+
 fn skip_metadata(data: &[u8]) -> Result<usize> {
-    let mut b = Bits { data, pos: 32 };
-    loop {
-        let last = b.raw(1)?;
-        b.raw(7)?;
-        b.pos += 8*b.raw(24)? as usize;
-        if last != 0 { return Ok(b.pos/8) }
-    }
+    metadata::visit(data, |_, _, _| Ok(()))
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -237,6 +240,32 @@ fn read_frame(b: &mut Bits, start: usize, h: Header) -> Result<Vec<Vec<i64>>> {
 pub struct StreamDecoder<'a> { data: &'a[u8], pub info: StreamInfo }
 
 impl<'a> StreamDecoder<'a> {
+    /// FLAC__stream_decoder_finish: devuelve None si STREAMINFO no proporciona
+    /// una suma. No se aplica a lecturas parciales ni cambia la ruta por defecto.
+    pub fn process_with_md5<E>(
+        &self,
+        abort: E,
+        mut write: impl FnMut(Header, &[Vec<i64>]) -> std::result::Result<(), E>,
+        warn: impl FnMut(Error),
+    ) -> std::result::Result<Option<bool>, E> {
+        if self.info.md5 == [0; 16] {
+            self.process_until_end_of_stream(abort, write, warn)?;
+            return Ok(None);
+        }
+        let mut digest = md5::Md5::new();
+        self.process_until_end_of_stream(abort, |h, channels| {
+            // write_audio_frame_to_client_ y FLAC__MD5Accumulate. En huecos,
+            // el bloque de silencio puede ser más largo que h.block.
+            let width = h.bps.div_ceil(8);
+            for i in 0..h.block {
+                for channel in channels {
+                    digest.update(&channel[i].to_le_bytes()[..width]);
+                }
+            }
+            write(h, channels)
+        }, warn)?;
+        Ok(Some(digest.finish() == self.info.md5))
+    }
     pub fn new(data: &'a[u8]) -> Result<Self> { Ok(Self { data, info: stream_info(data)? }) }
     /// Para FLAC__stream_decoder_seek_absolute: muestra y byte en que empieza cada bloque. libFLAC busca por tanteo; en un archivo sano el bloque hallado es el mismo.
     pub fn index(&self) -> Vec<(u64, usize)> {
