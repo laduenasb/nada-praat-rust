@@ -119,6 +119,18 @@ impl std::ops::Deref for Collection { type Target = Daata; fn deref(&self) -> &D
 impl std::ops::DerefMut for Collection { fn deref_mut(&mut self) -> &mut Daata { &mut self.base } }
 pub static Collection_class: ClassInfo = ClassInfo { name: "Collection", parent: Some(&Daata_class), version: 0, create: || Box::new(Collection::default()), collection: Some(Kind::Collection) };
 fn name_of(me: &dyn Data) -> &Option<String> { &me.thing().name }
+
+// Espacios que separan los campos de las cabeceras antiguas leídas con scanf.
+fn collection_header_space(c: char) -> bool {
+    c.is_ascii_whitespace() || c == '\x0b'
+}
+
+fn collection_header_word<'a>(header: &mut &'a str) -> &'a str {
+    let rest = header.trim_start_matches(collection_header_space);
+    let (word, tail) = rest.split_at(rest.find(collection_header_space).unwrap_or(rest.len()));
+    *header = tail;
+    word
+}
 impl Collection {
     pub fn v1_copy(&self, thee: &mut Collection) { thee.items = self.items.iter().map(|x| x.data_copy()).collect(); }
     pub fn v1_equal(&self, thee: &Collection) -> bool {
@@ -163,19 +175,23 @@ impl Collection {
                 }
             };
             // sscanf "Object %td: class %199s %1999s%n"
-            let words: Vec<&str> = line["Object ".len()..].split_whitespace().collect();
-            let number = words.first().and_then(|w| w.strip_suffix(':')).and_then(|w| w.parse::<i64>().ok());
-            let (Some(number), true) = (number, words.len() >= 3 && words[1] == "class") else {
+            let header = &line["Object ".len()..];
+            let parsed = header.split_once(':').and_then(|(number, rest)| {
+                Some((number.trim_start_matches(collection_header_space).parse::<i64>().ok()?,
+                      rest.trim_start_matches(collection_header_space).strip_prefix("class")?))
+            });
+            let Some((number, mut header)) = parsed else {
                 return throw(format!("Collection::readText: cannot read header of object {i}."));
             };
+            let class = collection_header_word(&mut header);
+            if class.is_empty() { return throw(format!("Collection::readText: cannot read header of object {i}.")); }
             if number != i { return throw(format!("Collection::readText: read item number {number} while expecting {i}.")); }
-            if words.len() > 3 && words[3] != "name" { return throw(format!("Collection::readText: wrong header at object {i}.")); }
-            let (mut x, _) = new_from_class_name(words[2])?;
+            let tag = collection_header_word(&mut header);
+            if !tag.is_empty() && tag != "name" { return throw(format!("Collection::readText: wrong header at object {i}.")); }
+            let (mut x, _) = new_from_class_name(class)?;
             read_text(&mut *x, t, -1)?;
-            if words.len() > 3 {
-                let after = &line[line.find(words[2]).unwrap() + words[2].len()..];
-                let after = after.trim_start().strip_prefix("name").unwrap();
-                x.thing_mut().name = Some(after.strip_prefix(' ').unwrap_or(after).into());
+            if tag == "name" {
+                x.thing_mut().name = Some(header.strip_prefix(' ').unwrap_or(header).into());
             }
             self.items.push(x);
         }
@@ -195,16 +211,17 @@ impl Collection {
         if fv < 0 && size < 0 { return throw("Empty collection."); }
         for _ in 0..size {
             let x = if fv < 0 {
-                let mut word = || -> R<String> {
-                    let mut s = String::new();
-                    loop {
-                        let Some(b) = f.data.get(f.position).copied() else { return throw("Cannot read class and name.") };
-                        if b.is_ascii_whitespace() && !s.is_empty() { return Ok(s); }
-                        f.position += 1;
-                        if !b.is_ascii_whitespace() { s.push(b as char); }
-                    }
+                let mut word = |limit: usize| -> R<String> {
+                    let rest = &f.data[f.position..];
+                    let Some(start) = rest.iter().position(|&b| !collection_header_space(char::from(b))) else {
+                        return throw("Cannot read class and name.");
+                    };
+                    let len = rest[start..].iter().take(limit)
+                        .take_while(|&&b| !collection_header_space(char::from(b))).count();
+                    f.position += start + len;
+                    Ok(String::from_utf8_lossy(&rest[start..start + len]).into_owned())
                 };
-                let (class, name) = (word()?, word()?);
+                let (class, name) = (word(199)?, word(1999)?);
                 let (mut x, _) = new_from_class_name(&class)?;
                 if f.u8()? != 32 { return throw("Cannot read space."); }
                 read_binary(&mut *x, f, -1)?;
