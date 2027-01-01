@@ -219,7 +219,7 @@ RAW = {
     'Strings_nativize (strings.get());': 'nativize = true;',
     'our wordList = Strings_to_WordList (strings.get()); }': 'manual::SpellingChecker_after_reading(self, nativize)?; }',
     'd_phonemeSetName = Melder_dup (d_languageName.get());': 'self.d_phonemeSetName = self.d_languageName.clone();',
-    'path = FormantPath_to_TextGrid_version0 (this, dummyPath.get()); dummyPath. reset();': 'return pending("FormantPath_to_TextGrid_version0");',
+    'path = FormantPath_to_TextGrid_version0 (this, dummyPath.get()); dummyPath. reset();': 'let indices = std::mem::take(&mut self.dummyPath); self.path = Some(Box::new(crate::formantpath::FormantPath_to_TextGrid_version0(self, &indices)?));',
     'SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames (this);': 'note_pending("SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames");',
 }
 raw_used = set()

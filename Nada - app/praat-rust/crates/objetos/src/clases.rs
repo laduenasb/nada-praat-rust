@@ -14906,7 +14906,7 @@ impl FormantPath {
         { let n = self.formantCandidates.at.len(); let mut v = Vec::new(); for i in 1..=n { v.push(t.real().context(|| format!("Could not read ceilings [{i}]."))?); let _ = i; } self.ceilings = v; }
         if fv < 1 {
         { let n = dim(self.nx); let mut v = Vec::new(); for i in 1..=n { v.push(t.i32().context(|| format!("Could not read dummyPath [{i}]."))? as i64); let _ = i; } self.dummyPath = v; }
-        return pending("FormantPath_to_TextGrid_version0");
+        let indices = std::mem::take(&mut self.dummyPath); self.path = Some(Box::new(crate::formantpath::FormantPath_to_TextGrid_version0(self, &indices)?));
         } else {
         if t.ex()? { let mut x = Box::<TextGrid>::default(); x.v1_read_text(t, 0, &TextGrid_class)?; self.path = Some(x); }
         }
@@ -14926,7 +14926,7 @@ impl FormantPath {
         { let n = self.formantCandidates.at.len(); let mut v = Vec::new(); for i in 1..=n { v.push(f.r64()?); let _ = i; } self.ceilings = v; }
         if fv < 1 {
         { let n = dim(self.nx); let mut v = Vec::new(); for i in 1..=n { v.push(f.i32()? as i64); let _ = i; } self.dummyPath = v; }
-        return pending("FormantPath_to_TextGrid_version0");
+        let indices = std::mem::take(&mut self.dummyPath); self.path = Some(Box::new(crate::formantpath::FormantPath_to_TextGrid_version0(self, &indices)?));
         } else {
         if f.bool8()? { let mut x = Box::<TextGrid>::default(); x.v1_read_binary(f, 0, &TextGrid_class)?; self.path = Some(x); }
         }

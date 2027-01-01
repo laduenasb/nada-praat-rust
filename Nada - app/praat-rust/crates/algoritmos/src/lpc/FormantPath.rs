@@ -23,21 +23,8 @@ fn TextInterval_create(tmin: f64, tmax: f64, text: &str) -> TextInterval {
 }
 fn texto(t: &TextInterval) -> &str { t.text.as_deref().unwrap_or("") }
 fn mete(me: &mut IntervalTier, t: TextInterval) { me.intervals.add_to_sorted_set(t, |t| t.xmin) }
-/// TextGrid_create (tmin, tmax, "path", "") con el texto del único intervalo.
-fn TextGrid_path(tmin: f64, tmax: f64, text: &str) -> TextGrid {
-    let mut tier = IntervalTier::default();
-    tier.xmin = tmin;
-    tier.xmax = tmax;
-    tier.name = Some("path".into());
-    tier.intervals.at.push(TextInterval_create(tmin, tmax, text));
-    let mut me = TextGrid::default();
-    me.xmin = tmin;
-    me.xmax = tmax;
-    let mut tiers = praat_objetos::clases::FunctionList::default();
-    tiers.items.push(Box::new(tier));
-    me.tiers = Some(Box::new(tiers));
-    me
-}
+use praat_objetos::formantpath::TextGrid_path;
+pub use praat_objetos::formantpath::FormantPath_to_TextGrid_version0;
 /// Búsqueda binaria del primer intervalo con `pasa` falso (desde 1).
 fn busca(me: &IntervalTier, pasa: impl Fn(f64) -> bool) -> integer { let v = &me.intervals.at; (v[..v.len() - 1].partition_point(|t| pasa(t.xmax)) + 1) as integer }
 pub fn IntervalTier_timeToIndex(me: &IntervalTier, t: f64) -> integer { let v = &me.intervals.at; if v.is_empty() || t < v[0].xmin || t > v[v.len() - 1].xmax { 0 } else { busca(me, |x| t >= x) } }
@@ -89,21 +76,6 @@ pub fn FormantPath_getUniqueCandidateInInterval(me: &FormantPath, tmin: f64, tma
     let c = capa(me);
     match IntervalTier_timeToLowIndex(c, tmin) { 0 => 0, i => { let t = &c.intervals.at[i as usize - 1]; if tmin >= t.xmin && tmax <= t.xmax { atoi(texto(t)) } else { 0 } } }
 }
-pub fn FormantPath_to_TextGrid_version0(me: &FormantPath, path: &[integer]) -> TextGrid {
-    let mut previo = path[0];
-    let mut thee = TextGrid_path(me.xmin, me.xmax, &previo.to_string());
-    let tier = capa_de(&mut thee);
-    for (i, p) in path.iter().enumerate().skip(1) {
-        if *p != previo {
-            let t = fma(-0.5, me.dx, Sampled_indexToX(me, i as integer + 1));
-            let k = IntervalTier_timeToLowIndex(tier, t);
-            tier.intervals.at[k as usize - 1].xmax = t;
-            mete(tier, TextInterval_create(t, me.xmax, &p.to_string()));
-            previo = *p;
-        }
-    }
-    thee
-}
 pub fn FormantPath_create(xmin: f64, xmax: f64, nx: integer, dx: f64, x1: f64, numberOfCandidates: integer) -> FormantPath {
     let mut me = FormantPath::default();
     Sampled_init(&mut me, xmin, xmax, nx, dx, x1);
@@ -115,7 +87,7 @@ pub fn FormantPath_create(xmin: f64, xmax: f64, nx: integer, dx: f64, x1: f64, n
 pub struct Pesos { pub q: f64, pub frequencyChange: f64, pub stress: f64, pub ceilingChange: f64 }
 pub fn FormantPath_pathFinder(me: &mut FormantPath, w: Pesos, intensityModulationStepSize: f64, windowLength: f64, parameters: &[integer], powerf: f64) -> R<()> {
     let (path, _) = FormantPath_getOptimumPath(me, w, intensityModulationStepSize, windowLength, parameters, powerf)?;
-    me.path = Some(Box::new(FormantPath_to_TextGrid_version0(me, &path)));
+    me.path = Some(Box::new(FormantPath_to_TextGrid_version0(me, &path)?));
     Ok(())
 }
 fn matriz(me: &FormantPath) -> Matrix { let n = me.formantCandidates.at.len() as integer; Matrix_create(me.xmin, me.xmax, me.nx, me.dx, me.x1, 0.5, n as f64 + 0.5, n, 1.0, 1.0) }

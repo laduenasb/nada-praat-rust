@@ -4,6 +4,7 @@ pub mod clases;
 pub mod data;
 pub mod describe;
 pub mod enums;
+pub mod formantpath;
 pub mod longsound;
 pub mod manual;
 pub mod muestra;

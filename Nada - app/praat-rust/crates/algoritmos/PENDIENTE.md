@@ -96,5 +96,5 @@ Módulos por carpeta (los de dibujo, editores e interfaz aparte: no se han tocad
 - `cobertura/ordenes.tsv` no tiene `QUERY_ONE_FOR_REAL__FunctionSeries_getValue` («Get value…» de Polynomial, ChebyshevSeries y LegendreSeries). Está comparada aquí.
 - `cobertura/ordenes.tsv` tampoco tiene las órdenes comunes de CC (`CC_to_Matrix`, `CC_getValue`, `CC_getNumberOfCoefficients`) ni el nombre actual de `ClassificationTable_to_Confusion`. Están comparadas aquí.
 - `praat_objetos::manual::DTW_after_reading` da los tiempos del camino con diferencias en el último bit; `dwtools::DTW::DTW_Path_recode` sale idéntica y podría sustituirla.
-- `praat_objetos` deja pendiente leer FormantPath de la versión 0: la función que falta es `lpc::FormantPath::FormantPath_to_TextGrid_version0`.
+- `praat_objetos` comparte la conversión de FormantPath v0 con el buscador de rutas. La lectura en texto y binario se prueba con trayectorias sintéticas.
 - `stat.rs` (Distributions, Table), `fon.rs`, `fon2.rs`, `fon3.rs`, `tabla.rs`, `Table_extensions` (Table_numericize_a, Table_columnNameToNumber_e…), `ClassificationTable::distribucion` y el principio de `FormantPath.rs` repiten trozos de fon/ que también estarán en `ordenes`.

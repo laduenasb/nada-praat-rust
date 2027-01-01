@@ -26,7 +26,6 @@ Generado por `genera.py`; no editar.
 | Trajectory | tiene datos propios fuera de su `_def.h`; se traduce con su módulo |
 | TrajectoryPoint | tiene datos propios fuera de su `_def.h`; se traduce con su módulo |
 | SpeechSynthesizer | falta traducir `SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames`, que se usa al leer |
-| FormantPath | falta traducir `FormantPath_to_TextGrid_version0`, que se usa al leer |
 
 ## Métodos escritos a mano en Praat y traducidos a mano
 
