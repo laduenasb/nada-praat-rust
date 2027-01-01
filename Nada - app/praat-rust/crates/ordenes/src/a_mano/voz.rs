@@ -29,19 +29,9 @@ pub fn lista(expresion: &str) -> Option<Vec<String>> {
         _ => return None,
     })
 }
-/// SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames
-pub fn repara(me: &mut SpeechSynthesizer) -> R<()> {
-    let iguales = me.d_languageName == me.d_phonemeSetName;
-    let r = |e: String| praat_melder::MelderError(e.trim_end_matches("\nSpeechSynthesizer not created.").into());
-    let mut v = praat_voz::SpeechSynthesizer::crear(s(&me.d_languageName), s(&me.d_voiceName)).map_err(r)?;
-    me.d_languageName = Some(v.idioma.nombre.clone()); me.d_voiceName = Some(v.voz.nombre.clone());
-    if iguales { me.d_phonemeSetName = me.d_languageName.clone() }
-    else { me.d_phonemeSetName = { v.conjunto(s(&me.d_phonemeSetName)).map_err(r)?; Some(v.fonemas.nombre.clone()) } }
-    Ok(())
-}
 pub fn SpeechSynthesizer_create(languageName: &str, voiceName: &str) -> R<SpeechSynthesizer> {
     let mut me = SpeechSynthesizer { d_languageName: Some(languageName.into()), d_voiceName: Some(voiceName.into()), d_phonemeSetName: Some(languageName.into()), ..Default::default() };
-    repara(&mut me).context(|| "SpeechSynthesizer not created.".into())?;
+    me.repara_nombres().context(|| "SpeechSynthesizer not created.".into())?;
     me.d_inputTextFormat = 3; me.d_inputPhonemeCoding = 1; me.d_estimateSpeechRate = true;
     SpeechSynthesizer_setSpeechOutputSettings(&mut me, 44100.0, 0.01, 1.0, 1.0, 175.0, 2);
     Ok(me)
@@ -95,7 +85,7 @@ pub fn apunta(t: &mut Tabla) {
         let n = |lista: &[Propiedad], v: &str| Some(lista[c.a.i(v) as usize - 1].nombre.clone());
         let o = c.uno::<SpeechSynthesizer>(); let me = &mut *cambia::<SpeechSynthesizer>(&o.0);
         me.d_languageName = n(&CATALOGO.idiomas, "languageIndex"); me.d_voiceName = n(&CATALOGO.voces, "voiceIndex"); me.d_phonemeSetName = n(&CATALOGO.idiomas, "phonemeSetIndex");
-        repara(me)
+        me.repara_nombres()
     });
     t.insert("MODIFY_EACH__SpeechSynthesizer_setTextInputSettings", |c| {
         let f = c.a.i("inputTextFormat") as i32;

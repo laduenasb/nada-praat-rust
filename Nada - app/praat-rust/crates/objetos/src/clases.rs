@@ -8303,7 +8303,7 @@ impl SpeechSynthesizer {
         if fv < 1 {
         self.d_phonemeSetName = self.d_languageName.clone();
         }
-        note_pending("SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames");
+        self.repara_nombres()?;
         if fv < 1 {
         self.d_wordsPerMinute = (t.i32().context(|| "\"d_wordsPerMinute\" not read.".into())? as i64) as f64;
         } else {
@@ -8354,7 +8354,7 @@ impl SpeechSynthesizer {
         if fv < 1 {
         self.d_phonemeSetName = self.d_languageName.clone();
         }
-        note_pending("SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames");
+        self.repara_nombres()?;
         if fv < 1 {
         self.d_wordsPerMinute = (f.i32()? as i64) as f64;
         } else {

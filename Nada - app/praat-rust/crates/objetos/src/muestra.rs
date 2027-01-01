@@ -32,7 +32,7 @@ pub fn fix(me: &mut dyn Data) {
         x.index = (1..=x.numberOfConstraints).collect();
         for c in &mut x.candidates { c.numberOfConstraints = x.numberOfConstraints; c.marks = (0..x.numberOfConstraints).collect(); }
     } else if let Some(x) = any.downcast_mut::<SpeechSynthesizer>() {
-        // Nombres válidos: la comprobación contra las tablas de espeak está pendiente (PENDIENTE.md).
+        // Los lectores validan estos nombres con el catálogo de eSpeak.
         x.d_languageName = Some("English (Great Britain)".into());
         x.d_phonemeSetName = x.d_languageName.clone();
         x.d_voiceName = Some("Female1".into());

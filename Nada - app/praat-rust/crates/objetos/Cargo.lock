@@ -27,4 +27,13 @@ version = "0.1.0"
 dependencies = [
  "praat-manual",
  "praat-melder",
+ "praat-voz",
+]
+
+[[package]]
+name = "praat-voz"
+version = "0.1.0"
+dependencies = [
+ "praat-melder",
+ "praat-numeros",
 ]

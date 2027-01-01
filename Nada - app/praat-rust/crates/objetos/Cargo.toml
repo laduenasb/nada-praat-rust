@@ -7,3 +7,4 @@ license = "GPL-3.0-or-later"
 [dependencies]
 praat-manual = { path = "../manual" }
 praat-melder = { path = "../melder" }
+praat-voz = { path = "../voz" }

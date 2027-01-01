@@ -10,4 +10,5 @@ pub mod manual;
 pub mod muestra;
 pub mod muestras;
 pub mod praat_picture;
+mod speech_synthesizer;
 pub mod thing;

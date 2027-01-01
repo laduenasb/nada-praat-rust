@@ -25,7 +25,6 @@ Generado por `genera.py`; no editar.
 | StoredData | tiene datos propios fuera de su `_def.h`; se traduce con su módulo |
 | Trajectory | tiene datos propios fuera de su `_def.h`; se traduce con su módulo |
 | TrajectoryPoint | tiene datos propios fuera de su `_def.h`; se traduce con su módulo |
-| SpeechSynthesizer | falta traducir `SpeechSynthesizer_checkAndRepairLanguageAndVoiceNames`, que se usa al leer |
 
 ## Métodos escritos a mano en Praat y traducidos a mano
 
