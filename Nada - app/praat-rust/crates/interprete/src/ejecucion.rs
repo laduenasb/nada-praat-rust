@@ -591,7 +591,18 @@ impl Praat {
                 let r = match (&x, &n) {
                     (Numero(x), Numero(n)) => ftoa::fixed(*x, Melder_iround(*n)?),
                     (Vector(v), Numero(n)) => { let n = Melder_iround(*n)?; v.iter().map(|&x| ftoa::fixed(x, n) + "\n").collect() }
-                    (Matriz(m), Numero(n)) => { let n = Melder_iround(*n)?; (1..=m.nrow).map(|i| m.row(i).iter().map(|&x| ftoa::fixed(x, n)).collect::<Vec<_>>().join(" ")).collect::<Vec<_>>().join("\n") }
+                    (Matriz(m), Numero(n)) => {
+                        let n = Melder_iround(*n)?;
+                        // Melder_fixed omite también los separadores de una matriz sin celdas.
+                        if m.nrow == 0 || m.ncol == 0 {
+                            String::new()
+                        } else {
+                            (1..=m.nrow)
+                                .map(|i| m.row(i).iter().map(|&x| ftoa::fixed(x, n)).collect::<Vec<_>>().join(" "))
+                                .collect::<Vec<_>>()
+                                .join("\n")
+                        }
+                    }
                     _ => return throw(format!("The function “fixed$” requires a number or a vector or a matrix, and a number (the precision), not {} and {}.", x.whichText(), n.whichText())),
                 };
                 self.pushString(r)
@@ -1260,9 +1271,11 @@ impl Praat {
         };
         req!(m.ncol > m.nrow, "The number of columns should be larger than the number of rows (sparse!).");
         req!(y.len() == m.nrow, "The number of rows in the matrix should equal the size of the vector.");
+        if let Some(Vector(x)) = &inicio {
+            req!(x.len() == m.ncol, "The number of columns in the matrix should equal the size of start vector.");
+        }
         let (nz, it, info) = (Melder_iround(*nz)?, Melder_iround(*it)?, Melder_iround(*info)?);
         if let Some(Vector(x)) = inicio {
-            req!(x.len() == m.ncol, "The number of columns in the matrix should equal the size of start vector.");
             let mut xs = x.to_vec();
             p::VECsolveSparse_IHT(&mut xs, m, y, nz, it, *tol, info)?;
             return self.pushVec(xs);
