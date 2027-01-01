@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compara el dibujo de los dos aprendizajes de OTGrammar y prueba Escape.
 
-Desde editores: python -B pruebas/monitor_gramaticas.py [completo limitado]
+Desde editores: python -B pruebas/monitor_gramaticas.py [completo limitado multinivel]
 CARGO_TARGET_DIR puede indicar dónde está compilada la interfaz de Rust.
 """
 
@@ -18,6 +18,15 @@ GRISES = tuple(bytes([int(i * 255 / 14)] * 3) for i in (1, 2))
 
 
 def guion(nombre, distribucion):
+    if nombre == "multinivel":
+        return (
+            f'gramatica = Read from file: "{distribucion.with_suffix(".OTMulti").as_posix()}"\n'
+            f'pares = Read from file: "{distribucion.with_suffix(".PairDistribution").as_posix()}"\n'
+            'selectObject: gramatica, pares\n'
+            f'Learn: 0, "Symmetric all", "forward", 1, {TOTAL}, 0.1, 1, 0, 100000\n'
+            'assert numberOfSelected("Table") = 1\n'
+            'writeInfoLine: "Aprendizaje interrumpido"\n'
+        )
     inicio = "gramatica = Create NoCoda grammar\n"
     if nombre == "completo":
         aprendizaje = (
@@ -49,7 +58,7 @@ def inicia(sesion, texto):
     elige(sesion.p, editor, "Run")
 
 
-def registra_prefijo(programa, monitor):
+def registra_prefijo(programa, monitor, grises=GRISES):
     """Espera a que el dibujo cubra un prefijo comparable a cualquier ritmo."""
     limite = time.monotonic() + 15
     while time.monotonic() < limite:
@@ -62,8 +71,8 @@ def registra_prefijo(programa, monitor):
             tintas = [0, 0]
             for j in range(0, len(rgb), 3):
                 gris = rgb[j:j + 3]
-                if gris in GRISES:
-                    i = GRISES.index(gris)
+                if gris in grises:
+                    i = grises.index(gris)
                     x = (j // 3) % ancho
                     derecha[i] = max(derecha[i], x)
                     tintas[i] += x < ANCHO
@@ -103,16 +112,17 @@ def recoge(programa, nombre, distribucion):
         except SystemExit as e:
             avisos = [x[2] for titulo, h in p.tapa() if titulo == "Message" for x in arbol(h) if x[2]]
             raise AssertionError(f"{programa.__name__} {nombre}: {e}; {avisos}") from e
-        foto = registra_prefijo(p, monitor)
+        grises = tuple(bytes([gris] * 3) for gris in (85, 170)) if nombre == "multinivel" else GRISES
+        foto = registra_prefijo(p, monitor, grises)
         termina(sesion, monitor)
         print(programa.__name__, nombre, "dos rankings y cancelación comprobados", flush=True)
         return foto
 
 
 if __name__ == "__main__":
-    casos = sys.argv[1:] or ["completo", "limitado"]
-    if set(casos) - {"completo", "limitado"}:
-        raise SystemExit("Los casos son completo y limitado")
+    casos = sys.argv[1:] or ["completo", "limitado", "multinivel"]
+    if set(casos) - {"completo", "limitado", "multinivel"}:
+        raise SystemExit("Los casos son completo, limitado y multinivel")
     diferencias = 0
     with TemporaryDirectory(prefix="nada-monitor-") as carpeta:
         distribucion = Path(carpeta, "salidas.Distributions")
@@ -120,6 +130,14 @@ if __name__ == "__main__":
             'File type = "ooTextFile"\nObject class = "Distributions"\n\n1\n"peso"\n1\n"pa"\n1\n',
             encoding="ascii",
         )
+        if "multinivel" in casos:
+            distribucion.with_suffix(".OTMulti").write_text(
+                'File type = "ooTextFile"\nObject class = "OTMulti 2"\n\n<OptimalityTheory>\n0\n3\n'
+                '"C1" 100 100 1\n"C2" 95 95 1\n"C3" 90 90 1\n1\n"a b" 0 0 0\n', encoding="ascii",
+            )
+            distribucion.with_suffix(".PairDistribution").write_text(
+                'File type = "ooTextFile"\nObject class = "PairDistribution"\n\n1\n"a"\n"b"\n1\n', encoding="ascii",
+            )
         for nombre in casos:
             a, b = (recoge(programa, nombre, distribucion) for programa in (praat, rust))
             diferencias += compara({f"foto {nombre}": a}, {f"foto {nombre}": b})
