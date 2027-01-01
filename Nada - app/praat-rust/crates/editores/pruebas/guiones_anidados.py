@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from ventanas_editores import Sesion, compara, guion, praat, rust
 
 
-def prueba(programa, hijo):
+def prueba(programa, hijo, hijo_con_error):
     with programa(f"guiones-anidados-{programa.__name__}") as p:
         s = Sesion(p, "guiones anidados")
         guion(s, '''Create Sound as pure tone: "uno", 1, 0, 0.6, 8000, 220, 0.2, 0.01, 0.01
@@ -44,7 +44,22 @@ appendInfoLine: "objetos ", duracion
             ]
             assert salida == esperado, (programa.__name__, nombre, salida, s.r.get("avisos"))
             s.r[nombre] = salida
-        return {k: s.r[k] for k in ("desde Objetos", "desde el editor")}
+        guion(s, f'''editor Sound uno
+asserterror Unknown variable
+runScript: "{hijo_con_error.as_posix()}"
+inicio = Get start of selection
+fin = Get end of selection
+appendInfoLine: "recuperado A ", inicio, "|", fin
+endeditor
+duracion = Get total duration
+appendInfoLine: "objetos ", duracion
+''')
+        salida = (s.info() or "").strip().splitlines()
+        assert salida == ["nieto en B 0.4", "recuperado A 0.1|0.3", "objetos 0.7"], (
+            programa.__name__, salida, s.r.get("avisos"),
+        )
+        s.r["error en el nieto"] = salida
+        return {k: s.r[k] for k in ("desde Objetos", "desde el editor", "error en el nieto")}
 
 
 if __name__ == "__main__":
@@ -62,6 +77,16 @@ actual = Get end of selection
 appendInfoLine: "vuelta al hijo ", actual
 endeditor
 ''', encoding="ascii")
-        original = prueba(praat, hijo)
-        traduccion = prueba(rust, hijo)
+        nieto_con_error = Path(carpeta, "nieto_con_error.praat")
+        nieto_con_error.write_text('''inicio = Get start of selection
+writeInfoLine: "nieto en B ", inicio
+valor = variable_inexistente
+''', encoding="ascii")
+        hijo_con_error = Path(carpeta, "hijo_con_error.praat")
+        hijo_con_error.write_text(f'''editor Sound dos
+runScript: "{nieto_con_error.as_posix()}"
+endeditor
+''', encoding="ascii")
+        original = prueba(praat, hijo, hijo_con_error)
+        traduccion = prueba(rust, hijo, hijo_con_error)
     raise SystemExit(int(bool(compara(original, traduccion))))
