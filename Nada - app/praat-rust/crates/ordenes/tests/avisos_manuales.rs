@@ -400,3 +400,25 @@ fn convertir_gramaticas_avisa_hasta_el_primer_error() {
         .map(|o| o.id).collect::<Vec<_>>(), [resultado]);
     OBJETOS.with(|o| o.take());
 }
+
+#[test]
+fn formula_de_excitaciones_avisa_si_falla_despues_de_modificar_una_celda() {
+    use praat_objetos::clases::{Excitation, ExcitationList};
+    use praat_ordenes::fon::Excitation_create;
+
+    let v = Rc::new(Ventana::new());
+    let mut p = Praat::new(v.clone());
+    let mut lista = ExcitationList::default();
+    lista.items.push(Box::new(Excitation_create(0.1, 3).unwrap()));
+    v.nuevo(Box::new(lista), None, "lista").unwrap();
+    let objetos = seleccion_y_avisos(&v);
+
+    let error = p.praat_executeScriptFromText("valores# = {25}\nFormula: ~ valores#[col]\n").unwrap_err();
+    assert!(error.0.contains("Element index out of bounds."));
+    assert_eq!(AVISOS.take(), [(objetos[0].0, 1)]);
+    let lista = objetos[0].1.borrow();
+    let lista = lista.as_any().downcast_ref::<ExcitationList>().unwrap();
+    let excitacion = lista.items[0].as_any().downcast_ref::<Excitation>().unwrap();
+    assert_eq!(excitacion.z[(1, 1)], 25.0);
+    OBJETOS.take();
+}
