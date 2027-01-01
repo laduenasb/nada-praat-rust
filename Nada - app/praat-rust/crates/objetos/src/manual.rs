@@ -7,7 +7,8 @@ use crate::enums::*;
 use crate::thing::*;
 use praat_manual::ManPages::ManPages;
 use praat_melder::{abcio::{BinIn, BinOut}, ftoa::{double, integer}, readtext::{is_space, MelderReadText}, tensor::Mat, throw, writefile::TextOut, Context, R};
-use std::{cell::RefCell, rc::Rc};
+use praat_numeros::Longchar_nativize;
+use std::{borrow::Cow, cell::RefCell, rc::Rc};
 
 // ---------- sys/ManPages.cpp (Paul Boersma) ----------
 #[derive(Default)]
@@ -400,16 +401,24 @@ pub fn WordList_read_binary(me: &mut WordList, f: &mut BinIn, fv: i32, _ci: &Cla
 }
 /// WordList_to_Strings, Strings_nativize (versiones antiguas) y Strings_to_WordList.
 pub fn SpellingChecker_after_reading(me: &mut SpellingChecker, nativize: bool) -> R<()> {
-    if nativize { return pending("Longchar_nativize (SpellingChecker de versión 0)"); }
     let Some(list) = &mut me.wordList else { return throw("SpellingChecker without word list.") };
     let text = list.string.take().unwrap_or_default();
-    let mut words: Vec<&str> = text.split_inclusive('\n').filter_map(|w| w.strip_suffix('\n')).collect();
+    let mut words: Vec<_> = text.split_inclusive('\n')
+        .filter_map(|word| word.strip_suffix('\n'))
+        .map(|word| {
+            if nativize {
+                Cow::Owned(Longchar_nativize(word, false))
+            } else {
+                Cow::Borrowed(word)
+            }
+        })
+        .collect();
     for (i, w) in words.iter().enumerate() {
         if w.contains(is_space) { return throw(format!("String {} contains a space and can therefore not be included in a WordList.", i + 1)); }
     }
     words.sort();
     words.dedup();
-    let all: String = words.iter().flat_map(|w| [*w, "\n"]).collect();
+    let all: String = words.iter().flat_map(|w| [w.as_ref(), "\n"]).collect();
     list.length = all.chars().count() as i64;
     list.string = Some(all);
     Ok(())
