@@ -191,12 +191,39 @@ fn dibuja_rankings(dato: i64, total: i64, altura: f64, (ymin, ymax): (f64, f64),
     let g = MONITOR.get().graphics;
     if !g.si() { return }
     Graphics_beginMovieFrame(g, None);
+    traza_rankings(g, dato, total, altura, (ymin, ymax), divisor_gris, rankings);
+    Graphics_endMovieFrame(g, 0.0);
+}
+
+fn traza_rankings(g: GraphicsScreen, dato: i64, total: i64, altura: f64, (ymin, ymax): (f64, f64), divisor_gris: f64, rankings: &[f64]) {
     Graphics_setWindow(g, 0.0, total as f64, ymin, ymax);
     for (i, &ranking) in rankings.iter().enumerate() {
         Graphics_setGrey(g, (i + 1) as f64 / divisor_gris);
         Graphics_line(g, dato as f64, ranking, dato as f64, ranking + altura);
     }
-    Graphics_endMovieFrame(g, 0.0);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::sys::m_Graphics::{LINE, SET_GREY, SET_WINDOW};
+
+    #[test]
+    fn traza_dos_fotogramas_acumulados_de_otmulti() {
+        let g = Graphics_create(96);
+        Graphics_startRecording(g);
+        traza_rankings(g, 1, 3, 1.0, (-45.0, 55.0), 2.0, &[10.0, 0.0]);
+        traza_rankings(g, 2, 3, 1.0, (-45.25, 54.75), 2.0, &[9.0, 0.5]);
+        assert_eq!(g.record.as_slice(), &[
+            SET_WINDOW as f64, 4.0, 0.0, 3.0, -45.0, 55.0,
+            SET_GREY as f64, 1.0, 0.5, LINE as f64, 4.0, 1.0, 10.0, 1.0, 11.0,
+            SET_GREY as f64, 1.0, 1.0, LINE as f64, 4.0, 1.0, 0.0, 1.0, 1.0,
+            SET_WINDOW as f64, 4.0, 0.0, 3.0, -45.25, 54.75,
+            SET_GREY as f64, 1.0, 0.5, LINE as f64, 4.0, 2.0, 9.0, 2.0, 10.0,
+            SET_GREY as f64, 1.0, 1.0, LINE as f64, 4.0, 2.0, 0.5, 2.0, 1.5,
+        ]);
+        g.borra();
+    }
 }
 
 pub fn Gui_injectMessageProcs(parent: GuiWindow) {

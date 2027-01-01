@@ -28,9 +28,7 @@ pub(super) fn dibuja(pantalla: GraphicsScreen, me: &Minimizer) -> R<()> {
     grafico.Graphics_setLineWidth(pantalla.lineWidth);
     grafico.Graphics_setLineType(pantalla.lineType);
 
-    let primer_coste = me.history.first().copied().unwrap_or_default();
-    Minimizer_drawHistory(me, &mut grafico, 0, me.maximumNumberOfIterations, 0.0, 1.1 * primer_coste, true)?;
-    grafico.Graphics_textTop(false, &format!("Dimension of search space: {}", me.numberOfParameters));
+    dibuja_historia(&mut grafico, me)?;
 
     // Cada fotograma vuelve a dibujar la historia completa.
     Graphics_beginMovieFrame(pantalla, None);
@@ -39,4 +37,39 @@ pub(super) fn dibuja(pantalla: GraphicsScreen, me: &Minimizer) -> R<()> {
     anade_grabacion(pantalla, &grafico);
     Graphics_endMovieFrame(pantalla, 0.0);
     Ok(())
+}
+
+fn dibuja_historia(grafico: &mut Graphics, me: &Minimizer) -> R<()> {
+    let primer_coste = me.history.first().copied().unwrap_or_default();
+    Minimizer_drawHistory(me, grafico, 0, me.maximumNumberOfIterations, 0.0, 1.1 * primer_coste, true)?;
+    grafico.Graphics_textTop(false, &format!("Dimension of search space: {}", me.numberOfParameters));
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use praat_graficos::{Op, Shape};
+
+    #[test]
+    fn traza_costes_y_rotulos_del_monitor() {
+        let mut grafico = Graphics::Graphics_create(96).unwrap();
+        grafico.Graphics_setWsViewport([0, 500, 0, 300]);
+        grafico.Graphics_startRecording();
+        let me = Minimizer {
+            numberOfParameters: 2, maximumNumberOfIterations: 10, iteration: 3,
+            history: vec![10.0, 6.0, 4.0, 0.0], ..Default::default()
+        };
+        dibuja_historia(&mut grafico, &me).unwrap();
+        let grabacion = grafico.recording();
+        assert!(grabacion.iter().any(|op| matches!(op, Op::Window(limites) if *limites == [0.0, 10.0, 0.0, 11.0])));
+        let curvas: Vec<_> = grabacion.iter().filter_map(|op| match op {
+            Op::Draw(Shape::Function(y, inicio, fin)) => Some((y.as_slice(), *inicio, *fin)),
+            _ => None,
+        }).collect();
+        assert_eq!(curvas, [([10.0, 6.0, 4.0].as_slice(), 1.0, 3.0)]);
+        for rotulo in ["Number of iterations", "Dimension of search space: 2"] {
+            assert!(grabacion.iter().any(|op| matches!(op, Op::Draw(Shape::Text(_, texto)) if texto == rotulo)));
+        }
+    }
 }
