@@ -166,3 +166,36 @@ pub fn Spectrum_compressFrequencyDomain(me: &Spectrum, fmax: f64, interpolationD
     }
     Ok(thee)
 }
+
+/// Nadie la llama en Praat. `shiftBy` se supone no negativo.
+pub fn Spectrum_shiftFrequencies2(me: &Spectrum, shiftBy: f64, changeMaximumFrequency: bool) -> R<Spectrum> {
+    let (mut xmax, mut n) = (me.xmax, me.nx);
+    if changeMaximumFrequency {
+        xmax += shiftBy;
+        n = (n as f64 + (xmax - me.xmax) / me.dx) as integer;
+    }
+    let mut thee = Spectrum_create(xmax, n);
+    let (x1, dx) = (thee.x1, thee.dx);
+    for i in 1..=n as usize {
+        let myf = fma((i - 1) as f64, dx, x1) - shiftBy;
+        if myf >= me.xmin && myf <= me.xmax {
+            let index = Sampled_xToIndex(me, myf);
+            for c in 1..=2 { thee.z[(c, i)] = NUM_interpolate_sinc(me.z.row(c), index, 50) }
+        }
+    }
+    Ok(thee)
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    #[test]
+    fn desplaza_sin_cambiar_el_maximo() {
+        let mut s = Spectrum_create(400.0, 5);
+        for (i, x) in [1.0, 2.0, 3.0, 4.0, 5.0].iter().enumerate() { s.z[(1, i + 1)] = *x }
+        // Desplazar un paso entero: cada casilla toma la anterior; la primera queda vacía.
+        let t = Spectrum_shiftFrequencies2(&s, 100.0, false).unwrap();
+        assert_eq!(t.z.row(1), &[0.0, 1.0, 2.0, 3.0, 4.0]);
+        assert_eq!(Spectrum_shiftFrequencies2(&s, 100.0, true).unwrap().nx, 6);
+    }
+}

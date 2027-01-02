@@ -73,3 +73,68 @@ pub fn DTW_IntervalTier_to_Table(me: &DTW, thee: &IntervalTier, precision: f64) 
         Ok(him)
     })().context(|| format!("{}: no Table with distances created.", messageName(me)))
 }
+
+// Las tres versiones antiguas: siempre de X (dominio del TextGrid) a Y, y con el dominio exacto. En Praat no las llama nadie.
+pub fn DTW_TextTier_to_TextTier_old(me: &DTW, thee: &TextTier) -> R<TextTier> {
+    (|| {
+        require(me.xmin == thee.xmin && me.xmax == thee.xmax, || "The domain of the TextTier and the DTW should be equal.".into())?;
+        let mut him = thee.clone();
+        (him.xmin, him.xmax) = (me.ymin, me.ymax);
+        for p in &mut him.points.at { p.number = DTW_getYTimeFromXTime(me, p.number) }
+        Ok(him)
+    })().context(|| "TextTier not created.".into())
+}
+pub fn DTW_IntervalTier_to_IntervalTier_old(me: &DTW, thee: &IntervalTier) -> R<IntervalTier> {
+    (|| {
+        require(me.xmin == thee.xmin && me.xmax == thee.xmax, || "The domain of the IntervalTier and the DTW should be equal.".into())?;
+        let mut him = thee.clone();
+        (him.xmin, him.xmax) = (me.ymin, me.ymax);
+        for i in &mut him.intervals.at { i.xmin = DTW_getYTimeFromXTime(me, i.xmin); i.xmax = DTW_getYTimeFromXTime(me, i.xmax) }
+        Ok(him)
+    })().context(|| "IntervalTier not created.".into())
+}
+pub fn DTW_TextGrid_to_TextGrid_old(me: &DTW, thee: &TextGrid) -> R<TextGrid> {
+    (|| {
+        require(me.xmin == thee.xmin && me.xmax == thee.xmax, || "The domain of the TextGrid and the y-domain of the DTW should be equal.".into())?;
+        let mut him = TextGrid::default();
+        (him.xmin, him.xmax) = (me.ymin, me.ymax);
+        let mut l = FunctionList::default();
+        for t in thee.tiers.iter().flat_map(|l| &l.items) {
+            if let Some(t) = t.as_any().downcast_ref::<IntervalTier>() { l.items.push(Box::new(DTW_IntervalTier_to_IntervalTier_old(me, t)?)) }
+            else if let Some(t) = t.as_any().downcast_ref::<TextTier>() { l.items.push(Box::new(DTW_TextTier_to_TextTier_old(me, t)?)) }
+            else { return throw("Unknown tier.") }
+        }
+        him.tiers = Some(Box::new(l));
+        Ok(him)
+    })().context(|| "TextGrid not created.".into())
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+    /// En los extremos del dominio la conversión de tiempos devuelve el mismo tiempo.
+    #[test]
+    fn versiones_antiguas() {
+        let dtw = DTW_create(0.0, 2.0, 2, 1.0, 0.5, 0.0, 1.0, 2, 0.5, 0.25);
+        let mut t = IntervalTier::default();
+        (t.xmin, t.xmax) = (dtw.xmin, dtw.xmax);
+        let mut i = praat_objetos::clases::TextInterval::default();
+        (i.xmin, i.xmax) = (dtw.xmin, dtw.xmax);
+        t.intervals.at.push(i);
+        let r = DTW_IntervalTier_to_IntervalTier_old(&dtw, &t).unwrap();
+        assert_eq!((r.xmin, r.xmax, r.intervals.at[0].xmin, r.intervals.at[0].xmax), (dtw.ymin, dtw.ymax, dtw.xmin, dtw.xmax));
+        let mut p = TextTier::default();
+        (p.xmin, p.xmax) = (dtw.xmin, dtw.xmax);
+        assert_eq!(DTW_TextTier_to_TextTier_old(&dtw, &p).unwrap().xmax, dtw.ymax);
+        let mut g = TextGrid::default();
+        (g.xmin, g.xmax) = (dtw.xmin, dtw.xmax);
+        let mut l = FunctionList::default();
+        l.items.push(Box::new(t.clone()));
+        l.items.push(Box::new(p.clone()));
+        g.tiers = Some(Box::new(l));
+        let h = DTW_TextGrid_to_TextGrid_old(&dtw, &g).unwrap();
+        assert_eq!((h.xmax, h.tiers.unwrap().items.len()), (dtw.ymax, 2));
+        t.xmax += 1.0;
+        assert!(DTW_IntervalTier_to_IntervalTier_old(&dtw, &t).is_err());
+    }
+}

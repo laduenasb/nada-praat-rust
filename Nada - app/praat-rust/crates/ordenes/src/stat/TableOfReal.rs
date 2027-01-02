@@ -579,3 +579,20 @@ pub fn TableOfReal_to_Table(me: &TableOfReal, nameOfFirstColumn: &str) -> R<Tabl
     })().context(|| format!("{}: not converted to Table.", messageName(me)))
 }
 
+
+/// dwtools/TableOfReal_extensions.cpp. No la llama ninguna orden de Praat.
+pub fn TableOfReal_getNumberOfLabelMatches(me: &TableOfReal, search: &str, columnLabels: bool, use_regexp: bool) -> R<i64> {
+    if search.is_empty() {
+        return Ok(0);
+    }
+    let labels = if columnLabels { &me.columnLabels } else { &me.rowLabels };
+    let criterio = if use_regexp { crate::comun::kMelder_string::MATCH_REGEXP } else { crate::comun::kMelder_string::EQUAL_TO };
+    let mut nmatches = 0;
+    for label in labels.iter().flatten() {
+        match crate::comun::Melder_stringMatchesCriterion(label, criterio, search, true) {
+            Ok(si) => nmatches += si as i64,
+            Err(e) => return throw(format!("{}\n{}: Can't get number of matches.", e.0, crate::comun::messageName(me))),
+        }
+    }
+    Ok(nmatches)
+}

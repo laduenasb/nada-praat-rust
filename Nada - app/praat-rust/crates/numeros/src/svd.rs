@@ -13,13 +13,48 @@ use praat_melder::{throw, Context, R};
 #[derive(Clone, Debug)]
 pub struct SVD { pub tolerance: f64, pub isTransposed: bool, pub numberOfRows: usize, pub numberOfColumns: usize, pub u: MAT, pub v: MAT, pub d: VEC }
 
+/// `SVD_create` y `SVD_init`: vacía, con al menos tantas filas como columnas.
+pub fn SVD_create(numberOfRows: usize, numberOfColumns: usize) -> SVD {
+    let isTransposed = numberOfRows < numberOfColumns;
+    let (nr, nc) = if isTransposed { (numberOfColumns, numberOfRows) } else { (numberOfRows, numberOfColumns) };
+    SVD { tolerance: NUMfpp_eps * nr as f64, isTransposed, numberOfRows: nr, numberOfColumns: nc, u: MAT::zero(nr, nc), v: MAT::zero(nc, nc), d: vec![0.0; nc] }
+}
 pub fn SVD_createFromGeneralMatrix(m: &MAT) -> R<SVD> {
-    let isTransposed = m.nrow < m.ncol;
-    let u = if isTransposed { transpose_MAT(m) } else { m.clone() };
-    let (numberOfRows, numberOfColumns) = (u.nrow, u.ncol);
-    let mut me = SVD { tolerance: NUMfpp_eps * numberOfRows as f64, isTransposed, numberOfRows, numberOfColumns, u, v: MAT::zero(numberOfColumns, numberOfColumns), d: vec![0.0; numberOfColumns] };
+    let mut me = SVD_create(m.nrow, m.ncol);
+    me.u = if me.isTransposed { transpose_MAT(m) } else { m.clone() };
     SVD_compute(&mut me).context(|| "SVD not created from general matrix.".into())?;
     Ok(me)
+}
+/// Otra matriz del mismo tamaño en la descomposición que ya hay.
+pub fn SVD_update(me: &mut SVD, m: &MAT) -> R<()> {
+    let (nr, nc) = if me.isTransposed { (me.numberOfColumns, me.numberOfRows) } else { (me.numberOfRows, me.numberOfColumns) };
+    assert!(m.nrow == nr && m.ncol == nc);
+    me.u = if me.isTransposed { transpose_MAT(m) } else { m.clone() };
+    SVD_compute(me)
+}
+pub fn SVD_setTolerance(me: &mut SVD, tolerance: f64) { me.tolerance = tolerance }
+pub fn SVD_getTolerance(me: &SVD) -> f64 { me.tolerance }
+/// El contenido queda sin definir (aquí, ceros) hasta el `SVD_update` siguiente.
+pub fn SVD_resizeWithinOldBounds(me: &mut SVD, nrowmax: usize, ncolmax: usize, nrownew: usize, ncolnew: usize) -> R<()> {
+    if nrowmax < ncolmax { return throw("The number of rows should not be less than the number of columns.") }
+    if !(nrownew <= nrowmax && ncolnew <= ncolmax) { return throw("The new size must fit within the old size.") }
+    me.numberOfRows = nrownew;
+    me.numberOfColumns = ncolnew;
+    me.u = MAT::zero(nrownew, ncolnew);
+    me.v = MAT::zero(ncolnew, ncolnew);
+    me.d.resize(ncolnew, 0.0);
+    Ok(())
+}
+/// Valores singulares de mayor a menor, con sus vectores (dgesvd ya los da así).
+pub fn SVD_sort(me: &mut SVD) {
+    let thee = me.clone();
+    let index = crate::sort::newINTVECindex(&me.d);
+    for j in 0..me.numberOfColumns {
+        let from = index[me.numberOfColumns - 1 - j] as usize;
+        me.d[j] = thee.d[from - 1];
+        for i in 1..=me.numberOfRows { me.u[(i, j + 1)] = thee.u[(i, from)] }
+        for i in 1..=me.numberOfColumns { me.v[(i, j + 1)] = thee.v[(i, from)] }
+    }
 }
 pub fn SVD_compute(me: &mut SVD) -> R<()> {
     let nc = me.numberOfColumns as i64;
@@ -158,4 +193,27 @@ pub fn newMATpseudoInverse(mat: &MAT, tolerance: f64) -> R<MAT> {
         }
     }
     Ok(t)
+}
+
+#[cfg(test)]
+mod pruebas_svd {
+    use super::*;
+    #[test]
+    fn crea_actualiza_y_ordena() {
+        let mut m = MAT::zero(3, 2);
+        m[(1, 1)] = 2.0;
+        m[(2, 2)] = 5.0;
+        let mut s = SVD_create(3, 2);
+        SVD_update(&mut s, &m).unwrap();
+        assert!((s.d[0] - 5.0).abs() < 1e-12 && (s.d[1] - 2.0).abs() < 1e-12);
+        SVD_setTolerance(&mut s, 0.5);
+        assert_eq!((SVD_getTolerance(&s), SVD_getRank(&s)), (0.5, 1));
+        s.d.swap(0, 1);
+        for i in 1..=3 { s.u.cells.swap((i - 1) * 2, (i - 1) * 2 + 1) }
+        SVD_sort(&mut s);
+        assert!(s.d[0] > s.d[1] && s.u[(2, 1)].abs() > 0.9);
+        SVD_resizeWithinOldBounds(&mut s, 3, 2, 2, 2).unwrap();
+        assert_eq!((s.numberOfRows, s.numberOfColumns, s.d.len()), (2, 2, 2));
+        assert!(SVD_resizeWithinOldBounds(&mut s, 2, 3, 2, 2).is_err());
+    }
 }

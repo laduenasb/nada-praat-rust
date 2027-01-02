@@ -1103,3 +1103,71 @@ mod pruebas {
         cerca(NUMtrace(&giro), 3.0); cerca(resto.unwrap().1, 1.0);
     }
 }
+
+// ---- funciones de NUM2.cpp, NUMcomplex.cpp y NUMsorting.cpp que en Praat no llama nadie
+pub fn MATweighRows(x: &mut MAT, y: &[f64]) {
+    for (irow, w) in (1..=x.nrow).zip(y) { x.row_mut(irow).iter_mut().for_each(|v| *v *= w) }
+}
+pub fn MATmultiplyRows_inplace(x: &mut MAT, v: &[f64]) { MATweighRows(x, v) }
+/// Praat recorre tantas columnas como filas hay: con más filas que columnas se saldría de la matriz.
+pub fn MATmultiplyColumns_inplace(x: &mut MAT, v: &[f64]) -> R<()> {
+    if x.nrow > x.ncol { return throw("The matrix should not have more rows than columns.") }
+    for icol in 1..=x.nrow { for irow in 1..=x.nrow { x[(irow, icol)] *= v[icol - 1] } }
+    Ok(())
+}
+/// (min_re, max_re, min_im, max_im). Tal cual: compara siempre con el elemento 11, así que con menos de 11
+/// elementos Praat lee memoria ajena (aquí, un error) si llega a entrar en el bucle.
+pub fn NUMextrema_COMPVEC(v: &[crate::numcomplex::dcomplex]) -> R<(f64, f64, f64, f64)> {
+    let ndiv2 = v.len() / 2;
+    let start = if v.len() & 1 == 1 { 2 } else { 1 };
+    if v.is_empty() || (start <= ndiv2 && v.len() < 11) { return throw("The vector should have at least 11 elements.") }
+    let extremos = |parte: fn(&crate::numcomplex::dcomplex) -> f64| {
+        let mut max = parte(&v[0]);
+        let mut min = max;
+        for i in start..=ndiv2 {
+            let (i2, i1) = (2 * i, 2 * i - 1);
+            let x = parte(&v[i1 - 1]);
+            if parte(&v[10]) >= parte(&v[i2 - 1]) && x > max { max = x }
+            if parte(&v[10]) <= parte(&v[i2 - 1]) && x < min { min = x }
+        }
+        (min, max)
+    };
+    let (a, b) = extremos(|z| z.re);
+    let (c, d) = extremos(|z| z.im);
+    Ok((a, b, c, d))
+}
+/// La fila `irow` de la matriz va a parar a la posición `index [irow]` del orden de la columna (tal cual:
+/// es la permutación inversa de la que ordenaría las filas).
+pub fn sortRows_INTMAT(mat: &[Vec<i64>], icol: i64) -> R<Vec<Vec<i64>>> {
+    (|| {
+        let ncol = mat.first().map_or(0, Vec::len) as i64;
+        if !(icol > 0 && icol <= ncol) { return throw("The column index is not valid.") }
+        let colvals: Vec<i64> = mat.iter().map(|f| f[icol as usize - 1]).collect();
+        let mut result = mat.to_vec();
+        for (fila, i) in mat.iter().zip(newINTVECindex_INTVEC(&colvals)) { result[i as usize - 1] = fila.clone() }
+        Ok(result)
+    })().context(|| "Matrix not sorted.".into())
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    use crate::numcomplex::dcomplex;
+    #[test]
+    fn filas_columnas_extremos_y_orden() {
+        let mut m = MAT::zero(2, 3);
+        for i in 1..=2 { for j in 1..=3 { m[(i, j)] = (10 * i + j) as f64 } }
+        let mut a = m.clone();
+        MATweighRows(&mut a, &[2.0, 3.0]);
+        assert_eq!((a[(1, 3)], a[(2, 1)]), (26.0, 63.0));
+        MATmultiplyColumns_inplace(&mut m, &[2.0, 3.0, 5.0]).unwrap();
+        assert_eq!((m[(1, 1)], m[(2, 2)], m[(1, 3)]), (22.0, 66.0, 13.0));
+        let v: Vec<dcomplex> = (1..=12).map(|i| dcomplex(i as f64, -(i as f64))).collect();
+        // v[11] = 11: en las dos partes solo cuentan las parejas con i2 <= 10
+        assert_eq!(NUMextrema_COMPVEC(&v).unwrap(), (1.0, 9.0, -9.0, -1.0));
+        assert!(NUMextrema_COMPVEC(&v[..4]).is_err());
+        let t = vec![vec![3, 30], vec![1, 10], vec![2, 20]];
+        assert_eq!(sortRows_INTMAT(&t, 1).unwrap(), vec![vec![2, 20], vec![3, 30], vec![1, 10]]);
+        assert!(sortRows_INTMAT(&t, 3).is_err());
+    }
+}

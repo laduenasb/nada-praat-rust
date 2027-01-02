@@ -574,3 +574,8 @@ pub fn CrossCorrelationTableList_createTestSet(dimension: i64, n: i64, firstPosi
         Ok(me)
     })().context(|| "CrossCorrelationTableList test set not created.".into())
 }
+
+/// En Praat las vueltas no hacen nada y no la llama nadie: solo queda la comprobación.
+pub fn Sound_MixingMatrix_improveUnmixing_fica(me: &Sound, thee: &MixingMatrix, _maxNumberOfIterations: i64) -> R<()> {
+    praat_algoritmos::comun::require(me.ny == thee.numberOfColumns, || "Dimensions should agree.".into()).context(|| format!("{} & {} .", messageName(me), messageName(thee)))
+}

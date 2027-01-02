@@ -466,3 +466,8 @@ pub fn Matrix_to_RealTier(me: &Matrix, timeColumn: i64, valueColumn: i64, tmin: 
     })().context(|| format!("{}: not converted to RealTier.", messageName(me)))
 }
 
+
+/// dwtools/OptimalCeilingTier.cpp. No la llama ninguna orden de Praat.
+pub fn OptimalCeilingTier_downto_TableOfReal(me: &praat_objetos::clases::OptimalCeilingTier) -> R<TableOfReal> {
+    RealTier_downto_TableOfReal(me, "Time (s)", "Frequency (Hz)")
+}

@@ -126,3 +126,73 @@ pub fn OrderedOfString_getFractionDifferent(me: &Lista, thee: &Lista) -> R<f64> 
 pub fn OrderedOfString_indexOfItem(me: &Lista, s: &str) -> integer { me.iter().position(|x| cadena(&**x) == s).map_or(0, |i| i as integer + 1) }
 pub fn OrderedOfString_initWithSequentialNumbers(me: &mut Lista, n: integer) { me.extend((1..=n).map(|i| SimpleString_create(&i.to_string()))) }
 pub fn OrderedOfString_containSameElements(me: &Lista, thee: &Lista) -> bool { praat_objetos::thing::data_equal(&StringList_to_StringSet(me), &StringList_to_StringSet(thee)) }
+
+/// Reordena las clases por su valor numérico. Tal cual: la clase que estaba en i va a la posición que
+/// `NUMsortTogether` deja en i (la permutación inversa de la que las ordenaría).
+pub fn StringsIndex_sortNumerically(me: &mut StringsIndex) -> R<()> {
+    let textos: Vec<String> = StringsIndex_listAllClasses(me);
+    let mut numbers: Vec<f64> = textos.iter().map(|s| praat_melder::ftoa::atof(s)).collect();
+    let mut p: Vec<integer> = (1..=textos.len() as integer).collect();
+    praat_numeros::NUMsortTogether(&mut numbers, &mut p);
+    let items = &mut me.classes.as_mut().expect("clases").items;
+    for (s, i) in textos.iter().zip(&p) { items[*i as usize - 1] = SimpleString_create(s) }
+    // 0 (sin clase) haría leer fuera del vector a Praat: se deja.
+    for c in &mut me.classIndex { if *c > 0 { *c = p[*c as usize - 1] } }
+    Ok(())
+}
+pub fn Collection_Permutation_permuteItems(me: &[Box<dyn Data>], him: &Permutation) -> R<Vec<Box<dyn Data>>> {
+    require(me.len() as integer == him.numberOfElements, || "The number of elements must be equal.".into())?;
+    let mut thee: Lista = me.iter().map(|x| x.data_copy()).collect();
+    Collection_Permutation_permuteItems_inplace(&mut thee, him)?;
+    Ok(thee)
+}
+pub fn Collection_permuteItems(me: &[Box<dyn Data>]) -> R<Vec<Box<dyn Data>>> {
+    let p = Permutation_create(me.len() as integer, false);
+    Collection_Permutation_permuteItems(me, &p).context(|| "Items not permuted.".into())
+}
+fn pon_cadena(x: &mut Box<dyn Data>, s: String) { if let Some(x) = x.as_any_mut().downcast_mut::<SimpleString>() { x.string = Some(s) } }
+/// (coincidencias, textos con alguna coincidencia)
+pub fn OrderedOfString_changeStrings(me: &mut Lista, search: &str, replace: &str, maximumNumberOfReplaces: integer, use_regexp: bool) -> R<(integer, integer)> {
+    let textos: Vec<String> = me.iter().map(|x| cadena(&**x).to_string()).collect();
+    let (r, a, b) = praat_numeros::string32vector_searchAndReplace(&textos, search, replace, maximumNumberOfReplaces, use_regexp).context(|| "Replace not completed.".into())?;
+    for (x, s) in me.iter_mut().zip(r) { pon_cadena(x, s) }
+    Ok((a, b))
+}
+pub fn OrderedOfString_removeOccurrences(me: &mut Lista, search: Option<&str>, use_regexp: bool) -> R<()> {
+    let Some(search) = search else { return Ok(()) };
+    for i in (0..me.len()).rev() {
+        let s = cadena(&*me[i]);
+        let esta = if use_regexp { praat_numeros::strstr_regexp(s, search)?.is_some() } else { s.contains(search) };
+        if esta { me.remove(i); }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+    fn lista(v: &[&str]) -> Lista { v.iter().map(|s| SimpleString_create(s)).collect() }
+    fn textos(l: &[Box<dyn Data>]) -> Vec<&str> { l.iter().map(|x| cadena(&**x)).collect() }
+    #[test]
+    fn cadenas_y_clases() {
+        let mut l = lista(&["aXb", "c", "XX"]);
+        assert_eq!(OrderedOfString_changeStrings(&mut l, "X", "-", 0, false).unwrap(), (3, 2));
+        assert_eq!(textos(&l), ["a-b", "c", "--"]);
+        OrderedOfString_removeOccurrences(&mut l, Some("-"), false).unwrap();
+        assert_eq!(textos(&l), ["c"]);
+        OrderedOfString_removeOccurrences(&mut l, Some("^c$"), true).unwrap();
+        assert!(l.is_empty());
+        let l = lista(&["a", "b", "c"]);
+        let p = Permutation_createSimplePermutation(&[3, 1, 2]).unwrap();
+        assert_eq!(textos(&Collection_Permutation_permuteItems(&l, &p).unwrap()), ["c", "a", "b"]);
+        assert!(Collection_Permutation_permuteItems(&l[..2], &p).is_err());
+        assert_eq!(Collection_permuteItems(&l).unwrap().len(), 3);
+        // clases "10", "2", "3" (orden alfabético); por valor: 2, 3, 10
+        let v: Vec<String> = ["3", "10", "2", "3"].iter().map(|s| s.to_string()).collect();
+        let mut s = StringsIndex_createFromSTRVEC(&v, kStrings_sorting::ALPHABETICAL).unwrap();
+        StringsIndex_sortNumerically(&mut s).unwrap();
+        // numbers ordenados = [2, 3, 10], p = [2, 3, 1]: clases[p[i]] = textos[i]
+        assert_eq!(StringsIndex_listAllClasses(&s), ["3", "10", "2"]);
+        assert_eq!(s.classIndex, [1, 2, 3, 1]);
+    }
+}

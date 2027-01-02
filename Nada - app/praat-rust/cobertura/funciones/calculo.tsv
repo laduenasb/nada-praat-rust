@@ -1,0 +1,215 @@
+archivo	función	estado	dónde	nota
+dwsys/Collection_extensions.cpp	Collection_Permutation_permuteItems	traducida	algoritmos/src/dwsys/Index.rs::Collection_Permutation_permuteItems	
+dwsys/Collection_extensions.cpp	Collection_permuteItems	traducida	algoritmos/src/dwsys/Index.rs::Collection_Permutation_permuteItems	
+dwsys/Collection_extensions.cpp	OrderedOfString_changeStrings	traducida	algoritmos/src/dwsys/Index.rs::Collection_Permutation_permuteItems	
+dwsys/Collection_extensions.cpp	OrderedOfString_removeOccurrences	traducida	algoritmos/src/dwsys/Index.rs::Collection_Permutation_permuteItems	
+dwsys/Command.cpp	CommandHistory_back	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_undo	en línea
+dwsys/Command.cpp	CommandHistory_commandName	equivale	editores/src/sys/CategoriesEditor.rs::CommandHistory::commandName	
+dwsys/Command.cpp	CommandHistory_forth	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_redo	en línea
+dwsys/Command.cpp	CommandHistory_getItem	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_redo	en línea
+dwsys/Command.cpp	CommandHistory_insertItem_move	equivale	editores/src/sys/CategoriesEditor.rs::CommandHistory::insertItem_move	
+dwsys/Command.cpp	CommandHistory_isEmpty	pendiente		sin llamadas en Praat; su sitio es el crate editores, que no es de este paquete
+dwsys/Command.cpp	CommandHistory_isOffleft	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_undo	en línea
+dwsys/Command.cpp	CommandHistory_isOffright	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_redo	en línea
+dwsys/Command.cpp	Command_do	equivale	editores/src/sys/CategoriesEditor.rs::v_do	
+dwsys/Command.cpp	Command_init	equivale	editores/src/sys/CategoriesEditor.rs::Comando	
+dwsys/Command.cpp	Command_undo	equivale	editores/src/sys/CategoriesEditor.rs::v_undo	
+dwsys/DataStore.cpp	StoredData_create	traducida	algoritmos/src/dwsys/WorkvectorPool.rs::StoredData_create	sin llamadas en Praat
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_addAfter	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_addBack	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_addBefore	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_addFront	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_create	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_init	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_remove	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_sort	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedList_sortPart	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	DoublyLinkedNode_create	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/DoublyLinkedList.cpp	structDoublyLinkedList::s_compareHook	traducida	algoritmos/src/dwsys/DoublyLinkedList.rs::DoublyLinkedList_sort	el comparador se pasa como argumento; init no hace nada (DoublyLinkedList_create)
+dwsys/FileInMemory.cpp	FileInMemorySet_createFromDirectoryContents	equivale	ordenes/src/a_mano/varios.rs::CREATE_ONE__FileInMemorySet_createFromDirectoryContents	
+dwsys/FileInMemory.cpp	FileInMemorySet_listFiles	traducida	ordenes/src/dw/FileInMemory.rs::FileInMemorySet_listFiles	sin llamadas en Praat
+dwsys/FileInMemory.cpp	FileInMemory_create	equivale	ordenes/src/lectores.rs::READ_ONE__FileInMemory_create	
+dwsys/FileInMemory.cpp	FileInMemory_createWithData	equivale	ordenes/src/dw/FileInMemory.rs::FileInMemory_deDatos	
+dwsys/FunctionSeries.cpp	structFunctionSeries::v_getDegree	equivale	ordenes/src/a_mano/dw.rs::QUERY_ONE_FOR_INTEGER__FunctionSeries_getDegree	también la de Spline
+dwsys/Index.cpp	StringsIndex_addClass	equivale	algoritmos/src/dwsys/Index.rs::StringsIndex_createFromSTRVEC	en línea
+dwsys/Index.cpp	StringsIndex_sortNumerically	traducida	algoritmos/src/dwsys/Index.rs::StringsIndex_sortNumerically	sin llamadas en Praat
+dwsys/MAT_numerics.cpp	MAT_asPrincipalComponents_preallocated	equivale	numeros/src/svd.rs::MAT_asPrincipalComponents	
+dwsys/MAT_numerics.cpp	MAT_getEigenSystemFromSymmetricMatrix_preallocated	equivale	numeros/src/svd.rs::MAT_getEigenSystemFromSymmetricMatrix	
+dwsys/NMF.cpp	VECinvertAndScale	equivale	algoritmos/src/dwsys/NMF.rs::NMF_improveFactorization_is	cierre inverso
+dwsys/NUM2.cpp	MATmtm_weighRows	equivale	numeros/src/num2.rs::newMATmtm_weighRows	
+dwsys/NUM2.cpp	MATmultiplyColumns_inplace	traducida	numeros/src/num2.rs::MATweighRows	sin llamadas en Praat
+dwsys/NUM2.cpp	MATmultiplyRows_inplace	traducida	numeros/src/num2.rs::MATweighRows	sin llamadas en Praat
+dwsys/NUM2.cpp	MATprojectColumnsOnEigenspace_preallocated	equivale	numeros/src/num2.rs::MATprojectColumnsOnEigenspace	
+dwsys/NUM2.cpp	MATweighRows	traducida	numeros/src/num2.rs::MATweighRows	sin llamadas en Praat
+dwsys/NUM2.cpp	NUMlpc_area_to_lpc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_area_to_lpc2	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_area_to_rc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_lpc_to_area	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_lpc_to_rc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_lpc_to_rc2	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_rc_to_area	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_rc_to_area2	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_rc_to_lpc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	VECcosineTransform_preallocated	equivale	numeros/src/num2.rs::VECcosineTransform	
+dwsys/NUM2.cpp	VECinverseCosineTransform_preallocated	equivale	numeros/src/num2.rs::VECinverseCosineTransform	
+dwsys/NUM2.cpp	VECsmoothByMovingAverage_preallocated	equivale	numeros/src/num2.rs::VECsmoothByMovingAverage	
+dwsys/NUM2.cpp	bolzanoFunction	equivale	numeros/src/num2.rs::solveWeaklyConstrainedLinearRegression_VEC	cierre bolzano
+dwsys/NUM2.cpp	chiSquareQ_func	equivale	numeros/src/numspecfunc.rs::NUMinvChiSquareQ	cierre
+dwsys/NUM2.cpp	fisherQ_func	equivale	numeros/src/numspecfunc.rs::NUMinvFisherQ	cierre
+dwsys/NUM2.cpp	nr_func	equivale	numeros/src/num2.rs::NUMsolveConstrainedLSQuadraticRegression	cierre f
+dwsys/NUM2.cpp	studentQ_func	equivale	numeros/src/numspecfunc.rs::NUMinvStudentQ	cierre
+dwsys/NUMcomplex.cpp	NUMextrema	traducida	numeros/src/num2.rs::NUMextrema_COMPVEC	
+dwsys/NUMhuber.cpp	NUMgauss	equivale	numeros/src/num2.rs::NUMstatistics_huber	en línea
+dwsys/NUMmathlib.cpp	qtukey	equivale	numeros/src/nummathlib.rs::NUMinvTukeyQ	lower_tail=0, log_p=0
+dwsys/NUMsorting.cpp	sortRows_INTMAT	traducida	numeros/src/num2.rs::sortRows_INTMAT	
+dwsys/NUMstring.cpp	string32vector_searchAndReplace_literal	equivale	numeros/src/numvarios.rs::string32vector_searchAndReplace	
+dwsys/NUMstring.cpp	string32vector_searchAndReplace_regexp	equivale	numeros/src/numvarios.rs::string32vector_searchAndReplace	
+dwsys/Permutation.cpp	Permutation_getAllInversionIndices	equivale	algoritmos/src/dwsys/PermutationInversionCounter.rs::getInversions	
+dwsys/Permutation.cpp	Permutation_getRandomInversionIndices	equivale	algoritmos/src/dwsys/Permutation.rs::Permutation_getRandomInversions	
+dwsys/Permutation.cpp	Permutation_init	equivale	algoritmos/src/dwsys/Permutation.rs::Permutation_create	con identity
+dwsys/Permutation.cpp	Permutation_invert_into	equivale	algoritmos/src/dwsys/Permutation.rs::Permutation_invert	
+dwsys/Permutation.cpp	Permutation_permuteINTVEC_inout	equivale	algoritmos/src/dwsys/Permutation.rs::Permutation_permute_inout	el contexto de STRVEC dice «Vector not permuted.»
+dwsys/Permutation.cpp	Permutation_permuteSTRVEC_inout	equivale	algoritmos/src/dwsys/Permutation.rs::Permutation_permute_inout	el contexto de STRVEC dice «Vector not permuted.»
+dwsys/Permutation.cpp	Permutation_permuteVEC_inout	equivale	algoritmos/src/dwsys/Permutation.rs::Permutation_permute_inout	el contexto de STRVEC dice «Vector not permuted.»
+dwsys/Permutation.cpp	Permutations_multiply2_into	equivale	algoritmos/src/dwsys/Permutation.rs::Permutations_multiply2	
+dwsys/PermutationInversionCounter.cpp	PermutationInversionCounter_create	equivale	algoritmos/src/dwsys/PermutationInversionCounter.rs::getSelectedInversionsNotInOther	Contador::mezcla, Contador::ordena y Contador::default
+dwsys/PermutationInversionCounter.cpp	PermutationInversionCounter_init	equivale	algoritmos/src/dwsys/PermutationInversionCounter.rs::getSelectedInversionsNotInOther	Contador::mezcla, Contador::ordena y Contador::default
+dwsys/PermutationInversionCounter.cpp	structPermutationInversionCounter::mergeInversions	equivale	algoritmos/src/dwsys/PermutationInversionCounter.rs::getSelectedInversionsNotInOther	Contador::mezcla, Contador::ordena y Contador::default
+dwsys/PermutationInversionCounter.cpp	structPermutationInversionCounter::mergeSort	equivale	algoritmos/src/dwsys/PermutationInversionCounter.rs::getSelectedInversionsNotInOther	Contador::mezcla, Contador::ordena y Contador::default
+dwsys/Polynomial.cpp	VECpolynomial_divide	equivale	algoritmos/src/dwsys/Polynomial.rs::Polynomials_divide	
+dwsys/Polynomial.cpp	dpoly_nr	equivale	algoritmos/src/dwsys/Polynomial.rs::Polynomial_findOneSimpleRealRoot_nr	cierre
+dwsys/Polynomial.cpp	dpoly_r	equivale	algoritmos/src/dwsys/Polynomial.rs::Polynomial_findOneSimpleRealRoot_ridders	cierre
+dwsys/Roots.cpp	Roots_sort	equivale		en Praat no hace nada (solo (void) me) y nadie la llama: no hay comportamiento que traducir
+dwsys/SVD.cpp	SVD_create	traducida	numeros/src/svd.rs::SVD_create	
+dwsys/SVD.cpp	SVD_getSquared_preallocated	equivale	numeros/src/svd.rs::SVD_getSquared	
+dwsys/SVD.cpp	SVD_getTolerance	traducida	numeros/src/svd.rs::SVD_create	
+dwsys/SVD.cpp	SVD_getWorkspaceSize	equivale	numeros/src/svd.rs::SVD_compute	lapack::dgesvd_so pide su propio espacio
+dwsys/SVD.cpp	SVD_init	traducida	numeros/src/svd.rs::SVD_create	
+dwsys/SVD.cpp	SVD_resizeWithinOldBounds	traducida	numeros/src/svd.rs::SVD_create	
+dwsys/SVD.cpp	SVD_setTolerance	traducida	numeros/src/svd.rs::SVD_create	
+dwsys/SVD.cpp	SVD_solve_preallocated	equivale	numeros/src/svd.rs::SVD_solve	la de matrices es el bucle de numeros/src/num2.rs
+dwsys/SVD.cpp	SVD_sort	traducida	numeros/src/svd.rs::SVD_create	
+dwsys/SVD.cpp	SVD_update	traducida	numeros/src/svd.rs::SVD_create	
+dwsys/SlopeSelector.cpp	SlopeSelectorTheilSen_getMedianSlope	equivale	algoritmos/src/dwsys/SlopeSelector.rs::SlopeSelector_getSlopeAndIntercept	slopeQuantile_TheilSen(0.5)
+dwsys/SlopeSelector.cpp	SlopeSelector_init	equivale	algoritmos/src/dwsys/SlopeSelector.rs::SlopeSelector_create	
+dwsys/SlopeSelector.cpp	randomInteger_INTVEC_inout	equivale	algoritmos/src/dwsys/SlopeSelector.rs::SlopeSelector::busca	en línea
+dwsys/SlopeSelector.cpp	structSlopeSelector::getSlope_TheilSen	equivale	algoritmos/src/dwsys/SlopeSelector.rs::SlopeSelector_getSlopeAndIntercept	slopeQuantile_TheilSen(0.5)
+dwsys/Spline.cpp	structISpline::v_getOrder	equivale	algoritmos/src/dwsys/Spline.rs::ISpline_getOrder	y MSpline_getOrder; ordenes/src/a_mano/algo.rs::QUERY_ONE_FOR_INTEGER__Spline_getOrder
+dwsys/Spline.cpp	structSpline::v_getDegree	equivale	ordenes/src/a_mano/dw.rs::QUERY_ONE_FOR_INTEGER__FunctionSeries_getDegree	
+dwsys/Spline.cpp	structSpline::v_getOrder	equivale	algoritmos/src/dwsys/Spline.rs::ISpline_getOrder	y MSpline_getOrder; ordenes/src/a_mano/algo.rs::QUERY_ONE_FOR_INTEGER__Spline_getOrder
+dwsys/WorkvectorPool.cpp	WorkvectorPool_create	traducida	algoritmos/src/dwsys/WorkvectorPool.rs::WorkvectorPool_create	sin llamadas en Praat
+dwtools/ActivationList.cpp	ActivationList_init	equivale	algoritmos/src/dwtools/ActivationList.rs::ActivationList_create	
+dwtools/AffineTransform.cpp	structAffineTransform::v_invert	equivale	algoritmos/src/dwtools/Procrustes.rs::AffineTransform_invert	
+dwtools/AffineTransform.cpp	structAffineTransform::v_transform	equivale	algoritmos/src/dwtools/Procrustes.rs::Transformacion::transform	
+dwtools/Confusion.cpp	create_index	equivale	algoritmos/src/dwtools/ClassificationTable.rs::Confusion_condense	cierre busca
+dwtools/Corpus_extensions.cpp	Corpus_importFromTIMIT	traducida	ordenes/src/corpus.rs::Corpus_importFromTIMIT	sin llamadas en Praat; solo compila (sin prueba)
+dwtools/Covariance.cpp	Covariances_pool	equivale	algoritmos/src/dwtools/Covariance.rs::Covariances_getMultivariateCentroidDifference	Praat calcula la mezcla y no la usa: quedan sus comprobaciones y su mensaje
+dwtools/Covariance.cpp	traceOfSquaredMatrixProduct	equivale	algoritmos/src/dwtools/Covariance.rs::Covariances_getMultivariateCentroidDifference	cierre parte
+dwtools/DTW.cpp	DTW_Path_Query_init	equivale	algoritmos/src/dwtools/DTW.rs::DTW_create	
+dwtools/DTW.cpp	DTW_findPath_special	equivale	algoritmos/src/dwtools/DTW.rs::DTW_findPath	
+dwtools/DTW.cpp	DTW_relaxConstraints	equivale	algoritmos/src/dwtools/DTW.rs::DTW_to_Polygon	en línea
+dwtools/DTW.cpp	DTW_to_DurationTier	equivale		en Praat devuelve un puntero nulo y nadie la llama: no hay comportamiento que traducir
+dwtools/DTW.cpp	Pitch_findFirstAndLastVoicedFrame	equivale	algoritmos/src/dwtools/DTW.rs::dePitch	cierre hay
+dwtools/DTW_and_TextGrid.cpp	DTW_IntervalTier_to_IntervalTier_old	traducida	algoritmos/src/dwtools/DTW_and_TextGrid.rs::DTW_TextGrid_to_TextGrid_old	sin llamadas en Praat
+dwtools/DTW_and_TextGrid.cpp	DTW_TextGrid_to_TextGrid_old	traducida	algoritmos/src/dwtools/DTW_and_TextGrid.rs::DTW_TextGrid_to_TextGrid_old	sin llamadas en Praat
+dwtools/DTW_and_TextGrid.cpp	DTW_TextTier_to_TextTier_old	traducida	algoritmos/src/dwtools/DTW_and_TextGrid.rs::DTW_TextGrid_to_TextGrid_old	sin llamadas en Praat
+dwtools/DataModeler.cpp	DataModeler_init	equivale	algoritmos/src/dwtools/DataModeler.rs::DataModeler_create	
+dwtools/DataModeler.cpp	DataModeler_reportChiSquared	equivale	ordenes/src/a_mano/dw.rs::INFO_ONE__DataModeler_reportChiSquared	
+dwtools/DataModeler.cpp	DataModeler_setBasisFunctions	equivale	algoritmos/src/dwtools/DataModeler.rs::DataModeler_fit	los punteros a función son los match de evalua, base, evaluateDerivative, scaleX y DataModeler_fit
+dwtools/DataModeler.cpp	constant_evaluate	equivale	algoritmos/src/dwtools/DataModeler.rs::evalua	
+dwtools/DataModeler.cpp	constant_evaluateBasisFunctions	equivale	algoritmos/src/dwtools/DataModeler.rs::base	
+dwtools/DataModeler.cpp	dummy_evaluateBasisFunctions	equivale	algoritmos/src/dwtools/DataModeler.rs::base	
+dwtools/DataModeler.cpp	exponential_evaluate	equivale	algoritmos/src/dwtools/DataModeler.rs::evalua	
+dwtools/DataModeler.cpp	exponential_evaluateDerivative	equivale	algoritmos/src/dwtools/DataModeler.rs::evaluateDerivative	
+dwtools/DataModeler.cpp	exponential_plus_constant_evaluate	equivale	algoritmos/src/dwtools/DataModeler.rs::evalua	
+dwtools/DataModeler.cpp	exponential_plus_constant_evaluateDerivative	equivale	algoritmos/src/dwtools/DataModeler.rs::evaluateDerivative	
+dwtools/DataModeler.cpp	legendre_evaluate	equivale	algoritmos/src/dwtools/DataModeler.rs::evalua	
+dwtools/DataModeler.cpp	legendre_evaluateBasisFunctions	equivale	algoritmos/src/dwtools/DataModeler.rs::base	
+dwtools/DataModeler.cpp	legendre_evaluateDerivative	equivale	algoritmos/src/dwtools/DataModeler.rs::evaluateDerivative	
+dwtools/DataModeler.cpp	legendre_scaleX	equivale	algoritmos/src/dwtools/DataModeler.rs::scaleX	
+dwtools/DataModeler.cpp	linear_evaluate	equivale	algoritmos/src/dwtools/DataModeler.rs::evalua	
+dwtools/DataModeler.cpp	linear_evaluateBasisFunctions	equivale	algoritmos/src/dwtools/DataModeler.rs::base	
+dwtools/DataModeler.cpp	linear_evaluateDerivative	equivale	algoritmos/src/dwtools/DataModeler.rs::evaluateDerivative	
+dwtools/DataModeler.cpp	linear_exponent_evaluateBasisFunctions	equivale	algoritmos/src/dwtools/DataModeler.rs::base	
+dwtools/DataModeler.cpp	polynome_evaluateBasisFunctions	equivale	algoritmos/src/dwtools/DataModeler.rs::base	
+dwtools/DataModeler.cpp	polynomial_evaluateDerivative	equivale	algoritmos/src/dwtools/DataModeler.rs::evaluateDerivative	
+dwtools/DataModeler.cpp	scaleX_centralize	equivale	algoritmos/src/dwtools/DataModeler.rs::scaleX	
+dwtools/DataModeler.cpp	scaleX_identity	equivale	algoritmos/src/dwtools/DataModeler.rs::scaleX	
+dwtools/DataModeler.cpp	sigmoid_evaluate	equivale	algoritmos/src/dwtools/DataModeler.rs::evalua	
+dwtools/DataModeler.cpp	sigmoid_evaluateDerivative	equivale	algoritmos/src/dwtools/DataModeler.rs::evaluateDerivative	
+dwtools/DataModeler.cpp	sigmoid_plus_constant_evaluate	equivale	algoritmos/src/dwtools/DataModeler.rs::evalua	
+dwtools/DataModeler.cpp	sigmoid_plus_constant_evaluateDerivative	equivale	algoritmos/src/dwtools/DataModeler.rs::evaluateDerivative	
+dwtools/EditDistanceTable.cpp	EditDistanceTable_createFromCharacterStrings	traducida	ordenes/src/dw/EditDistanceTable.rs::EditDistanceTable_createFromCharacterStrings	sin llamada; prueba Rust
+dwtools/EditDistanceTable.cpp	structEditCostsTable::v_matchSourceSymbol	equivale	ordenes/src/dw/EditDistanceTable.rs::EditCostsTable_v_matchSourceSymbol	
+dwtools/EditDistanceTable.cpp	structEditCostsTable::v_matchTargetSymbol	equivale	ordenes/src/dw/EditDistanceTable.rs::EditCostsTable_v_matchTargetSymbol	
+dwtools/EditDistanceTable.cpp	structEditCostsTable::v_matchTargetWithSourceSymbol	equivale	ordenes/src/dw/EditDistanceTable.rs::EditCostsTable_v_matchTargetWithSourceSymbol	
+dwtools/FormantGrid_extensions.cpp	FormantGrid_addBandwidthTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::FormantGrid_addFormantAndBandwidthTiers	
+dwtools/FormantGrid_extensions.cpp	FormantGrid_addFormantTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::FormantGrid_addFormantAndBandwidthTiers	
+dwtools/FormantGrid_extensions.cpp	FormantGrid_removeBandwidthTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::FormantGrid_removeFormantAndBandwidthTiers	
+dwtools/FormantGrid_extensions.cpp	FormantGrid_removeFormantTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::FormantGrid_removeFormantAndBandwidthTiers	
+dwtools/GaussianMixture.cpp	GaussianMixture_initialGuess2	traducida	algoritmos/src/dwtools/GaussianMixture.rs::GaussianMixture_initialGuess2	sin llamada; prueba Rust solo de una dimensión
+dwtools/GaussianMixture.cpp	newMATremoveColumn	traducida	algoritmos/src/dwtools/GaussianMixture.rs::newMATremoveColumn	sin llamada; prueba Rust
+dwtools/ICA.cpp	Sound_MixingMatrix_improveUnmixing_fica	traducida	ordenes/src/dw/ICA.rs::Sound_MixingMatrix_improveUnmixing_fica	sin llamada; solo compila
+dwtools/Matrix_and_NMF.cpp	NMF_Matrix_improveFactorization_als	traducida	ordenes/src/dw/nmf.rs::NMF_Matrix_improveFactorization	sin llamada (las órdenes van directas a NMF_improveFactorization_*); solo compila
+dwtools/Matrix_and_NMF.cpp	NMF_Matrix_improveFactorization_is	traducida	ordenes/src/dw/nmf.rs::NMF_Matrix_improveFactorization	sin llamada (las órdenes van directas a NMF_improveFactorization_*); solo compila
+dwtools/Matrix_and_NMF.cpp	NMF_Matrix_improveFactorization_mu	traducida	ordenes/src/dw/nmf.rs::NMF_Matrix_improveFactorization	sin llamada (las órdenes van directas a NMF_improveFactorization_*); solo compila
+dwtools/OptimalCeilingTier.cpp	OptimalCeilingTier_create	equivale	algoritmos/src/lpc/FormantModeler.rs::Sound_to_OptimalCeilingTier	
+dwtools/OptimalCeilingTier.cpp	OptimalCeilingTier_downto_TableOfReal	traducida	ordenes/src/fon/RealTier.rs::OptimalCeilingTier_downto_TableOfReal	sin llamada; solo compila
+dwtools/Polygon_extensions.cpp	LineSegments_getIntersection	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Polygon_to_Vertices	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Polygons_clip	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Polygons_findClippings	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Polygons_union	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertex_create	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_addCopyBack	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_addIntersections	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_create	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_markEntryPoints	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_print	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_sortIntersections	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_to_Polygon	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Vertices_to_Polygons	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Verticeses_connectClippingPaths	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	Verticeses_connectClippingPathsUnion	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	_Polygons_copyNonCollinearities	equivale	algoritmos/src/dwtools/Polygon_extensions.rs::copyNonCollinearities	
+dwtools/Polygon_extensions.cpp	cross	equivale	algoritmos/src/dwtools/Polygon_extensions.rs::Polygon_convexHull	cierre gira
+dwtools/Polygon_extensions.cpp	get_collinearIntersectionPoint	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Polygon_extensions.cpp	structVertices::s_compareHook	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
+dwtools/Procrustes.cpp	Procrustes_setDefaults	equivale	algoritmos/src/dwtools/Procrustes.rs::Procrustes_create	
+dwtools/Procrustes.cpp	structProcrustes::v_invert	equivale	algoritmos/src/dwtools/Procrustes.rs::Procrustes_invert	
+dwtools/Procrustes.cpp	structProcrustes::v_transform	equivale	algoritmos/src/dwtools/Procrustes.rs::Transformacion	
+dwtools/Proximity.cpp	Dissimilarity_hasNoNegativeValues	equivale	algoritmos/src/dwtools/Proximity.rs::Dissimilarity_getAdditiveConstant	
+dwtools/Proximity.cpp	Proximity_init	equivale	algoritmos/src/dwtools/Proximity.rs::Proximity_create	
+dwtools/Resonator.cpp	structAntiResonator::v_getOutput	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_getOutput	
+dwtools/Resonator.cpp	structAntiResonator::v_setCoefficients	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_setCoefficients	
+dwtools/Resonator.cpp	structConstantGainResonator::v_getOutput	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_getOutput	
+dwtools/Resonator.cpp	structConstantGainResonator::v_resetMemory	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_resetMemory	
+dwtools/Resonator.cpp	structConstantGainResonator::v_setCoefficients	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_setCoefficients	
+dwtools/Resonator.cpp	structFilter::v_getOutput	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_getOutput	
+dwtools/Resonator.cpp	structFilter::v_resetMemory	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_resetMemory	
+dwtools/Resonator.cpp	structFilter::v_setCoefficients	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_setCoefficients	
+dwtools/Resonator.cpp	structResonator::v_setCoefficients	equivale	algoritmos/src/dwtools/Resonator.rs::Filter_setCoefficients	
+dwtools/Spectrum_extensions.cpp	Spectrum_shiftFrequencies2	traducida	algoritmos/src/dwtools/Spectrum_extensions.rs::Spectrum_shiftFrequencies2	sin llamada; prueba Rust
+dwtools/TIMITCorpus.cpp	TIMITCorpus_import	equivale	ordenes/src/corpus.rs::TIMITCorpus_import	
+dwtools/TIMITCorpus.cpp	structTIMITCorpus::extractSound	equivale	ordenes/src/corpus.rs::extrae	
+dwtools/TIMITCorpus.cpp	structTIMITCorpus::extractTextGrid	equivale	ordenes/src/corpus.rs::extrae	
+dwtools/TableOfReal_extensions.cpp	TableOfReal_getNumberOfLabelMatches	traducida	ordenes/src/stat/TableOfReal.rs::TableOfReal_getNumberOfLabelMatches	sin llamada; solo compila
+dwtools/TableOfReal_extensions.cpp	vectorizeLowerMinusDiagonal_VEC	equivale	algoritmos/src/dwtools/TableOfReal_extensions.rs::vech	
+dwtools/TableOfReal_extensions.cpp	vectorizeLowerPlusDiagonal_VEC	equivale	algoritmos/src/dwtools/TableOfReal_extensions.rs::vech	
+dwtools/TextGridTierNavigator.cpp	IntervalTier_getEndTime	equivale	ordenes/src/dw/TextGridTierNavigator.rs::trozo	
+dwtools/TextGridTierNavigator.cpp	IntervalTier_getLabel	equivale	ordenes/src/dw/TextGridTierNavigator.rs::trozo	
+dwtools/TextGridTierNavigator.cpp	IntervalTier_getSize	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_getSize	
+dwtools/TextGridTierNavigator.cpp	IntervalTier_getStartTime	equivale	ordenes/src/dw/TextGridTierNavigator.rs::trozo	
+dwtools/TextGridTierNavigator.cpp	TextTier_getEndTime	equivale	ordenes/src/dw/TextGridTierNavigator.rs::trozo	
+dwtools/TextGridTierNavigator.cpp	TextTier_getLabel	equivale	ordenes/src/dw/TextGridTierNavigator.rs::trozo	
+dwtools/TextGridTierNavigator.cpp	TextTier_getSize	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_getSize	
+dwtools/TextGridTierNavigator.cpp	TextTier_getStartTime	equivale	ordenes/src/dw/TextGridTierNavigator.rs::trozo	
+dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_getEndTime	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_getEndTime	
+dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_getLabel	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_getLabel	
+dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_getSize	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_getSize	
+dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_getStartTime	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_getStartTime	
+dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_timeToHighIndex	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_timeToHighIndex	
+dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_timeToIndex	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_timeToIndex	
+dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_timeToLowIndex	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_timeToLowIndex	
+fon/Corpus.cpp	structCorpus::extractSound	equivale	ordenes/src/corpus.rs::extrae	
+fon/Corpus.cpp	structCorpus::extractTextGrid	equivale	ordenes/src/corpus.rs::extrae	

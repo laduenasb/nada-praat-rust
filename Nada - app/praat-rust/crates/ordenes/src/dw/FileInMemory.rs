@@ -202,6 +202,13 @@ pub fn FileInMemorySet_extractFiles(me: &FileInMemorySet, which: kMelder_string,
     for x in &me.items { if Melder_stringMatchesCriterion(texto(&**x), which, criterion, true)? { FileInMemorySet_addItem(&mut thee, fim(&**x).clone()) } }
     Ok(thee)
 }
+/// En Praat no la llama nadie; devuelve referencias a los mismos archivos (aquí, copias).
+pub fn FileInMemorySet_listFiles(me: &FileInMemorySet, which: kMelder_string, criterion: &str) -> R<FileInMemorySet> {
+    let mut thee = FileInMemorySet::default();
+    (|| { for x in &me.items { if Melder_stringMatchesCriterion(texto(&**x), which, criterion, true)? { FileInMemorySet_addItem(&mut thee, fim(&**x).clone()) } } Ok(()) })()
+        .context(|| format!("{}: cannot extract files.", messageName(me)))?;
+    Ok(thee)
+}
 /// Como en Praat: tras quitar uno se salta el siguiente.
 pub fn FileInMemorySet_removeFiles(me: &mut FileInMemorySet, which: kMelder_string, criterion: &str) -> R<FileInMemorySet> {
     let mut thee = FileInMemorySet::default();
@@ -236,4 +243,16 @@ pub fn FileInMemorySet_downto_Table(me: &FileInMemorySet, _openFilesOnly: bool) 
         Table_setNumericValue(&mut thee, i, 2, x.d_numberOfBytes as f64)?; Table_setNumericValue(&mut thee, i, 3, x.d_position as f64)?;
     }
     Ok(thee)
+}
+
+#[cfg(test)]
+mod pruebas_listFiles {
+    use super::*;
+    #[test]
+    fn lista_los_que_coinciden() {
+        let mut s = FileInMemorySet::default();
+        for r in ["a/uno.txt", "a/dos.wav", "b/tres.txt"] { FileInMemorySet_addItem(&mut s, FileInMemory_deDatos(b"x", r)) }
+        let t = FileInMemorySet_listFiles(&s, kMelder_string::ENDS_WITH, ".txt").unwrap();
+        assert_eq!(t.items.iter().map(|x| texto(&**x)).collect::<Vec<_>>(), ["a/uno.txt", "b/tres.txt"]);
+    }
 }

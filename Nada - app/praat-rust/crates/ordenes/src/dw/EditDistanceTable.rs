@@ -283,3 +283,21 @@ pub fn EditDistanceTable_to_TableOfReal(me: &EditDistanceTable) -> R<TableOfReal
         Ok(thee)
     })().context(|| format!("{}: no TableOfReal created.", messageName(me)))
 }
+
+/// Nadie la llama en Praat.
+pub fn EditDistanceTable_createFromCharacterStrings(chars1: &str, chars2: &str) -> R<EditDistanceTable> {
+    EditDistanceTable_create(&Strings_createAsCharacters(chars1), &Strings_createAsCharacters(chars2)).context(|| "EditDistanceTable not created from character strings.".into())
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    #[test]
+    fn de_dos_cadenas() {
+        let t = EditDistanceTable_createFromCharacterStrings("ab", "abc").unwrap();
+        // Filas: los símbolos del primero y una de arranque; columnas, los del segundo.
+        assert_eq!((t.numberOfRows, t.numberOfColumns), (3, 4));
+        assert_eq!(t.rowLabels[2].as_deref(), Some("b"));
+        assert_eq!(t.columnLabels[3].as_deref(), Some("c"));
+    }
+}

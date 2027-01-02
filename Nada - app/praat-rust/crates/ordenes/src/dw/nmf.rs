@@ -135,7 +135,13 @@ pub fn NMF_improveFactorization_is(me: &mut NMF, data: &MAT, maximumNumberOfIter
     })().context(|| format!("{nombre} IS factorization cannot be improved."))
 }
 // dwtools/Matrix_and_NMF.cpp
-type Mejora = fn(&mut NMF, &MAT, integer, f64, f64, bool) -> R<()>;
+pub type Mejora = fn(&mut NMF, &MAT, integer, f64, f64, bool) -> R<()>;
+/// dwtools/Matrix_and_NMF.cpp: `NMF_Matrix_improveFactorization_mu`, `_als` e `_is` comprueban primero el tamaño.
+/// No las llama nadie: las órdenes de Praat van directas a `NMF_improveFactorization_*`.
+pub fn NMF_Matrix_improveFactorization(me: &mut NMF, thee: &Matrix, vueltas: integer, tolx: f64, told: f64, info: bool, mejora: Mejora) -> R<()> {
+    require(me.numberOfRows == thee.ny && me.numberOfColumns == thee.nx, || "The dimensions of the NMF and the Matrix must match.".into())?;
+    mejora(me, &thee.z, vueltas, tolx, told, info)
+}
 fn crea(me: &Matrix, n: integer, vueltas: integer, tolx: f64, told: f64, m: kNMF_Initialization, info: bool, mejora: Mejora) -> R<NMF> {
     (|| { let mut thee = NMF_createFromGeneralMatrix(&me.z, n)?; NMF_initializeFactorization(&mut thee, &me.z, m)?; mejora(&mut thee, &me.z, vueltas, tolx, told, info)?; Ok(thee) })().context(|| format!("{}: NMF cannot be created.", messageName(me)))
 }

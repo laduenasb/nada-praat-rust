@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! dwtools/GaussianMixture.cpp (David Weenink 2011-2024). Sin los dibujos ni GaussianMixture_initialGuess2, que nadie llama.
+//! dwtools/GaussianMixture.cpp (David Weenink 2011-2024). Sin los dibujos.
 use crate::comun::*;
 use crate::dwtools::{ClassificationTable::*, Covariance::*, SSCP::*, TableOfReal_extensions::*};
 use crate::fon::Matrix_create;
@@ -562,4 +562,104 @@ pub fn GaussianMixture_TableOfReal_to_Table_BHEPNormalityTests(me: &mut Gaussian
         }
         Ok(him)
     })().context(|| "Table for BHEP not created.".into())
+}
+
+/// Nadie la llama en Praat; se conserva como está.
+pub fn GaussianMixture_initialGuess2(me: &mut GaussianMixture, thee: &TableOfReal, nSigmas: f64, ru_range: f64) -> R<()> {
+    let nombre = messageName(me);
+    (|| {
+        let mut cov_t = TableOfReal_to_Covariance(thee)?;
+        let (n, dimension, filas) = (me.numberOfComponents, me.dimension, thee.numberOfRows);
+        if dimension == 1 {
+            let dm = 2.0 * sqrt(cov_t.data[(1, 1)]) / n as f64;
+            let mut m1 = cov_t.centroid[0] - dm;
+            for covi in covs_mut(me) {
+                covi.centroid[0] = m1;
+                covi.data[(1, 1)] = dm * dm;
+                m1 += dm;
+                covi.numberOfObservations = (filas / n) as f64;
+            }
+            return Ok(());
+        }
+        let pca = SSCP_to_PCA(&cov_t)?;
+        let s2d = SSCP_toTwoDimensions(&cov_t, pca.eigenvectors.row(1), pca.eigenvectors.row(2));
+        let mut means2d = MAT::zero(n as usize, 2);
+        let (a, b, cs, sn) = NUMeigencmp22(s2d.data[(1, 1)], s2d.data[(1, 2)], s2d.data[(2, 2)]);
+        let (a_scaled, b_scaled) = (nSigmas * sqrt(a), nSigmas * sqrt(b));
+        let angle_inc = NUM2pi / n as f64;
+        let mut angle = 0.0;
+        for im in 1..=n as usize {
+            let xc = a_scaled * (1.0 + NUMrandomUniform(-ru_range, ru_range)) * cos(angle);
+            let yc = b_scaled * (1.0 + NUMrandomUniform(-ru_range, ru_range)) * sin(angle);
+            means2d[(im, 1)] = fma(-yc, sn, fma(xc, cs, s2d.centroid[0]));
+            means2d[(im, 2)] = fma(yc, cs, fma(xc, sn, s2d.centroid[1]));
+            angle += angle_inc;
+        }
+        // Las medias en n dimensiones, a partir de las de dos componentes principales.
+        let mut dos = MAT::zero(2, dimension as usize);
+        for i in 1..=2 { dos.row_mut(i).copy_from_slice(pca.eigenvectors.row(i)) }
+        let means = mul_MAT(&means2d, &dos);
+        for (im, covi) in covs_mut(me).into_iter().enumerate() {
+            covi.centroid.copy_from_slice(means.row(im + 1));
+            covi.numberOfObservations = (filas / n) as f64;
+        }
+        let mut cov_b = GaussianMixture_to_Covariance_between(me)?;
+        let var_t = SSCP_getTotalVariance(&cov_t);
+        let var_b = SSCP_getTotalVariance(&cov_b);
+        if var_b >= var_t {
+            let scale = 0.9 * sqrt(var_t / var_b);
+            for covi in covs_mut(me) {
+                for (c, b) in covi.centroid.iter_mut().zip(&cov_b.centroid) { *c = fma(-(1.0 - scale), *c - *b, *c) }
+            }
+            cov_b = GaussianMixture_to_Covariance_between(me)?;
+        }
+        let _ = cov_b;
+        // Como en Praat, var_b es la de antes de encoger las medias.
+        if n > 1 {
+            let f = var_b / var_t / n as f64;
+            for x in &mut cov_t.data.cells { *x *= f }
+        }
+        for cov in covs_mut(me) {
+            if cov.numberOfRows == 1 {
+                for i in 1..=cov.data.ncol { cov.data[(1, i)] = cov_t.data[(i, i)] }
+            } else {
+                cov.data.cells.copy_from_slice(&cov_t.data.cells);
+            }
+        }
+        Ok(())
+    })().context(|| format!("{nombre} & {}: no initial guess possible.", messageName(thee)))
+}
+pub fn newMATremoveColumn(m: &MAT, columnToRemove: integer) -> R<MAT> {
+    require(m.ncol > 1, || "We cannot remove the last column.".into())?;
+    require(columnToRemove > 0 && columnToRemove <= m.ncol as integer, || format!("The column number should be in the range from 1 to {}.", m.ncol))?;
+    let c = columnToRemove as usize - 1;
+    let mut resized = MAT::zero(m.nrow, m.ncol - 1);
+    for i in 1..=m.nrow {
+        let fila = m.row(i);
+        let destino = resized.row_mut(i);
+        destino[..c].copy_from_slice(&fila[..c]);
+        destino[c..].copy_from_slice(&fila[c + 1..]);
+    }
+    Ok(resized)
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    #[test]
+    fn quita_columna_y_primera_conjetura_en_una_dimension() {
+        let m = MAT { nrow: 2, ncol: 3, cells: vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0] };
+        assert_eq!(newMATremoveColumn(&m, 2).unwrap().cells, vec![1.0, 3.0, 4.0, 6.0]);
+        assert_eq!(newMATremoveColumn(&m, 4).unwrap_err().0, "The column number should be in the range from 1 to 3.");
+        // Datos 1, 3, 5: media 3, varianza 4; dm = 2 * 2 / 2 = 2.
+        let mut t = TableOfReal::default();
+        (t.numberOfRows, t.numberOfColumns) = (3, 1);
+        t.data = MAT { nrow: 3, ncol: 1, cells: vec![1.0, 3.0, 5.0] };
+        t.rowLabels = vec![None; 3];
+        t.columnLabels = vec![None; 1];
+        let mut g = GaussianMixture_create(2, 1, kGaussianMixtureStorage::COMPLETE);
+        GaussianMixture_initialGuess2(&mut g, &t, 1.0, 0.0).unwrap();
+        let c = covs(&g);
+        assert_eq!((c[0].centroid[0], c[1].centroid[0], c[0].data[(1, 1)], c[1].numberOfObservations), (1.0, 3.0, 4.0, 1.0));
+    }
 }
