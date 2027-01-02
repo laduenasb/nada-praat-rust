@@ -13,7 +13,7 @@ melder/MAT.cpp	899	crates/numeros/src/mat.rs
 melder/MAT.h	527	
 melder/melder.cpp	60	
 melder/melder.h	164	
-melder/melder_alloc.cpp	332	
+melder/melder_alloc.cpp	332	crates/melder/src/alloc.rs
 melder/melder_alloc.h	98	
 melder/melder_app.cpp	78	
 melder/melder_app.h	41	
@@ -145,7 +145,7 @@ sys/Graphics_colour.cpp	274	crates/ventanas/src/sys/Graphics_colour.rs
 sys/Graphics_enums.h	100	
 sys/Graphics_grey.cpp	504	crates/graficos/src/grey.rs
 sys/Graphics_image.cpp	989	crates/graficos/src/image.rs, crates/graficos/src/image_ps.rs, crates/ventanas/src/sys/Graphics_image.rs
-sys/Graphics_linesAndAreas.cpp	1183	crates/graficos/src/curve.rs, crates/graficos/src/draw.rs, crates/ventanas/src/sys/Graphics_linesAndAreas.rs
+sys/Graphics_linesAndAreas.cpp	1183	crates/graficos/src/button.rs, crates/graficos/src/curve.rs, crates/graficos/src/draw.rs, crates/ventanas/src/sys/Graphics_linesAndAreas.rs
 sys/Graphics_record.cpp	577	crates/graficos/src/record.rs, crates/ventanas/src/sys/Graphics.rs
 sys/Graphics_surface.cpp	126	crates/graficos/src/surface.rs
 sys/Graphics_text.cpp	2415	crates/graficos/src/layout.rs, crates/graficos/src/screen.rs, crates/graficos/src/text.rs, crates/ventanas/src/sys/Graphics_text.rs
@@ -221,14 +221,14 @@ sys/Picture.h	115
 sys/praat.cpp	2744	crates/editores/src/ordenes.rs, crates/editores/src/preferencias.rs, crates/editores/src/sys/Manual.rs, crates/manual/src/ayuda.rs, crates/ordenes/src/anfitrion.rs, crates/ordenes/src/manual.rs, crates/ventanas/src/sys/praat.rs
 sys/praat.h	277	crates/ventanas/src/sys/praatP.rs
 sys/praat_actions.cpp	1014	crates/ventanas/src/sys/praat_actions.rs
-sys/praat_library.cpp	60	
+sys/praat_library.cpp	60	crates/ordenes/src/a_mano/biblioteca_c.rs
 sys/praat_logo.cpp	92	
 sys/praat_menuCommands.cpp	618	crates/ventanas/src/sys/praat_menuCommands.rs
 sys/praat_objectMenus.cpp	956	crates/editores/src/ordenes.rs, crates/ordenes/src/a_mano/sistema.rs, crates/ordenes/src/manual.rs, crates/ventanas/src/sys/praat_objectMenus.rs
 sys/praat_picture.cpp	2068	crates/graficos/src/picture.rs, crates/objetos/src/praat_picture.rs, crates/ordenes/src/dibujo.rs, crates/ventanas/src/sys/praat_picture.rs
 sys/praat_script.cpp	952	crates/interprete/src/praat_script.rs
 sys/praat_script.h	42	
-sys/praat_statistics.cpp	386	crates/ordenes/src/a_mano/memoria.rs, crates/ordenes/src/a_mano/sistema.rs
+sys/praat_statistics.cpp	386	crates/ordenes/src/a_mano/memoria.rs, crates/ordenes/src/a_mano/sistema.rs, crates/ordenes/src/estadisticas.rs
 sys/praatM.h	1390	crates/ordenes/src/contexto.rs, crates/ventanas/src/sys/praat_formularios.rs
 sys/praatP.h	208	crates/ventanas/src/sys/praatP.rs
 sys/Preferences.cpp	219	crates/editores/src/preferencias.rs
@@ -257,7 +257,7 @@ sys/TextEditor.h	61	crates/editores/src/sys/TextEditor.rs
 sys/TextEditor_prefs.h	25	
 sys/Thing.cpp	244	
 sys/Thing.h	572	crates/ventanas/src/base.rs
-sys/Ui.cpp	3316	crates/ordenes/src/ui.rs, crates/ventanas/src/sys/Ui.rs
+sys/Ui.cpp	3316	crates/ordenes/src/a_mano/parametros_c.rs, crates/ordenes/src/ui.rs, crates/ventanas/src/sys/Ui.rs
 sys/Ui.h	409	crates/ordenes/src/registro.rs
 sys/Ui_enums.h	45	
 sys/UiFile.cpp	133	
@@ -840,7 +840,7 @@ dwtools/MDSVec.h	42
 dwtools/MDSVec_def.h	35	
 dwtools/MFCC.cpp	225	crates/algoritmos/src/dwtools/MFCC.rs
 dwtools/MFCC.h	76	
-dwtools/Minimizers.cpp	421	crates/algoritmos/src/dwtools/Minimizers.rs, crates/graficos/src/dwtools/Minimizers.rs
+dwtools/Minimizers.cpp	421	crates/algoritmos/src/dwtools/Minimizers.rs, crates/graficos/src/dwtools/Minimizers.rs, crates/ventanas/src/sys/Gui_messages_minimizador.rs
 dwtools/Minimizers.h	149	
 dwtools/MixingMatrix.cpp	257	crates/algoritmos/src/dwtools/MixingMatrix.rs
 dwtools/MixingMatrix.h	40	
@@ -922,7 +922,7 @@ dwtools/Spectrum_and_MultiSampledSpectrogram.cpp	182	crates/ordenes/src/dw/Spect
 dwtools/Spectrum_and_MultiSampledSpectrogram.h	37	
 dwtools/Spectrum_extensions.cpp	424	crates/algoritmos/src/dwtools/Spectrum_extensions.rs, crates/graficos/src/dwtools/Spectrum_extensions.rs
 dwtools/Spectrum_extensions.h	65	
-dwtools/SpeechSynthesizer.cpp	1076	crates/editores/src/reproducir.rs, crates/ordenes/src/a_mano/voz.rs, crates/ordenes/src/dw/SpeechSynthesizer.rs, crates/voz/src/lib.rs, crates/voz/src/salida.rs, crates/voz/src/sintesis.rs, crates/voz/src/textgrid.rs
+dwtools/SpeechSynthesizer.cpp	1076	crates/editores/src/reproducir.rs, crates/objetos/src/speech_synthesizer.rs, crates/ordenes/src/a_mano/voz.rs, crates/ordenes/src/dw/SpeechSynthesizer.rs, crates/voz/src/lib.rs, crates/voz/src/salida.rs, crates/voz/src/sintesis.rs, crates/voz/src/textgrid.rs
 dwtools/SpeechSynthesizer.h	81	
 dwtools/SpeechSynthesizer_and_TextGrid.cpp	831	crates/ordenes/src/dw/SpeechSynthesizer_and_TextGrid.rs
 dwtools/SpeechSynthesizer_and_TextGrid.h	48	
@@ -993,7 +993,7 @@ LPC/FormantModeler_enums.h	32
 LPC/FormantModelerList.cpp	331	crates/graficos/src/lpc/FormantModelerList.rs
 LPC/FormantModelerList.h	56	
 LPC/FormantModelerList_def.h	65	
-LPC/FormantPath.cpp	822	crates/algoritmos/src/lpc/FormantPath.rs, crates/graficos/src/lpc/FormantPath.rs
+LPC/FormantPath.cpp	822	crates/algoritmos/src/lpc/FormantPath.rs, crates/graficos/src/lpc/FormantPath.rs, crates/objetos/src/formantpath.rs
 LPC/FormantPath.h	130	
 LPC/FormantPath_def.h	62	
 LPC/FormantPath_to_IntervalTier.cpp	66	

@@ -14,8 +14,8 @@ Quedan 8 órdenes de ayuda con comprobación por lotes y sin coincidencia visual
 
 | Carpeta | Archivos | Líneas | Archivos traducidos en parte o del todo |
 |---|---|---|---|
-| melder | 119 | 31163 | 34 |
-| sys | 146 | 68569 | 97 |
+| melder | 119 | 31163 | 35 |
+| sys | 146 | 68569 | 98 |
 | dwsys | 81 | 19732 | 27 |
 | stat | 26 | 8171 | 9 |
 | fon | 238 | 85837 | 91 |
