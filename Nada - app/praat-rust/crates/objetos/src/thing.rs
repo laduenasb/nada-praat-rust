@@ -6,6 +6,7 @@ use praat_melder::{tensor::Mat, abcio::{BinIn, BinOut}, ftoa::atoi, readtext::Me
 use std::any::Any;
 use std::cell::RefCell;
 use std::fmt::Debug;
+use std::sync::atomic::{AtomicI64, Ordering};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Kind { Collection, Ordered, Sorted, SortedSet, SortedSetOfInteger, SortedSetOfDouble, SortedSetOfString, SortedSetOfStringOf }
@@ -76,9 +77,41 @@ macro_rules! data_class {
 }
 pub(crate) use data_class;
 
+// sys/Thing.cpp: objetos vivos que tienen Daata como base.
+static TOTAL_THINGS: AtomicI64 = AtomicI64::new(0);
+
+pub fn total_things() -> i64 {
+    TOTAL_THINGS.load(Ordering::SeqCst)
+}
+
+struct ThingLifetime;
+
+impl Default for ThingLifetime {
+    fn default() -> Self {
+        TOTAL_THINGS.fetch_add(1, Ordering::SeqCst);
+        Self
+    }
+}
+
+impl Drop for ThingLifetime {
+    fn drop(&mut self) {
+        TOTAL_THINGS.fetch_sub(1, Ordering::SeqCst);
+    }
+}
+
 /// La raíz: Thing más Daata.
-#[derive(Default, Debug)]
-pub struct Daata { pub name: Option<String> }
+#[derive(Default)]
+pub struct Daata {
+    pub name: Option<String>,
+    _lifetime: ThingLifetime,
+}
+
+impl Debug for Daata {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Daata").field("name", &self.name).finish()
+    }
+}
+
 pub static Daata_class: ClassInfo = ClassInfo { name: "Daata", parent: None, version: 0, create: || Box::new(Daata::default()), collection: None };
 impl Daata {
     pub fn v1_describe(&self) -> Option<crate::describe::Descr> { None }

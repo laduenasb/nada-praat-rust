@@ -12,6 +12,7 @@ pub type Accion = fn(&mut Ctx) -> R<()>;
 pub struct Ventana {
     /// En modo gráfico avisa a los editores del objeto modificado.
     pub datos_cambiados: Cell<Option<fn(i64)>>,
+    pub cuenta_widgets: Cell<Option<fn() -> i64>>,
     pub lista: RefCell<Vec<Fila>>, pub ultimo: Cell<i64>, pub tabla: HashMap<&'static str, Accion>, pub dibujo: RefCell<crate::dibujo::Dibujo>,
     /// Dentro de una página del manual: ni ventana Info ni efectos fuera.
     pub en_manual: Cell<bool>,
@@ -40,7 +41,7 @@ impl Ventana {
         praat_graficos::comun::CLASE_REAL.with(|c| c.set(crate::comun::clase_real));
         let mut tabla = HashMap::new();
         crate::apunta(&mut tabla);
-        Ventana { datos_cambiados: Cell::new(None), lista: RefCell::default(), ultimo: Cell::new(0), tabla, dibujo: RefCell::default(), en_manual: Cell::new(false), depura: Cell::new(0), usadas: RefCell::default(), menus: RefCell::new(registro().menus.iter().collect()), acciones: RefCell::new(registro().acciones.iter().collect()) }
+        Ventana { cuenta_widgets: Cell::new(None), datos_cambiados: Cell::new(None), lista: RefCell::default(), ultimo: Cell::new(0), tabla, dibujo: RefCell::default(), en_manual: Cell::new(false), depura: Cell::new(0), usadas: RefCell::default(), menus: RefCell::new(registro().menus.iter().collect()), acciones: RefCell::new(registro().acciones.iter().collect()) }
     }
     /// praat_newWithFile
     pub fn nuevo(&self, mut me: Box<dyn Data>, archivo: Option<&str>, mi_nombre: &str) -> R<()> {

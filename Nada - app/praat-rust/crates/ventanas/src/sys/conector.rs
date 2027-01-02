@@ -250,6 +250,7 @@ impl Conector {
     /// Se pone como el programa de las ventanas y calcula las fórmulas de sus formularios.
     pub fn instala(self: &Rc<Self>) {
         self.anfitrion.ventana.datos_cambiados.set(Some(praat_dataChanged));
+        self.anfitrion.ventana.cuenta_widgets.set(Some(Gui_getNumberOfMotifWidgets));
         pon_programa(Some(self.clone()));
         CONECTOR.with(|c| *c.borrow_mut() = Some(self.clone()));
         let yo = self.clone();

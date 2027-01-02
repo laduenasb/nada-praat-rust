@@ -6,18 +6,21 @@ use super::*;
 use crate::fon::Strings_createAsFileList;
 
 pub fn apunta(t: &mut Tabla) {
-    // sys/praat_statistics.cpp (Paul Boersma, David Weenink): los tres
-    // recuentos proceden de las listas activas de esta ventana.
+    // sys/praat_statistics.cpp (Paul Boersma, David Weenink).
     t.insert("INFO_NONE__reportMemoryUse", |c| {
         use praat_melder::ftoa::big_integer;
 
         let objetos = big_integer(c.h.lista.borrow().len() as i64);
+        let cosas = praat_objetos::thing::total_things();
+        let widgets = c.h.cuenta_widgets.get().map_or_else(String::new, |cuenta| {
+            format!("   Motif widgets: {}\n", big_integer(cuenta()))
+        });
         let menus = big_integer(c.h.menus.borrow().len() as i64);
         let acciones = big_integer(c.h.acciones.borrow().len() as i64);
         c.informa(&format!(
             "Memory use by Praat:\n\n\
              Currently in use:\n\
-             \x20  Things: unavailable (objects in list: {objetos})\n\n\
+             \x20  Things: {cosas} (objects in list: {objetos})\n{widgets}\n\
              Allocation counts and sizes, memory history of this session,\n\
              and history of all sessions are unavailable in this edition.\n\n\
              Number of fixed menu commands: {menus}\n\
