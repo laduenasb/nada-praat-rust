@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! dwsys/FileInMemory.cpp (David Weenink, Paul Boersma): archivos en memoria con las funciones de stdio, y su prueba.
-//! La prueba de Praat repite cada paso con un FILE de la biblioteca de C; aquí solo se hace la mitad del archivo en memoria.
+//! El FILE de referencia se abre en binario con std::fs::File.
 //! Incluye los recuentos disponibles del informe de sys/praat_statistics.cpp.
 use super::*;
 use crate::fon::Strings_createAsFileList;
@@ -154,6 +154,10 @@ impl FileInMemorySet {
 const CARPETA: &str = "examples/FileInMemory";
 fn exige(si: bool, que: &str) -> R<()> { if si { Ok(()) } else { throw(que) } }
 fn testOneFile(c: &Ctx, s: &mut FileInMemorySet, r: &mut String, nombre: &str, contenido: &[u8]) -> R<()> {
+    use std::io::{BufRead, BufReader, Read, Seek, SeekFrom};
+    fn io<T>(result: std::io::Result<T>) -> R<T> {
+        result.or_else(|e| throw(format!("File I/O: {e}")))
+    }
     let lineas: Vec<&[u8]> = contenido.split_inclusive(|b| *b == b'\n').collect();
     let n = contenido.len();
     let relativa = format!("{CARPETA}/{nombre}");
@@ -163,35 +167,54 @@ fn testOneFile(c: &Ctx, s: &mut FileInMemorySet, r: &mut String, nombre: &str, c
     *r += &format!("\t\t\t... not opened\n\tTrying to open file-in-memory via raw file name:\n\t\t\"{nombre}\"...\n");
     exige(s.fopen(nombre).is_none(), "FileInMemory should still have been null.")?;
     *r += &format!("\t\t\t... not opened\n\tTrying to open file-in-memory via relative path:\n\t\t\"{relativa}\"...\n");
+    let mut disco = io(std::fs::File::open(&completa))?;
     let Some(f) = s.fopen(&relativa) else { return throw("FileInMemory should exist.") };
     *r += "\t\t\t... opened\nTesting fseek, ftell, feof...\n";
     f.fseek(0, Origen::Fin);
+    let length = io(disco.seek(SeekFrom::End(0)))?;
+    exige(length == n as u64, &format!("The file should have {n} bytes, not {length}."))?;
+    io(disco.rewind())?;
+    let mut lector = BufReader::new(&mut disco);
     exige(f.ftell() == n as i64, &format!("The file-in-memory should have {n} bytes, not {}", f.ftell()))?;
     *r += "Testing fgets, rewind, ftell, feof...\n";
     f.rewind();
     let mut posicion = 0;
     for (i, l) in lineas.iter().enumerate() {
         let k = i + 1;
+        let mut linea = Vec::new();
+        io(lector.by_ref().take(199).read_until(b'\n', &mut linea))?;
+        exige(linea == *l, &format!("Unexpected contents of file line {k}."))?;
         let x = f.fgets(200).map_or_else(|| throw(format!("Fim-line {k} should exist.")), Ok)?;
         exige(x == *l, &format!("Fim-line {k} (\"{}\") should have been \"{}\".", String::from_utf8_lossy(&x), String::from_utf8_lossy(l)))?;
         posicion += l.len() as i64;
+        exige(io(lector.stream_position())? == posicion as u64, &format!("Unexpected file position after line {k}."))?;
         exige(f.ftell() == posicion, &format!("After line {k} the file-in-memory should be at position {posicion}, not {}.", f.ftell()))?;
         if k == lineas.len() { exige(f.feof() != l.ends_with(b"\n"), "At the end of the file-in-memory, we haven't yet read beyond it.")?; }
     }
+    exige(io(lector.fill_buf())?.is_empty(), "Expected end of file after the last line.")?;
+    drop(lector);
     exige(f.fgets(200).is_none(), &format!("Fim-line {} should not exist.", lineas.len() + 1))?;
     exige(f.feof(), "Past the end of the file-in-memory, the end-of-file indicator should have been set.")?;
     *r += "Testing rewind, ftell, feof...\n";
     f.rewind();
     exige(f.ftell() == 0 && !f.feof(), "FileInMemory_rewind")?;
+    io(disco.rewind())?;
+    exige(io(disco.stream_position())? == 0, "File rewind failed.")?;
     *r += "Testing fread, ftell, feof...\n";
     let mut b = vec![];
     // Tamaño, cuántos, si se vuelve antes al principio y lo que se escribe tras los números.
     for (tamano, cuantos, vuelve, sangria) in [(1, 14, true, "\t"), (1, 195, false, ""), (1, n, true, ""), (7, 2, true, "")] {
-        if vuelve { f.rewind(); }
+        if vuelve { f.rewind(); io(disco.rewind())?; }
         let antes = f.ftell() as usize;
+        let mut bytes = Vec::new();
+        io(disco.by_ref().take((tamano * cuantos) as u64).read_to_end(&mut bytes))?;
+        let leidos = bytes.len() / tamano;
+        b.clear();
         let k = f.fread(&mut b, tamano, cuantos);
         let entero = cuantos == n && tamano == 1 && vuelve && sangria.is_empty();
-        *r += &if entero { format!("Read {k} and {k} bytes\n") } else { format!("{sangria}Read {k} and {k} elements of size {tamano}.\n") };
+        *r += &if entero { format!("Read {leidos} and {k} bytes\n") } else { format!("{sangria}Read {leidos} and {k} elements of size {tamano}.\n") };
+        exige(leidos == k && bytes == b, "File and file-in-memory differ in fread.")?;
+        exige(io(disco.stream_position())? == f.ftell() as u64, "File positions differ after fread.")?;
         let espera = cuantos.min((n - antes) / tamano);
         exige(k == espera, &format!("Expected to read {espera} elements from file-in-memory, not {k}."))?;
         let p = antes + (cuantos * tamano).min(n - antes);
@@ -200,16 +223,26 @@ fn testOneFile(c: &Ctx, s: &mut FileInMemorySet, r: &mut String, nombre: &str, c
     }
     *r += "Testing fgetc...\n";
     f.rewind();
+    io(disco.rewind())?;
+    let mut byte = [0u8];
     for (i, x) in contenido.iter().enumerate() {
+        io(disco.read_exact(&mut byte))?;
+        exige(byte[0] == *x, &format!("Unexpected file character #{}.", i + 1))?;
         let y = f.fgetc();
         exige(y == *x as i32, &format!("FileInMemory_fgetc: character #{} should be {x} but is {y}.", i + 1))?;
         exige(!f.feof(), "FileInMemory_fgetc: we should not be past the end yet.")?;
     }
+    exige(io(disco.read(&mut byte))? == 0, "File character should be EOF.")?;
     let y = f.fgetc();
     exige(y == -1, &format!("FIM_fgetc: character should be EOF (-1) but is {y}."))?;
     exige(f.feof(), "FIM_fgetc: we should not be past the end yet.")?;
     *r += "Testing fseek, ftell...\n";
     for (p, bien, donde) in [(0, 0, 0), (n as i64, 0, n as i64), (14, 0, 14), (1000, 0, 1000), (-1000, -1, 1000), (-1, -1, 1000)] {
+        // SeekFrom::Start sólo admite posiciones positivas. Para un destino
+        // negativo, pedir el desplazamiento equivalente desde la posición actual.
+        let destino = if p < 0 { SeekFrom::Current(p - io(disco.stream_position())? as i64) } else { SeekFrom::Start(p as u64) };
+        exige(disco.seek(destino).is_ok() == (bien == 0) && io(disco.stream_position())? == donde as u64,
+            &format!("File seek to position {p} failed to leave position {donde}."))?;
         exige(f.fseek(p, Origen::Principio) == bien && f.ftell() == donde, &format!("FileInMemory_fseek to position {p}: position is at {} instead of {donde}.", f.ftell()))?;
     }
     f.fclose();
