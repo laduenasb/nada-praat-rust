@@ -90,6 +90,32 @@ fn KlattGrid_formula(c: &mut Ctx, o: &Obj, k: kKlattGridFormantType, f: &str, ba
     *alg::KlattGrid_getAddressOfFormantGrid_mut(&mut cambia::<KlattGrid>(o), k) = std::mem::take(&mut *cambia::<FormantGrid>(&og));
     r
 }
+/// KlattGrid_formula_amplitudes (dwtools/KlattGrid.cpp): ninguna orden la llama en Praat. Cada IntensityTier es un objeto suelto mientras se calcula.
+pub fn KlattGrid_formula_amplitudes(c: &mut Ctx, o: &Obj, k: kKlattGridFormantType, f: &str) -> R<()> {
+    (|| {
+        let n = alg::KlattGrid_getAddressOfAmplitudes(&ver::<KlattGrid>(o), k).map_or(0, |a| a.at.len());
+        for i in 0..n {
+            let mut pone = |t: &mut IntensityTier| std::mem::swap(&mut alg::KlattGrid_getAddressOfAmplitudes_mut(&mut cambia::<KlattGrid>(o), k).expect("amplitudes").at[i], t);
+            let mut t = IntensityTier::default();
+            pone(&mut t);
+            let ot: Obj = std::rc::Rc::new(std::cell::RefCell::new(Box::new(t) as Box<dyn Data>));
+            let r = (|| {
+                compila(c, Some(&ot), f, EXPRESSION_TYPE_NUMERIC)?;
+                let puntos = ver::<IntensityTier>(&ot).points.at.len();
+                for j in 0..puntos {
+                    let x = celda(c, i as i64 + 1, j as i64 + 1)?;
+                    if isundef(x) { return throw("Cannot put an undefined value into the tier.\nFormula not finished.") }
+                    cambia::<IntensityTier>(&ot).points.at[j].value = x;
+                }
+                Ok(())
+            })();
+            let mut t = std::mem::take(&mut *cambia::<IntensityTier>(&ot));
+            pone(&mut t);
+            r?;
+        }
+        Ok(())
+    })().context(|| format!("{}: formula not finished on amplitudes.", nombre(o)))
+}
 pub fn Matrix_formula_part(c: &mut Ctx, o: &Obj, mut xmin: f64, mut xmax: f64, mut ymin: f64, mut ymax: f64, f: &str) -> R<()> {
     (|| {
         let (mut a, mut b, mut k, mut l) = (0, 0, 0, 0);

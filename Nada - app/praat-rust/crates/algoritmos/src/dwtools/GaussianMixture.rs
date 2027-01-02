@@ -662,4 +662,28 @@ mod pruebas_sin_llamada {
         let c = covs(&g);
         assert_eq!((c[0].centroid[0], c[1].centroid[0], c[0].data[(1, 1)], c[1].numberOfObservations), (1.0, 3.0, 4.0, 1.0));
     }
+    /// Puntos (±2, 0) y (0, ±1): covarianza diag(8/3, 2/3). Sin azar (ru_range 0) las dos medias caen en
+    /// ±nSigmas·√(8/3) sobre el primer eje; var_b = 8/9, var_t = 10/3 y el factor de dentro es 2/15.
+    #[test]
+    fn primera_conjetura_en_dos_dimensiones() {
+        let mut t = TableOfReal::default();
+        (t.numberOfRows, t.numberOfColumns) = (4, 2);
+        t.data = MAT { nrow: 4, ncol: 2, cells: vec![2.0, 0.0, -2.0, 0.0, 0.0, 1.0, 0.0, -1.0] };
+        t.rowLabels = vec![None; 4];
+        t.columnLabels = vec![None; 2];
+        let mut g = GaussianMixture_create(2, 2, kGaussianMixtureStorage::COMPLETE);
+        GaussianMixture_initialGuess2(&mut g, &t, 0.5, 0.0).unwrap();
+        let c = covs(&g);
+        let cerca = |x: f64, y: f64| assert!((x - y).abs() < 1e-14, "{x} {y}");
+        let m = (2.0f64 / 3.0).sqrt();
+        cerca(c[0].centroid[0].abs(), m);
+        cerca(c[1].centroid[0], -c[0].centroid[0]);
+        for k in 0..2 {
+            cerca(c[k].centroid[1], 0.0);
+            cerca(c[k].data[(1, 1)], 16.0 / 45.0);
+            cerca(c[k].data[(2, 2)], 4.0 / 45.0);
+            cerca(c[k].data[(1, 2)], 0.0);
+            assert_eq!(c[k].numberOfObservations, 2.0);
+        }
+    }
 }

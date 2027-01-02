@@ -25,6 +25,11 @@ pub fn FormantModelerList_getMatrixGridLayout(me: &FormantModelerList, out_numbe
 #[derive(Clone, Copy)]
 pub struct ColoresModeler { pub oddFormantColour: Colour, pub evenFormantColour: Colour, pub selectedCandidateColour: Colour, pub midTopText_colour: Colour }
 impl Default for ColoresModeler { fn default() -> Self { Self { oddFormantColour: Melder_RED, evenFormantColour: Melder_MAROON, selectedCandidateColour: Melder_RED, midTopText_colour: Melder_PURPLE } } }
+pub fn FormantModelerListDrawingSpecification_setModelerColours(me: &mut ColoresModeler, oddFormantColour_string: &str, evenFormantColour_string: &str, selectedCandidateColour_string: &str) {
+    me.oddFormantColour = MelderColour_fromColourNameOrNumberStringOrRGBString(oddFormantColour_string);
+    me.evenFormantColour = MelderColour_fromColourNameOrNumberStringOrRGBString(evenFormantColour_string);
+    me.selectedCandidateColour = MelderColour_fromColourNameOrNumberStringOrRGBString(selectedCandidateColour_string);
+}
 pub fn FormantModelerList_drawInMatrixGrid(me: &FormantModelerList, colores: ColoresModeler, g: &mut Graphics, mut nrow: i64, mut ncol: i64, origin: kGraphicsMatrixOrigin, spaceBetweenFraction_x: f64, spaceBetweenFraction_y: f64, fromFormant: i64, toFormant: i64, fmax: f64, yGridLineEvery_Hz: f64, xCursor: f64, yCursor: f64, numberOfParameters: i64, drawErrorBars: bool, barwidth_s: f64, drawEstimated: bool, garnish: bool) -> R<()> {
     if nrow <= 0 || ncol <= 0 {
         FormantModelerList_getMatrixGridLayout(me, &mut nrow, &mut ncol)?;

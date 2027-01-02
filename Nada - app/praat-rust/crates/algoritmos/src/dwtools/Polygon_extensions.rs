@@ -261,6 +261,9 @@ fn Polygon_to_Vertices(nodos: &mut V, me: &Polygon, close: bool) -> R<DoublyLink
     if close { let f = nodo(thee.front)?; Vertices_addCopyBack(nodos, &mut thee, f) }
     Ok(thee)
 }
+/// `Melder_debug == -1` (la orden Debug).
+fn depurando() -> bool { praat_interprete::gsl_fdistinv::MELDER_DEBUG.get() == -1 }
+fn escribe(s: String) { MelderInfo_writeLine(s.strip_suffix('\n').unwrap_or(&s)) }
 /// Lo que Praat escribe en la ventana Info con `Melder_debug == -1`.
 fn Vertices_print(nodos: &V, me: &DoublyLinkedList, thee: &DoublyLinkedList) -> String {
     let mut s = String::from("\n");
@@ -326,8 +329,11 @@ fn Vertices_addIntersections(nodos: &mut V, me: &mut DoublyLinkedList, thee: &mu
             }
             ni = nodos[k].next;
         }
+        if depurando() { escribe(Vertices_print(nodos, me, thee)) }
         Vertices_sortIntersections(nodos, me)?;
-        Vertices_sortIntersections(nodos, thee)
+        Vertices_sortIntersections(nodos, thee)?;
+        if depurando() { escribe(Vertices_print(nodos, me, thee)) }
+        Ok(())
     })().context(|| "Intersections not calculated.".into())
 }
 
@@ -495,6 +501,10 @@ fn Polygons_findClippings(me: &Polygon, use_myinterior: bool, thee: &Polygon, us
         // Praat vuelve a marcar el sujeto, no el que recorta.
         let firstLocation = Polygon_getLocationOfPoint(me, thee.x[0], thee.y[0], eps);
         Vertices_markEntryPoints(&mut nodos, &subject, firstLocation)?;
+        if depurando() {
+            escribe(Vertices_print(&nodos, &subject, &clip));
+            require(false, || "Bail out of Polygons_findClippings.".into())?;
+        }
         let pgs = if !use_myinterior && !use_thyinterior { Verticeses_connectClippingPathsUnion(&mut nodos, &subject, &clip)? }
             else { Verticeses_connectClippingPaths(&mut nodos, &subject, &clip)? };
         Vertices_to_Polygons(&nodos, &pgs)
@@ -531,8 +541,14 @@ mod pruebas {
         let lejos = haz(&[(5.0, 5.0), (6.0, 5.0), (6.0, 6.0)]);
         assert!(Polygons_union(&a, &lejos).is_err());
         assert!(Polygons_clip(&a, &lejos).is_err());
-        let r = Polygons_clip(&a, &b);
-        println!("{:?}", r.as_ref().map(|v| v.iter().map(puntos).collect::<Vec<_>>()).map_err(|e| e.to_string()));
+        // Sacado a mano del C++: sale un solo polígono que recorre ida y vuelta la parte propia del primero.
+        let r = Polygons_clip(&a, &b).unwrap();
+        assert_eq!(r.len(), 1);
+        assert_eq!(puntos(&r[0]), [(2.0, 1.0), (2.0, 0.0), (0.0, 0.0), (0.0, 2.0), (1.0, 2.0), (0.0, 2.0), (0.0, 0.0), (2.0, 0.0), (2.0, 1.0)]);
+        // con Melder_debug -1 escribe los vértices y abandona
+        praat_interprete::gsl_fdistinv::MELDER_DEBUG.set(-1);
+        assert!(Polygons_clip(&a, &b).is_err());
+        praat_interprete::gsl_fdistinv::MELDER_DEBUG.set(0);
         let mut n = V::new();
         let mut s = Polygon_to_Vertices(&mut n, &a, true).unwrap();
         let mut c = Polygon_to_Vertices(&mut n, &b, true).unwrap();

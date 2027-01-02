@@ -23,6 +23,44 @@ fn TextInterval_create(tmin: f64, tmax: f64, text: &str) -> TextInterval {
 }
 fn texto(t: &TextInterval) -> &str { t.text.as_deref().unwrap_or("") }
 fn mete(me: &mut IntervalTier, t: TextInterval) { me.intervals.add_to_sorted_set(t, |t| t.xmin) }
+/// LPC/FormantPath_to_IntervalTier.cpp: el último intervalo se parte y el primero lleva el candidato.
+fn IntervalTier_addCandidate(me: &mut IntervalTier, splitTime: f64, candidate: integer) {
+    let xmax = me.xmax;
+    if let Some(last) = me.intervals.at.last_mut() {
+        last.xmax = splitTime;
+        last.text = Some(candidate.to_string().into());
+    }
+    mete(me, TextInterval_create(splitTime, xmax, ""));
+}
+/// En Praat está dentro de `#if 0`: no se compila ni la llama nadie.
+pub fn FormantPath_to_IntervalTier(me: &FormantPath, tmin: f64, tmax: f64) -> R<IntervalTier> {
+    require(tmin < tmax, || "The start time of the IntervalTier should be less than its end time.".into())?;
+    let mut thee = IntervalTier::default();
+    (thee.xmin, thee.xmax) = (tmin, tmax);
+    mete(&mut thee, TextInterval_create(tmin, tmax, ""));
+    let (_, ifmin, ifmax) = Sampled_getWindowSamples(me, tmin, tmax);
+    // El original lee el antiguo vector `path`; ahora el candidato de cada cuadro está en el TextGrid.
+    let en = |i: integer| -> R<integer> {
+        require(i >= 1 && i <= me.nx, || "The time range is outside the path.".into())?;
+        Ok(FormantPath_getCandidateInFrame(me, i))
+    };
+    let startIndex = Sampled_xToNearestIndex(me, tmin)?.max(1);
+    let mut candidate = en(startIndex)?;
+    for iframe in ifmin..=ifmax {
+        if en(iframe)? != candidate {
+            let endTime = Sampled_indexToX(me, iframe) - 0.5 * me.dx;
+            IntervalTier_addCandidate(&mut thee, endTime, candidate);
+            candidate = en(iframe)?;
+        }
+    }
+    let endCandidate = en(Sampled_xToNearestIndex(me, tmax)?.min(me.nx))?;
+    if endCandidate != candidate {
+        IntervalTier_addCandidate(&mut thee, Sampled_indexToX(me, ifmax) + 0.5 * me.dx, candidate);
+        candidate = endCandidate;
+    }
+    if let Some(last) = thee.intervals.at.last_mut() { last.text = Some(candidate.to_string().into()) }
+    Ok(thee)
+}
 use praat_objetos::formantpath::TextGrid_path;
 pub use praat_objetos::formantpath::FormantPath_to_TextGrid_version0;
 /// Búsqueda binaria del primer intervalo con `pasa` falso (desde 1).
@@ -316,4 +354,19 @@ pub fn FormantPath_downTo_Table_optimalInterval(me: &FormantPath, tmin: f64, tma
         }
         Ok(him)
     })().context(|| format!("{}could not list as Table.", messageName(me)))
+}
+
+#[cfg(test)]
+mod pruebas_intervalos {
+    use super::*;
+    #[test]
+    fn candidatos_por_tramos() {
+        let mut me = FormantPath::default();
+        (me.xmin, me.xmax, me.nx, me.dx, me.x1) = (0.0, 0.5, 5, 0.1, 0.05);
+        me.path = Some(Box::new(FormantPath_to_TextGrid_version0(&me, &[2, 2, 3, 3, 3]).unwrap()));
+        let t = FormantPath_to_IntervalTier(&me, 0.0, 0.5).unwrap();
+        let v: Vec<(f64, f64, &str)> = t.intervals.at.iter().map(|x| (x.xmin, x.xmax, texto(x))).collect();
+        assert_eq!(v.len(), 2);
+        assert!((v[0].1 - 0.2).abs() < 1e-15 && v[0].2 == "2" && v[1].2 == "3" && v[1].1 == 0.5);
+    }
 }

@@ -109,10 +109,37 @@ pub fn PowerCepstrogram_to_Table_CPPvalues(me: &PowerCepstrogram, pitchFloor: f6
     for r in 1..=me.nx { for c in 1..=6 { Table_setNumericValue(&mut thee, r, c, m.z[(c as usize, r as usize)]) } }
     Ok(thee)
 }
-pub fn PowerCepstrogram_smooth(me: &PowerCepstrogram, timeAveragingWindow: f64, quefrencyAveragingWindow: f64) -> R<PowerCepstrogram> {
+/// La que usa `PowerCepstrogram_smooth` con `Melder_debug == -5`.
+fn PowerCepstrogram_smoothGaussian(me: &PowerCepstrogram, timeAveragingWindow: f64, quefrencyAveragingWindow: f64) -> R<PowerCepstrogram> {
     (|| {
         let mut thee = copia(me);
-        let viejo = PowerCepstrum_getCPPcompatibility() == kCepstrum_CPPcompatibility::PRAAT_6_0_48;
+        let numberOfSigmasInWindow = 4.0;
+        let numberOfFrames = timeAveragingWindow / me.dx;
+        if numberOfFrames > 1.0 {
+            let tabla = NUMFourierTable_create(Melder_iroundUpToPowerOfTwo(me.nx).max(2));
+            for iq in 1..=me.ny as usize {
+                let mut q = me.z.row(iq).to_vec();
+                VECsmooth_gaussian_inplace(&mut q, numberOfFrames / numberOfSigmasInWindow, &tabla)?;
+                for (x, y) in thee.z.row_mut(iq).iter_mut().zip(q) { *x = fabs(y) }
+            }
+        }
+        let bins = quefrencyAveragingWindow / me.dy;
+        if bins > 1.0 {
+            let tabla = NUMFourierTable_create(Melder_iroundUpToPowerOfTwo(me.ny).max(2));
+            for i in 1..=me.nx as usize {
+                let mut q: Vec<f64> = (1..=me.ny as usize).map(|r| thee.z[(r, i)]).collect();
+                VECsmooth_gaussian_inplace(&mut q, bins / numberOfSigmasInWindow, &tabla)?;
+                for (r, y) in q.into_iter().enumerate() { thee.z[(r + 1, i)] = fabs(y) }
+            }
+        }
+        Ok(thee)
+    })().context(|| format!("{}: not smoothed.", messageName(me)))
+}
+pub fn PowerCepstrogram_smooth(me: &PowerCepstrogram, timeAveragingWindow: f64, quefrencyAveragingWindow: f64) -> R<PowerCepstrogram> {
+    let viejo = PowerCepstrum_getCPPcompatibility() == kCepstrum_CPPcompatibility::PRAAT_6_0_48;
+    if !viejo && praat_interprete::gsl_fdistinv::MELDER_DEBUG.get() == -5 { return PowerCepstrogram_smoothGaussian(me, timeAveragingWindow, quefrencyAveragingWindow) }
+    (|| {
+        let mut thee = copia(me);
         let numberOfFrames = ifloor(timeAveragingWindow / me.dx)?;
         if numberOfFrames > 1 {
             let h = 0.5 * timeAveragingWindow;

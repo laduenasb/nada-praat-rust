@@ -129,3 +129,20 @@ pub fn Spectrogram_getLongtermSpectralFlatness(me: &mut Spectrogram, longtimeWin
         Ok(thee)
     })().context(|| format!("{s}: cannot determine long term spectral flatness."))
 }
+
+/// v_frequencyToHertz de cada clase (Bark y Mel convierten; las demás ya van en hercios). Ninguna orden la llama en Praat.
+pub fn BandFilterSpectrogram_getFrequencyInHertz(me: &dyn praat_objetos::thing::Data, f: f64) -> f64 {
+    let a = me.as_any();
+    if a.is::<BarkSpectrogram>() { NUMbarkToHertz(f) } else if a.is::<MelSpectrogram>() { NUMmelToHertz2(f) } else { f }
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    #[test]
+    fn frecuencia_en_hercios() {
+        // 2595 mel = 700 (10 - 1) Hz
+        assert!((BandFilterSpectrogram_getFrequencyInHertz(&MelSpectrogram::default(), 2595.0) - 6300.0).abs() < 1e-9);
+        assert_eq!(BandFilterSpectrogram_getFrequencyInHertz(&Spectrogram::default(), 123.0), 123.0);
+    }
+}

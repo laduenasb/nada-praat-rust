@@ -28,3 +28,4 @@ pub mod VocalTractTier;
 pub mod FormantModeler;
 pub mod FormantPath;
 pub mod Formant_extensions;
+pub mod FormantModelerList;

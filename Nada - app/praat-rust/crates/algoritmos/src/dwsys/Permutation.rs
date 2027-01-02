@@ -58,6 +58,12 @@ fn posiciones(me: &Permutation, i1: integer, i2: integer) -> R<()> {
     let n = me.numberOfElements;
     require(i1 > 0 && i1 <= n && i2 > 0 && i2 <= n, || format!("Positions should be within the range [1, {n}]."))
 }
+/// Intercambia los dos vectores. Nadie la llama en Praat, que exige (con un cierre) el mismo tamaño.
+pub fn Permutations_swap(me: &mut Permutation, thee: &mut Permutation) -> R<()> {
+    require(me.numberOfElements == thee.numberOfElements, || "Assertion failed: my numberOfElements == thy numberOfElements".into())?;
+    std::mem::swap(&mut me.p, &mut thee.p);
+    Ok(())
+}
 pub fn Permutation_swapPositions(me: &mut Permutation, i1: integer, i2: integer) -> R<()> {
     posiciones(me, i1, i2).context(|| format!("{}: positions not swapped.", messageName(me)))?;
     me.p.swap(i1 as usize - 1, i2 as usize - 1);
@@ -274,4 +280,16 @@ pub fn Permutation_getRandomInversions(me: &Permutation, numberOfRandomInversion
     if maximo == 0 { return MAT::zero(0, 2) }
     let elegidas: Vec<integer> = (0..numberOfRandomInversions).map(|_| NUMrandomInteger(1, maximo)).collect();
     como_MAT(&getSelectedInversions(me, &sort_INTVEC(&elegidas)))
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    #[test]
+    fn intercambio() {
+        let (mut a, mut b) = (Permutation_createSimplePermutation(&[2, 1]).unwrap(), Permutation_create(2, true));
+        Permutations_swap(&mut a, &mut b).unwrap();
+        assert_eq!((a.p.clone(), b.p.clone()), (vec![1, 2], vec![2, 1]));
+        assert!(Permutations_swap(&mut a, &mut Permutation_create(3, true)).is_err());
+    }
 }

@@ -558,11 +558,11 @@ sys/Formula.cpp	Formula_compile	equivale	interprete/src/formula.rs::Formula_comp
 sys/Formula.cpp	Formula_run	equivale	interprete/src/formula.rs::Formula_compile	leídos; Formula_run en ejecucion.rs
 sys/Collection.cpp	_CollectionOfDaata_v1_copy	equivale	objetos/src/thing.rs::v1_copy	leídos los dos
 sys/Collection.cpp	_CollectionOfDaata_v1_equal	equivale	objetos/src/thing.rs::v1_equal	leídos los dos
-sys/Collection.cpp	_CollectionOfDaata_v1_canWriteAsEncoding	equivale	objetos/src/thing.rs::v1_canWriteAsEncoding	leídos los dos
-sys/Collection.cpp	_CollectionOfDaata_v1_writeText	equivale	objetos/src/thing.rs::v1_writeText	leídos los dos
-sys/Collection.cpp	_CollectionOfDaata_v1_readText	equivale	objetos/src/thing.rs::v1_readText	leídos los dos
-sys/Collection.cpp	_CollectionOfDaata_v1_writeBinary	equivale	objetos/src/thing.rs::v1_writeBinary	leídos los dos
-sys/Collection.cpp	_CollectionOfDaata_v1_readBinary	equivale	objetos/src/thing.rs::v1_readBinary	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_canWriteAsEncoding	equivale	objetos/src/thing.rs::v1_can_write_as_encoding	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_writeText	equivale	objetos/src/thing.rs::v1_write_text	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_readText	equivale	objetos/src/thing.rs::v1_read_text	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_writeBinary	equivale	objetos/src/thing.rs::v1_write_binary	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_readBinary	equivale	objetos/src/thing.rs::v1_read_binary	leídos los dos
 melder/melder_app.cpp	Melder_setAppName	traducida	melder/src/app.rs::Melder_setAppName	
 melder/melder_app.cpp	Melder_upperCaseAppName	traducida	melder/src/app.rs::Melder_upperCaseAppName	
 melder/melder_app.cpp	Melder_lowerCaseAppName	traducida	melder/src/app.rs::Melder_lowerCaseAppName	
@@ -634,7 +634,7 @@ melder/melder_error.cpp	defaultCrashProc	traducida	melder/src/error.rs::defaultC
 melder/melder_error.cpp	Melder_setErrorProc	traducida	melder/src/error.rs::Melder_setErrorProc	los binarios imprimen su propio error; prueba de Rust
 melder/melder_error.cpp	Melder_setCrashProc	traducida	melder/src/error.rs::Melder_setCrashProc	los binarios imprimen su propio error; prueba de Rust
 melder/melder_error.cpp	Melder_hasCrash	traducida	melder/src/error.rs::Melder_hasCrash	prueba de Rust; choca (ordenes) usa _private_Melder_assert
-melder/melder_error.cpp	_private_Melder_crash	traducida	melder/src/error.rs::_private_Melder_crash	prueba de Rust; choca (ordenes) usa _private_Melder_assert
+melder/melder_error.cpp	_private_Melder_crash	traducida	melder/src/error.rs::Melder_crash	prueba de Rust; choca (ordenes) usa _private_Melder_assert
 melder/melder_error.cpp	_private_Melder_assert	traducida	melder/src/error.rs::_private_Melder_assert	prueba de Rust; choca (ordenes) usa _private_Melder_assert
 melder/melder_error.cpp	_private_Melder_pre	traducida	melder/src/error.rs::_private_Melder_pre	prueba de Rust; choca (ordenes) usa _private_Melder_assert
 melder/melder_error.cpp	_private_Melder_post	traducida	melder/src/error.rs::_private_Melder_post	prueba de Rust; choca (ordenes) usa _private_Melder_assert

@@ -51,6 +51,8 @@ fn copyInputsToOutputs(me: &mut Net, de: integer, a: integer) -> R<()> {
     Ok(())
 }
 fn logistic(excitation: f64) -> f64 { 1.0 / (1.0 + exp(-excitation)) }
+/// Nadie la llama en Praat. Como allí, devuelve ln((1 − a) / a): el signo contrario al de la inversa.
+pub fn inverseLogistic(activation: f64) -> f64 { log((1.0 - activation) / activation) }
 fn Layer_sampleOutput(me: &mut RBMLayer) { for x in &mut me.outputActivities { *x = NUMrandomBernoulli(*x) as i32 as f64 } }
 /// Excitación del nodo de salida `j` por la columna `j` de los pesos.
 fn hacia_arriba(w: &MAT, entrada: &[f64], j: usize) -> Largo { pairwise(entrada.len(), |i| Largo::producto(entrada[i - 1], w[(i, j + 1)])) }
@@ -192,6 +194,39 @@ pub fn Net_PatternList_learn_twoPhases(me: &mut Net, thee: &PatternList, learnin
         Ok(())
     })
 }
+/// Nadie llama a estas dos en Praat: fases sobre todas las capas a la vez, o capa por capa.
+pub fn Net_PatternList_learn_twoPhases_old(me: &mut Net, thee: &PatternList, learningRate: f64) -> R<()> {
+    aprende(me, thee, |me| {
+        for ipattern in 1..=thee.ny {
+            Net_PatternList_applyToInput(me, thee, ipattern)?;
+            Net_spreadUp(me, kLayer_activationType::STOCHASTIC)?;
+            for i in 1..=capas(me) { v_updatePhase(capa_mut(me, i)?, learningRate) }
+            for i in 1..=capas(me) {
+                let c = capa_mut(me, i)?;
+                v_spreadDown(c, kLayer_activationType::DETERMINISTIC);
+                v_spreadUp(c, kLayer_activationType::DETERMINISTIC);
+            }
+            for i in 1..=capas(me) { v_updatePhase(capa_mut(me, i)?, -learningRate) }
+        }
+        Ok(())
+    })
+}
+pub fn Net_PatternList_learn_twoPhases_old2(me: &mut Net, thee: &PatternList, learningRate: f64) -> R<()> {
+    aprende(me, thee, |me| {
+        for ipattern in 1..=thee.ny {
+            Net_PatternList_applyToInput(me, thee, ipattern)?;
+            Net_spreadUp(me, kLayer_activationType::STOCHASTIC)?;
+            for i in 1..=capas(me) {
+                let c = capa_mut(me, i)?;
+                v_updatePhase(c, learningRate);
+                v_spreadDown(c, kLayer_activationType::DETERMINISTIC);
+                v_spreadUp(c, kLayer_activationType::DETERMINISTIC);
+                v_updatePhase(c, -learningRate);
+            }
+        }
+        Ok(())
+    })
+}
 pub fn Net_PatternList_to_ActivationList(me: &mut Net, thee: &PatternList, activationType: kLayer_activationType) -> R<ActivationList> {
     let mut haz = || -> R<ActivationList> {
         let n = capas(me);
@@ -226,3 +261,27 @@ pub fn Net_extractWeights(me: &Net, layerNumber: integer) -> R<Matrix> {
 }
 /// Praat no comprueba el número de capa; aquí, fuera de la red es un error.
 pub fn Net_getWeights(me: &Net, layerNumber: integer) -> R<MAT> { Ok(capa(me, layerNumber)?.weights.clone()) }
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    /// Con un sesgo de salida de 1000 la salida es siempre 1 y las dos fases se calculan a mano.
+    #[test]
+    fn dos_fases_antiguas() {
+        let mut p = PatternList::default();
+        (p.nx, p.ny) = (1, 1);
+        p.z = MAT { nrow: 1, ncol: 1, cells: vec![1.0] };
+        for aprende in [Net_PatternList_learn_twoPhases_old, Net_PatternList_learn_twoPhases_old2] {
+            let mut me = Net_createAsDeepBeliefNet(&[1, 1], true).unwrap();
+            capa_mut(&mut me, 1).unwrap().outputBiases[0] = 1000.0;
+            aprende(&mut me, &p, 0.1).unwrap();
+            let c = capa(&me, 1).unwrap();
+            let v = logistic(0.2);
+            assert!((c.weights[(1, 1)] - 0.1 * (1.0 - v)).abs() < 1e-15);
+            assert!((c.inputBiases[0] - 0.1 * (1.0 - v)).abs() < 1e-15);
+            assert!((c.outputBiases[0] - 1000.0).abs() < 1e-12);
+        }
+        assert_eq!(inverseLogistic(0.5), 0.0);
+        assert!((logistic(-inverseLogistic(0.25)) - 0.25).abs() < 1e-15);
+    }
+}

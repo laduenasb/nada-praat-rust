@@ -545,3 +545,64 @@ pub fn StringsIndex_to_TableOfReal_transitions(me: &StringsIndex, probabilities:
     Ok(thee)
 }
 pub fn Strings_to_TableOfReal_transitions(me: &Strings, probabilities: bool) -> R<TableOfReal> { Strings_to_StringsIndex(me, kStrings_sorting::ALPHABETICAL).and_then(|s| StringsIndex_to_TableOfReal_transitions(&s, probabilities)).context(|| format!("{}: no transition table created.", messageName(me))) }
+
+// ---------- lo que HMM.cpp tiene sin llamadas o dentro de #if 0 ----------
+/// Cortes de la recta y = a x + b con el círculo: (número de cortes, [x1, y1, x2, y2]). Sin cortes Praat no inicia nada; aquí `undefined`.
+pub fn NUMget_line_intersection_with_circle(xc: f64, yc: f64, r: f64, a: f64, b: f64) -> (integer, [f64; 4]) {
+    let (ca, bmyc) = (a * a + 1.0, b - yc);
+    let raices = NUMsolveQuadraticEquation(ca, 2.0 * (a * bmyc - xc), bmyc * bmyc + xc * xc - r * r);
+    match raices.len() {
+        1 => { let (x, y) = (raices[0], a * raices[0] + b); (1, [x, y, x, y]) }
+        2 => {
+            let (x1, x2) = (raices[0].min(raices[1]), raices[0].max(raices[1]));
+            (2, [x1, x1 * a + b, x2, x2 * a + b])
+        }
+        _ => (0, [undefined; 4]),
+    }
+}
+/// En Praat está sin terminar: siempre 1.
+pub fn HMM_HMMObservationSequence_getLongestSequence(me: &HMM, thee: &HMMObservationSequence, _symbolNumber: integer) -> R<integer> {
+    HMM_HMMObservationSequence_to_StringsIndex(me, thee)?;
+    Ok(1)
+}
+pub fn HMM_smoothInitialStateProbs_naive(me: &mut HMM, minProb: f64) {
+    for x in me.initialStateProbs.iter_mut() { *x = x.max(minProb) }
+    VECnormalize_inplace(&mut me.initialStateProbs, 1.0, 1.0);
+}
+pub fn HMM_smoothTransitionProbs_naive(me: &mut HMM, minProb: f64) {
+    let n = me.numberOfStates as usize;
+    for i in 1..=n { for j in 1..=n { me.transitionProbs[(i, j)] = me.transitionProbs[(i, j)].max(minProb) } }
+    for i in 1..=n { VECnormalize_inplace(&mut me.transitionProbs.row_mut(i)[..n], 1.0, 1.0) }
+}
+/// Como en Praat, solo se normalizan las primeras `numberOfStates` columnas.
+pub fn HMM_smoothEmissionProbs_naive(me: &mut HMM, minProb: f64) -> R<()> {
+    let (n, m) = (me.numberOfStates as usize, me.numberOfObservationSymbols as usize);
+    require(n <= m, || "There are fewer observation symbols than states.".into())?;
+    for i in 1..=n { for k in 1..=m { me.emissionProbs[(i, k)] = me.emissionProbs[(i, k)].max(minProb) } }
+    for i in 1..=n { VECnormalize_inplace(&mut me.emissionProbs.row_mut(i)[..n], 1.0, 1.0) }
+    Ok(())
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    #[test]
+    fn corte_y_suavizados() {
+        let (n, p) = NUMget_line_intersection_with_circle(0.0, 0.0, 5.0, 0.0, 3.0);
+        assert!(n == 2 && p == [-4.0, 3.0, 4.0, 3.0], "{p:?}");
+        assert_eq!(NUMget_line_intersection_with_circle(0.0, 0.0, 1.0, 0.0, 3.0).0, 0);
+        let mut me = HMM_create(false, 2, 2);
+        me.initialStateProbs[0] = 0.0;
+        me.initialStateProbs[1] = 1.0;
+        HMM_smoothInitialStateProbs_naive(&mut me, 0.25);
+        assert_eq!((me.initialStateProbs[0], me.initialStateProbs[1]), (0.2, 0.8));
+        me.transitionProbs[(1, 1)] = 1.0;
+        me.transitionProbs[(1, 2)] = 0.0;
+        HMM_smoothTransitionProbs_naive(&mut me, 0.25);
+        assert_eq!((me.transitionProbs[(1, 1)], me.transitionProbs[(1, 2)]), (0.8, 0.2));
+        me.emissionProbs[(1, 1)] = 0.75;
+        me.emissionProbs[(1, 2)] = 0.0;
+        HMM_smoothEmissionProbs_naive(&mut me, 0.25).unwrap();
+        assert_eq!((me.emissionProbs[(1, 1)], me.emissionProbs[(1, 2)]), (0.75, 0.25));
+    }
+}

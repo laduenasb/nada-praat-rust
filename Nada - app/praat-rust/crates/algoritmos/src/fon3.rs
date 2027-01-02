@@ -94,3 +94,69 @@ pub fn Pitch_getQuantile_Hz(me: &Pitch, mut tmin: f64, mut tmax: f64, quantile: 
 }
 /// `Sampled_getValueAtSample` en semitonos respecto a 100 Hz.
 pub fn Pitch_semitonos_100(me: &Pitch, i: integer) -> f64 { let f = Pitch_getValueInFrame(me, i); if isundef(f) || f <= 0.0 { undefined } else { (12.0 / NUMln2) * log(f / 100.0) } }
+
+// ---------- fon/Label.cpp y fon/FujisakiPitch.cpp ----------
+use praat_objetos::clases::{Autosegment, FujisakiCommand, FujisakiPitch, Label, Tier};
+use praat_objetos::thing::Data;
+
+pub fn Autosegment_create(tmin: f64, tmax: f64, label: Option<&str>) -> Autosegment {
+    let mut me = Autosegment::default();
+    (me.xmin, me.xmax) = (tmin, tmax);
+    if let Some(label) = label { me.thing_mut().name = Some(label.to_string()) }
+    me
+}
+fn segmento(x: &dyn Data) -> &Autosegment { x.as_any().downcast_ref::<Autosegment>().expect("Autosegment") }
+/// El primer segmento que contiene el tiempo (desde 1), o 0.
+pub fn Tier_timeToIndex(me: &Tier, time: f64) -> integer {
+    me.items.iter().position(|x| { let a = segmento(&**x); time >= a.xmin && time < a.xmax }).map_or(0, |i| i as integer + 1)
+}
+pub fn Label_addTier(me: &mut Label) { me.items.push(Box::new(Tier::default())) }
+/// (tmin, tmax)
+pub fn Label_suggestDomain(me: &Label) -> (f64, f64) {
+    let (mut tmin, mut tmax) = (0.0, 0.0);
+    for tier in &me.items {
+        let v = &tier.as_any().downcast_ref::<Tier>().expect("Tier").items;
+        let (Some(primero), Some(ultimo)) = (v.first(), v.last()) else { continue };
+        let seg = segmento(&**primero);
+        if seg.xmin <= tmin {
+            tmin = if primero.thing().name.as_deref().is_some_and(|n| !n.is_empty()) { seg.xmin - 1.0 } else { seg.xmin };
+        }
+        let seg = segmento(&**ultimo);
+        if seg.xmax >= tmax { tmax = seg.xmax }
+    }
+    (tmin, tmax + 1.0)
+}
+pub fn FujisakiCommand_create(tmin: f64, tmax: f64, amplitude: f64) -> FujisakiCommand {
+    let mut me = FujisakiCommand::default();
+    (me.xmin, me.xmax, me.amplitude) = (tmin, tmax, amplitude);
+    me
+}
+pub fn FujisakiPitch_create(tmin: f64, tmax: f64, baseFrequency: f64, alpha: f64, beta: f64, gamma: f64) -> FujisakiPitch {
+    let mut me = FujisakiPitch::default();
+    (me.xmin, me.xmax, me.baseFrequency, me.alpha, me.beta, me.gamma) = (tmin, tmax, baseFrequency, alpha, beta, gamma);
+    me
+}
+/// En Praat es un esqueleto (los bucles de las órdenes son `while (0)`): sale un FujisakiPitch sin órdenes.
+pub fn Pitch_to_FujisakiPitch(me: &Pitch, gamma: f64, _timeResolution: f64) -> FujisakiPitch {
+    FujisakiPitch_create(me.xmin, me.xmax, 0.0, 0.0, 0.0, gamma)
+}
+
+#[cfg(test)]
+mod pruebas_etiquetas {
+    use super::*;
+    #[test]
+    fn etiquetas_y_fujisaki() {
+        let mut tier = Tier::default();
+        for (a, b, t) in [(-0.5, 0.25, "a"), (0.25, 2.0, "b")] { tier.items.push(Box::new(Autosegment_create(a, b, Some(t)))) }
+        assert_eq!([-1.0, 0.25, 1.0, 2.0].map(|t| Tier_timeToIndex(&tier, t)), [0, 2, 2, 0]);
+        let mut me = Label::default();
+        Label_addTier(&mut me);
+        assert_eq!(Label_suggestDomain(&me), (0.0, 1.0));
+        me.items[0] = Box::new(tier);
+        // el primero tiene nombre: un segundo antes de su principio; después del último, uno más
+        assert_eq!(Label_suggestDomain(&me), (-1.5, 3.0));
+        assert_eq!(FujisakiCommand_create(1.0, 2.0, 0.5).amplitude, 0.5);
+        let f = FujisakiPitch_create(0.0, 1.0, 100.0, 2.0, 20.0, 0.9);
+        assert_eq!((f.xmax, f.baseFrequency, f.gamma, f.phraseCommands.at.len()), (1.0, 100.0, 0.9, 0));
+    }
+}

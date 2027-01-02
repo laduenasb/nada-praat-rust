@@ -18,6 +18,8 @@ struct Comando { que: Que, categories: Vec<Dato>, selection: Vec<i64>, newPos: i
 #[derive(Default)]
 pub struct CommandHistory { at: Vec<Comando>, current: usize }
 impl CommandHistory {
+    /// dwsys/Command.cpp. No la llama nadie.
+    pub fn CommandHistory_isEmpty(&self) -> bool { self.at.is_empty() }
     fn insertItem_move(&mut self, c: Comando) {
         self.at.truncate(self.current);
         self.at.push(c);
@@ -28,6 +30,17 @@ impl CommandHistory {
         let pos = self.current + offsetFromCurrent;
         if pos < 1 { return None }
         Some(match self.at.get(pos - 1)?.que { Que::Insert => "Insert", Que::Remove => "Remove", Que::Replace => "Replace", Que::MoveUp => "Move up", Que::MoveDown => "Move down" })
+    }
+}
+#[cfg(test)]
+mod pruebas_historial {
+    use super::*;
+    #[test]
+    fn vacio_hasta_la_primera_orden() {
+        let mut h = CommandHistory::default();
+        assert!(h.CommandHistory_isEmpty());
+        h.insertItem_move(Comando { que: Que::Insert, categories: vec![], selection: vec![], newPos: 0 });
+        assert!(!h.CommandHistory_isEmpty());
     }
 }
 

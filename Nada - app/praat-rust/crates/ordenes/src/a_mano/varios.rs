@@ -63,6 +63,28 @@ fn Sound_to_KlattGrid_simple(c: &Ctx, me: &Sound) -> R<KlattGrid> {
         Ok(thee)
     })().context(|| format!("{}: no simple KlattGrid created.", messageName(me)))
 }
+fn _Label_to_TextGrid(l: &Label, tmin: f64, tmax: f64) -> R<TextGrid> {
+    let mut g = TextGrid_createWithoutTiers(tmin, tmax)?;
+    for x in &l.items {
+        let v = &x.as_any().downcast_ref::<Tier>().expect("Tier").items;
+        let mut k = IntervalTier_create(tmin, tmax)?;
+        if !v.is_empty() {
+            k.intervals.at.clear();
+            for (i, a) in v.iter().enumerate() {
+                let nombre = a.thing().name.clone().unwrap_or_default();
+                let a = a.as_any().downcast_ref::<Autosegment>().expect("Autosegment");
+                k.intervals.at.push(TextInterval_create(if i == 0 { tmin } else { a.xmin }, if i + 1 == v.len() { tmax } else { a.xmax }, &nombre)?.into());
+            }
+        }
+        g.tiers.as_mut().unwrap().items.push(Box::new(k));
+    }
+    Ok(g)
+}
+/// Ninguna orden la llama en Praat.
+pub fn Label_to_TextGrid(me: &Label, duration: f64) -> R<TextGrid> {
+    let (tmin, tmax) = if duration == 0.0 { praat_algoritmos::fon3::Label_suggestDomain(me) } else { (0.0, duration) };
+    _Label_to_TextGrid(me, tmin, tmax).context(|| format!("{}: not converted to TextGrid.", messageName(me)))
+}
 macro_rules! metrica { ($t:ident $n:literal $f:ident) => { $t.insert($n, |c| {
     let k = kOTGrammar_createMetricsGrammar_initialRanking(c.a.i("initialRanking") as i32); let b = |q: &str| c.a.b(q);
     let r = alg::$f(k, c.a.i("trochaicityConstraint"), b("includeFootBimoraic"), b("includeFootBisyllabic"), b("includePeripheral"), c.a.i("nonfinalityConstraint"), b("overtFormsHaveSecondaryStress"), b("includeClashAndLapse"), b("includeCodas"))?;
@@ -74,21 +96,7 @@ pub fn apunta(t: &mut Tabla) {
         let ((l, _), (s, n)) = (c.uno::<Label>(), c.uno::<Sound>());
         let r = {
             let (l, s) = (ver::<Label>(&l), ver::<Sound>(&s));
-            let mut g = TextGrid_createWithoutTiers(s.xmin, s.xmax)?;
-            for x in &l.items {
-                let v = &x.as_any().downcast_ref::<Tier>().expect("Tier").items;
-                let mut k = IntervalTier_create(s.xmin, s.xmax)?;
-                if !v.is_empty() {
-                    k.intervals.at.clear();
-                    for (i, a) in v.iter().enumerate() {
-                        let nombre = a.thing().name.clone().unwrap_or_default();
-                        let a = a.as_any().downcast_ref::<Autosegment>().expect("Autosegment");
-                        k.intervals.at.push(TextInterval_create(if i == 0 { s.xmin } else { a.xmin }, if i + 1 == v.len() { s.xmax } else { a.xmax }, &nombre)?.into());
-                    }
-                }
-                g.tiers.as_mut().unwrap().items.push(Box::new(k));
-            }
-            g
+            _Label_to_TextGrid(&l, s.xmin, s.xmax)?
         };
         c.nuevo(r, &n)
     });

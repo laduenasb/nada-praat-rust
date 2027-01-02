@@ -8,7 +8,7 @@ dwsys/Command.cpp	CommandHistory_commandName	equivale	editores/src/sys/Categorie
 dwsys/Command.cpp	CommandHistory_forth	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_redo	en línea
 dwsys/Command.cpp	CommandHistory_getItem	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_redo	en línea
 dwsys/Command.cpp	CommandHistory_insertItem_move	equivale	editores/src/sys/CategoriesEditor.rs::CommandHistory::insertItem_move	
-dwsys/Command.cpp	CommandHistory_isEmpty	pendiente		sin llamadas en Praat; su sitio es el crate editores, que no es de este paquete
+dwsys/Command.cpp	CommandHistory_isEmpty	traducida	editores/src/sys/CategoriesEditor.rs::CommandHistory::CommandHistory_isEmpty	sin llamadas en Praat
 dwsys/Command.cpp	CommandHistory_isOffleft	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_undo	en línea
 dwsys/Command.cpp	CommandHistory_isOffright	equivale	editores/src/sys/CategoriesEditor.rs::gui_button_cb_redo	en línea
 dwsys/Command.cpp	Command_do	equivale	editores/src/sys/CategoriesEditor.rs::v_do	
@@ -41,15 +41,15 @@ dwsys/NUM2.cpp	MATmultiplyColumns_inplace	traducida	numeros/src/num2.rs::MATweig
 dwsys/NUM2.cpp	MATmultiplyRows_inplace	traducida	numeros/src/num2.rs::MATweighRows	sin llamadas en Praat
 dwsys/NUM2.cpp	MATprojectColumnsOnEigenspace_preallocated	equivale	numeros/src/num2.rs::MATprojectColumnsOnEigenspace	
 dwsys/NUM2.cpp	MATweighRows	traducida	numeros/src/num2.rs::MATweighRows	sin llamadas en Praat
-dwsys/NUM2.cpp	NUMlpc_area_to_lpc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_area_to_lpc2	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_area_to_rc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_lpc_to_area	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_lpc_to_rc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_lpc_to_rc2	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_rc_to_area	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_rc_to_area2	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
-dwsys/NUM2.cpp	NUMlpc_rc_to_lpc	plataforma		dentro de #if 0 (NUM2.cpp:2080-2188): no se compila en ningún sistema
+dwsys/NUM2.cpp	NUMlpc_area_to_lpc	traducida	numeros/src/num2.rs::NUMlpc_area_to_lpc	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_area_to_lpc2	traducida	numeros/src/num2.rs::NUMlpc_area_to_lpc2	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_area_to_rc	traducida	numeros/src/num2.rs::NUMlpc_area_to_rc	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_lpc_to_area	traducida	numeros/src/num2.rs::NUMlpc_lpc_to_area	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_lpc_to_rc	traducida	numeros/src/num2.rs::NUMlpc_lpc_to_rc	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_lpc_to_rc2	traducida	numeros/src/num2.rs::NUMlpc_lpc_to_rc2	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_rc_to_area	traducida	numeros/src/num2.rs::NUMlpc_rc_to_area	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_rc_to_area2	traducida	numeros/src/num2.rs::NUMlpc_rc_to_area2	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
+dwsys/NUM2.cpp	NUMlpc_rc_to_lpc	traducida	numeros/src/num2.rs::NUMlpc_rc_to_lpc	en Praat está dentro de #if 0 (NUM2.cpp:2080); prueba Rust de ida y vuelta
 dwsys/NUM2.cpp	VECcosineTransform_preallocated	equivale	numeros/src/num2.rs::VECcosineTransform	
 dwsys/NUM2.cpp	VECinverseCosineTransform_preallocated	equivale	numeros/src/num2.rs::VECinverseCosineTransform	
 dwsys/NUM2.cpp	VECsmoothByMovingAverage_preallocated	equivale	numeros/src/num2.rs::VECsmoothByMovingAverage	
@@ -102,7 +102,7 @@ dwtools/ActivationList.cpp	ActivationList_init	equivale	algoritmos/src/dwtools/A
 dwtools/AffineTransform.cpp	structAffineTransform::v_invert	equivale	algoritmos/src/dwtools/Procrustes.rs::AffineTransform_invert	
 dwtools/AffineTransform.cpp	structAffineTransform::v_transform	equivale	algoritmos/src/dwtools/Procrustes.rs::Transformacion::transform	
 dwtools/Confusion.cpp	create_index	equivale	algoritmos/src/dwtools/ClassificationTable.rs::Confusion_condense	cierre busca
-dwtools/Corpus_extensions.cpp	Corpus_importFromTIMIT	traducida	ordenes/src/corpus.rs::Corpus_importFromTIMIT	sin llamadas en Praat; solo compila (sin prueba)
+dwtools/Corpus_extensions.cpp	Corpus_importFromTIMIT	traducida	ordenes/src/corpus.rs::Corpus_importFromTIMIT	sin llamadas; prueba Rust con carpeta TIMIT inventada (ordenes/tests/calculo_flecos.rs)
 dwtools/Covariance.cpp	Covariances_pool	equivale	algoritmos/src/dwtools/Covariance.rs::Covariances_getMultivariateCentroidDifference	Praat calcula la mezcla y no la usa: quedan sus comprobaciones y su mensaje
 dwtools/Covariance.cpp	traceOfSquaredMatrixProduct	equivale	algoritmos/src/dwtools/Covariance.rs::Covariances_getMultivariateCentroidDifference	cierre parte
 dwtools/DTW.cpp	DTW_Path_Query_init	equivale	algoritmos/src/dwtools/DTW.rs::DTW_create	
@@ -147,14 +147,14 @@ dwtools/FormantGrid_extensions.cpp	FormantGrid_addBandwidthTier	equivale	algorit
 dwtools/FormantGrid_extensions.cpp	FormantGrid_addFormantTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::FormantGrid_addFormantAndBandwidthTiers	
 dwtools/FormantGrid_extensions.cpp	FormantGrid_removeBandwidthTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::FormantGrid_removeFormantAndBandwidthTiers	
 dwtools/FormantGrid_extensions.cpp	FormantGrid_removeFormantTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::FormantGrid_removeFormantAndBandwidthTiers	
-dwtools/GaussianMixture.cpp	GaussianMixture_initialGuess2	traducida	algoritmos/src/dwtools/GaussianMixture.rs::GaussianMixture_initialGuess2	sin llamada; prueba Rust solo de una dimensión
+dwtools/GaussianMixture.cpp	GaussianMixture_initialGuess2	traducida	algoritmos/src/dwtools/GaussianMixture.rs::GaussianMixture_initialGuess2	sin llamadas; prueba Rust en una y dos dimensiones
 dwtools/GaussianMixture.cpp	newMATremoveColumn	traducida	algoritmos/src/dwtools/GaussianMixture.rs::newMATremoveColumn	sin llamada; prueba Rust
 dwtools/ICA.cpp	Sound_MixingMatrix_improveUnmixing_fica	traducida	ordenes/src/dw/ICA.rs::Sound_MixingMatrix_improveUnmixing_fica	sin llamada; solo compila
 dwtools/Matrix_and_NMF.cpp	NMF_Matrix_improveFactorization_als	traducida	ordenes/src/dw/nmf.rs::NMF_Matrix_improveFactorization	sin llamada (las órdenes van directas a NMF_improveFactorization_*); solo compila
 dwtools/Matrix_and_NMF.cpp	NMF_Matrix_improveFactorization_is	traducida	ordenes/src/dw/nmf.rs::NMF_Matrix_improveFactorization	sin llamada (las órdenes van directas a NMF_improveFactorization_*); solo compila
 dwtools/Matrix_and_NMF.cpp	NMF_Matrix_improveFactorization_mu	traducida	ordenes/src/dw/nmf.rs::NMF_Matrix_improveFactorization	sin llamada (las órdenes van directas a NMF_improveFactorization_*); solo compila
 dwtools/OptimalCeilingTier.cpp	OptimalCeilingTier_create	equivale	algoritmos/src/lpc/FormantModeler.rs::Sound_to_OptimalCeilingTier	
-dwtools/OptimalCeilingTier.cpp	OptimalCeilingTier_downto_TableOfReal	traducida	ordenes/src/fon/RealTier.rs::OptimalCeilingTier_downto_TableOfReal	sin llamada; solo compila
+dwtools/OptimalCeilingTier.cpp	OptimalCeilingTier_downto_TableOfReal	traducida	ordenes/src/fon/RealTier.rs::OptimalCeilingTier_downto_TableOfReal	sin llamadas; prueba Rust
 dwtools/Polygon_extensions.cpp	LineSegments_getIntersection	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
 dwtools/Polygon_extensions.cpp	Polygon_to_Vertices	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
 dwtools/Polygon_extensions.cpp	Polygons_clip	traducida	algoritmos/src/dwtools/Polygon_extensions.rs::Polygons_findClippings	Vertex_create, Vertices_create y s_compareHook son Vertex/DoublyLinkedList::default y compara_alpha; en Praat no llama nadie a clip ni union
@@ -193,7 +193,7 @@ dwtools/Spectrum_extensions.cpp	Spectrum_shiftFrequencies2	traducida	algoritmos/
 dwtools/TIMITCorpus.cpp	TIMITCorpus_import	equivale	ordenes/src/corpus.rs::TIMITCorpus_import	
 dwtools/TIMITCorpus.cpp	structTIMITCorpus::extractSound	equivale	ordenes/src/corpus.rs::extrae	
 dwtools/TIMITCorpus.cpp	structTIMITCorpus::extractTextGrid	equivale	ordenes/src/corpus.rs::extrae	
-dwtools/TableOfReal_extensions.cpp	TableOfReal_getNumberOfLabelMatches	traducida	ordenes/src/stat/TableOfReal.rs::TableOfReal_getNumberOfLabelMatches	sin llamada; solo compila
+dwtools/TableOfReal_extensions.cpp	TableOfReal_getNumberOfLabelMatches	traducida	ordenes/src/stat/TableOfReal.rs::TableOfReal_getNumberOfLabelMatches	sin llamadas; prueba Rust
 dwtools/TableOfReal_extensions.cpp	vectorizeLowerMinusDiagonal_VEC	equivale	algoritmos/src/dwtools/TableOfReal_extensions.rs::vech	
 dwtools/TableOfReal_extensions.cpp	vectorizeLowerPlusDiagonal_VEC	equivale	algoritmos/src/dwtools/TableOfReal_extensions.rs::vech	
 dwtools/TextGridTierNavigator.cpp	IntervalTier_getEndTime	equivale	ordenes/src/dw/TextGridTierNavigator.rs::trozo	
@@ -213,3 +213,289 @@ dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_timeToIndex	equ
 dwtools/TextGridTierNavigator.cpp	structTextGridTierNavigator::v_timeToLowIndex	equivale	ordenes/src/dw/TextGridTierNavigator.rs::TextGridTierNavigator_v_timeToLowIndex	
 fon/Corpus.cpp	structCorpus::extractSound	equivale	ordenes/src/corpus.rs::extrae	
 fon/Corpus.cpp	structCorpus::extractTextGrid	equivale	ordenes/src/corpus.rs::extrae	
+LPC/PowerCepstrum.cpp	PowerCepstrum_smooth_inplaceRectangular	equivale	algoritmos/src/lpc/PowerCepstrum.rs::PowerCepstrum_smooth_inplace	en línea, rama actual
+LPC/PowerCepstrum.cpp	PowerCepstrum_smooth_inplaceRectangular_old	equivale	algoritmos/src/lpc/PowerCepstrum.rs::PowerCepstrum_smooth_inplace	en línea, rama 6.0.48
+LPC/PowerCepstrum.cpp	PowerCepstrum_smooth_inplaceGaussian	traducida	algoritmos/src/lpc/PowerCepstrum.rs::PowerCepstrum_smooth_inplaceGaussian	sin llamadas; prueba Rust
+LPC/PowerCepstrogram.cpp	PowerCepstrogram_smoothRectangular	equivale	algoritmos/src/lpc/PowerCepstrogram.rs::PowerCepstrogram_smooth	en línea, rama actual
+LPC/PowerCepstrogram.cpp	PowerCepstrogram_smoothRectangular_old	equivale	algoritmos/src/lpc/PowerCepstrogram.rs::PowerCepstrogram_smooth	en línea, rama 6.0.48
+LPC/PowerCepstrogram.cpp	PowerCepstrogram_smoothGaussian	traducida	algoritmos/src/lpc/PowerCepstrogram.rs::PowerCepstrogram_smoothGaussian	la alcanza Debug: -5
+LPC/PowerCepstrogram.cpp	PowerCepstrogram_into_Matrix_CPP	equivale	algoritmos/src/lpc/PowerCepstrogram.rs::PowerCepstrogram_to_Matrix_CPP	con columnas()
+LPC/PowerCepstrum.cpp	structPowerCepstrumWorkspace::fromdBs	traducida	algoritmos/src/lpc/PowerCepstrum.rs::PowerCepstrumWorkspace::fromdBs	sin llamadas; prueba Rust
+LPC/PowerCepstrum.cpp	structPowerCepstrumWorkspace::setMaximumNumberOfRhamonics	traducida	algoritmos/src/lpc/PowerCepstrum.rs::PowerCepstrumWorkspace::setMaximumNumberOfRhamonics	sin llamadas; prueba Rust
+LPC/PowerCepstrum.cpp	structPowerCepstrumWorkspace::initWorkspace	equivale	algoritmos/src/lpc/PowerCepstrum.rs::PowerCepstrumWorkspace_create	
+LPC/PowerCepstrum.cpp	PowerCepstrum_getRhamonicsPower	traducida	algoritmos/src/lpc/PowerCepstrum.rs::PowerCepstrum_getRhamonicsPower	sin llamadas; prueba Rust
+LPC/LPC_and_LineSpectralFrequencies.cpp	LPC_into_LineSpectralFrequencies	equivale	algoritmos/src/lpc/LPC_and_LineSpectralFrequencies.rs::LPC_to_LineSpectralFrequencies	en línea
+LPC/LPC_and_LineSpectralFrequencies.cpp	LineSpectralFrequencies_into_LPC	equivale	algoritmos/src/lpc/LPC_and_LineSpectralFrequencies.rs::LineSpectralFrequencies_to_LPC	en línea
+LPC/LineSpectralFrequencies.cpp	LineSpectralFrequencies_Frame_init	equivale	algoritmos/src/lpc/LPC_and_LineSpectralFrequencies.rs::LPC_to_LineSpectralFrequencies	en línea
+LPC/LineSpectralFrequencies.cpp	LineSpectralFrequencies_init	equivale	algoritmos/src/lpc/LineSpectralFrequencies.rs::LineSpectralFrequencies_create	
+LPC/LPC.cpp	LPC_init	equivale	algoritmos/src/lpc/LPC.rs::LPC_create	
+LPC/Cepstrumc.cpp	Cepstrumc_init	equivale	algoritmos/src/lpc/Cepstrumc.rs::Cepstrumc_create	
+LPC/Tube.cpp	Tube_setLengths	equivale	algoritmos/src/lpc/Tube.rs::Tube_init	en línea
+LPC/Tube.cpp	Area_init	equivale	algoritmos/src/lpc/Tube.rs::Area_create	
+LPC/Tube.cpp	RC_init	equivale	algoritmos/src/lpc/Tube.rs::RC_create	
+LPC/LPC_and_Polynomial.cpp	LPC_Frame_into_Polynomial	equivale	algoritmos/src/lpc/LPC_and_Polynomial.rs::LPC_Frame_to_Polynomial	crea el polinomio en vez de redimensionar uno
+LPC/LPC_and_Tube.cpp	Tube_Frame_into_LPC_Frame_area	equivale		en Praat el cuerpo está vacío (devuelve 0) y nadie la llama: no hay comportamiento
+LPC/LPC_and_Tube.cpp	Tube_Frame_into_LPC_Frame_rc	equivale		en Praat el cuerpo está vacío (devuelve 0) y nadie la llama: no hay comportamiento
+LPC/Formant_extensions.cpp	Formant_readFromHTKParameterFile	equivale	ordenes/src/otros_lectores.rs::HTKParameterFileRecognizer	
+LPC/FormantModeler.cpp	newINTVECasNumbers	equivale	algoritmos/src/lpc/FormantModeler.rs::Formants_getSmoothestInInterval	vec![n; tracks] en línea
+LPC/FormantModeler.cpp	FormantModeler_reportChiSquared	equivale	ordenes/src/a_mano/dw.rs::INFO_ONE__FormantModeler_reportChiSquared	
+LPC/FormantModeler.cpp	Formants_extractSmoothestPart_withFormantsConstraints	equivale	algoritmos/src/lpc/FormantModeler.rs::Formants_extractSmoothestPart	con limites = Some
+LPC/FormantModeler.cpp	FormantModeler_correctFormantsProbablyIndexedFalsely	equivale		dentro de #if 0 y con el cuerpo vacío
+LPC/Sound_and_LPC.cpp	structRobustLPCWorkspace::init	equivale	algoritmos/src/lpc/Sound_and_LPC.rs::soundFrameAndLPCFrameIntoLPCFrame	en línea
+LPC/Sound_and_LPC.cpp	structRobustLPCWorkspace::setSampleWeights	equivale	algoritmos/src/lpc/Sound_and_LPC.rs::soundFrameAndLPCFrameIntoLPCFrame	en línea
+LPC/Sound_and_LPC.cpp	structRobustLPCWorkspace::setCovariances	equivale	algoritmos/src/lpc/Sound_and_LPC.rs::soundFrameAndLPCFrameIntoLPCFrame	en línea
+LPC/Sound_and_LPC.cpp	structRobustLPCWorkspace::solvelpc	equivale	algoritmos/src/lpc/Sound_and_LPC.rs::soundFrameAndLPCFrameIntoLPCFrame	en línea
+LPC/Sound_and_LPC.cpp	structRobustLPCWorkspace::inputFrameIntoOutputFrame	equivale	algoritmos/src/lpc/Sound_and_LPC.rs::soundFrameAndLPCFrameIntoLPCFrame	en línea
+LPC/Sound_and_LPC.cpp	RobustLPCWorkspace_create	equivale	algoritmos/src/lpc/Sound_and_LPC.rs::LPC_and_Sound_into_LPC_robust	en línea
+LPC/Sound_to_Formant_mt.cpp	Sound_to_Formant_common	traducida	algoritmos/src/lpc/Sound_to_Formant_mt.rs::Sound_to_Formant_common	las _mt usan el sonido antes de crearlo: Praat se cierra, aquí error; prueba Rust
+LPC/Sound_to_Formant_mt.cpp	createFormant_common	traducida	algoritmos/src/lpc/Sound_to_Formant_mt.rs::createFormant_common	las _mt usan el sonido antes de crearlo: Praat se cierra, aquí error; prueba Rust
+LPC/Sound_to_Formant_mt.cpp	Sound_into_Formant_burg	traducida	algoritmos/src/lpc/Sound_to_Formant_mt.rs::Sound_into_Formant_burg	las _mt usan el sonido antes de crearlo: Praat se cierra, aquí error; prueba Rust
+LPC/Sound_to_Formant_mt.cpp	Sound_to_Formant_robust_mt	traducida	algoritmos/src/lpc/Sound_to_Formant_mt.rs::Sound_to_Formant_robust_mt	las _mt usan el sonido antes de crearlo: Praat se cierra, aquí error; prueba Rust
+LPC/FormantModelerList.cpp	FormantPath_to_FormantModelerList	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantPath_to_FormantModelerList	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerList_showBest3	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantModelerList_showBest3	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerList_markBest3	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantModelerList_markBest3	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerList_getBestModelIndex	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantModelerList_getBestModelIndex	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerList_getBest3	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantModelerList_getBest3	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerListDrawingSpecification_showAll	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantModelerListDrawingSpecification_showAll	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerListDrawingSpecification_getNumberOfShown	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantModelerListDrawingSpecification_getNumberOfShown	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerList_to_FormantModelerListDrawingSpecification	traducida	algoritmos/src/lpc/FormantModelerList.rs::FormantModelerList_to_FormantModelerListDrawingSpecification	sin llamadas desde fuera; prueba Rust
+LPC/FormantModelerList.cpp	FormantModelerListDrawingSpecification_setModelerColours	traducida	graficos/src/lpc/FormantModelerList.rs::FormantModelerListDrawingSpecification_setModelerColours	sin llamadas; solo compila (los colores solo existen en graficos)
+gram/Net.cpp	inverseLogistic	traducida	algoritmos/src/gram/Net.rs::inverseLogistic	sin llamadas; prueba Rust
+gram/Net.cpp	structRBMLayer::v_updateFirstPhase	equivale	algoritmos/src/gram/Net.rs::v_updatePhase	ritmo = learningRate
+gram/Net.cpp	structRBMLayer::v_updateSecondPhase	equivale	algoritmos/src/gram/Net.rs::v_updatePhase	ritmo = -learningRate
+gram/Net.cpp	Net_PatternList_learn_twoPhases_old	traducida	algoritmos/src/gram/Net.rs::Net_PatternList_learn_twoPhases_old	sin llamadas; prueba Rust
+gram/Net.cpp	Net_PatternList_learn_twoPhases_old2	traducida	algoritmos/src/gram/Net.rs::Net_PatternList_learn_twoPhases_old2	sin llamadas; prueba Rust
+gram/Net.cpp	Layer_extractInputActivities	equivale	algoritmos/src/gram/Net.rs::Net_extractInputActivities	en línea
+gram/Net.cpp	Layer_extractOutputActivities	equivale	algoritmos/src/gram/Net.rs::Net_extractOutputActivities	en línea
+gram/Net.cpp	structRBMLayer::v_extractInputReconstruction	equivale	algoritmos/src/gram/Net.rs::Net_extractInputReconstruction	en línea
+gram/Net.cpp	structRBMLayer::v_extractOutputReconstruction	equivale	algoritmos/src/gram/Net.rs::Net_extractOutputReconstruction	en línea
+gram/Net.cpp	structRBMLayer::v_extractInputBiases	equivale	algoritmos/src/gram/Net.rs::Net_extractInputBiases	en línea
+gram/Net.cpp	structRBMLayer::v_extractOutputBiases	equivale	algoritmos/src/gram/Net.rs::Net_extractOutputBiases	en línea
+gram/Net.cpp	structRBMLayer::v_extractWeights	equivale	algoritmos/src/gram/Net.rs::Net_extractWeights	en línea
+gram/Net.cpp	structRBMLayer::v_getWeights	equivale	algoritmos/src/gram/Net.rs::Net_getWeights	en línea
+gram/Network.cpp	Network_init	equivale	algoritmos/src/gram/Network.rs::Network_create	
+gram/Network.cpp	Network_listNodes	equivale	ordenes/src/a_mano/gram.rs::INFO_ONE__Network_listNodes	
+gram/OTGrammar.cpp	PairDistribution_getNumberOfAttestedOutputs	equivale	algoritmos/src/gram/OTGrammar.rs::OTGrammar_PairDistribution_findPositiveWeights	en línea
+gram/OTGrammar.cpp	OTGrammar_createHistory	equivale	algoritmos/src/gram/OTGrammar.rs::createHistory	
+gram/OTGrammar.cpp	OTGrammar_updateHistory	equivale	algoritmos/src/gram/OTGrammar.rs::updateHistory	
+gram/OTGrammar.cpp	OTGrammar_finalizeHistory	equivale	algoritmos/src/gram/OTGrammar.rs::finalizeHistory	
+gram/OTGrammar.cpp	OTGrammarTableau_candidatesAreDistinguishable	equivale	algoritmos/src/gram/OTGrammar.rs::indistinguibles	
+gram/OTGrammar.cpp	OTGrammarTableau_areAllCandidatesDistinguishable	equivale	algoritmos/src/gram/OTGrammar.rs::indistinguibles	
+gram/OTGrammar_ex_metrics.cpp	addCandidate	equivale	algoritmos/src/gram/OTGrammar_ex_metrics.rs::candidatos	con el cierre que pasa quien llama
+gram/OTGrammar_ex_metrics.cpp	fillOvertStressPattern	equivale	algoritmos/src/gram/OTGrammar_ex_metrics.rs::path	
+gram/OTGrammar_ex_metrics.cpp	fillTableau	equivale	algoritmos/src/gram/OTGrammar_ex_metrics.rs::candidatos	
+gram/OTMulti_ex_metrics.cpp	addCandidate	equivale	algoritmos/src/gram/OTGrammar_ex_metrics.rs::candidatos	con el cierre que pasa quien llama
+gram/OTMulti_ex_metrics.cpp	fillOvertStressPattern	equivale	algoritmos/src/gram/OTGrammar_ex_metrics.rs::path	
+gram/OTMulti_ex_metrics.cpp	fillTableau	equivale	algoritmos/src/gram/OTGrammar_ex_metrics.rs::candidatos	
+gram/OTGrammar_ex_tongueRoot.cpp	countVowelViolations	equivale	algoritmos/src/gram/OTGrammar_ex_tongueRoot.rs::candidato	
+gram/OTGrammar_ex_tongueRoot.cpp	OTGrammarCandidate_init	equivale	algoritmos/src/gram/OTGrammar_ex_tongueRoot.rs::candidato	
+gram/OTMulti.cpp	OTMulti_updateHistory	equivale	algoritmos/src/gram/OTMulti.rs::fila_historia	la condición y la fila las pone quien llama
+artsynth/Artword.cpp	ArtwordData_setTarget	equivale	algoritmos/src/artsynth/Artword.rs::Artword_setTarget	en línea
+artsynth/Artword.cpp	ArtwordData_getTarget	equivale	algoritmos/src/artsynth/Artword.rs::Artword_getTarget	en línea
+artsynth/Artword_Speaker.cpp	Artword_Speaker_playMovie	equivale	editores/src/pelicula.rs::reproduce_articulacion	rama sin sonido
+artsynth/Artword_Speaker_Sound.cpp	playCallback	equivale	editores/src/pelicula.rs::reproduce_articulacion	el cierre aviso
+artsynth/Artword_Speaker_Sound.cpp	Artword_Speaker_Sound_playMovie	equivale	editores/src/pelicula.rs::reproduce_articulacion	rama con sonido; sin sonido la orden no llega aquí
+artsynth/ArtwordEditor.cpp	gui_radiobutton_cb_toggle	equivale	editores/src/sys/ArtwordEditor.rs::v_createChildren	cierre de cada botón
+artsynth/Delta.cpp	Delta_init	equivale	algoritmos/src/artsynth/Delta.rs::Delta_create	
+dwsys/Permutation.cpp	Permutations_swap	traducida	algoritmos/src/dwsys/Permutation.rs::Permutations_swap	sin llamadas; prueba Rust
+sensors/EMA.cpp	EMA_init	equivale	algoritmos/src/sensors/EMA.rs::EMA_create	
+sensors/EMArawData.cpp	EMArawData_init	equivale	algoritmos/src/sensors/EMArawData.rs::EMArawData_create	
+LPC/FormantPath_to_IntervalTier.cpp	IntervalTier_addCandidate	traducida	algoritmos/src/lpc/FormantPath.rs::IntervalTier_addCandidate	prueba Rust
+LPC/FormantPath_to_IntervalTier.cpp	FormantPath_to_IntervalTier	traducida	algoritmos/src/lpc/FormantPath.rs::FormantPath_to_IntervalTier	dentro de #if 0 (usa el vector path antiguo; aquí lee el TextGrid); prueba Rust
+stat/TableEditor.cpp	menu_cb_CutText	equivale	editores/src/sys/TableEditor.rs::v_createMenus	cierre de la orden de menú
+stat/TableEditor.cpp	menu_cb_CopyText	equivale	editores/src/sys/TableEditor.rs::v_createMenus	cierre de la orden de menú
+stat/TableEditor.cpp	menu_cb_PasteText	equivale	editores/src/sys/TableEditor.rs::v_createMenus	cierre de la orden de menú
+stat/TableEditor.cpp	menu_cb_EraseText	equivale	editores/src/sys/TableEditor.rs::v_createMenus	cierre de la orden de menú
+stat/TableEditor.cpp	menu_cb_TableEditorHelp	equivale	editores/src/sys/TableEditor.rs::v_createMenuItems_help	cierre de la orden de menú
+stat/TableEditor.cpp	gui_drawingarea_cb_resize	equivale	editores/src/sys/TableEditor.rs::v_createChildren	cierre
+stat/TableEditor.cpp	gui_cb_scrollHorizontal	equivale	editores/src/sys/TableEditor.rs::v_createChildren	cierre
+stat/TableEditor.cpp	gui_cb_scrollVertical	equivale	editores/src/sys/TableEditor.rs::v_createChildren	cierre
+stat/TableEditor.cpp	updateVerticalScrollBar	equivale	editores/src/sys/TableEditor.rs::updateScrollBars	
+stat/TableEditor.cpp	updateHorizontalScrollBar	equivale	editores/src/sys/TableEditor.rs::updateScrollBars	
+stat/Table.cpp	Table_writeToTabSeparatedFile	equivale	ordenes/src/guarda.rs (SAVE_ONE__Table_writeToTabSeparatedFile)	guarda.rs::Table_separada
+stat/Table.cpp	Table_writeToCommaSeparatedFile	equivale	ordenes/src/guarda.rs (SAVE_ONE__Table_writeToCommaSeparatedFile)	guarda.rs::Table_separada
+stat/Table.cpp	Table_writeToSemicolonSeparatedFile	equivale	ordenes/src/guarda.rs (SAVE_ONE__Table_writeToSemicolonSeparatedFile)	guarda.rs::Table_separada
+stat/Table.cpp	writeToCharacterSeparatedFile	equivale	ordenes/src/guarda.rs::Table_separada	
+stat/TableOfReal.cpp	fprintquotedstring	equivale	objetos/src/manual.rs::TableOfReal_write_text	quoted()
+stat/praat_Stat.cpp	praat_uvafon_stat_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+stat/praat_TableOfReal.cpp	praat_TableOfReal_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_BSS_init.cpp	praat_BSS_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_DataModeler_init.cpp	praat_DataModeler_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_HMM_init.cpp	praat_HMM_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_KlattGrid_init.cpp	praat_KlattGrid_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_MDS_init.cpp	praat_AffineTransform_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_MDS_init.cpp	praat_TableOfReal_extras	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_MDS_init.cpp	praat_MDS_new_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_MDS_init.cpp	praat_MDS_actions_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_MultiSampledSpectrogram.cpp	praat_MultiSampledSpectrograms_generics	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+dwtools/praat_MultiSampledSpectrogram.cpp	praat_MultiSampledSpectrogram_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+LPC/praat_LPC_init.cpp	praat_uvafon_LPC_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+gram/praat_gram.cpp	praat_uvafon_gram_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+FFNet/praat_FFNet_init.cpp	praat_uvafon_FFNet_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+artsynth/praat_Artsynth.cpp	praat_uvafon_Artsynth_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+sensors/praat_sensors_init.cpp	praat_uvafon_sensors_init	equivale	ordenes/src/registro.txt	tabla generada del C++; ordenes/pruebas/menus_calculo.py: 1361 registros, 0 sin pareja (no compara la posición «después de»)
+fon/AnyTier.cpp	structAnyTier::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/AnyTier.cpp	structAnyTier::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/FormantGrid.cpp	structFormantGrid::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/FormantGrid.cpp	structFormantGrid::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/Function.cpp	structFunction::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/Function.cpp	structFunction::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/Manipulation.cpp	structManipulation::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/Manipulation.cpp	structManipulation::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/PointProcess.cpp	structPointProcess::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/PointProcess.cpp	structPointProcess::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/Sampled.cpp	structSampled::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/Sampled.cpp	structSampled::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/TextGrid.cpp	structIntervalTier::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/TextGrid.cpp	structIntervalTier::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/TextGrid.cpp	structTextGrid::v_shiftX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/TextGrid.cpp	structTextGrid::v_scaleX	equivale	ordenes/src/fon/virtuales.rs::mueve	una sola función para todas las clases
+fon/Formant.cpp	Formant_formula_bandwidths	equivale	ordenes/src/a_mano/formulas.rs::Formant_formula	
+fon/Formant.cpp	Formant_formula_frequencies	equivale	ordenes/src/a_mano/formulas.rs::Formant_formula	
+fon/FormantGrid.cpp	FormantGrid_formula_bandwidths	equivale	ordenes/src/a_mano/formulas.rs::FormantGrid_formula	
+fon/FormantGrid.cpp	FormantGrid_formula_frequencies	equivale	ordenes/src/a_mano/formulas.rs::FormantGrid_formula	
+dwtools/KlattGrid.cpp	KlattGrid_formula_bandwidths	equivale	ordenes/src/a_mano/formulas.rs::KlattGrid_formula	
+dwtools/KlattGrid.cpp	KlattGrid_formula_frequencies	equivale	ordenes/src/a_mano/formulas.rs::KlattGrid_formula	
+fon/FormantGrid.cpp	FormantGrid_playPart	equivale	editores/src/foned/FormantGridArea.rs::FormantGridArea_playPart	en línea
+fon/PitchTier_to_Sound.cpp	PitchTier_playPart	equivale	editores/src/foned/PitchTierEditor.rs::v_play	en línea
+fon/PointProcess_and_Sound.cpp	PointProcess_playPart	equivale	editores/src/foned/PointEditor.rs::v_play	en línea
+fon/Manipulation.cpp	Manipulation_play	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/Pitch_to_Sound.cpp	Pitch_play	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/Pitch_to_Sound.cpp	Pitch_hum	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/PitchTier_to_Sound.cpp	PitchTier_play	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/PitchTier_to_Sound.cpp	PitchTier_hum	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/PitchTier_to_Sound.cpp	PitchTier_playPart_sine	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/PointProcess_and_Sound.cpp	PointProcess_play	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/PointProcess_and_Sound.cpp	PointProcess_hum	equivale	editores/src/reproducir.rs	órdenes PLAY_*; no probado con altavoz
+fon/PitchTier.cpp	PitchTier_writeToSpreadsheetFile	equivale	ordenes/src/guarda.rs::PitchTier_hoja	
+fon/PitchTier.cpp	PitchTier_writeToPitchTierSpreadsheetFile	equivale	ordenes/src/guarda.rs::PitchTier_hoja	
+fon/PitchTier.cpp	PitchTier_writeToHeaderlessSpreadsheetFile	equivale	ordenes/src/guarda.rs::PitchTier_hoja	
+fon/Manipulation.cpp	Manipulation_writeToTextFileWithoutSound	equivale	ordenes/src/guarda.rs (SAVE_Manipulation_writeToTextFileWithoutSound)	
+fon/Manipulation.cpp	Manipulation_writeToBinaryFileWithoutSound	equivale	ordenes/src/guarda.rs (SAVE_Manipulation_writeToBinaryFileWithoutSound)	
+fon/TextGrid_files.cpp	timitLabelToIpaLabel	equivale	ordenes/src/etiquetas.rs::timit	
+fon/TextGrid_files.cpp	isTimitPhoneticLabel	equivale	ordenes/src/etiquetas.rs::TextGrid_TIMITLabelFileRecognizer	timit(x).is_some()
+fon/TextGrid_files.cpp	isTimitWord	equivale	ordenes/src/etiquetas.rs::TextGrid_TIMITLabelFileRecognizer	cierre palabra
+fon/TextGrid_files.cpp	TextGrid_TIMITLabelFileRecognizer	equivale	ordenes/src/etiquetas.rs::TextGrid_TIMITLabelFileRecognizer	
+fon/TextGrid_files.cpp	IntervalTier_readFromTimitLabelFile	equivale	ordenes/src/etiquetas.rs::IntervalTier_readFromTimitLabelFile	
+fon/TextGrid_files.cpp	TextGrid_readFromTimitLabelFile	equivale	ordenes/src/etiquetas.rs::TextGrid_readFromTimitLabelFile	
+fon/TextGrid_files.cpp	TextGrid_KielLabelFileRecognizer	equivale	ordenes/src/etiquetas.rs::TextGrid_KielLabelFileRecognizer	
+fon/TextGrid_files.cpp	IntervalTier_readFromKielLabelFile	equivale	ordenes/src/etiquetas.rs::IntervalTier_readFromKielLabelFile	
+fon/TextGrid_files.cpp	TextGrid_readFromKielLabelFile	equivale	ordenes/src/etiquetas.rs::TextGrid_readFromKielLabelFile	
+fon/TextGrid_files.cpp	sgmlToPraat	equivale	ordenes/src/etiquetas.rs::sgmlToPraat	
+fon/TextGrid_files.cpp	Melder_readInteger	equivale	ordenes/src/etiquetas.rs::Linea::entero	
+fon/TextGrid_files.cpp	Melder_readReal	equivale	ordenes/src/etiquetas.rs::Linea::real	
+fon/ExperimentMFC.cpp	ResultsMFC_to_Categories_stimuli	equivale	ordenes/src/a_mano/mfc.rs::categorias	
+fon/ExperimentMFC.cpp	ResultsMFC_to_Categories_responses	equivale	ordenes/src/a_mano/mfc.rs::categorias	
+fon/ExperimentMFC.cpp	ResultsMFC_create	equivale	ordenes/src/a_mano/mfc.rs::ExperimentMFC_extractResults	en línea
+fon/WordList.cpp	gotoStart	equivale	ordenes/src/fon/WordList.rs::WordList_hasWord	cierres inicio, sigue, antes
+fon/WordList.cpp	gotoNext	equivale	ordenes/src/fon/WordList.rs::WordList_hasWord	cierres inicio, sigue, antes
+fon/WordList.cpp	gotoPrevious	equivale	ordenes/src/fon/WordList.rs::WordList_hasWord	cierres inicio, sigue, antes
+fon/WordList.cpp	WordList_count	equivale	ordenes/src/fon/info.rs::info_WordList	en línea
+fon/SpellingChecker.cpp	startsWithCapital	equivale	ordenes/src/fon/SpellingChecker.rs::mayuscula	
+fon/TextGrid.cpp	genericize	equivale	ordenes/src/fon/TextGrid.rs::TextGrid_convertToBackslashTrigraphs	a_trigrafos
+fon/TextGrid.cpp	_Label_to_TextGrid	traducida	ordenes/src/a_mano/varios.rs::_Label_to_TextGrid	prueba Rust
+fon/TextGrid.cpp	Label_to_TextGrid	traducida	ordenes/src/a_mano/varios.rs::Label_to_TextGrid	prueba Rust
+fon/TextGrid.cpp	Label_Function_to_TextGrid	equivale	ordenes/src/a_mano/varios.rs (NEW1_Label_Sound_to_TextGrid)	
+fon/Label.cpp	Autosegment_create	traducida	algoritmos/src/fon3.rs::Autosegment_create	sin llamadas; prueba Rust
+fon/Label.cpp	Tier_timeToIndex	traducida	algoritmos/src/fon3.rs::Tier_timeToIndex	sin llamadas; prueba Rust
+fon/Label.cpp	Label_addTier	traducida	algoritmos/src/fon3.rs::Label_addTier	sin llamadas; prueba Rust
+fon/Label.cpp	Label_suggestDomain	traducida	algoritmos/src/fon3.rs::Label_suggestDomain	sin llamadas; prueba Rust
+fon/FujisakiPitch.cpp	FujisakiCommand_create	traducida	algoritmos/src/fon3.rs::FujisakiCommand_create	sin llamadas; prueba Rust
+fon/FujisakiPitch.cpp	FujisakiPitch_create	traducida	algoritmos/src/fon3.rs::FujisakiPitch_create	sin llamadas; prueba Rust
+fon/FujisakiPitch.cpp	Pitch_to_FujisakiPitch	traducida	algoritmos/src/fon3.rs::Pitch_to_FujisakiPitch	sin llamadas; prueba Rust
+fon/AnyTier.cpp	AnyTier_addPoint_move	equivale	ordenes/src/fon/virtuales.rs::agrega	
+fon/RealTier.cpp	SomeRealTier_create	equivale	ordenes/src/fon/virtuales.rs (TierReal)	Default más xmin y xmax; lo usa tier_real!
+fon/RealTier.cpp	Thing_create	equivale	ordenes/src/fon/virtuales.rs (TierReal)	Default
+fon/Function.cpp	Function_getDomainQuantity	pendiente		sin llamadas; falta v_domainQuantity de cada clase
+fon/Praat_tests.cpp	Praat_tests	pendiente	ordenes/src/a_mano/pruebas_de_praat.rs	traducida salvo TimeStringC++*, cadenas de la biblioteca de C++
+fon/Praat_tests.cpp	testAutoData	pendiente		experimento del lenguaje C++; sin efecto que traducir
+fon/Praat_tests.cpp	testAutoDataRef	pendiente		experimento del lenguaje C++; sin efecto que traducir
+fon/Praat_tests.cpp	testData	pendiente		experimento del lenguaje C++; sin efecto que traducir
+fon/Praat_tests.cpp	newAutoData	pendiente		experimento del lenguaje C++; sin efecto que traducir
+fon/Praat_tests.cpp	constantHH	pendiente		experimento del lenguaje C++; sin efecto que traducir
+fon/Praat_tests.cpp	structPitch_::toSound	pendiente		experimento del lenguaje C++; sin efecto que traducir
+fon/Praat_tests.cpp	structSound_::toPitch	pendiente		experimento del lenguaje C++; sin efecto que traducir
+fon/Formant.cpp	getLocalCost	equivale	ordenes/src/fon/Formant.rs::Formant_tracker	primer cierre
+fon/Formant.cpp	getTransitionCost	equivale	ordenes/src/fon/Formant.rs::Formant_tracker	segundo cierre
+fon/Formant.cpp	putResult	equivale	ordenes/src/fon/Formant.rs::Formant_tracker	bucle final
+dwtools/HMM.cpp	NUMget_line_intersection_with_circle	traducida	algoritmos/src/dwtools/HMM.rs::NUMget_line_intersection_with_circle	sin llamadas en Praat; prueba Rust
+dwtools/HMM.cpp	HMM_HMMObservationSequence_getLongestSequence	traducida	algoritmos/src/dwtools/HMM.rs::HMM_HMMObservationSequence_getLongestSequence	sin llamadas y sin terminar en Praat; solo compilada
+dwtools/HMM.cpp	HMM_smoothInitialStateProbs_naive	traducida	algoritmos/src/dwtools/HMM.rs::HMM_smoothInitialStateProbs_naive	sin llamadas en Praat; prueba Rust
+dwtools/HMM.cpp	HMM_smoothTransitionProbs_naive	traducida	algoritmos/src/dwtools/HMM.rs::HMM_smoothTransitionProbs_naive	sin llamadas en Praat; prueba Rust
+dwtools/HMM.cpp	HMM_smoothEmissionProbs_naive	traducida	algoritmos/src/dwtools/HMM.rs::HMM_smoothEmissionProbs_naive	sin llamadas en Praat; prueba Rust
+dwtools/HMM.cpp	HMMObservation_init	equivale	algoritmos/src/dwtools/HMM.rs::HMMObservation_create	
+dwtools/HMM.cpp	HMMState_init	equivale	algoritmos/src/dwtools/HMM.rs::HMMState_create	
+dwtools/HMM.cpp	HMM_createFullContinuousModel	equivale	algoritmos/src/dwtools/HMM.rs	vacía en Praat (devuelve nada)
+dwtools/HMM.cpp	HMM_getState_notHidden	equivale	algoritmos/src/dwtools/HMM.rs::HMM_HMMObservationSequenceBag_getStateSequences	en línea
+dwtools/KlattGrid.cpp	connections_free	equivale	algoritmos/src/dwtools/KlattGrid.rs	Rust libera solo
+dwtools/KlattGrid.cpp	PhonationPoint_create	equivale	algoritmos/src/dwtools/KlattGrid.rs::PhonationGrid_to_PhonationTier	literal PhonationPoint
+dwtools/KlattGrid.cpp	PhonationGridPlayOptions_create	equivale	algoritmos/src/dwtools/KlattGrid.rs	Default (clases generadas)
+dwtools/KlattGrid.cpp	VocalTractGridPlayOptions_create	equivale	algoritmos/src/dwtools/KlattGrid.rs	Default (clases generadas)
+dwtools/KlattGrid.cpp	CouplingGridPlayOptions_create	equivale	algoritmos/src/dwtools/KlattGrid.rs	Default (clases generadas)
+dwtools/KlattGrid.cpp	FricationGridPlayOptions_create	equivale	algoritmos/src/dwtools/KlattGrid.rs	Default (clases generadas)
+dwtools/KlattGrid.cpp	KlattGridPlayOptions_create	equivale	algoritmos/src/dwtools/KlattGrid.rs	Default (clases generadas)
+dwtools/KlattGrid.cpp	VocalTractGridPlayOptions_setDefaults	equivale	algoritmos/src/dwtools/KlattGrid.rs::VocalTractGrid_setDefaults	
+dwtools/KlattGrid.cpp	CouplingGridPlayOptions_setDefaults	equivale	algoritmos/src/dwtools/KlattGrid.rs::CouplingGrid_setDefaults	
+dwtools/KlattGrid.cpp	FricationGridPlayOptions_setDefaults	equivale	algoritmos/src/dwtools/KlattGrid.rs::FricationGrid_setDefaults	
+dwtools/KlattGrid.cpp	KlattGridPlayOptions_setDefaults	equivale	algoritmos/src/dwtools/KlattGrid.rs::KlattGrid_setDefaultPlayOptions	en línea
+dwtools/KlattGrid.cpp	nrfunction	equivale	algoritmos/src/dwtools/KlattGrid.rs::get_collisionPoint_x	el cierre de la raíz
+dwtools/KlattGrid.cpp	PhonationGrid_to_Sound_voiced	equivale	algoritmos/src/dwtools/KlattGrid.rs::PhonationGrid_to_Sound	en línea
+dwtools/KlattGrid.cpp	FormantGrid_getNumberOfFormantPoints	equivale	ordenes/src/dw/info.rs::rejilla	
+dwtools/KlattGrid.cpp	FormantGrid_getNumberOfBandwidthPoints	equivale	ordenes/src/dw/info.rs::rejilla	
+dwtools/KlattGrid.cpp	Ordered_getNumberOfAmplitudePoints	equivale	ordenes/src/dw/info.rs::rejilla	
+dwtools/KlattGrid.cpp	FormantGrid_info	equivale	ordenes/src/dw/info.rs::rejilla	
+dwtools/KlattGrid.cpp	CouplingGrid_setNames	traducida	algoritmos/src/dwtools/KlattGrid.rs::CouplingGrid_setNames	faltaba: CouplingGrid_create la llama; solo compilada
+dwtools/KlattGrid.cpp	KlattGrid_formula_amplitudes	traducida	ordenes/src/a_mano/formulas.rs::KlattGrid_formula_amplitudes	sin llamadas; prueba Rust
+dwtools/KlattGrid.cpp	KlattGrid_getFricationAmplitudeAtTime	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_addFricationAmplitudePoint	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_removeFricationAmplitudePoints	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_extractFricationAmplitudeTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_replaceFricationAmplitudeTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_getFricationBypassAtTime	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_addFricationBypassPoint	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_removeFricationBypassPoints	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_extractFricationBypassTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_replaceFricationBypassTier	equivale	algoritmos/src/dwtools/KlattGrid.rs::capas!	generada por la macro capas!
+dwtools/KlattGrid.cpp	KlattGrid_to_Sound_aspiration	equivale	algoritmos/src/dwtools/KlattGrid.rs::PhonationGrid_to_Sound_aspiration	dentro de #if 0; un solo paso
+dwtools/KlattGrid.cpp	KlattGrid_playSpecial	equivale	editores/src/reproducir.rs	PLAY_KlattGrid_playSpecial; no probado con altavoz
+dwtools/KlattGrid.cpp	KlattGrid_play	equivale	editores/src/reproducir.rs	PLAY_KlattGrid_play; no probado con altavoz
+dwtools/KlattTable.cpp	KlattGlobal_free	equivale	algoritmos/src/dwtools/KlattTable.rs::KlattGlobal_create	Rust libera solo
+dwtools/KlattTable.cpp	KlattGlobal_init	equivale	algoritmos/src/dwtools/KlattTable.rs::KlattGlobal_create	en línea
+dwtools/KlattTable.cpp	KlattFrame_create	equivale	algoritmos/src/dwtools/KlattTable.rs	valor local
+dwtools/KlattTable.cpp	KlattFrame_free	equivale	algoritmos/src/dwtools/KlattTable.rs	valor local
+dwtools/LongSound_extensions.cpp	MelderFile_truncate	equivale	ordenes/src/fon/LongSound.rs::LongSounds_appendToExistingSoundFile	se compone en memoria; no hay nada que recortar
+dwtools/LongSound_extensions.cpp	writePartToOpenFile16	equivale	ordenes/src/fon/LongSound.rs::writePartToOpenFile	
+dwtools/Sound_and_MixingMatrix.cpp	Sound_MixingMatrix_playPart	equivale	editores/src/reproducir.rs::reproduce_sonidos	no probado con altavoz
+dwtools/Sound_and_MixingMatrix.cpp	Sound_MixingMatrix_play	equivale	editores/src/reproducir.rs::reproduce_sonidos	no probado con altavoz
+dwtools/Sound_and_Spectrogram_extensions.cpp	Sound_into_BarkSpectrogram_frame	equivale	algoritmos/src/dwtools/Sound_and_Spectrogram_extensions.rs::Sound_to_BarkSpectrogram	en línea
+dwtools/Sound_and_Spectrogram_extensions.cpp	Sound_into_MelSpectrogram_frame	equivale	algoritmos/src/dwtools/Sound_and_Spectrogram_extensions.rs::Sound_to_MelSpectrogram	en línea
+dwtools/SoundFrames.cpp	structSoundFrames::init_fixedSampling	equivale	algoritmos/src/dwtools/SoundFrames.rs::SoundFrames_create	
+dwtools/SoundFrames.cpp	structSoundFrames::initCommon	equivale	algoritmos/src/dwtools/SoundFrames.rs::SoundFrames_create	
+dwtools/Spectrogram_extensions.cpp	BandFilterSpectrogram_getFrequencyInHertz	traducida	algoritmos/src/dwtools/Spectrogram_extensions.rs::BandFilterSpectrogram_getFrequencyInHertz	sin llamadas; prueba Rust
+dwtools/Table_extensions.cpp	SSCPList_findIndexOfGroupLabel	equivale	algoritmos/src/dwtools/Table_extensions.rs	position() en Table_SSCPList_extractMahalanobis
+dwtools/Table_extensions.cpp	Table_readFromXLSXFile	equivale	ordenes/src/xlsx.rs::Table_readFromXLSXFile	
+dwtools/Table_extensions.cpp	praat_expat_fillHashSalt	pendiente		gancho de la biblioteca expat de C; xlsx.rs no usa expat
+dwtools/Table_extensions.cpp	xlsx_throwIfError	equivale	ordenes/src/xlsx.rs::Table_readFromXLSXFile	errores devueltos directamente
+dwtools/DataModeler.cpp	chisqFromZScores	equivale	algoritmos/src/dwtools/DataModeler.rs::DataModeler_getChiSquaredQ	en línea
+dwtools/MDS.cpp	MATfromVEC_inplace	equivale	algoritmos/src/dwtools/MDS.rs	copy_from_slice en la derivada
+dwtools/MDS.cpp	NUMcountZeros	equivale	algoritmos/src/dwtools/MDS.rs	filter(==0).count() en los avisos de pesos nulos
+dwtools/MDS.cpp	structTransformator::v_transform	equivale	algoritmos/src/dwtools/MDS.rs::Transformator_transform	enum Clase
+dwtools/MDS.cpp	structRatioTransformator::v_transform	equivale	algoritmos/src/dwtools/MDS.rs::Transformator_transform	enum Clase
+dwtools/MDS.cpp	structMonotoneTransformator::v_transform	equivale	algoritmos/src/dwtools/MDS.rs::Transformator_transform	enum Clase
+dwtools/MDS.cpp	structISplineTransformator::v_transform	equivale	algoritmos/src/dwtools/MDS.rs::Transformator_transform	enum Clase
+dwtools/MDS.cpp	Transformator_init	equivale	algoritmos/src/dwtools/MDS.rs::Transformator_create	
+dwtools/Minimizers.cpp	classMinimizer_afterHook	equivale	algoritmos/src/dwtools/Minimizers.rs::despues_del_paso	
+dwtools/Minimizers.cpp	Minimizer_init	equivale	algoritmos/src/dwtools/Minimizers.rs::crea	
+dwtools/Minimizers.cpp	monitor_off	equivale	algoritmos/src/dwtools/Minimizers.rs::minimiza	
+dwtools/Minimizers.cpp	structSteepestDescentMinimizer::v_minimize	equivale	algoritmos/src/dwtools/Minimizers.rs::baja	
+dwtools/Minimizers.cpp	structVDSmagtMinimizer::v_minimize	equivale	algoritmos/src/dwtools/Minimizers.rs::smagt	
+dwtools/Minimizers.cpp	structVDSmagtMinimizer::v_reset	equivale	algoritmos/src/dwtools/Minimizers.rs::Minimizer_reset	
+dwtools/Minimizers.cpp	LineMinimizer_init	pendiente		clase base abstracta sin hijas ni llamadas en Praat
+stat/Table.cpp	Table_formula	equivale	ordenes/src/a_mano/formulas.rs (MODIFY_EACH_WEAK__Table_formula)	columnRange con k, k
+fon/TextGrid_files.cpp	writeQuotedString	equivale	ordenes/src/guarda.rs::TextGrid_writeToChronologicalTextFile	cierre q
+fon/WordList.cpp	Strings_to_StringSet	equivale	ordenes/src/fon/WordList.rs::Strings_to_WordList	ordena y quita repetidas
+dwtools/Sound_and_Spectrogram_extensions.cpp	Sound_into_Spectrogram_frame	equivale	algoritmos/src/dwtools/Sound_and_Spectrogram_extensions.rs	bucle de NUMformantfilter_amplitude
+LPC/FormantPathEditor.cpp	menu_cb_FormantPathEditorHelp	equivale	editores/src/foned/FormantPathEditor.rs::v_createMenuItems_help	
+LPC/praat_LPC_init.cpp	cb_FormantPathEditor_publication	equivale	editores/src/ordenes.rs (publica_y_abre)	aviso de publicación común
+FFNet/FFNet.cpp	bookkeeping	equivale	objetos/src/manual.rs::FFNet_bookkeeping	compartida con la lectura
+FFNet/FFNet_PatternList_ActivationList.cpp	dfunc_optimized	equivale	algoritmos/src/ffnet/FFNet_PatternList_ActivationList.rs::dfunc	

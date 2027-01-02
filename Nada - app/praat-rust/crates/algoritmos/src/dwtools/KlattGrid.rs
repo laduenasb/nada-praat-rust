@@ -559,10 +559,18 @@ pub fn VocalTractGrid_create(tmin: f64, tmax: f64, numberOfFormants: integer, nu
     me.xmax = tmax;
     me
 }
+pub fn CouplingGrid_setNames(me: &mut CouplingGrid) {
+    use praat_objetos::thing::Data;
+    mu(&mut me.tracheal_formants).thing_mut().name = Some("tracheal_formants".into());
+    mu(&mut me.tracheal_antiformants).thing_mut().name = Some("tracheal_antiformants".into());
+    mu(&mut me.delta_formants).thing_mut().name = Some("delta_formants".into());
+    mu(&mut me.glottis).thing_mut().name = Some("glottis".into());
+}
 pub fn CouplingGrid_create(tmin: f64, tmax: f64, numberOfTrachealFormants: integer, numberOfTrachealAntiFormants: integer, numberOfDeltaFormants: integer) -> CouplingGrid {
     let g = |n| caja(FormantGrid_createEmpty(tmin, tmax, n));
     let mut me = CouplingGrid { tracheal_formants: g(numberOfTrachealFormants), tracheal_antiformants: g(numberOfTrachealAntiFormants), tracheal_formants_amplitudes: amplitudes_vacias(tmin, tmax, numberOfTrachealFormants),
         delta_formants: g(numberOfDeltaFormants), glottis: caja(PhonationTier_create(tmin, tmax)), options: caja(Default::default()), ..Default::default() };
+    CouplingGrid_setNames(&mut me);
     me.xmin = tmin;
     me.xmax = tmax;
     me

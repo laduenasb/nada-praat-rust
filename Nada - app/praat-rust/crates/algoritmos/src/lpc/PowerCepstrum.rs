@@ -123,6 +123,9 @@ impl PowerCepstrumWorkspace {
         self.peakKnown = false;
         self.slopeKnown = false;
     }
+    /// Nadie las llama en Praat.
+    pub fn fromdBs(&mut self) { for i in 1..=self.powerCepstrum.nx as usize { self.powerCepstrum.z[(1, i)] = pow(10.0, self.powerCepstrum.z[(1, i)] / 10.0) - 1e-30 } }
+    pub fn setMaximumNumberOfRhamonics(&mut self, maximumNumberOfRhamonics: integer) { self.maximumNumberOfRhamonics = maximumNumberOfRhamonics }
     pub fn todBs(&mut self) { for i in 1..=self.powerCepstrum.nx { self.asdBs.z[(1, i as usize)] = PowerCepstrum_getValueAtSample(&self.powerCepstrum, i, 1, 1) } }
     pub fn getPeakAndPosition(&mut self) {
         let thee = &self.asdBs;
@@ -221,6 +224,21 @@ pub fn PowerCepstrum_subtractTrend(me: &PowerCepstrum, a: f64, b: f64, lineType:
     PowerCepstrum_subtractTrend_inplace(&mut thee, a, b, lineType, fitMethod).context(|| format!("{}: couldn't subtract trend line.", messageName(me)))?;
     Ok(thee)
 }
+/// Nadie la llama en Praat (la suave va por `PowerCepstrum_smooth_inplace`, que usa las rectangulares).
+pub fn PowerCepstrum_smooth_inplaceGaussian(me: &mut PowerCepstrum, quefrencyAveragingWindow: f64, numberOfIterations: integer) -> R<()> {
+    let nombre = messageName(me);
+    (|| {
+        let bins = quefrencyAveragingWindow / me.dx;
+        if bins > 1.0 {
+            // Dos gaussianas seguidas son una: s² = s1² + s2².
+            let sigma = sqrt(numberOfIterations as f64) * (bins / 4.0);
+            let mut q = me.z.row(1).to_vec();
+            VECsmooth_gaussian_inplace(&mut q, sigma, &NUMFourierTable_create(Melder_iroundUpToPowerOfTwo(me.nx)))?;
+            for (x, y) in me.z.row_mut(1).iter_mut().zip(q) { *x = fabs(y) }
+        }
+        Ok(())
+    })().context(|| format!("{nombre}: not smoothed."))
+}
 pub fn PowerCepstrum_smooth_inplace(me: &mut PowerCepstrum, quefrencyAveragingWindow: f64, numberOfIterations: integer) -> R<()> {
     let nombre = messageName(me);
     (|| {
@@ -274,6 +292,15 @@ pub fn PowerCepstrum_getRNR(me: &PowerCepstrum, pitchFloor: f64, pitchCeiling: f
     let (a, b) = (1.0 / pitchCeiling, min(me.xmax, 1.0 / pitchFloor));
     area_de_busqueda(me, a, b, kVector_peakInterpolation::CUBIC)?.getRNR(a, b, f0fractionalWidth)
 }
+/// Nadie la llama en Praat. Por fila: potencia, q1, q, q2 y pico en dB.
+pub fn PowerCepstrum_getRhamonicsPower(me: &PowerCepstrum, pitchFloor: f64, pitchCeiling: f64, f0fractionalWidth: f64) -> R<MAT> {
+    let (a, b) = (1.0 / pitchCeiling, min(me.xmax, 1.0 / pitchFloor));
+    (|| {
+        let mut ws = area_de_busqueda(me, a, b, kVector_peakInterpolation::CUBIC)?;
+        ws.getRhamonicsPower(a, b, f0fractionalWidth)?;
+        Ok(ws.rhamonics)
+    })().context(|| format!("{}: rhamonics could not be calculated.", messageName(me)))
+}
 /// Las dos devuelven (prominencia, cuefrencia del pico).
 pub fn PowerCepstrum_getPeakProminence_hillenbrand(me: &PowerCepstrum, pitchFloor: f64, pitchCeiling: f64) -> R<(f64, f64)> {
     let nada = kVector_peakInterpolation::NONE;
@@ -318,4 +345,36 @@ pub fn Matrix_to_PowerCepstrum_column(me: &Matrix, col: integer) -> R<PowerCepst
     require(col > 0 && col <= me.nx, || format!("Column number should be between 1 and {} inclusive.", me.nx)).context(|| format!("{}: no PowerCepstrum created.", messageName(me)))?;
     for r in 1..=me.ny as usize { thee.z[(1, r)] = me.z[(r, col as usize)] }
     Ok(thee)
+}
+
+#[cfg(test)]
+mod pruebas_sin_llamada {
+    use super::*;
+    #[test]
+    fn gaussiana_armonicos_y_vuelta_de_los_db() {
+        let mut c = PowerCepstrum_create(0.02, 201);
+        for i in 1..=201usize { c.z[(1, i)] = if i == 51 { 100.0 } else if i == 101 { 10.0 } else { 1.0 } }
+        // ventana menor que un paso: no toca nada
+        let mut a = c.clone();
+        PowerCepstrum_smooth_inplaceGaussian(&mut a, 0.5 * c.dx, 1).unwrap();
+        assert_eq!(a.z.row(1), c.z.row(1));
+        // lejos de los bordes, la suma no cambia (ganancia 1 en frecuencia cero) y el pico baja
+        let mut a = PowerCepstrum_create(0.02, 201);
+        a.z[(1, 101)] = 100.0;
+        PowerCepstrum_smooth_inplaceGaussian(&mut a, 8.0 * c.dx, 1).unwrap();
+        assert!(a.z[(1, 101)] < 50.0 && a.z[(1, 102)] > 1.0 && (a.z[(1, 100)] - a.z[(1, 102)]).abs() < 1e-9);
+        let suma: f64 = a.z.row(1).iter().sum();
+        assert!((suma - 100.0).abs() < 1e-6, "{suma}");
+        // pico en q = 0.005 s (muestra 51): el segundo armónico es 0.01 s
+        let r = PowerCepstrum_getRhamonicsPower(&c, 60.0, 333.3, 0.05).unwrap();
+        assert!((r[(1, 3)] - 0.005).abs() < 1e-4, "{}", r[(1, 3)]);
+        assert!((r[(2, 3)] - 2.0 * r[(1, 3)]).abs() < 1e-15);
+        assert!((r[(1, 2)] - r[(1, 3)] / 1.05).abs() < 1e-15 && (r[(1, 4)] - r[(1, 3)] / 0.95).abs() < 1e-15);
+        assert_eq!(r[(1, 1)], 100.0 + 4.0);   // de 0.00476 a 0.00526 s caen las muestras 49 a 53
+        let mut ws = PowerCepstrumWorkspace_create(&c, 0.001, 0.02, kCepstrum_trendType::LINEAR, kCepstrum_trendFit::LEAST_SQUARES).unwrap();
+        ws.setMaximumNumberOfRhamonics(2);
+        ws.powerCepstrum.z[(1, 1)] = 20.0;
+        ws.fromdBs();
+        assert_eq!(ws.powerCepstrum.z[(1, 1)], 100.0);
+    }
 }

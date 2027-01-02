@@ -1149,6 +1149,121 @@ pub fn sortRows_INTMAT(mat: &[Vec<i64>], icol: i64) -> R<Vec<Vec<i64>>> {
     })().context(|| "Matrix not sorted.".into())
 }
 
+// Las rutinas LPC antiguas. En Praat están dentro de `#if 0` (NUM2.cpp:2080): no se compilan ni las llama nadie.
+// Los vectores llevan el tamaño en el corte; en C++ cuentan desde 1.
+
+pub fn NUMlpc_lpc_to_rc(lpc: &[f64]) -> R<Vec<f64>> {
+    let p = lpc.len();
+    let mut a = lpc.to_vec();
+    let mut rc = vec![0.0; p];
+    for m in (1..=p).rev() {
+        let k = a[m - 1];
+        rc[m - 1] = k;
+        if !(fabs(k) <= 1.0) { return throw(format!("Relection coefficient [{m}] larger than 1.")) }
+        let b = a.clone();
+        for i in 1..m { a[i - 1] = (b[i - 1] - k * b[m - i - 1]) / (1.0 - k * k) }
+    }
+    Ok(rc)
+}
+pub fn NUMlpc_rc_to_area2(rc: &[f64]) -> Vec<f64> {
+    let mut s = 0.0001; // 1.0 cm^2 en la glotis
+    let mut area = vec![0.0; rc.len()];
+    for i in (0..rc.len()).rev() {
+        s *= (1.0 + rc[i]) / (1.0 - rc[i]);
+        area[i] = s;
+    }
+    area
+}
+/// `area` tiene n+1 elementos.
+pub fn NUMlpc_area_to_lpc2(area: &[f64]) -> Vec<f64> {
+    let n = area.len().saturating_sub(1);
+    let mut rc = vec![0.0; n];
+    for j in (0..n).rev() {
+        let ar = area[j + 1] / area[j];
+        rc[j] = (1.0 - ar) / (1.0 + ar);
+    }
+    // LPTRAN va de la boca a los labios
+    let mut lpc: Vec<f64> = rc.iter().rev().copied().collect();
+    for j in 2..=n {
+        let q = rc[j - 1];
+        for k in 1..=j / 2 {
+            let at = lpc[k - 1] + q * lpc[j - k - 1];
+            lpc[j - k - 1] += q * lpc[k - 1];
+            lpc[k - 1] = at;
+        }
+    }
+    lpc
+}
+/// «klopt nog niet» (todavía no cuadra), dice el original.
+pub fn NUMlpc_lpc_to_rc2(lpc: &[f64]) -> Vec<f64> {
+    let m = lpc.len();
+    let mut rc = lpc.to_vec();
+    for j in 2..=m {
+        let jb = m + 1 - j;
+        let rct = rc[jb];
+        let d = 1.0 - rct * rct;
+        for k in 0..(jb + 1) / 2 { rc[k] *= (1.0 - rct) / d }
+    }
+    rc
+}
+/// El área [1] está en los labios: de m coeficientes salen m+1 áreas.
+pub fn NUMlpc_rc_to_area(rc: &[f64]) -> Vec<f64> {
+    let m = rc.len();
+    let mut area = vec![0.0; m + 1];
+    area[m] = 0.0001; // 1.0 cm^2
+    for j in 1..=m {
+        let ar = (1.0 - rc[m - j]) / (1.0 + rc[m - j]);
+        area[m - j] = area[m + 1 - j] / ar;
+    }
+    area
+}
+/// De m áreas salen m-1 coeficientes de reflexión.
+pub fn NUMlpc_area_to_rc(area: &[f64]) -> Vec<f64> {
+    area.windows(2).map(|x| { let ar = x[1] / x[0]; (1.0 - ar) / (1.0 + ar) }).collect()
+}
+pub fn NUMlpc_rc_to_lpc(rc: &[f64]) -> Vec<f64> {
+    let mut lpc = rc.to_vec();
+    for j in 2..=rc.len() {
+        for k in 1..=j / 2 {
+            let at = lpc[k - 1] + rc[j - 1] * lpc[j - k - 1];
+            lpc[j - k - 1] += rc[j - 1] * lpc[k - 1];
+            lpc[k - 1] = at;
+        }
+    }
+    lpc
+}
+/// De m áreas, m-1 coeficientes del predictor.
+pub fn NUMlpc_area_to_lpc(area: &[f64]) -> Vec<f64> { NUMlpc_rc_to_lpc(&NUMlpc_area_to_rc(area)) }
+pub fn NUMlpc_lpc_to_area(lpc: &[f64]) -> R<Vec<f64>> { Ok(NUMlpc_rc_to_area(&NUMlpc_lpc_to_rc(lpc)?)) }
+
+#[cfg(test)]
+mod pruebas_lpc_antiguas {
+    use super::*;
+    fn cerca(a: &[f64], b: &[f64]) {
+        assert_eq!(a.len(), b.len(), "{a:?} {b:?}");
+        for (x, y) in a.iter().zip(b) { assert!((x - y).abs() < 1e-15, "{a:?} {b:?}") }
+    }
+    #[test]
+    fn ida_y_vuelta() {
+        // a mano: rc (0.5, -0.25, 0.125) da lpc = (0.34375, -0.203125, 0.125)
+        let rc = [0.5, -0.25, 0.125];
+        let lpc = NUMlpc_rc_to_lpc(&rc);
+        cerca(&lpc, &[0.34375, -0.203125, 0.125]);
+        cerca(&NUMlpc_lpc_to_rc(&lpc).unwrap(), &rc);
+        let area = NUMlpc_lpc_to_area(&lpc).unwrap();
+        assert_eq!(area.len(), 4);
+        cerca(&NUMlpc_area_to_rc(&area), &rc);
+        cerca(&NUMlpc_area_to_lpc(&area), &lpc);
+        // rc_to_area2 usa el cociente contrario y no guarda el área 0.0001
+        cerca(&NUMlpc_rc_to_area2(&[0.5]), &[0.0003]);
+        // area_to_lpc2: con un solo tubo, rc = (1 - 3) / (1 + 3)
+        cerca(&NUMlpc_area_to_lpc2(&[1.0, 3.0]), &[-0.5]);
+        // lpc_to_rc2: m = 2, rct = rc[2] = 0.5, solo cambia el primero: 0.3 * 0.5 / 0.75
+        cerca(&NUMlpc_lpc_to_rc2(&[0.3, 0.5]), &[0.2, 0.5]);
+        assert_eq!(NUMlpc_lpc_to_rc(&[0.0, 2.0]).unwrap_err().0, "Relection coefficient [2] larger than 1.");
+    }
+}
+
 #[cfg(test)]
 mod pruebas_sin_llamada {
     use super::*;
