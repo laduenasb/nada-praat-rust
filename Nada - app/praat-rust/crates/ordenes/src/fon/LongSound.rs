@@ -393,6 +393,15 @@ pub fn LongSounds_writeToStereoAudioFile16(me: &mut LongSound, thee: &mut LongSo
 }
 /// Recibe el archivo que ya existe y devuelve cómo queda. Las muestras añadidas van siempre en 16 bits, sea cual sea la codificación del archivo; se deja igual.
 pub fn LongSounds_appendToExistingSoundFile(me: &mut [SoundOLongSound], file: &str, viejo: &[u8]) -> R<Vec<u8>> {
+    let (muestras, cabecera) = prepara_anexo(me, file, viejo)?;
+    let mut salida = viejo.to_vec();
+    salida.extend_from_slice(&muestras);
+    if salida.len() < cabecera.len() { salida.resize(cabecera.len(), 0); }
+    salida[..cabecera.len()].copy_from_slice(&cabecera);
+    Ok(salida)
+}
+
+fn prepara_anexo(me: &mut [SoundOLongSound], file: &str, viejo: &[u8]) -> R<(Vec<u8>, Vec<u8>)> {
     if me.is_empty() { return throw("No Sound or LongSound objects to append.") }
     let (t, numberOfChannels, sampleRate_d, mut numberOfSamples) = if viejo.len() >= 16 && viejo.starts_with(b"fLaC") {
         let f = praat_audio::check_flac_file(viejo)?; (Some(Tipo::Flac), f.info.channels as i64, f.info.rate as f64, f.info.samples as i64)
@@ -426,21 +435,17 @@ pub fn LongSounds_appendToExistingSoundFile(me: &mut [SoundOLongSound], file: &s
         }
         Some(t) => t,
     };
-    let mut o = Escritor::sigue(t, viejo.to_vec(), 16);
+    let mut o = Escritor::sigue(t, Vec::new(), 16);
     for x in me { match x { S(s) => o.escribe_reales(file, &s.z)?, L(l) => { let nx = l.nx; writePartToOpenFile(l, 1, nx, &mut o, 0)? } } }
     // Update header
-    let mut o = o.o;
     let mut c = vec![];
     cabecera(&mut c, t, sampleRate, numberOfSamples, numberOfChannels, 16)?;
     cierre(&mut c, t, numberOfSamples, numberOfChannels, 16);
-    // La escritura desde el principio puede extender un archivo con una cabecera corta.
-    if o.len() < c.len() { o.resize(c.len(), 0) }
-    o[..c.len()].copy_from_slice(&c);
-    Ok(o)
+    Ok((o.o, c))
 }
 
 pub fn apunta(t: &mut crate::Tabla) {
-    use crate::{contexto::{cambia, ver, Ctx}, guarda::{escribe, escribe_en}, *};
+    use crate::{contexto::{cambia, ver, Ctx}, guarda::escribe, *};
     use praat_interprete::{anfitrion::Anfitrion, interprete::ReturnType};
     convierte!(t, "NEW_LongSound_extractPart", LongSound, |me, a, m| (LongSound_extractPart(me, a.r("fromTime"), a.r("toTime"), a.b("preserveTimes"))?, m.to_string()));
     t.insert("REAL_LongSound_getIndexFromTime", |c| {
@@ -509,10 +514,13 @@ pub fn apunta(t: &mut crate::Tabla) {
     }));)* } }
     dos!("SAVE_TWO__LongSounds_saveAsStereoAiffFile" "AIFF" Aiff "SAVE_TWO__LongSounds_saveAsStereoAifcFile" "AIFC" Aifc "SAVE_TWO__LongSounds_saveAsStereoWavFile" "WAV" Wav
         "SAVE_TWO__LongSounds_saveAsStereoNextSunFile" "NeXT/Sun" NextSun "SAVE_TWO__LongSounds_saveAsStereoNistFile" "NIST" Nist);
-    t.insert("APPEND_ALL__LongSounds_appendToExistingSoundFile", |c| escribe_en(c, "append the selected LongSound object(s) to the existing sound file", |c, f| {
-        let viejo = c.h.lee_archivo(f)?;
-        LongSounds_appendToExistingSoundFile(&mut lista(c), f, &viejo)
-    }));
+    t.insert("APPEND_ALL__LongSounds_appendToExistingSoundFile", |c| {
+        let f = c.a.s("file").to_string();
+        c.p.Melder_checkTrust(&format!("append the selected LongSound object(s) to the existing sound file\n“{f}”"))?;
+        let viejo = c.h.lee_archivo(&f)?;
+        let (muestras, cabecera) = prepara_anexo(&mut lista(c), &f, &viejo)?;
+        c.h.anexa_audio(&f, &viejo, &muestras, &cabecera)
+    });
     t.insert("SAVE__Sound_saveAsHighestQualityMP3File", |c| escribe(c, "Sound object to the highest-quality MP3 file", |c, _| {
         let o = c.uno::<Sound>().0; let me = ver::<Sound>(&o);
         praat_audio::mp3_guarda::Sound_saveAsMP3File_VBR(me.dx, &(1..=me.z.nrow).map(|i| me.z.row(i)).collect::<Vec<_>>(), 0.0)

@@ -82,6 +82,42 @@ pub trait Anfitrion {
     }
     fn crea_carpeta(&self, f: &str) -> R<()> { if std::fs::create_dir(en_disco(f)).is_ok() || self.carpeta_existe(f) { Ok(()) } else { throw(format!("Cannot create folder “{f}”.")) } }
     fn escribe_bytes(&self, f: &str, b: &[u8]) -> R<()> { std::fs::write(en_disco(f), b).or_else(|e| throw(no_abre("create", f, &e))) }
+    /// dwtools/LongSound_extensions.cpp, LongSounds_appendToExistingSoundFile
+    /// y MelderFile_truncate (David Weenink). El destino ya debe existir.
+    fn anexa_audio(&self, f: &str, original: &[u8], muestras: &[u8], cabecera: &[u8]) -> R<()> {
+        use std::io::{Seek, SeekFrom};
+        let mut opciones = std::fs::OpenOptions::new();
+        opciones.read(true).write(true);
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::OpenOptionsExt;
+            opciones.share_mode(0);
+        }
+        let mut archivo = opciones.open(en_disco(f)).or_else(|e| throw(no_abre("append to", f, &e)))?;
+        let inicio = archivo.seek(SeekFrom::End(0)).or_else(|e| throw(no_abre("seek in", f, &e)))?;
+        if inicio != original.len() as u64 { return throw(format!("File “{f}” changed before appending.")); }
+        let mut actualizando = false;
+        let resultado = (|| -> std::io::Result<()> {
+            archivo.write_all(muestras)?;
+            archivo.rewind()?;
+            actualizando = true;
+            archivo.write_all(cabecera)?;
+            archivo.flush()
+        })();
+        if let Err(error) = resultado {
+            let restauracion = if actualizando {
+                archivo.rewind().and_then(|_| archivo.write_all(&original[..cabecera.len().min(original.len())]))
+            } else { Ok(()) };
+            if let Err(e) = archivo.set_len(inicio) {
+                return throw(format!("Truncating failed for file “{f}” ({e})."));
+            }
+            if let Err(e) = restauracion {
+                return throw(format!("Cannot restore header of file “{f}” ({e})."));
+            }
+            return throw(format!("File “{f}” restored to original size ({error})."));
+        }
+        Ok(())
+    }
     fn escribe_texto(&self, f: &str, texto: &str) -> R<()> { std::fs::write(en_disco(f), fin_de_windows(texto)).or_else(|e| throw(no_abre("create", f, &e))) }
     /// MelderFile_appendText: respeta el UTF-16 de un archivo que ya lo sea; si no, UTF-8.
     fn anexa_texto(&self, f: &str, texto: &str) -> R<()> {
