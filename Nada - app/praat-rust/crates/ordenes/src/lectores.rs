@@ -138,16 +138,10 @@ pub fn apunta(t: &mut Tabla) {
         let mut me = Sound_createSimple(1, d.len() as f64 / 8000.0, 8000.0).context(|| format!("Sound not read from raw A-law file “{f}”."))?;
         for (i, b) in d.iter().enumerate() { me.z.cells[i] = crate::audio::ALAW[*b as usize] as f64 * (1.0 / 32768.0) }
         Ok(Box::new(me)) }));
-    // dwtools/Sound_extensions.cpp, Sound_readFromRawFile con 16 bits, con signo y 16000 Hz.
-    fn crudo(c: &mut Ctx, f: &str, lee: fn([u8; 2]) -> i16) -> R<Box<dyn Data>> {
-        (|| {
-            let d = c.h.lee_archivo(f)?;
-            let n = d.len() / 2;
-            if n < 1 { return throw("No samples left to read.") }
-            let mut me = Sound_createSimple(1, n as f64 / 16000.0, 16000.0)?;
-            for (x, b) in me.z.cells.iter_mut().zip(d.chunks_exact(2)) { *x = lee([b[0], b[1]]) as f64 / 32768.0 }
-            Ok(Box::new(me) as Box<dyn Data>)
-        })().context(|| format!("Sound not read from raw audio file “{f}”."))
+    // dwtools/praat_David_init.cpp: 16 bits, con signo y 16000 Hz.
+    fn crudo(c: &mut Ctx, f: &str, littleEndian: bool) -> R<Box<dyn Data>> {
+        let d = c.h.lee_archivo(f).context(|| format!("Sound not read from raw audio file “{f}”."))?;
+        Ok(Box::new(crate::dw::Sound_readFromRawFile(&d, f, None, 16, littleEndian, false, 0, 16000.0)?))
     }
     // fon/Movie.cpp (Paul Boersma)
     t.insert("READ_ONE__Movie_openFromSoundFile", |c| mete(c, |c, f| (|| {
@@ -158,6 +152,6 @@ pub fn apunta(t: &mut Tabla) {
         me.d_sound = Some(Box::new(sound)); me.d_folderName = Some(f[..f.rfind('\\').unwrap_or(0)].into()); me.d_fileNames = Some(Box::new(l));
         Ok(Box::new(me) as Box<dyn Data>)
     })().context(|| format!("Movie object not read from file “{f}”."))));
-    t.insert("READ_ONE__Sound_readFromRawFileLE", |c| mete(c, |c, f| crudo(c, f, i16::from_le_bytes)));
-    t.insert("READ_ONE__Sound_readFromRawFileBE", |c| mete(c, |c, f| crudo(c, f, i16::from_be_bytes)));
+    t.insert("READ_ONE__Sound_readFromRawFileLE", |c| mete(c, |c, f| crudo(c, f, true)));
+    t.insert("READ_ONE__Sound_readFromRawFileBE", |c| mete(c, |c, f| crudo(c, f, false)));
 }

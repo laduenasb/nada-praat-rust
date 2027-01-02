@@ -86,7 +86,7 @@ fn LongSound_init(me: &mut LongSound, file: &str) -> R<()> {
         que = Que::Mp3(f);
     } else {
         let Some(a) = audio::comprueba(d)? else { return throw("File not recognized (LongSound only supports AIFF, AIFC, WAV, NeXT/Sun, NIST and FLAC).") };
-        if a.codigo == Codigo::Polyphone { return throw("LongSound does not support sound files compressed with \"shorten\".") }
+        if matches!(a.codigo, Codigo::Shorten | Codigo::Polyphone) { return throw("LongSound does not support sound files compressed with \"shorten\".") }
         me.audioFileType = match &d[..4] { b"FORM" => if &d[8..12] == b"AIFF" { Tipo::Aiff } else { Tipo::Aifc }, b"RIFF" => Tipo::Wav, b".snd" => Tipo::NextSun, _ => Tipo::Nist } as i32;
         me.encoding = numero_de_codigo(a.codigo);
         (me.numberOfChannels, me.sampleRate, me.startOfData, me.nx) = (a.canales, a.frecuencia, a.inicio as i64, a.muestras);
@@ -184,7 +184,7 @@ fn Melder_readAudioToShort(file: &str, numberOfChannels: i64, codigo: Codigo, d:
             }
             Codigo::Real32(le) => { let b: [u8; 4] = b.try_into().unwrap(); corta(if le { f32::from_le_bytes(b) } else { f32::from_be_bytes(b) } as f64 * 32768.0) }
             Codigo::Real64(le) => { let b: [u8; 8] = b.try_into().unwrap(); corta(if le { f64::from_le_bytes(b) } else { f64::from_be_bytes(b) } * 32768.0) }
-            Codigo::Polyphone => unreachable!(),
+            Codigo::Shorten | Codigo::Polyphone => unreachable!(),
         };
     }
     if hay < n {

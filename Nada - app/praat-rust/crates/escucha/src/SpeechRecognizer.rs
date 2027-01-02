@@ -51,6 +51,10 @@ pub fn doSileroVad(sound: &Sound, speechProbabilityThreshold: f64, minNonSpeechD
 /// Preferencias SpeechRecognizer.maxNumberOfThreadsForTranscription y …ForDiarization; 0: la mitad de los procesadores.
 pub static HILOS_TRANSCRIBIR: AtomicUsize = AtomicUsize::new(0);
 pub static HILOS_HABLANTES: AtomicUsize = AtomicUsize::new(0);
+pub fn SpeechRecognizer_setMaxNumberOfThreadsForTranscription(numberOfThreads: usize) { HILOS_TRANSCRIBIR.store(numberOfThreads, Relaxed) }
+pub fn SpeechRecognizer_setMaxNumberOfThreadsForDiarization(numberOfThreads: usize) { HILOS_HABLANTES.store(numberOfThreads, Relaxed) }
+pub fn SpeechRecognizer_getMaxNumberOfThreadsForTranscription() -> usize { HILOS_TRANSCRIBIR.load(Relaxed) }
+pub fn SpeechRecognizer_getMaxNumberOfThreadsForDiarization() -> usize { HILOS_HABLANTES.load(Relaxed) }
 fn hilos(p: &AtomicUsize) -> usize { match p.load(Relaxed) { 0 => std::thread::available_parallelism().map_or(1, |n| n.get()) / 2, n => n } }
 
 /// Los intervalos de cada hablante. (En Praat, los tiempos salen de números de 32 bits.)

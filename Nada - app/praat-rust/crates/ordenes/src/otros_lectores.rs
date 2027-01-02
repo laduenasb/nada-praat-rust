@@ -18,17 +18,7 @@ pub fn IDXFormattedMatrixFileRecognizer(_: &mut Ctx, f: &str, d: &[u8]) -> Leido
 }
 pub fn cmuAudioFileRecognizer(_: &mut Ctx, f: &str, d: &[u8]) -> Leido {
     if d.len() < 12 || d[0] != 6 || d[1] != 0 { return Ok(None) }
-    si((|| {
-        let n2 = |p: usize| i16::from_le_bytes([d[p], d[p + 1]]);
-        if n2(4) != 1 { return throw("Incorrect number of channels.") }
-        if n2(6) <= 0 { return throw("Incorrect sampling frequency.") }
-        let n = i32::from_le_bytes(d[8..12].try_into().unwrap());
-        if n <= 0 { return throw("Incorrect number of samples.") }
-        let mut me = Sound_createSimple(1, n as f64 / 16000.0, 16000.0)?;
-        // i2read: 32768 valores por unidad
-        for i in 1..=me.nx { me.z[(1, i as usize)] = i16::from_le_bytes(trozo(d, 10 + 2 * i as usize).context(|| "Signed integer not read from 2 bytes in binary file.".into())?) as f64 / 32768.0 }
-        Ok(me)
-    })().context(|| format!("Sound not read from CMU audio file “{f}”.")))
+    si(crate::dw::Sound_readFromCmuAudioFile(d, f))
 }
 pub fn xlsxFileRecognizer(_: &mut Ctx, f: &str, d: &[u8]) -> Leido { if d.len() >= 5 && d.starts_with(b"PK\x03\x04") { si(crate::xlsx::Table_readFromXLSXFile(f, d)) } else { Ok(None) } }
 fn carstens(d: &[u8]) -> Option<bool> {

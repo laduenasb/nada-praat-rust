@@ -653,3 +653,182 @@ pub fn Sound_reduceNoise(me: &Sound, mut noiseStart: f64, mut noiseEnd: f64, win
         Ok(denoised)
     })().context(|| format!("{}: not denoised.", messageName(me)))
 }
+
+// Los archivos crudos y de Dialogic ADPCM. Cada ayudante de la fuente lee o escribe solo el primer canal.
+
+/// bingetiNN y bingetuNN: `k` bytes como número sin signo.
+fn toma(b: &[u8], littleEndian: bool) -> u32 {
+    let mut q = [0u8; 4];
+    for (j, x) in b.iter().enumerate() { q[if littleEndian { j } else { b.len() - 1 - j }] = *x }
+    u32::from_le_bytes(q)
+}
+fn pon(f: &mut Vec<u8>, x: u32, bytes: usize, littleEndian: bool) {
+    if littleEndian { f.extend(&x.to_le_bytes()[..bytes]) } else { f.extend(&x.to_be_bytes()[4 - bytes..]) }
+}
+fn recorta(mut sample: f64, min: f64, max: f64, nClip: &mut i64) -> f64 {
+    if sample > max { sample = max; *nClip += 1 } else if sample < min { sample = min; *nClip += 1 }
+    sample
+}
+fn escribe(me: &Sound, nClip: &mut i64, f: &mut Vec<u8>, bytes: usize, littleEndian: bool, min: f64, max: f64, sin_signo: bool, valor: impl Fn(f64) -> f64) {
+    *nClip = 0;
+    for i in 1..=me.nx as usize {
+        let sample = recorta(valor(me.z[(1, i)]), min, max, nClip);
+        pon(f, if sin_signo { sample as u32 } else { sample as i32 as u32 }, bytes, littleEndian);
+    }
+}
+fn lee(me: &mut Sound, d: &[u8], bytes: usize, littleEndian: bool, valor: impl Fn(u32) -> f64) {
+    for (i, b) in d.chunks_exact(bytes).take(me.nx as usize).enumerate() { me.z[(1, i + 1)] = valor(toma(b, littleEndian)) }
+}
+fn i1write(me: &Sound, f: &mut Vec<u8>, nClip: &mut i64) { escribe(me, nClip, f, 1, true, -128.0, 127.0, false, |z| (z * 128.0).round()) }
+fn i1read(me: &mut Sound, d: &[u8]) { lee(me, d, 1, true, |x| x as u8 as i8 as f64 / 128.0) }
+fn u1write(me: &Sound, f: &mut Vec<u8>, nClip: &mut i64) { escribe(me, nClip, f, 1, true, 0.0, 255.0, true, |z| ((z + 1.0) * 255.0 / 2.0).round()) }
+fn u1read(me: &mut Sound, d: &[u8]) { lee(me, d, 1, true, |x| x as f64 / 128.0 - 1.0) }
+fn i2write(me: &Sound, f: &mut Vec<u8>, littleEndian: bool, nClip: &mut i64) { escribe(me, nClip, f, 2, littleEndian, -32768.0, 32767.0, false, |z| (z * 32768.0).round()) }
+fn i2read(me: &mut Sound, d: &[u8], littleEndian: bool) { lee(me, d, 2, littleEndian, |x| x as u16 as i16 as f64 / 32768.0) }
+fn u2write(me: &Sound, f: &mut Vec<u8>, littleEndian: bool, nClip: &mut i64) { escribe(me, nClip, f, 2, littleEndian, 0.0, 65535.0, true, |z| ((z + 1.0) * 65535.0 / 2.0).round()) }
+fn u2read(me: &mut Sound, d: &[u8], littleEndian: bool) { lee(me, d, 2, littleEndian, |x| x as f64 / 32768.0 - 1.0) }
+fn i4write(me: &Sound, f: &mut Vec<u8>, littleEndian: bool, nClip: &mut i64) { escribe(me, nClip, f, 4, littleEndian, -2147483648.0, 2147483647.0, false, |z| (z * 2147483648.0).round()) }
+fn i4read(me: &mut Sound, d: &[u8], littleEndian: bool) { lee(me, d, 4, littleEndian, |x| x as i32 as f64 / 2147483648.0) }
+fn u4write(me: &Sound, f: &mut Vec<u8>, littleEndian: bool, nClip: &mut i64) { escribe(me, nClip, f, 4, littleEndian, 0.0, 4294967295.0, true, |z| (z * 4294967295.0 + 0.5).floor()) }
+/// Lee el entero con signo, como en la fuente.
+fn u4read(me: &mut Sound, d: &[u8], littleEndian: bool) { lee(me, d, 4, littleEndian, |x| x as i32 as f64 / 2147483648.0 - 1.0) }
+fn r4write(me: &Sound, f: &mut Vec<u8>) { for i in 1..=me.nx as usize { f.extend((me.z[(1, i)] as f32).to_be_bytes()) } }
+fn r4read(me: &mut Sound, d: &[u8]) { lee(me, d, 4, false, |x| f32::from_bits(x) as f64) }
+
+/// El formato TIMIT antiguo. `nombre` es el del archivo, para el mensaje.
+pub fn Sound_readFromCmuAudioFile(d: &[u8], nombre: &str) -> R<Sound> {
+    (|| {
+        let mut p = 0;
+        let mut n = |k: usize| -> R<i64> {
+            let Some(b) = d.get(p..p + k) else { return throw(if k == 2 { "Reached end of file while trying to read a signed 16-bit integer.\nSigned integer not read from 2 bytes in binary file." } else { "Reached end of file while trying to read a signed 32-bit integer.\nSigned integer not read from 4 bytes in binary file." }) };
+            p += k;
+            Ok(if k == 2 { toma(b, true) as u16 as i16 as i64 } else { toma(b, true) as i32 as i64 })
+        };
+        if n(2)? != 6 { return throw("Incorrect header size.") }
+        n(2)?;
+        if n(2)? != 1 { return throw("Incorrect number of channels.") }
+        if n(2)? <= 0 { return throw("Incorrect sampling frequency.") }
+        let nSamples = n(4)?;
+        if nSamples <= 0 { return throw("Incorrect number of samples.") }
+        let mut me = Sound_createSimple(1, nSamples as f64 / 16000.0, 16000.0)?;
+        if ((d.len() - p) / 2) < nSamples as usize { return throw("Reached end of file while trying to read a signed 16-bit integer.\nSigned integer not read from 2 bytes in binary file.") }
+        i2read(&mut me, &d[p..], true);
+        Ok(me)
+    })().context(|| format!("Sound not read from CMU audio file “{nombre}”."))
+}
+/// `format`: "integer" o "float". Con 4 bytes las ramas de enteros van delante y «float» nunca se usa: queda como en la fuente.
+pub fn Sound_readFromRawFile(d: &[u8], nombre: &str, format: Option<&str>, mut nBitsCoding: i64, littleEndian: bool, unSigned: bool, mut skipNBytes: i64, samplingFrequency: f64) -> R<Sound> {
+    (|| {
+        let format = format.unwrap_or("integer");
+        if nBitsCoding <= 0 { nBitsCoding = 16 }
+        let mut nBytesPerSample = (nBitsCoding + 7) / 8;
+        if format == "float" { nBytesPerSample = 4 }
+        if nBytesPerSample == 3 { return throw("Number of bytes per sample should be 1, 2 or 4.") }
+        if skipNBytes <= 0 { skipNBytes = 0 }
+        let nSamples = (d.len() as i64 - skipNBytes) / nBytesPerSample;
+        if nSamples <= 0 { return throw("No samples left to read.") }
+        let mut me = Sound_createSimple(1, nSamples as f64 / samplingFrequency, samplingFrequency)?;
+        let d = d.get(skipNBytes as usize..).unwrap_or(&[]);
+        match (nBytesPerSample, unSigned) {
+            (1, true) => u1read(&mut me, d),
+            (1, false) => i1read(&mut me, d),
+            (2, true) => u2read(&mut me, d, littleEndian),
+            (2, false) => i2read(&mut me, d, littleEndian),
+            (4, true) => u4read(&mut me, d, littleEndian),
+            (4, false) => i4read(&mut me, d, littleEndian),
+            _ => if nBytesPerSample == 4 && format == "float" { r4read(&mut me, d) },
+        }
+        Ok(me)
+    })().context(|| format!("Sound not read from raw audio file “{nombre}”."))
+}
+/// Devuelve los bytes del archivo. En la fuente no la llama nadie.
+pub fn Sound_writeToRawFile(me: &Sound, format: Option<&str>, littleEndian: bool, mut nBitsCoding: i64, unSigned: bool) -> R<Vec<u8>> {
+    (|| {
+        let mut nClip = 0;
+        let mut f = Vec::new();
+        let format = format.unwrap_or("integer");
+        if nBitsCoding <= 0 { nBitsCoding = 16 }
+        let mut nBytesPerSample = (nBitsCoding + 7) / 8;
+        if format == "float" { nBytesPerSample = 4 }
+        if nBytesPerSample == 3 { return throw("number of bytes per sample should be 1, 2 or 4.") }
+        match (nBytesPerSample, unSigned) {
+            (1, true) => u1write(me, &mut f, &mut nClip),
+            (1, false) => i1write(me, &mut f, &mut nClip),
+            (2, true) => u2write(me, &mut f, littleEndian, &mut nClip),
+            (2, false) => i2write(me, &mut f, littleEndian, &mut nClip),
+            (4, true) => u4write(me, &mut f, littleEndian, &mut nClip),
+            (4, false) => i4write(me, &mut f, littleEndian, &mut nClip),
+            _ => if nBytesPerSample == 4 && format == "float" { r4write(me, &mut f) },
+        }
+        if nClip > 0 { Melder_warning(&format!("{nClip} from {} samples have been clipped.\nAdvice: you could scale the amplitudes or save as a binary file.", me.nx)) }
+        Ok(f)
+    })().context(|| format!("{}: saving as raw file not performed.", messageName(me)))
+}
+
+struct dialogic_adpcm { code: i8, last: i16, index: i16, step_size: [i16; 49], adjust: [i16; 8] }
+fn dialogic_adpcm_init() -> dialogic_adpcm {
+    dialogic_adpcm { code: 0, last: 0, index: 0,
+        step_size: [16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552],
+        adjust: [-1, -1, -1, -1, 2, 4, 6, 8] }
+}
+/// Bob Edgar, «PC Telephony», 272-276: d(n) = ss(n)*B2 + ss(n)/2*B1 + ss(n)/4*B0 + ss(n)/8, con B3 de signo.
+fn dialogic_adpcm_decode(adpcm: &mut dialogic_adpcm) -> f32 {
+    const scale: f32 = (32767.0 / 32768.0 / 2048.0) as f32;
+    let ss = adpcm.step_size[adpcm.index as usize];
+    let mut e = ss / 8;
+    if adpcm.code & 0x01 != 0 { e += ss / 4 }
+    if adpcm.code & 0x02 != 0 { e += ss / 2 }
+    if adpcm.code & 0x04 != 0 { e += ss }
+    let diff = if adpcm.code & 0x08 != 0 { -e } else { e };
+    let s = (adpcm.last + diff).clamp(-2048, 2048);
+    adpcm.last = s;
+    adpcm.index = (adpcm.index + adpcm.adjust[(adpcm.code & 0x07) as usize]).clamp(0, 48);
+    scale * s as f32
+}
+/// Dos muestras por byte, la alta primero. En la fuente no la llama nadie.
+pub fn Sound_readFromDialogicADPCMFile(d: &[u8], nombre: &str, sampleRate: f64) -> R<Sound> {
+    (|| {
+        if d.is_empty() { return throw("File should not be empty.") }
+        let numberOfSamples = 2 * d.len();
+        let mut me = Sound_createSimple(1, numberOfSamples as f64 / sampleRate, sampleRate)?;
+        let mut adpcm = dialogic_adpcm_init();
+        let mut n = 1;
+        for sc in d {
+            for code in [sc >> 4, sc & 0x0f] {
+                adpcm.code = code as i8;
+                me.z[(1, n)] = dialogic_adpcm_decode(&mut adpcm) as f64;
+                n += 1;
+            }
+        }
+        Ok(me)
+    })().context(|| format!("Sound not read from Dialogic ADPCM file “{nombre}”."))
+}
+
+#[cfg(test)]
+mod pruebas_crudos {
+    use super::*;
+    fn sonido(x: &[f64]) -> Sound {
+        let mut s = Sound_createSimple(1, x.len() as f64 / 8000.0, 8000.0).unwrap();
+        for (i, v) in x.iter().enumerate() { s.z[(1, i + 1)] = *v }
+        s
+    }
+    #[test]
+    fn dialogic_adpcm_a_mano() {
+        // 0x77: 16/8+16/4+16/2+16 = 30; luego ss=34: 30+4+8+17+34 = 93.
+        let s = Sound_readFromDialogicADPCMFile(&[0x77], "x", 8000.0).unwrap();
+        let escala = (32767.0f64 / 32768.0 / 2048.0) as f32;
+        assert_eq!((s.nx, s.z[(1, 1)], s.z[(1, 2)]), (2, (escala * 30.0) as f64, (escala * 93.0) as f64));
+        assert!(Sound_readFromDialogicADPCMFile(&[], "x", 8000.0).is_err());
+    }
+    #[test]
+    fn escribe_crudo_y_se_vuelve_a_leer() {
+        let s = sonido(&[0.5, -1.0, 0.25]);
+        assert_eq!(Sound_writeToRawFile(&s, None, true, 0, false).unwrap(), [0x00, 0x40, 0x00, 0x80, 0x00, 0x20]);
+        assert_eq!(Sound_writeToRawFile(&s, None, false, 16, false).unwrap(), [0x40, 0x00, 0x80, 0x00, 0x20, 0x00]);
+        assert_eq!(Sound_writeToRawFile(&s, Some("float"), false, 32, false).unwrap().len(), 12);
+        assert!(Sound_writeToRawFile(&s, None, true, 24, false).is_err());
+        let b = Sound_writeToRawFile(&s, None, true, 8, false).unwrap();
+        let t = Sound_readFromRawFile(&b, "x", None, 8, true, false, 0, 8000.0).unwrap();
+        assert_eq!((t.nx, t.z[(1, 1)], t.z[(1, 2)], t.z[(1, 3)]), (3, 0.5, -1.0, 0.25));
+    }
+}

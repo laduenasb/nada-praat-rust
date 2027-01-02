@@ -4,12 +4,12 @@
 use crate::{comun::*, fon::*};
 use praat_interprete::Praat;
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Codigo { Con8, Sin8, Entero(usize, bool), Real32(bool), Real64(bool), MuLaw, ALaw, Polyphone }
+pub enum Codigo { Con8, Sin8, Entero(usize, bool), Real32(bool), Real64(bool), MuLaw, ALaw, Shorten, Polyphone }
 use Codigo::*;
-impl Codigo { pub fn bytes(self) -> usize { match self { Con8 | Sin8 | MuLaw | ALaw | Polyphone => 1, Entero(n, _) => n, Real32(_) => 4, Real64(_) => 8 } } }
+impl Codigo { pub fn bytes(self) -> usize { match self { Con8 | Sin8 | MuLaw | ALaw | Shorten | Polyphone => 1, Entero(n, _) => n, Real32(_) => 4, Real64(_) => 8 } } }
 /// Los números de melder_audiofiles.h.
 pub fn numero_de_codigo(c: Codigo) -> i32 {
-    match c { Con8 => 1, Sin8 => 2, Entero(n, le) => 2 * n as i32 - 1 + le as i32, MuLaw => 9, ALaw => 10, Polyphone => 12, Real32(le) => 13 + le as i32, Real64(le) => 15 + le as i32 }
+    match c { Con8 => 1, Sin8 => 2, Entero(n, le) => 2 * n as i32 - 1 + le as i32, MuLaw => 9, ALaw => 10, Shorten => 11, Polyphone => 12, Real32(le) => 13 + le as i32, Real64(le) => 15 + le as i32 }
 }
 pub struct Audio { pub canales: i64, pub codigo: Codigo, pub frecuencia: f64, pub inicio: usize, pub muestras: i64 }
 /// Lee como fread sobre el archivo entero.
@@ -18,8 +18,9 @@ impl<'a> Cur<'a> {
     fn toma(&mut self, n: usize) -> Option<&'a [u8]> { let r = self.d.get(self.i..self.i + n); self.i = if r.is_some() { self.i + n } else { self.d.len() }; r }
     fn pide(&mut self, n: usize, error: &str) -> R<&'a [u8]> { self.toma(n).ok_or_else(|| MelderError(error.into())) }
     fn n<const N: usize>(&mut self, que: &str, bytes: &str) -> R<[u8; N]> { match self.toma(N) { Some(x) => Ok(x.try_into().unwrap()), None => throw(format!("Reached end of file while trying to read {bytes}.\n{que}")) } }
-    fn i16be(&mut self) -> R<i64> { Ok(i16::from_be_bytes(self.n("Signed integer not read from 2 bytes in binary file.", "a signed 16-bit integer")?) as i64) }
-    fn i32be(&mut self) -> R<i64> { Ok(i32::from_be_bytes(self.n("Signed integer not read from 4 bytes in binary file.", "a signed 32-bit integer")?) as i64) }
+    // En x86 los de orden alto van byte a byte, y el mensaje lo dice.
+    fn i16be(&mut self) -> R<i64> { Ok(i16::from_be_bytes(self.n("Signed integer not read from 2 bytes in binary file.", "two bytes")?) as i64) }
+    fn i32be(&mut self) -> R<i64> { Ok(i32::from_be_bytes(self.n("Signed integer not read from 4 bytes in binary file.", "four bytes")?) as i64) }
     fn i16le(&mut self) -> R<i64> { Ok(i16::from_le_bytes(self.n("Signed integer not read from 2 bytes in binary file.", "a signed 16-bit integer")?) as i64) }
     fn u16le(&mut self) -> R<i64> { Ok(u16::from_le_bytes(self.n("Unsigned integer not read from 2 bytes in binary file.", "an unsigned 16-bit integer")?) as i64) }
     fn i32le(&mut self) -> R<i64> { Ok(i32::from_le_bytes(self.n("Signed integer not read from 4 bytes in binary file.", "a signed 32-bit integer")?) as i64) }
@@ -123,20 +124,24 @@ fn sun(d: &[u8]) -> R<Audio> {
 fn nist(d: &[u8]) -> R<Audio> {
     if d.len() < 1024 { return throw("Cannot read NISTheader.") }
     let h = if d[7..].starts_with(b"\n   1024") { &d[..1024] } else if d[7..].starts_with(b"\n   2048") { if d.len() < 2048 { return throw("Cannot read longer NISTheader.") } &d[..2048] } else { return throw("Incomplete or too long NISTheader.") };
-    let inicio = if h.len() == 1024 { 1024 } else { 2048 };
+    // atol (header + 9)
+    let inicio = h[9..].iter().skip_while(|b| b.is_ascii_whitespace()).take_while(|b| b.is_ascii_digit()).fold(0usize, |n, b| n.saturating_mul(10).saturating_add((b - b'0') as usize));
     let h = String::from_utf8_lossy(h).split('\0').next().unwrap_or("").to_string();
     // nistGetValue: (número, texto)
-    let valor = |que: &str| -> Option<(f64, String)> { let mut p = h[h.find(que)?..].split_whitespace(); p.next()?; let t = p.next()?; let v = p.next()?.to_string(); if t == "-i" || t == "-r" { Some((Melder_atof(&v), v)) } else if t.starts_with("-s") { Some((0.0, v)) } else { None } };
-    let num = |que: &str| valor(que).map_or(0.0, |x| x.0);
-    let muestras = num("sample_count"); if muestras < 1.0 { return throw("Incorrect number of samples in NIST file.") }
-    let bytes = num("sample_n_bytes"); if !(1.0..=2.0).contains(&bytes) { return throw("Incorrect number of bytes per sample (should be 1 or 2).") }
-    let canales = num("channel_count"); if canales < 1.0 { return throw("Incorrect number of channels.") }
-    let frecuencia = num("sample_rate"); if frecuencia < 1.0 { return throw(format!("Incorrect sampling frequency {} Hz.", d_(frecuencia))) }
+    let valor = |que: &str| -> Option<((f64, bool), String)> { let mut p = h[h.find(que)?..].split_whitespace(); p.next()?; let t = p.next()?; let v = p.next()?.to_string(); if t == "-i" || t == "-r" { Some(((Melder_atof(&v), false), v)) } else if t.starts_with("-s") { Some(((0.0, true), v)) } else { None } };
+    // Praat reutiliza rval: un campo «-s» lo deja con el valor del campo anterior.
+    let mut rval = 0.0;
+    let mut num = |que: &str| valor(que).map(|(x, _)| { if !x.1 { rval = x.0 } rval });
+    let muestras = num("sample_count").filter(|x| *x >= 1.0); let Some(muestras) = muestras else { return throw("Incorrect number of samples in NIST file.") };
+    let Some(bytes) = num("sample_n_bytes").filter(|x| (1.0..=2.0).contains(x)) else { return throw("Incorrect number of bytes per sample (should be 1 or 2).") };
+    let Some(canales) = num("channel_count").filter(|x| *x >= 1.0) else { return throw("Incorrect number of channels.") };
+    // sample_rate se escribe directamente en la frecuencia: con «-s» queda sin valor.
+    let frecuencia = valor("sample_rate").map_or(0.0, |x| (x.0).0); if !(frecuencia >= 1.0) { return throw(format!("Incorrect sampling frequency {} Hz.", d_(frecuencia))) }
     let mut codigo = Entero(2, valor("sample_byte_format").is_some_and(|x| x.1 == "01"));
     if Melder_iround(bytes)? == 1 { codigo = Con8 }
     if let Some((_, v)) = valor("sample_coding") {
         if v.starts_with("ulaw") { codigo = MuLaw }
-        else if v.contains("embedded-shorten-v") { return if valor("database_id").is_some_and(|x| x.1 == "POLYPHONE-NL") { Ok(Audio { canales: Melder_iround(canales)?, codigo: Polyphone, frecuencia, inicio, muestras: Melder_iround(muestras)? }) } else { throw("Cannot unshorten. Write to paul.boersma@uva.nl for more information.") } }
+        else if v.contains("embedded-shorten-v") { return if valor("database_id").is_some_and(|x| x.1 == "POLYPHONE-NL") { Ok(Audio { canales: Melder_iround(canales)?, codigo: Polyphone, frecuencia, inicio, muestras: Melder_iround(muestras)? }) } else { Ok(Audio { canales: Melder_iround(canales)?, codigo: Shorten, frecuencia, inicio, muestras: Melder_iround(muestras)? }) } }
         else if v.starts_with("alaw") { codigo = ALaw }
     }
     Ok(Audio { canales: Melder_iround(canales)?, codigo, frecuencia, inicio, muestras: Melder_iround(muestras)? })
@@ -161,7 +166,7 @@ pub fn lee(archivo: &str, a: &Audio, d: &[u8], z: &mut MAT) {
         Con8 => b[0] as i8 as f64 * (1.0 / 128.0), Sin8 => fma(b[0] as f64, 1.0 / 128.0, -1.0), MuLaw => ULAW[b[0] as usize] as f64 * (1.0 / 32768.0), ALaw => ALAW[b[0] as usize] as f64 * (1.0 / 32768.0),
         Entero(k, le) => { let mut q = [0u8; 4]; for j in 0..k { q[j] = if le { b[k - 1 - j] } else { b[j] } } i32::from_be_bytes(q) as f64 * (1.0 / 32768.0 / 65536.0) }
         Real32(true) => f32::from_le_bytes(b.try_into().unwrap()) as f64, Real32(false) => f32::from_be_bytes(b.try_into().unwrap()) as f64,
-        Real64(true) => f64::from_le_bytes(b.try_into().unwrap()), Real64(false) => f64::from_be_bytes(b.try_into().unwrap()), Polyphone => unreachable!() } };
+        Real64(true) => f64::from_le_bytes(b.try_into().unwrap()), Real64(false) => f64::from_be_bytes(b.try_into().unwrap()), Shorten | Polyphone => unreachable!() } };
     let hay = (d.len() / n).min(nc * nm);
     for i in 0..hay { z[(i % nc + 1, i / nc + 1)] = sitio(i) }
     // Praat lee de un golpe los enteros de 16 a 32 bits: si el archivo se corta a mitad de una muestra, cuenta con los bytes que hay.
@@ -171,7 +176,7 @@ pub fn lee(archivo: &str, a: &Audio, d: &[u8], z: &mut MAT) {
         z[(hay % nc + 1, hay / nc + 1)] = i32::from_be_bytes(q) as f64 * (1.0 / 32768.0 / 65536.0);
     } }
     if hay < nc * nm {
-        let tipo = match a.codigo { Con8 => "8-bit signed", Sin8 => "8-bit unsigned", Real32(_) => "32-bit floating point", Real64(_) => "64-bit floating point", MuLaw => "8-bit μ-law", ALaw => "8-bit A-law", Polyphone => unreachable!(),
+        let tipo = match a.codigo { Con8 => "8-bit signed", Sin8 => "8-bit unsigned", Real32(_) => "32-bit floating point", Real64(_) => "64-bit floating point", MuLaw => "8-bit μ-law", ALaw => "8-bit A-law", Shorten | Polyphone => unreachable!(),
             Entero(k, _) => { Melder_warning(&format!("File too small ({nc}-channel {}-bit).\nMissing samples were set to zero.", k * 8)); return } };
         Melder_warning(&format!("File “{archivo}” too small ({nc}-channel {tipo}).\nMissing samples were set to zero."));
     }
@@ -205,6 +210,7 @@ pub fn Sound_readFromSoundFile(p_: &Praat, archivo: &str, d: &[u8]) -> R<Sound> 
         let Some(a) = comprueba(d)? else { return throw("Not an audio file.") };
         if a.muestras < 1 { return throw("Audio file contains 0 samples.") }
         let mut me = Sound_createSimple(a.canales, a.muestras as f64 / a.frecuencia, a.frecuencia)?;
+        if a.codigo == Shorten { return throw("Cannot unshorten. Write to paul.boersma@uva.nl for more information.") }
         if a.codigo == Polyphone {
             let x = praat_audio::read_polyphone_file(d.get(a.inicio..).unwrap_or(&[]), a.canales as usize, a.muestras as usize)?;
             for (z, x) in me.z.cells.iter_mut().zip(x) { *z = x }
@@ -233,14 +239,72 @@ pub fn Matrix_readAP(data: &[u8]) -> R<Matrix> {
     Ok(m)
 }
 
-/// fon/praat_Sound.cpp y fon/Sound_files.cpp, Paul Boersma y David Weenink.
+/// fon/praat_Sound.cpp (sesamFileRecognizer, bellLabsFileRecognizer, kayFileRecognizer), Paul Boersma y David Weenink.
 pub fn especial(_: &mut crate::contexto::Ctx, f: &str, data: &[u8]) -> R<Option<Box<dyn Data>>> {
-    let (tipo, lee): (&str, fn(&[u8]) -> R<Sound>) =
-        if data.len() >= 512 && f.ends_with(".sdf") { ("Sesam", Sound_readFromSesamFile) }
-        else if data.len() >= 16 && data.starts_with(b"SIG\n") { ("Bell Labs sound", Sound_readFromBellLabsFile) }
-        else if data.len() > 12 && data.starts_with(b"FORMDS16") { ("Kay", Sound_readFromKayFile) }
-        else { return Ok(None) };
-    Ok(Some(Box::new(lee(data).context(|| format!("Sound not read from {tipo} file \u{201c}{f}\u{201d}."))?)))
+    let da = |x: R<Sound>, tipo: &str| -> R<Option<Box<dyn Data>>> { Ok(Some(Box::new(x.context(|| format!("Sound not read from {tipo} file \u{201c}{f}\u{201d}."))?))) };
+    // Melder_endsWith_caseAware no distingue mayúsculas.
+    if data.len() >= 512 && f.to_lowercase().ends_with(".sdf") { return da(Sound_readFromSesamFile(data), "Sesam") }
+    if data.len() >= 16 && data.starts_with(b"SIG\n") { return da(Sound_readFromBellLabsFile(data), "Bell Labs sound") }
+    if data.len() > 12 && data.starts_with(b"FORMDS16") { return Sound_readFromAnyKayFile(data, f).map(Some) }
+    Ok(None)
+}
+/// fon/Sound_files.cpp
+const readError: &str = "Error reading bytes from file.";
+/// Sound_readFromAnyKayFile: HEDR o HDR8 dan un Sound y NHDR (nasalidad), una Collection.
+fn Sound_readFromAnyKayFile(data: &[u8], f: &str) -> R<Box<dyn Data>> {
+    (|| -> R<Box<dyn Data>> {
+        let mut r = Cur { d: data, i: 0 };
+        if r.pide(8, readError)? != b"FORMDS16" { return throw("Not a KAY DS-16 file.") }
+        r.pide(4, readError)?;
+        match r.pide(4, readError)? {
+            b"HEDR" | b"HDR8" => Ok(Box::new(Sound_readFromKayFile(data)?) as Box<dyn Data>),
+            b"NHDR" => Ok(Box::new(Sounds_readFromKayNasalityFile(data)?) as Box<dyn Data>),
+            _ => throw("Missing HEDR or HDR8 or NHDR chunk. Please report to paul.boersma@uva.nl."),
+        }
+    })().context(|| format!("Sound not read from Kay file \u{201c}{f}\u{201d}."))
+}
+fn Sounds_readFromKayNasalityFile(data: &[u8]) -> R<praat_objetos::thing::Collection> {
+    const REPORT: &str = "Please report to paul.boersma@uva.nl.";
+    let mut r = Cur { d: data, i: 16 };
+    let size = (r.u32le()? + 1) & !1;
+    if size != 100 { return throw(format!("Unknown chunk size {size}. {REPORT}")) }
+    r.pide(20, readError)?;
+    let (a, b) = (r.i16le()?, r.i16le()?);
+    let mut nc: i64 = if a == -1 || b == -1 { 1 } else { 2 };
+    for _ in 3..=8 { if r.i16le()? != -1 { nc += 1 } }
+    if nc < 2 { return throw(format!("Expecting at least two channels (nasal and oral) instead of {nc}. {REPORT}")) }
+    if nc > 3 { return throw(format!("Expecting at most three channels (nasal, oral and nasalance) instead of {nc}. {REPORT}")) }
+    let mut fs = [0.0; 9];
+    for x in &mut fs[1..] { *x = r.u32le()? as f64 }
+    if fs[2] != fs[1] { return throw(format!("Expecting equal sampling frequencies for channels 1 (nasal) and 2 (oral), but found differing sampling frequencies ({} and {} Hz, respectively). {REPORT}", d(fs[1]), d(fs[2]))) }
+    for c in nc as usize + 1..=8 { if fs[c] != 0.0 { return throw(format!("Sampling frequency of non-existent channel {c} should be 0 but is {} Hz. {REPORT}", d(fs[c]))) } }
+    let mut n = [0i64; 9];
+    for x in &mut n[1..] { *x = r.u32le()? }
+    if n[2] != n[1] { return throw(format!("Expecting equal numbers of samples in channels 1 (nasal) and 2 (oral), but found differing numbers of samples ({} and {}, respectively). {REPORT}", n[1], n[2])) }
+    for c in nc as usize + 1..=8 { if n[c] != 0 { return throw(format!("Sample count of non-existent channel {c} should be 0 but is {}. {REPORT}", n[c])) } }
+    let mut me = praat_objetos::thing::Collection::default();
+    for c in 1..=nc as usize {
+        Kay_buscaSD(&mut r)?;
+        r.u32le()?;
+        let mut you = Sound_createSimple(1, n[c] as f64 / fs[c], fs[c])?;
+        // Los canales que no tienen las muestras del primero (la nasalancia) van en centésimas.
+        let divisor = if n[c] == n[1] { 32768.0 } else { 100.0 };
+        for i in 1..=n[c] as usize { you.z[(1, i)] = r.i16le()? as f64 / divisor }
+        you.thing_mut().name = Some(match c { 1 => "_nasal", 2 => "_oral", _ => "_nasalance" }.into());
+        me.items.push(Box::new(you));
+    }
+    Ok(me)
+}
+/// Los trozos que hay delante de un «SD», que se saltan.
+fn Kay_buscaSD(r: &mut Cur) -> R<()> {
+    loop {
+        let id = r.pide(4, readError)?;
+        if id.starts_with(b"SD") { return Ok(()) }
+        let k = (r.u32le()? + 1) & !1;
+        Melder_casual(&format!("Chunk {} {} {} {} {k}", id[0] as i8, id[1] as i8, id[2] as i8, id[3] as i8));
+        // fseek más allá del final: el error sale en la lectura siguiente.
+        r.i = r.i.saturating_add(k as usize).min(r.d.len());
+    }
 }
 fn Sound_readFromSesamFile(data: &[u8]) -> R<Sound> {
     let mut r = Cur { d: data, i: 0 };
@@ -280,16 +344,10 @@ fn Sound_readFromBellLabsFile(data: &[u8]) -> R<Sound> {
     Ok(m)
 }
 fn Sound_readFromKayFile(data: &[u8]) -> R<Sound> {
-    const READ: &str = "Error reading bytes from file.";
-    let mut r = Cur { d: data, i: 12 };
-    match r.pide(4, READ)? {
-        b"HEDR" | b"HDR8" => (),
-        b"NHDR" => return throw("Pendiente de traducir: Sounds_readFromKayNasalityFile."),
-        _ => return throw("Missing HEDR or HDR8 or NHDR chunk. Please report to paul.boersma@uva.nl."),
-    }
+    let mut r = Cur { d: data, i: 16 };
     let size = (r.u32le()? + 1) & !1;
     if size != 32 && size != 44 { return throw(format!("Unknown chunk size {size}. Please report to paul.boersma@uva.nl.")) }
-    r.pide(20, READ)?;
+    r.pide(20, readError)?;
     let (fs, n) = (r.u32le()? as f64, r.u32le()?);
     if fs <= 0.0 || fs > 1e7 || n >= 1000000000 { return throw("Not a correct Kay file.") }
     let (a, b) = (r.i16le()?, r.i16le()?);
@@ -297,13 +355,7 @@ fn Sound_readFromKayFile(data: &[u8]) -> R<Sound> {
     if size == 44 { for _ in 3..=8 { if r.i16le()? != -1 { nc += 1; } } }
     let mut m = Sound_createSimple(nc, n as f64 / fs, fs)?;
     for c in 1..=nc as usize {
-        loop {
-            let id = r.pide(4, READ)?;
-            if id.starts_with(b"SD") { break }
-            let k = (r.u32le()? + 1) & !1;
-            Melder_casual(&format!("Chunk {} {} {} {} {k}", id[0], id[1], id[2], id[3]));
-            r.pide(k as usize, READ)?;
-        }
+        Kay_buscaSD(&mut r)?;
         let size = r.u32le()?;
         let residual = size - n * 2;
         if residual == -2 || residual == 2 {

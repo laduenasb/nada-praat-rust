@@ -6,12 +6,14 @@ use praat_objetos::clases::*;
 use praat_voz::{textgrid, Propiedad, Sesion, CATALOGO};
 
 fn motor(me: &SpeechSynthesizer) -> R<praat_voz::SpeechSynthesizer> {
-    fn busca(v: &'static [Propiedad], n: &Option<String>, que: &str, code: &str) -> R<&'static Propiedad> {
-        v.iter().find(|p| p.nombre == s(n)).map_or_else(|| throw(format!("Cannot find {que}{}\".", s(n))).context(|| format!("SpeechSynthesizer: Cannot find {code} code.")), Ok)
-    }
+    // SpeechSynthesizer_getLanguageCode, getPhonemeSetCode y getVoiceCode. El de la voz empieza con «: » en la fuente.
+    let nombre = messageName(me);
+    let busca = |v: &'static [Propiedad], n: &Option<String>, que: &str, code: &str| -> R<&'static Propiedad> {
+        v.iter().find(|p| p.nombre == s(n)).map_or_else(|| throw(format!("{que}{}\".", s(n))).context(|| format!("{nombre}: Cannot find {code} code.")), Ok)
+    };
     Ok(praat_voz::SpeechSynthesizer {
-        idioma: busca(&CATALOGO.idiomas, &me.d_languageName, "language \"", "language")?, voz: busca(&CATALOGO.voces, &me.d_voiceName, "voice \"", "voice")?,
-        fonemas: busca(&CATALOGO.idiomas, &me.d_phonemeSetName, "phoneme set \"", "phoneme set")?,
+        idioma: busca(&CATALOGO.idiomas, &me.d_languageName, "Cannot find language \"", "language")?, voz: busca(&CATALOGO.voces, &me.d_voiceName, ": Cannot find voice \"", "voice")?,
+        fonemas: busca(&CATALOGO.idiomas, &me.d_phonemeSetName, "Cannot find phoneme set \"", "phoneme set")?,
         entrada: me.d_inputTextFormat as i32, cod_entrada: me.d_inputPhonemeCoding as i32, cod_salida: me.d_outputPhonemeCoding as i32, frecuencia: me.d_samplingFrequency,
         pausa: me.d_wordGap, tono: me.d_pitchAdjustment, rango: me.d_pitchRange, velocidad: me.d_wordsPerMinute, estimar: me.d_estimateSpeechRate,
     })
@@ -70,4 +72,20 @@ pub fn SpeechSynthesizer_to_Sound(me: &SpeechSynthesizer, text: &str, con_textgr
         let tabla = if con_tabla { Some(a_tabla(&eventos)?) } else { None };
         Ok((thee, tg, tabla))
     })().context(|| "SpeechSynthesizer: text not converted to Sound.".into())
+}
+
+/// En la fuente las dos tablas no se usan (la traducción estaba por hacer) y el resultado sale vacío; nadie la llama.
+#[allow(dead_code)]
+fn ipa_to_kirshenbaum(_text: &str) -> String {
+    const ipaksymbols: [(char, char); 60] = [
+        ('a', 'a'), ('b', 'b'), ('c', 'c'), ('d', 'd'), ('e', 'e'), ('f', 'f'), ('g', 'g'), ('ɡ', 'g'), ('h', 'h'), ('i', 'i'), ('j', 'j'), ('k', 'k'), ('l', 'l'), ('m', 'm'), ('n', 'n'), ('o', 'o'),
+        ('p', 'p'), ('q', 'q'), ('ɹ', 'r'), ('s', 's'), ('t', 't'), ('u', 'u'), ('v', 'v'), ('w', 'w'), ('x', 'x'), ('y', 'y'), ('z', 'z'), ('ɑ', 'A'), ('β', 'B'), ('ç', 'C'), ('ð', 'D'), ('ɛ', 'E'),
+        ('ɢ', 'G'), ('ħ', 'H'), ('ɪ', 'I'), ('ɩ', 'I'), ('ɟ', 'J'), ('ɫ', 'L'), ('ʟ', 'L'), ('ɬ', 'L'), ('ɱ', 'M'), ('ŋ', 'N'), ('ɔ', 'O'), ('Φ', 'P'), ('ɣ', 'Q'), ('ɚ', 'R'), ('ʀ', 'R'), ('ʃ', 'S'),
+        ('θ', 'T'), ('ʊ', 'U'), ('ɷ', 'U'), ('ʌ', 'V'), ('œ', 'W'), ('χ', 'X'), ('ø', 'Y'), ('ʒ', 'Z'), ('ʔ', '?'), ('ə', '@'), ('æ', '&'), ('ɾ', '*'),
+    ];
+    const ipaksymbols2: [(char, &str); 11] = [
+        ('ʙ', "b"), ('ɓ', "b"), ('ɗ', "d"), ('ʇ', "t"), ('ɬ', "s"), ('ɮ', "z"), ('ʀ', "r"), ('ɾ', "*"), ('ɺ', "*"), ('ʗ', "c"), ('ʖ', "l"),
+    ];
+    let _ = (ipaksymbols, ipaksymbols2);
+    String::new()
 }
