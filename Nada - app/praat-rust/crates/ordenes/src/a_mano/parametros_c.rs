@@ -1,12 +1,76 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Escritura de parámetros de UiForm_info (-1) y UiField_api_header_C (sys/Ui.cpp, Praat 7.0.04).
-use crate::registro::{registro, Campo, Funcion, Tipo};
+use crate::registro::{calculado, registro, Campo, Funcion, Tipo};
+use std::{collections::HashMap, sync::OnceLock};
 use std::fmt::Write;
+
+// UiForm_info conserva la posición de los comentarios entre argumentos.
+fn comentarios(nombre: &str) -> &'static [(usize, &'static str)] {
+    type Indice = HashMap<&'static str, Vec<(usize, &'static str)>>;
+    static TABLA: OnceLock<Indice> = OnceLock::new();
+    TABLA.get_or_init(|| {
+        let mut tabla = Indice::new();
+        let mut funcion = "";
+        let mut posicion = 0;
+        let mut pendiente: Option<&str> = None;
+        for linea in include_str!("../../../ventanas/src/formularios.txt").lines().chain(["F\t"]) {
+            let mut partes = linea.split('\t');
+            let Some(clase @ ("F" | "f")) = partes.next() else { continue };
+            let tipo = partes.next().unwrap_or("");
+            if let Some(texto) = pendiente.take() {
+                let ancho = clase == "f" && matches!(tipo, "TEXT" | "FORMULA" | "INFILE" |
+                    "OUTFILE" | "FOLDER" | "REALMATRIX" | "STRINGARRAY");
+                if !(ancho && texto.ends_with(':')) {
+                    tabla.entry(funcion).or_default().push((posicion, texto));
+                }
+            }
+            if clase == "F" {
+                funcion = tipo;
+                posicion = 0;
+            } else if matches!(tipo, "COMMENT" | "HEADING" | "CAPTION") {
+                pendiente = partes.nth(1);
+            } else {
+                posicion += 1;
+            }
+        }
+        tabla
+    }).get(nombre).map(Vec::as_slice).unwrap_or_default()
+}
+
+fn nombre_c(etiqueta: &str) -> String {
+    let mut letras = etiqueta.chars();
+    let mut nombre = letras.next().map(|x| x.to_lowercase().to_string()).unwrap_or_default();
+    let mut mayuscula = false;
+    for letra in letras {
+        match letra {
+            '(' => break,
+            '\'' => (),
+            ' ' | '-' => mayuscula = true,
+            '*' => nombre.push_str("Star"),
+            _ if mayuscula => {
+                nombre.extend(letra.to_uppercase());
+                mayuscula = false;
+            }
+            _ => nombre.push(letra),
+        }
+    }
+    nombre
+}
 
 pub(super) fn parametros(f: &Funcion) -> String {
     use Tipo::*;
     let mut salida = String::new();
-    for (i, campo) in f.campos.iter().enumerate() {
+    let mut notas = comentarios(&f.nombre).iter().copied().peekable();
+    for i in 0..=f.campos.len() {
+        while let Some((_, texto)) = notas.next_if(|(pos, _)| *pos == i) {
+            let valor = if let Some(expr) = texto.strip_prefix('=') {
+                calculado(expr)
+            } else {
+                crate::registro::deshaz(texto)
+            };
+            let _ = writeln!(salida, "\t/* {valor} */");
+        }
+        let Some(campo) = f.campos.get(i) else { break };
         let tipo_c = match campo.tipo {
             Real | RealOrUndefined | Nonnegative | Positive => "double ",
             Integer | Natural0 | Natural1 | Channel => "int64_t ",
@@ -19,6 +83,11 @@ pub(super) fn parametros(f: &Funcion) -> String {
         } else {
             &campo.variable
         };
+        let suplente;
+        let variable = if variable.is_empty() {
+            suplente = nombre_c(&campo.etiqueta);
+            &suplente
+        } else { variable };
         let coma = if i + 1 == f.campos.len() { "" } else { "," };
         let _ = write!(salida, "\t{tipo_c}{variable}{coma}");
         match campo.tipo {
@@ -30,8 +99,13 @@ pub(super) fn parametros(f: &Funcion) -> String {
             }
             Choice => opciones(&mut salida, campo),
             List | RealMatrix | StringArray => {}
-            _ if !campo.omision.is_empty() && !campo.omision.starts_with('=') => {
-                ejemplo(&mut salida, campo, tipo_c == "const char *");
+            _ if !campo.omision.is_empty() => {
+                let valor = match campo.omision.strip_prefix('=') {
+                    Some(expr) if expr == "defaultGlob" || expr.starts_with("U\"\" stringize") => calculado(expr),
+                    Some(_) => String::new(),
+                    None => campo.omision.clone(),
+                };
+                if !valor.is_empty() { ejemplo(&mut salida, campo, tipo_c == "const char *", &valor); }
             }
             _ => {}
         }
@@ -40,12 +114,12 @@ pub(super) fn parametros(f: &Funcion) -> String {
     salida
 }
 
-fn ejemplo(salida: &mut String, campo: &Campo, texto: bool) {
+fn ejemplo(salida: &mut String, campo: &Campo, texto: bool, ejemplo: &str) {
     let unidades = campo.etiqueta.split_once('(').map_or("", |(_, resto)| {
         resto.split_once(')').map_or(resto, |(unidades, _)| unidades)
     });
     let intervalo = unidades.contains('-');
-    let (mut valor, mut comentario) = (campo.omision.as_str(), "");
+    let (mut valor, mut comentario) = (ejemplo, "");
     if !unidades.is_empty() {
         if let Some(indice) = valor.find('(') {
             let mut prefijo = valor[..indice].char_indices();

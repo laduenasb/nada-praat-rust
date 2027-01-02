@@ -51,14 +51,14 @@ pub fn registro() -> &'static Registro {
     static R: OnceLock<Registro> = OnceLock::new();
     R.get_or_init(lee)
 }
-fn lee() -> Registro {
-    let mut r = Registro::default();
-    let deshaz = |s: &str| {
+pub(crate) fn deshaz(s: &str) -> String {
         if !s.contains('\\') { return s.to_string(); }
         let (mut t, mut c) = (String::new(), s.chars());
         while let Some(k) = c.next() { t.push(if k == '\\' { match c.next() { Some('n') => '\n', Some('t') => '\t', Some(k) => k, None => '\\' } } else { k }) }
         t
-    };
+}
+fn lee() -> Registro {
+    let mut r = Registro::default();
     let quiza = |s: &str| if s == "\\N" { None } else { Some(deshaz(s)) };
     let (mut f, mut e) = (String::new(), String::new());
     for l in include_str!("registro.txt").lines() {
@@ -111,4 +111,23 @@ fn lee() -> Registro {
             vec![(1, "MME".into(), false), (2, "MME via PortAudio".into(), false)];
     }
     r
+}
+
+/// Los valores que en la fuente se calculan al hacer el formulario.
+pub fn calculado(e: &str) -> String {
+    let e = e.trim();
+    let hilos = || std::thread::available_parallelism().map_or(1, |n| n.get()) / 2;
+    let casa = || { let mut h = std::env::var("USERPROFILE").unwrap_or_default(); if !h.ends_with('\\') { h.push('\\') } h }; // en Windows, sin el *.wav
+    if let Some(s) = e.strip_prefix("( U\"") { return s.trim_end_matches("\" )").into(); }
+    match e {
+        "VadDefaults :: speechThreshold" => "0.5", "VadDefaults :: minNonSpeechDuration" => "0.1", "VadDefaults :: minSpeechDuration" => "0.25", "VadDefaults :: speechPad" => "0.0",
+        "VadDefaults :: nonSpeechLabel" | "DiarizationDefaults :: nonSpeechLabel" => "", "VadDefaults :: speechLabel" | "DiarizationDefaults :: speechLabel" => "speech",
+        "DiarizationDefaults :: maxNumSpeakers" => "2", "DiarizationDefaults :: clusterThreshold" => "0.7", "DiarizationDefaults :: segmentationStep" => "0.1",
+        "DiarizationDefaults :: allowOverlap" | "TranscriptionDefaults :: includeWords" | "TranscriptionDefaults :: useVad" => "1", "TranscriptionDefaults :: includeDiarization" => "0",
+        "U\"\" stringize ( kMelderAudio_outputSilenceBefore_DEFAULT )" => "0.0", "U\"\" stringize ( kMelderAudio_outputSilenceAfter_DEFAULT )" => "0.1",
+        "defaultGlob" => return casa(),
+        _ if e.contains("DiarizationDefaults :: n_threads") || e.contains("TranscriptionDefaults :: n_threads") => return format!("(“auto” is {} on this computer)", hilos()),
+        _ if e.contains("MelderFile_peekPath ( & file )") => return format!("to {}\\Praat\\Tracing.txt.", std::env::var("APPDATA").unwrap_or_default()),
+        _ => panic!("valor sin traducir: {e}"),
+    }.into()
 }

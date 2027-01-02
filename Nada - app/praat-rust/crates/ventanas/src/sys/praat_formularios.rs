@@ -40,24 +40,7 @@ pub fn formularios() -> Vec<&'static str> { let mut v: Vec<_> = TODOS.with(|t| t
 pub fn praat_formularioDe(funcion: &str) -> UiForm { HECHOS.with(|h| h.borrow().get(funcion).copied()).unwrap_or_default() }
 pub(crate) fn olvida_formularios() { HECHOS.with(|h| h.borrow_mut().clear()); PEDIDAS.with(|p| p.borrow_mut().clear()) }
 
-/// Los valores que en la fuente se calculan al hacer el formulario.
-fn calculado(e: &str) -> String {
-    let e = e.trim();
-    let hilos = || std::thread::available_parallelism().map_or(1, |n| n.get()) / 2;
-    let casa = || { let mut h = std::env::var("USERPROFILE").unwrap_or_default(); if !h.ends_with('\\') { h.push('\\') } h }; // en Windows, sin el *.wav
-    if let Some(s) = e.strip_prefix("( U\"") { return s.trim_end_matches("\" )").into(); }
-    match e {
-        "VadDefaults :: speechThreshold" => "0.5", "VadDefaults :: minNonSpeechDuration" => "0.1", "VadDefaults :: minSpeechDuration" => "0.25", "VadDefaults :: speechPad" => "0.0",
-        "VadDefaults :: nonSpeechLabel" | "DiarizationDefaults :: nonSpeechLabel" => "", "VadDefaults :: speechLabel" | "DiarizationDefaults :: speechLabel" => "speech",
-        "DiarizationDefaults :: maxNumSpeakers" => "2", "DiarizationDefaults :: clusterThreshold" => "0.7", "DiarizationDefaults :: segmentationStep" => "0.1",
-        "DiarizationDefaults :: allowOverlap" | "TranscriptionDefaults :: includeWords" | "TranscriptionDefaults :: useVad" => "1", "TranscriptionDefaults :: includeDiarization" => "0",
-        "U\"\" stringize ( kMelderAudio_outputSilenceBefore_DEFAULT )" => "0.0", "U\"\" stringize ( kMelderAudio_outputSilenceAfter_DEFAULT )" => "0.1",
-        "defaultGlob" => return casa(),
-        _ if e.contains("DiarizationDefaults :: n_threads") || e.contains("TranscriptionDefaults :: n_threads") => return format!("(“auto” is {} on this computer)", hilos()),
-        _ if e.contains("MelderFile_peekPath ( & file )") => return format!("to {}\\Praat\\Tracing.txt.", std::env::var("APPDATA").unwrap_or_default()),
-        _ => panic!("valor sin traducir: {e}"),
-    }.into()
-}
+use praat_ordenes::registro::calculado;
 /// `{ U"a" , U"b" }`
 fn textosDeC(e: &str) -> Vec<String> { e.split('"').skip(1).step_by(2).map(|s| texto(s).unwrap_or_default()).collect() }
 /// `autoMAT ( { { 1 , 2 } , { 3 , - 4 } } )`
