@@ -56,6 +56,7 @@ fn GetSystemMetrics_(i: i32) -> i32 {
     unsafe { GetSystemMetrics(i) }
 }
 pub fn apunta(t: &mut Tabla) {
+    t.insert("INFO_praat_library_createC", super::biblioteca_c::crear);
     // dwtools/praat_David_init.cpp:2215. Acción oculta de Eigen y Discriminant.
     t.insert("WARNING__Eigen_drawEigenvalues_scree", |c| {
         c.p.Melder_warning("The command \"Draw eigenvalues (scree)...\" has been removed.\n To get a scree plot, use \"Draw eigenvalues...\" with the arguments\n 'Fraction of eigenvalues summed' and 'Cumulative' unchecked.");

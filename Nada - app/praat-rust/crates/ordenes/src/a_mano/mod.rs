@@ -9,6 +9,8 @@ pub mod dw;
 pub mod formulas;
 pub mod gram;
 pub mod memoria;
+mod biblioteca_c;
+mod parametros_c;
 pub mod mfc;
 pub mod klattgrid;
 pub mod tiempo;

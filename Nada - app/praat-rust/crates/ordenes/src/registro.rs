@@ -7,6 +7,7 @@ use std::{collections::HashMap, sync::OnceLock};
 pub enum Tipo { Real, RealOrUndefined, Nonnegative, Positive, Integer, Natural0, Natural1, Word, Sentence, Colour, Channel, Text, Formula, Infile, Outfile, Folder,
     RealVector, PositiveVector, IntegerVector, Natural0Vector, Natural1Vector, RealMatrix, StringArray, Boolean, Choice, List }
 pub struct Campo {
+    pub etiqueta: String,
     pub tipo: Tipo, pub variable: String, pub nombre: String, pub omision: String,
     /// Opciones de CHOICE y OPTIONMENU.
     pub opciones: Vec<String>,
@@ -79,6 +80,7 @@ fn lee() -> Registro {
                 let extra = c.get(5).copied().unwrap_or("");
                 let en = t.contains("_ENUM");
                 r.funciones.get_mut(&f).expect("campo sin función").campos.push(Campo {
+                    etiqueta: deshaz(c[3]),
                     tipo, variable: c[2].into(), nombre: nombre_de_campo(&deshaz(c[3])), omision: deshaz(c[4]), opciones: vec![], opciones_de: if tipo == List { Some(extra.into()) } else { None },
                     enumeracion: en.then(|| extra.into()), resta: if tipo == Choice && !en && extra != "1" { 1 } else { 0 }, fuera_de_lista: t == "LISTNUMSTR", texto: t.ends_with("STR"),
                 });
