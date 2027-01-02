@@ -1,6 +1,37 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 use praat_audio::flac::{Error, Metadata, StreamDecoder, StreamEncoder};
 
+#[test]
+fn format_boundaries() {
+    use praat_audio::flac::{sample_rate_is_valid, sample_rate_is_subset, blocksize_is_subset};
+    assert!(sample_rate_is_valid(1_048_575));
+    assert!(!sample_rate_is_valid(1_048_576));
+    for rate in [0, 65535, 65536, 65540, 655350, 655360] {
+        let ok = matches!(rate, 0 | 65535 | 65540 | 655350);
+        assert_eq!(sample_rate_is_subset(rate), ok);
+        assert_eq!(StreamEncoder::new(1, rate, 16).is_some(), ok && rate != 0);
+    }
+    assert!(blocksize_is_subset(4608, 48000));
+    assert!(!blocksize_is_subset(4609, 48000));
+    assert!(blocksize_is_subset(16384, 48001));
+    assert!(!blocksize_is_subset(16385, 48001));
+}
+
+#[test]
+fn seekpoints_keep_placeholders_and_compact_duplicates() {
+    use praat_audio::flac::{seektable_is_legal, seektable_sort, SeekPoint};
+    let point = |sample_number| SeekPoint { sample_number, stream_offset: 78, frame_samples: 16 };
+    let mut points = [u64::MAX, 4096, 0, 4096, u64::MAX, 1 << 50].map(point);
+    assert!(!seektable_is_legal(&points));
+    assert!(!seektable_is_legal(&[point(0), point(0)]));
+    assert_eq!(seektable_sort(&mut points), 5);
+    assert!(seektable_is_legal(&points));
+    assert_eq!(points[..5], [0, 4096, 1 << 50, u64::MAX, u64::MAX].map(point));
+    assert_eq!(points[5], SeekPoint { sample_number: u64::MAX, stream_offset: 0, frame_samples: 0 });
+    assert_eq!(seektable_sort(&mut []), 0);
+    assert!(seektable_is_legal(&[]));
+}
+
 fn encode(bits: usize, channels: usize) -> Vec<u8> {
     let mut encoder = StreamEncoder::new(channels, 44100, bits).unwrap();
     let samples: Vec<_> = (0..4103 * channels).map(|i| i as i32 % 229 - 117).collect();

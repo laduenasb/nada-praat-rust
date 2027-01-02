@@ -32,11 +32,35 @@
 //! external/flac/flac_stream_decoder.c, read_metadata_* sobre bloques acotados.
 use super::{Error::{BadMetadata, Eof}, Result, StreamDecoder, StreamInfo};
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Clone, Copy)]
 pub struct SeekPoint {
     pub sample_number: u64,
     pub stream_offset: u64,
     pub frame_samples: u16,
+}
+
+// external/flac/flac_format.c, FLAC__format_seektable_is_legal.
+pub fn seektable_is_legal(points: &[SeekPoint]) -> bool {
+    points.len() <= 0xff_ffff / 18 && points.windows(2).all(|pair| {
+        pair[1].sample_number == u64::MAX || pair[1].sample_number > pair[0].sample_number
+    })
+}
+
+/// FLAC__format_seektable_sort. Mantiene las reservas existentes y devuelve
+/// el tamaño sin duplicados, antes de rellenar las posiciones libres.
+pub fn seektable_sort(points: &mut [SeekPoint]) -> usize {
+    points.sort_unstable_by_key(|p| p.sample_number);
+    let mut used = 0;
+    for i in 0..points.len() {
+        let sample = points[i].sample_number;
+        if sample != u64::MAX && used > 0 && points[used - 1].sample_number == sample {
+            continue;
+        }
+        points[used] = points[i];
+        used += 1;
+    }
+    points[used..].fill(SeekPoint { sample_number: u64::MAX, stream_offset: 0, frame_samples: 0 });
+    used
 }
 
 #[derive(Debug)]

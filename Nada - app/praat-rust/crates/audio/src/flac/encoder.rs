@@ -171,7 +171,8 @@ pub struct StreamEncoder {
 impl StreamEncoder {
     pub fn new(channels: usize, rate: u32, bps: usize) -> Option<Self> {
         if !(1..=8).contains(&channels) || !matches!(bps, 8|12|16|20|24|32)
-            || rate == 0 || rate >= 655360 || (rate >= 65536 && rate%10 != 0) {
+            || rate == 0 || !super::sample_rate_is_subset(rate)
+            || !super::blocksize_is_subset(BLOCK as u32, rate) {
             return None;
         }
         let info = StreamInfo {

@@ -35,7 +35,18 @@ mod crc;
 mod fixed;
 mod lpc;
 mod metadata;
-pub use metadata::{CueTrack, Metadata, SeekPoint};
+pub use metadata::{seektable_is_legal, seektable_sort, CueTrack, Metadata, SeekPoint};
+
+// external/flac/flac_format.c, FLAC__format_*.
+pub fn sample_rate_is_valid(rate: u32) -> bool { rate <= 1_048_575 }
+
+pub fn blocksize_is_subset(block: u32, rate: u32) -> bool {
+    block <= 16384 && (rate > 48000 || block <= 4608)
+}
+
+pub fn sample_rate_is_subset(rate: u32) -> bool {
+    sample_rate_is_valid(rate) && rate < 655360 && (rate < 65536 || rate % 10 == 0)
+}
 use bitreader::Bits;
 use Error::*;
 type Result<T> = std::result::Result<T, Error>;
