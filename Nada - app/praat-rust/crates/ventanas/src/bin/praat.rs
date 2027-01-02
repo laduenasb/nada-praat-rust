@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Abre las ventanas de Praat (main/main_Praat.cpp). Copyright (C) 1992-2026 Paul Boersma. Lo escrito en la ventana Info sale por la consola,
 //! no se leen argumentos y al salir no se guarda nada: ver PENDIENTE.md.
+#[global_allocator]
+static ALLOC: praat_melder::alloc::MelderAlloc = praat_melder::alloc::MelderAlloc;
+
 #[cfg(windows)]
 fn main() {
     use praat_ventanas::*;

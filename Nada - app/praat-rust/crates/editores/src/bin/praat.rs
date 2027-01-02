@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Abre las ventanas de Praat (main/main_Praat.cpp). Copyright (C) 1992-2026 Paul Boersma. Con los editores; lo escrito en la ventana Info sale también por la consola,
 //! preferencias sólo con --pref-dir y sin --no-pref-files. Ver PENDIENTE.md.
+#[global_allocator]
+static ALLOC: praat_melder::alloc::MelderAlloc = praat_melder::alloc::MelderAlloc;
+
 #[cfg(windows)]
 fn main() {
     use praat_editores::*;

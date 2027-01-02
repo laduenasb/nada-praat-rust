@@ -17,12 +17,19 @@ pub fn apunta(t: &mut Tabla) {
         });
         let menus = big_integer(c.h.menus.borrow().len() as i64);
         let acciones = big_integer(c.h.acciones.borrow().len() as i64);
+        let historial = match praat_melder::alloc::history() {
+            Some(h) => format!(
+                "Memory history of this session (Rust global allocator):\n   Total created: {} ({} bytes)\n   Total deleted: {}\n   Reallocations: {} moving, {} in situ\n\nHistory of all sessions is unavailable in this edition.\n",
+                big_integer(h.created), big_integer(h.bytes), big_integer(h.deleted),
+                big_integer(h.moving), big_integer(h.in_situ),
+            ),
+            None => "Allocation counts and sizes, memory history of this session,\nand history of all sessions are unavailable in this edition.\n".to_owned(),
+        };
         c.informa(&format!(
             "Memory use by Praat:\n\n\
              Currently in use:\n\
              \x20  Things: {cosas} (objects in list: {objetos})\n{widgets}\n\
-             Allocation counts and sizes, memory history of this session,\n\
-             and history of all sessions are unavailable in this edition.\n\n\
+             {historial}\n\
              Number of fixed menu commands: {menus}\n\
              Number of dynamic menu commands: {acciones}\n"
         ));
