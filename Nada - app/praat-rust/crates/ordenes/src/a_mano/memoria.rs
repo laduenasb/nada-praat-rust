@@ -17,14 +17,21 @@ pub fn apunta(t: &mut Tabla) {
         });
         let menus = big_integer(c.h.menus.borrow().len() as i64);
         let acciones = big_integer(c.h.acciones.borrow().len() as i64);
-        let historial = match praat_melder::alloc::history() {
+        let mut historial = match praat_melder::alloc::history() {
             Some(h) => format!(
-                "Memory history of this session (Rust global allocator):\n   Total created: {} ({} bytes)\n   Total deleted: {}\n   Reallocations: {} moving, {} in situ\n\nHistory of all sessions is unavailable in this edition.\n",
+                "Memory history of this session (Rust global allocator):\n   Total created: {} ({} bytes)\n   Total deleted: {}\n   Reallocations: {} moving, {} in situ\n",
                 big_integer(h.created), big_integer(h.bytes), big_integer(h.deleted),
                 big_integer(h.moving), big_integer(h.in_situ),
             ),
             None => "Allocation counts and sizes, memory history of this session,\nand history of all sessions are unavailable in this edition.\n".to_owned(),
         };
+        if let (Some(stats), Some(h)) = (crate::estadisticas::statistics(), praat_melder::alloc::history()) {
+            historial.push_str(&format!(
+                "\nHistory of all sessions from {} until today:\n   Sessions: {} interactive, {} batch\n   Total memory use: {} bytes\n",
+                stats.dateOfFirstSession, big_integer(stats.interactiveSessions),
+                big_integer(stats.batchSessions), big_integer((stats.memory as i64).saturating_add(h.bytes)),
+            ));
+        }
         c.informa(&format!(
             "Memory use by Praat:\n\n\
              Currently in use:\n\

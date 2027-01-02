@@ -6,6 +6,7 @@ pub use praat_interprete::x87;
 pub mod a_mano;
 pub mod alg;
 pub mod anfitrion;
+pub mod estadisticas;
 pub mod archivos;
 pub mod corpus;
 pub mod otros_lectores;

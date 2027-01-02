@@ -5,6 +5,7 @@
 use crate::{ajustes_audio, pon_salida, SoundRecorder_getBufferSizePref_MB, SoundRecorder_setBufferSizePref_MB};
 use praat_graficos::Font;
 use praat_melder::ftoa::{atof, atoi, double};
+use praat_ordenes::estadisticas::{self, Statistics};
 use praat_ordenes::fon::{LongSound_getBufferSizePref_seconds, LongSound_setBufferSizePref_seconds};
 use std::{cell::RefCell, collections::BTreeMap, fs, io::{self, Write}, path::{Path, PathBuf}, rc::Rc};
 use praat_ventanas::{AJUSTES_POSTSCRIPT, cjkFontStyle, pon_cjkFontStyle, praat_picture_estado,
@@ -118,6 +119,12 @@ fn guarda(ruta: &Path) -> io::Result<()> {
         }
     }
     entradas.extend(valores());
+    if let Some(stats) = estadisticas::statistics() {
+        entradas.insert("PraatShell.batchSessions", stats.batchSessions.to_string());
+        entradas.insert("PraatShell.interactiveSessions", stats.interactiveSessions.to_string());
+        entradas.insert("PraatShell.memory", double(stats.memory));
+        entradas.insert("PraatShell.dateOfFirstSession", stats.dateOfFirstSession);
+    }
     let out: String = entradas.into_iter().map(|(k,v)| format!("{k}: {v}\r\n")).collect();
     guarda_texto(ruta, &out)
 }
@@ -129,6 +136,13 @@ fn guarda_texto(ruta: &Path, out: &str) -> io::Result<()> {
 }
 
 pub fn instala(args: &[String]) -> io::Result<()> {
+    let mut stats = Statistics::default();
+    let resultado = carga(args, &mut stats);
+    estadisticas::praat_statistics_prefsChanged(stats, false);
+    resultado
+}
+
+fn carga(args: &[String], stats: &mut Statistics) -> io::Result<()> {
     let Some(dir) = args.iter().filter_map(|a| a.strip_prefix("--pref-dir=")).last() else { return Ok(()) };
     let dir = fs::canonicalize(dir)?;
     if !dir.is_dir() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "Se esperaba una carpeta")); }
@@ -139,6 +153,10 @@ pub fn instala(args: &[String]) -> io::Result<()> {
     for linea in lee(&ruta)?.lines() {
         let Some((k, v)) = linea.split_once(": ") else { break };
         match k {
+            "PraatShell.batchSessions" => stats.batchSessions = atoi(v),
+            "PraatShell.interactiveSessions" => stats.interactiveSessions = atoi(v),
+            "PraatShell.memory" => stats.memory = atof(v),
+            "PraatShell.dateOfFirstSession" => stats.dateOfFirstSession = v.to_owned(),
             "Picture.font" => font = match v {
                 "Helvetica" | "helvetica" => Font::Helvetica,
                 "Courier" | "courier" => Font::Courier,
@@ -154,6 +172,7 @@ pub fn instala(args: &[String]) -> io::Result<()> {
     ARCHIVOS.set(true);
     pon_salida(Some(Rc::new(move |codigo| {
         if codigo == 0 {
+            estadisticas::praat_statistics_exit();
             if let Err(e) = guarda(&ruta) { eprintln!("Preferences.txt: {e}"); }
             if let Err(e) = guarda_botones(&dir.join("Buttons.txt")) { eprintln!("Buttons.txt: {e}"); }
         }

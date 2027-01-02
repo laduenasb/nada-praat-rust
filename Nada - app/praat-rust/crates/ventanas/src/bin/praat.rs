@@ -16,6 +16,7 @@ fn main() {
         Conector::new(|s| { let mut o = std::io::stdout(); let _ = match s { Some(s) => o.write_all(s.as_bytes()), None => o.flush() }; }).instala();
         praat_init(false);
         praat_uvafon_init();
+        praat_ordenes::estadisticas::praat_statistics_prefsChanged(Default::default(), false);
         praat_run(|| ());
         GuiMainLoop()
     }).expect("sin hilo").join();
