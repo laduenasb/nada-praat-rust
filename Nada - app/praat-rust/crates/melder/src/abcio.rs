@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! melder/abcio.cpp: lectura de texto (texget) y lectura y escritura binaria (binget, binput).
+use crate::aviso::Melder_warning;
 use crate::error::{throw, Context, MelderError, R};
 use crate::ftoa::{atof, atoi};
 use crate::readtext::{is_space, MelderReadText};
@@ -147,11 +148,16 @@ impl MelderReadText {
     pub fn i8(&mut self) -> R<i64> { self.ranged(-128, 127, "-128 .. +127", "small ") }
     pub fn i16(&mut self) -> R<i64> { self.ranged(-32768, 32767, "-32768 .. +32767", "short ") }
     pub fn i32(&mut self) -> R<i64> { self.ranged(i32::MIN as i64, i32::MAX as i64, "-2147483648 .. +2147483647", "") }
-    pub fn u8(&mut self) -> R<i64> {
+    pub fn u8(&mut self) -> R<i64> { Ok(self.ranged_unsigned(255, "small ")? as i64) }
+    fn ranged_unsigned(&mut self, max: u64, kind: &str) -> R<u64> {
         self.get_unsigned()
-            .and_then(|x| if x > 255 { throw(format!("Value ({x}) out of range (0 .. 255).")) } else { Ok(x as i64) })
-            .context(|| "Unsigned small integer not read from text file.".into())
+            .and_then(|x| if x > max { throw(format!("Value ({x}) out of range (0 .. {max}).")) } else { Ok(x) })
+            .context(|| format!("Unsigned {kind}integer not read from text file."))
     }
+    /// texgetu16.
+    pub fn u16(&mut self) -> R<u16> { Ok(self.ranged_unsigned(u16::MAX as u64, "short ")? as u16) }
+    /// texgetu32.
+    pub fn u32(&mut self) -> R<u32> { Ok(self.ranged_unsigned(u32::MAX as u64, "")? as u32) }
     pub fn real(&mut self) -> R<f64> { self.get_real() }
     pub fn complex(&mut self) -> R<(f64, f64)> { self.get_complex() }
     pub fn eb(&mut self) -> R<bool> { self.enumerated(|s| two(s, "false", "true")).map(|x| x == 1) }
@@ -201,7 +207,79 @@ impl<'a> BinIn<'a> {
         let x = f64::from_be_bytes(self.bytes("eight bytes.", "Floating-point number not read from 8 bytes in binary file.")?);
         Ok(if x.is_finite() { x } else { f64::NAN })
     }
-    pub fn complex(&mut self) -> R<(f64, f64)> { Ok((self.r64()?, self.r64()?)) }
+    /// bingetc128.
+    pub fn complex(&mut self) -> R<(f64, f64)> {
+        (|| Ok((self.r64()?, self.r64()?)))().context(|| "Complex number not read from 16 bytes in binary file.".into())
+    }
+    /// bingetc64.
+    pub fn c64(&mut self) -> R<(f64, f64)> {
+        (|| Ok((self.r32()?, self.r32()?)))().context(|| "Complex number not read from 8 bytes in binary file.".into())
+    }
+    const S2: &'static str = "Signed integer not read from 2 bytes in binary file.";
+    const U2: &'static str = "Unsigned integer not read from 2 bytes in binary file.";
+    const S3: &'static str = "Signed integer not read from 3 bytes in binary file.";
+    const S4: &'static str = "Signed integer not read from 4 bytes in binary file.";
+    const U4: &'static str = "Unsigned integer not read from 4 bytes in binary file.";
+    /// bingeti16LE. En Windows el orden bajo-alto es el nativo, y el mensaje de fin de archivo nombra el tipo.
+    pub fn i16le(&mut self) -> R<i64> { Ok(i16::from_le_bytes(self.bytes("a signed 16-bit integer.", Self::S2)?) as i64) }
+    /// bingetu16LE.
+    pub fn u16le(&mut self) -> R<u16> { Ok(u16::from_le_bytes(self.bytes("an unsigned 16-bit integer.", Self::U2)?)) }
+    /// bingeti24.
+    pub fn i24(&mut self) -> R<i64> {
+        let [a, b, c] = self.bytes("three bytes.", Self::S3)?;
+        Ok((i32::from_be_bytes([a, b, c, 0]) >> 8) as i64)
+    }
+    /// bingeti24LE.
+    pub fn i24le(&mut self) -> R<i64> {
+        let [a, b, c] = self.bytes("three bytes.", Self::S3)?;
+        Ok((i32::from_be_bytes([c, b, a, 0]) >> 8) as i64)
+    }
+    /// bingeti32LE.
+    pub fn i32le(&mut self) -> R<i64> { Ok(i32::from_le_bytes(self.bytes("a signed 32-bit integer.", Self::S4)?) as i64) }
+    /// bingetu32LE.
+    pub fn u32le(&mut self) -> R<u32> { Ok(u32::from_le_bytes(self.bytes("an unsigned 32-bit integer.", Self::U4)?)) }
+    /// bingetr32LE. En Windows se lee el `float` tal cual: los infinitos y los NaN se conservan.
+    pub fn r32le(&mut self) -> R<f64> {
+        Ok(f32::from_le_bytes(self.bytes("a 32-bit floating-point number.", "Floating-point number not read from 4 bytes in binary file.")?) as f64)
+    }
+    /// bingetr64LE. Como `r32le`, sin convertir los no finitos.
+    pub fn r64le(&mut self) -> R<f64> {
+        Ok(f64::from_le_bytes(self.bytes("a 64-bit floating-point number.", "Floating-point number not read from 8 bytes in binary file.")?))
+    }
+    /// bingetr80: coma flotante extendida de 80 bits, byte alto primero.
+    pub fn r80(&mut self) -> R<f64> {
+        let b: [u8; 10] = self.bytes("ten bytes.", "Floating-point number not read from 10 bytes in binary file.")?;
+        let exponent = ((b[0] as i32 & 0x7f) << 8) | b[1] as i32;
+        let high = u32::from_be_bytes([b[2], b[3], b[4], b[5]]);
+        let low = u32::from_be_bytes([b[6], b[7], b[8], b[9]]);
+        let x = if exponent == 0 && high == 0 && low == 0 {
+            0.0
+        } else if exponent == 0x7fff {
+            return Ok(f64::NAN);
+        } else {
+            ldexp(high as f64, exponent - 16383 - 31) + ldexp(low as f64, exponent - 16383 - 63)
+        };
+        Ok(if b[0] & 0x80 != 0 { -x } else { x })
+    }
+    /// bingete16.
+    pub fn e16(&mut self, min: i32, max: i32, kind: &str) -> R<i32> {
+        let error = "Enumerated value not read from 2 bytes in binary file.";
+        let x = i16::from_be_bytes(self.bytes("two bytes.", error)?) as i32;
+        if x < min || x > max { return throw(format!("{x} is not a value of enumerated type \"{kind}\".\n{error}")); }
+        Ok(x)
+    }
+    /// bingets8, bingets16 y bingets32: los bytes tal cual, precedidos de su número.
+    fn narrow(&mut self, length: R<u32>) -> R<Option<String>> {
+        length.and_then(|n| {
+            let Some(bytes) = self.data.get(self.position..).and_then(|rest| rest.get(..n as usize)) else {
+                return throw(format!("Reached end of file while trying to read {n} one-byte characters."));
+            };
+            self.position += n as usize;
+            Ok(Some(bytes.iter().take_while(|&&b| b != 0).map(|&b| char::from(b)).collect()))
+        }).context(|| "Text not read from a binary file.".into())
+    }
+    pub fn s16(&mut self) -> R<Option<String>> { let n = self.u16().map(u32::from); self.narrow(n) }
+    pub fn s32(&mut self) -> R<Option<String>> { let n = self.u32(); self.narrow(n) }
     fn text(&mut self, length: usize, utf16: bool) -> R<Option<String>> {
         let read = |me: &mut Self| -> R<String> {
             let mut out = String::new();
@@ -221,15 +299,22 @@ impl<'a> BinIn<'a> {
         };
         read(self).map(Some).context(|| "Text not read from a binary file.".into())
     }
-    pub fn s8(&mut self) -> R<Option<String>> { let n = self.u8()? as usize; self.text(n, false) }
+    pub fn s8(&mut self) -> R<Option<String>> { let n = self.u8().map(|n| n as u32); self.narrow(n) }
+    // Un fin de archivo en el número de caracteres también lleva «Text not read…».
     pub fn w8(&mut self) -> R<Option<String>> {
-        match self.u8()? as usize { 0xff => { let n = self.u8()? as usize; self.text(n, true) } n => self.text(n, false) }
+        let n = (|| Ok(match self.u8()? { 0xff => (self.u8()? as usize, true), n => (n as usize, false) }))();
+        let (n, utf16) = n.context(|| "Text not read from a binary file.".into())?;
+        self.text(n, utf16)
     }
     pub fn w16(&mut self) -> R<Option<String>> {
-        match self.u16()? { 0xffff => { let n = self.u16()? as usize; self.text(n, true) } n => self.text(n as usize, false) }
+        let n = (|| Ok(match self.u16()? { 0xffff => (self.u16()? as usize, true), n => (n as usize, false) }))();
+        let (n, utf16) = n.context(|| "Text not read from a binary file.".into())?;
+        self.text(n, utf16)
     }
     pub fn w32(&mut self) -> R<Option<String>> {
-        match self.u32()? { 0xffff_ffff => { let n = self.u32()? as usize; self.text(n, true) } n => self.text(n as usize, false) }
+        let n = (|| Ok(match self.u32()? { 0xffff_ffff => (self.u32()? as usize, true), n => (n as usize, false) }))();
+        let (n, utf16) = n.context(|| "Text not read from a binary file.".into())?;
+        self.text(n, utf16)
     }
 }
 
@@ -258,11 +343,67 @@ impl BinOut {
     pub fn r32(&mut self, x: f64) { self.data.extend(r32_bits(x).to_be_bytes()); }
     /// En Windows se escriben los 8 bytes tal cual, invertidos.
     pub fn r64(&mut self, x: f64) { self.data.extend(x.to_be_bytes()); }
+    /// binputc128.
     pub fn complex(&mut self, z: (f64, f64)) { self.r64(z.0); self.r64(z.1); }
+    /// binputc64.
+    pub fn c64(&mut self, z: (f64, f64)) { self.r32(z.0); self.r32(z.1); }
+    /// binputu16, binputu32 y binpute16: se trunca a las cifras bajas.
+    pub fn u16(&mut self, x: u16) { self.data.extend(x.to_be_bytes()); }
+    pub fn u32(&mut self, x: u32) { self.data.extend(x.to_be_bytes()); }
+    pub fn i16le(&mut self, x: i64) { self.data.extend((x as i16).to_le_bytes()); }
+    pub fn u16le(&mut self, x: u16) { self.data.extend(x.to_le_bytes()); }
+    pub fn i24(&mut self, x: i64) { self.data.extend(&(x as i32).to_be_bytes()[1..]); }
+    pub fn i24le(&mut self, x: i64) { self.data.extend(&(x as i32).to_le_bytes()[..3]); }
+    pub fn i32le(&mut self, x: i64) { self.data.extend((x as i32).to_le_bytes()); }
+    pub fn u32le(&mut self, x: u32) { self.data.extend(x.to_le_bytes()); }
+    /// binputr32LE: en Windows es la conversión `(float) x`, que redondea (a diferencia de `r32`).
+    pub fn r32le(&mut self, x: f64) { self.data.extend((x as f32).to_le_bytes()); }
+    pub fn r64le(&mut self, x: f64) { self.data.extend(x.to_le_bytes()); }
+    /// binputr80.
+    pub fn r80(&mut self, x: f64) {
+        let sign = if x < 0.0 { 0x8000 } else { 0 };
+        let x = x.abs();
+        let (mut exponent, mut high, mut low) = (0i32, 0u32, 0u32);
+        if x != 0.0 {
+            if !x.is_finite() {
+                exponent = sign | 0x7fff;
+            } else {
+                let (mut mantissa, e) = frexp(x);
+                exponent = e + 16382;
+                if exponent < 0 { mantissa = ldexp(mantissa, exponent); exponent = 0; }
+                exponent |= sign;
+                mantissa = ldexp(mantissa, 32);
+                high = mantissa.floor() as u32;
+                low = ldexp(mantissa - mantissa.floor(), 32).floor() as u32;
+            }
+        } else {
+            // Praat escribe diez ceros: el signo no llega a los bytes.
+        }
+        self.data.extend([(exponent >> 8) as u8, exponent as u8]);
+        self.data.extend(high.to_be_bytes());
+        self.data.extend(low.to_be_bytes());
+    }
+    /// binputs8, binputs16 y binputs32 (texto de un byte por carácter).
+    fn narrow(&mut self, s: Option<&[u8]>, limit: usize, width: usize, shown: &str) {
+        let s = s.unwrap_or_default();
+        let s = &s[..s.iter().position(|&b| b == 0).unwrap_or(s.len())];
+        if s.len() > limit { Melder_warning(&format!("Text of {} characters truncated to {shown} characters.", s.len())); }
+        let n = s.len().min(limit);
+        self.data.extend(&(n as u32).to_be_bytes()[4 - width..]);
+        self.data.extend(&s[..n]);
+    }
+    pub fn s8(&mut self, s: Option<&[u8]>) { self.narrow(s, 0xff, 1, "255"); }
+    pub fn s16(&mut self, s: Option<&[u8]>) { self.narrow(s, 0xffff, 2, "65535"); }
+    pub fn s32(&mut self, s: Option<&[u8]>) { self.narrow(s, 0xffff_ffff, 4, "4,294,967,295"); }
     fn text(&mut self, s: &Option<String>, limit: usize, width: usize) {
         let s = s.as_deref().unwrap_or("");
         let ascii = s.is_ascii();
-        let length = s.chars().count().min(limit - 1);
+        let mut length = s.chars().count();
+        if length > limit - 1 {
+            let shown = match width { 1 => "254", 2 => "65534", _ => "4,294,967,294" };
+            Melder_warning(&format!("Text of {length} characters truncated to {shown} characters."));
+            length = limit - 1;
+        }
         let mut size = |n: usize| self.data.extend(&(n as u32).to_be_bytes()[4 - width..]);
         if !ascii { size(limit); }
         size(length);
@@ -273,6 +414,18 @@ impl BinOut {
     pub fn w8(&mut self, s: &Option<String>) { self.text(s, 0xff, 1); }
     pub fn w16(&mut self, s: &Option<String>) { self.text(s, 0xffff, 2); }
     pub fn w32(&mut self, s: &Option<String>) { self.text(s, 0xffff_ffff, 4); }
+}
+/// `ldexp` de C.
+fn ldexp(mut x: f64, mut exponent: i32) -> f64 {
+    while exponent > 1000 { x *= 2f64.powi(1000); exponent -= 1000; }
+    while exponent < -1000 { x *= 2f64.powi(-1000); exponent += 1000; }
+    x * 2f64.powi(exponent)
+}
+/// `frexp` de C para un positivo finito: mantisa en [0,5, 1) y exponente.
+fn frexp(x: f64) -> (f64, i32) {
+    let (x, extra) = if x < f64::MIN_POSITIVE { (x * 2f64.powi(64), -64) } else { (x, 0) };
+    let bits = x.to_bits();
+    (f64::from_bits(bits & 0x000f_ffff_ffff_ffff | 1022 << 52), (bits >> 52) as i32 - 1022 + extra)
 }
 fn r32_bits(x: f64) -> u32 {
     let sign = if x < 0.0 { 1u32 << 31 } else { 0 };
@@ -309,5 +462,45 @@ mod tests {
         assert_eq!(i.w16().unwrap().unwrap(), "añ𝄞");
         assert_eq!(i.w16().unwrap().unwrap(), "ab");
         assert!(i.u8().is_err());
+    }
+    #[test]
+    fn todos_los_anchos() {
+        let mut b = BinOut::default();
+        b.i16le(-2); b.u16le(0xabcd); b.i24(-8388608); b.i24le(8388607); b.i32le(i32::MIN as i64); b.u32le(u32::MAX);
+        b.u16(0xfffe); b.u32(0x01020304); b.r32le(0.1); b.r64le(f64::INFINITY); b.c64((1.5, -2.0)); b.complex((3.0, -4.0));
+        b.s8(Some(b"ab")); b.s16(None); b.s32(Some(b"xyz\0q"));
+        assert_eq!(b.data[..4], [0xfe, 0xff, 0xcd, 0xab]);
+        assert_eq!(b.data[4..10], [0x80, 0, 0, 0xff, 0xff, 0x7f]);
+        let mut i = BinIn::new(&b.data);
+        assert_eq!((i.i16le().unwrap(), i.u16le().unwrap(), i.i24().unwrap(), i.i24le().unwrap()), (-2, 0xabcd, -8388608, 8388607));
+        assert_eq!((i.i32le().unwrap(), i.u32le().unwrap(), i.u16().unwrap(), i.u32().unwrap()), (i32::MIN as i64, u32::MAX, 0xfffe, 0x01020304));
+        assert_eq!(i.r32le().unwrap(), 0.1f32 as f64);   // redondeado, no truncado
+        assert_eq!(i.r64le().unwrap(), f64::INFINITY);
+        assert_eq!((i.c64().unwrap(), i.complex().unwrap()), ((1.5, -2.0), (3.0, -4.0)));
+        assert_eq!((i.s8().unwrap().unwrap(), i.s16().unwrap().unwrap(), i.s32().unwrap().unwrap()), ("ab".into(), String::new(), "xyz".into()));
+        assert_eq!(i.e16(0, 1, "k").unwrap_err().0, "Reached end of file while trying to read two bytes.\nEnumerated value not read from 2 bytes in binary file.");
+        assert_eq!(BinIn::new(&[0, 5]).e16(0, 1, "k").unwrap_err().0, "5 is not a value of enumerated type \"k\".\nEnumerated value not read from 2 bytes in binary file.");
+        assert_eq!(BinIn::new(&[3, b'a']).s8().unwrap_err().0, "Reached end of file while trying to read 3 one-byte characters.\nText not read from a binary file.");
+    }
+    #[test]
+    fn ochenta_bits() {
+        let mut b = BinOut::default();
+        b.r80(44100.0);
+        assert_eq!(b.data, [0x40, 0x0e, 0xac, 0x44, 0, 0, 0, 0, 0, 0]);
+        for x in [0.0, 1.0, -0.1, 1e300, -1e-310, f64::MAX, f64::MIN_POSITIVE] {
+            let mut b = BinOut::default();
+            b.r80(x);
+            assert_eq!(BinIn::new(&b.data).r80().unwrap(), x);
+        }
+        let mut b = BinOut::default();
+        b.r80(f64::NEG_INFINITY);
+        assert_eq!(b.data[..2], [0xff, 0xff]);
+        assert!(BinIn::new(&b.data).r80().unwrap().is_nan());
+    }
+    #[test]
+    fn sin_signo_de_texto() {
+        assert_eq!(MelderReadText::from_text("65535").u16().unwrap(), 65535);
+        assert_eq!(MelderReadText::from_text("4294967296").u32().unwrap_err().0, "Value (4294967296) out of range (0 .. 4294967295).\nUnsigned integer not read from text file.");
+        assert_eq!(MelderReadText::from_text("256").u8().unwrap_err().0, "Value (256) out of range (0 .. 255).\nUnsigned small integer not read from text file.");
     }
 }

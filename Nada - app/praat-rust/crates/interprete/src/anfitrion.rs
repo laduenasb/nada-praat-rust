@@ -75,9 +75,17 @@ pub trait Anfitrion {
     // Las que siguen solo se llaman después de comprobar la confianza.
     fn prueba_a_escribir(&self, f: &str, anexa: bool) -> bool { std::fs::OpenOptions::new().create(true).write(!anexa).append(anexa).truncate(!anexa).open(en_disco(f)).is_ok() }
     fn borra_archivo(&self, f: &str) -> R<()> { let _ = std::fs::remove_file(en_disco(f)); Ok(()) }
+    /// MelderFile_moveAndOrRename: como `_wrename`, no pisa un archivo que ya exista.
     fn mueve_archivo(&self, a: &str, b: &str) -> R<()> {
-        std::fs::rename(en_disco(a), en_disco(b)).or_else(|e| throw(format!("{}\nCould not rename “{a}” to “{b}”.", match e.raw_os_error() {
-            Some(5) => "A folder in one of the paths doesn’t allow reading and/or writing access.".into(), Some(2 | 3) => "A folder or file in the path does not exist.".into(), e => format!("Unknown error {}.", e.unwrap_or(0)),
+        renombra(&en_disco(a), &en_disco(b)).or_else(|e| throw(format!("{}\nCould not rename “{a}” to “{b}”.", match e {
+            // De error de Windows a errno, como _dosmaperr de la biblioteca de C; lo que no está en su tabla es EINVAL.
+            5 | 16 | 19..=36 | 65 | 82 | 83 | 108 | 132 | 158 | 167 => "A folder in one of the paths doesn’t allow reading and/or writing access.".into(),
+            2 | 3 | 15 | 18 | 53 | 67 | 161 | 206 => "A folder or file in the path does not exist.".into(),
+            112 => "Folder cannot be extended.".into(),
+            80 | 183 => "Unknown error 17.".into(),
+            17 => "Unknown error 18.".into(),
+            145 => "Unknown error 41.".into(),
+            _ => String::from("Invalid path (recursive? dots?)."),
         })))
     }
     fn crea_carpeta(&self, f: &str) -> R<()> { if std::fs::create_dir(en_disco(f)).is_ok() || self.carpeta_existe(f) { Ok(()) } else { throw(format!("Cannot create folder “{f}”.")) } }
@@ -143,6 +151,21 @@ pub fn en_disco(f: &str) -> String {
     }
     f.to_string()
 }
+/// `MoveFileW`; el error es el de Windows.
+fn renombra(a: &str, b: &str) -> Result<(), i32> {
+    #[cfg(windows)]
+    {
+        #[link(name = "kernel32")]
+        extern "system" { fn MoveFileW(de: *const u16, a: *const u16) -> i32; }
+        let ancho = |s: &str| s.encode_utf16().chain([0]).collect::<Vec<_>>();
+        let (a, b) = (ancho(a), ancho(b));
+        // SAFETY: las dos cadenas acaban en cero y viven durante la llamada.
+        if unsafe { MoveFileW(a.as_ptr(), b.as_ptr()) } != 0 { return Ok(()); }
+        Err(std::io::Error::last_os_error().raw_os_error().unwrap_or(0))
+    }
+    #[cfg(not(windows))]
+    std::fs::rename(a, b).map_err(|e| e.raw_os_error().unwrap_or(0))
+}
 /// Comillas de Praat para un argumento: `\"` por comilla y doble barra ante comilla o al final.
 fn entrecomilla(a: &str) -> String {
     let (c, mut r) = (a.chars().collect::<Vec<_>>(), String::from("\""));
@@ -193,6 +216,21 @@ mod pruebas {
         assert_eq!(std::fs::read(f).unwrap(), [0xff, 0xfe, b'a', 0]);
         Mudo.borra_archivo(f).unwrap();
         assert!(!Mudo.archivo_legible(f));
+    }
+    #[test]
+    fn renombrar_no_pisa() {
+        let d = std::env::temp_dir();
+        let [a, b] = ["a", "b"].map(|x| d.join(format!("nada-mueve-{}-{x}", std::process::id())).to_string_lossy().into_owned());
+        std::fs::write(&a, "a").unwrap();
+        std::fs::write(&b, "b").unwrap();
+        assert_eq!(Mudo.mueve_archivo(&a, &b).unwrap_err().0, format!("Unknown error 17.\nCould not rename “{a}” to “{b}”."));
+        assert_eq!(std::fs::read(&b).unwrap(), b"b");
+        std::fs::remove_file(&b).unwrap();
+        Mudo.mueve_archivo(&a, &b).unwrap();
+        assert_eq!(std::fs::read(&b).unwrap(), b"a");
+        assert!(Mudo.mueve_archivo(&a, &b).unwrap_err().0.starts_with("A folder or file in the path does not exist.\n"));
+        assert!(Mudo.mueve_archivo(&b, &format!("{a}?")).unwrap_err().0.starts_with("Invalid path (recursive? dots?).\n"));
+        std::fs::remove_file(&b).unwrap();
     }
     #[test]
     fn comillas_como_praat() { assert_eq!(entrecomilla(r#"a\b "c\"#), r#""a\b \"c\\""#); }

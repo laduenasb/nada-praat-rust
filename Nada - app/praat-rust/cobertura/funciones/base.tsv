@@ -1,0 +1,565 @@
+archivo	función	estado	dónde	nota
+melder/abcio.cpp	getComplex	equivale	melder/src/abcio.rs::MelderReadText::get_complex	
+melder/abcio.cpp	getEnum	equivale	melder/src/abcio.rs::MelderReadText::enumerated	
+melder/abcio.cpp	peekString	equivale	melder/src/abcio.rs::MelderReadText::string	
+melder/abcio.cpp	texgeti8	equivale	melder/src/abcio.rs::MelderReadText::i8	
+melder/abcio.cpp	texgeti16	equivale	melder/src/abcio.rs::MelderReadText::i16	
+melder/abcio.cpp	texgeti32	equivale	melder/src/abcio.rs::MelderReadText::i32	
+melder/abcio.cpp	texgetinteger	equivale	melder/src/abcio.rs::MelderReadText::i32	
+melder/abcio.cpp	texgetu8	equivale	melder/src/abcio.rs::MelderReadText::u8	
+melder/abcio.cpp	texgete8	equivale	melder/src/abcio.rs::MelderReadText::enumerated	
+melder/abcio.cpp	texgete16	equivale	melder/src/abcio.rs::MelderReadText::enumerated	
+melder/abcio.cpp	texgeteb	equivale	melder/src/abcio.rs::MelderReadText::eb	
+melder/abcio.cpp	texgeteq	equivale	melder/src/abcio.rs::MelderReadText::eq	
+melder/abcio.cpp	texgetex	equivale	melder/src/abcio.rs::MelderReadText::ex	
+melder/abcio.cpp	texgetw16	equivale	melder/src/abcio.rs::MelderReadText::string	
+melder/abcio.cpp	texgetw32	equivale	melder/src/abcio.rs::MelderReadText::string	
+melder/abcio.cpp	texgetr32	equivale	melder/src/abcio.rs::MelderReadText::real	
+melder/abcio.cpp	texgetr64	equivale	melder/src/abcio.rs::MelderReadText::real	
+melder/abcio.cpp	texgetr80	equivale	melder/src/abcio.rs::MelderReadText::real	
+melder/abcio.cpp	texgetc64	equivale	melder/src/abcio.rs::MelderReadText::complex	
+melder/abcio.cpp	texgetc128	equivale	melder/src/abcio.rs::MelderReadText::complex	
+melder/abcio.cpp	texgetu16	traducida	melder/src/abcio.rs::MelderReadText::u16	
+melder/abcio.cpp	texgetu32	traducida	melder/src/abcio.rs::MelderReadText::u32	
+melder/abcio.cpp	texindent	equivale	melder/src/writefile.rs::TextOut::intro	
+melder/abcio.cpp	texputintro	equivale	melder/src/writefile.rs::TextOut::intro	
+melder/abcio.cpp	texexdent	equivale	melder/src/writefile.rs::TextOut::exdent	
+melder/abcio.cpp	texresetindent	equivale	melder/src/writefile.rs::TextOut::new	TextOut nuevo empieza sin sangría
+melder/abcio.cpp	texputi8	equivale	melder/src/writefile.rs::TextOut::integer	
+melder/abcio.cpp	texputi16	equivale	melder/src/writefile.rs::TextOut::integer	
+melder/abcio.cpp	texputi32	equivale	melder/src/writefile.rs::TextOut::integer	
+melder/abcio.cpp	texputinteger	equivale	melder/src/writefile.rs::TextOut::integer	
+melder/abcio.cpp	texputu8	equivale	melder/src/writefile.rs::TextOut::integer	
+melder/abcio.cpp	texputu16	equivale	melder/src/writefile.rs::TextOut::integer	
+melder/abcio.cpp	texputu32	equivale	melder/src/writefile.rs::TextOut::integer	
+melder/abcio.cpp	texputr32	equivale	melder/src/writefile.rs::TextOut::r32	
+melder/abcio.cpp	texputr64	equivale	melder/src/writefile.rs::TextOut::r64	
+melder/abcio.cpp	texputc64	equivale	melder/src/writefile.rs::TextOut::complex	
+melder/abcio.cpp	texputc128	equivale	melder/src/writefile.rs::TextOut::complex	
+melder/abcio.cpp	texpute8	equivale	melder/src/writefile.rs::TextOut::enumerated	
+melder/abcio.cpp	texpute16	equivale	melder/src/writefile.rs::TextOut::enumerated	
+melder/abcio.cpp	texputeb	equivale	melder/src/writefile.rs::TextOut::eb	
+melder/abcio.cpp	texputeq	equivale	melder/src/writefile.rs::TextOut::eq	
+melder/abcio.cpp	texputex	equivale	melder/src/writefile.rs::TextOut::ex	
+melder/abcio.cpp	texputs8	equivale	melder/src/writefile.rs::TextOut::string	
+melder/abcio.cpp	texputs16	equivale	melder/src/writefile.rs::TextOut::string	
+melder/abcio.cpp	texputs32	equivale	melder/src/writefile.rs::TextOut::string	
+melder/abcio.cpp	texputw16	equivale	melder/src/writefile.rs::TextOut::string	
+melder/abcio.cpp	texputw32	equivale	melder/src/writefile.rs::TextOut::string	
+melder/abcio.cpp	readError	equivale	melder/src/abcio.rs::BinIn::bytes	
+melder/abcio.cpp	writeError	equivale	melder/src/abcio.rs::BinOut	Se escribe en memoria; no hay fallo de escritura por campo
+melder/abcio.cpp	bingetu8	equivale	melder/src/abcio.rs::BinIn::u8	
+melder/abcio.cpp	bingeti8	equivale	melder/src/abcio.rs::BinIn::i8	
+melder/abcio.cpp	bingetbool8	equivale	melder/src/abcio.rs::BinIn::bool8	
+melder/abcio.cpp	bingete8	equivale	melder/src/abcio.rs::BinIn::e8	
+melder/abcio.cpp	bingeti16	equivale	melder/src/abcio.rs::BinIn::i16	
+melder/abcio.cpp	bingetinteger16BE	equivale	melder/src/abcio.rs::BinIn::i16	
+melder/abcio.cpp	bingetu16	equivale	melder/src/abcio.rs::BinIn::u16	
+melder/abcio.cpp	bingeti32	equivale	melder/src/abcio.rs::BinIn::i32	
+melder/abcio.cpp	bingetinteger32BE	equivale	melder/src/abcio.rs::BinIn::i32	
+melder/abcio.cpp	bingetu32	equivale	melder/src/abcio.rs::BinIn::u32	
+melder/abcio.cpp	bingetr32	equivale	melder/src/abcio.rs::BinIn::r32	
+melder/abcio.cpp	bingetr64	equivale	melder/src/abcio.rs::BinIn::r64	
+melder/abcio.cpp	bingetc128	equivale	melder/src/abcio.rs::BinIn::complex	
+melder/abcio.cpp	bingets8	equivale	melder/src/abcio.rs::BinIn::s8	
+melder/abcio.cpp	bingetw8	equivale	melder/src/abcio.rs::BinIn::w8	
+melder/abcio.cpp	bingetw16	equivale	melder/src/abcio.rs::BinIn::w16	
+melder/abcio.cpp	bingetw32	equivale	melder/src/abcio.rs::BinIn::w32	
+melder/abcio.cpp	bingeti16LE	traducida	melder/src/abcio.rs::BinIn::i16le	
+melder/abcio.cpp	bingetu16LE	traducida	melder/src/abcio.rs::BinIn::u16le	
+melder/abcio.cpp	bingete16	traducida	melder/src/abcio.rs::BinIn::e16	
+melder/abcio.cpp	bingeti24	traducida	melder/src/abcio.rs::BinIn::i24	
+melder/abcio.cpp	bingeti24LE	traducida	melder/src/abcio.rs::BinIn::i24le	
+melder/abcio.cpp	bingeti32LE	traducida	melder/src/abcio.rs::BinIn::i32le	
+melder/abcio.cpp	bingetu32LE	traducida	melder/src/abcio.rs::BinIn::u32le	
+melder/abcio.cpp	bingetr32LE	traducida	melder/src/abcio.rs::BinIn::r32le	
+melder/abcio.cpp	bingetr64LE	traducida	melder/src/abcio.rs::BinIn::r64le	
+melder/abcio.cpp	bingetr80	traducida	melder/src/abcio.rs::BinIn::r80	
+melder/abcio.cpp	bingetc64	traducida	melder/src/abcio.rs::BinIn::c64	
+melder/abcio.cpp	bingets16	traducida	melder/src/abcio.rs::BinIn::s16	
+melder/abcio.cpp	bingets32	traducida	melder/src/abcio.rs::BinIn::s32	
+melder/abcio.cpp	binputu8	equivale	melder/src/abcio.rs::BinOut::u8	
+melder/abcio.cpp	binputi8	equivale	melder/src/abcio.rs::BinOut::u8	
+melder/abcio.cpp	binputbool8	equivale	melder/src/abcio.rs::BinOut::bool8	
+melder/abcio.cpp	binpute8	equivale	melder/src/abcio.rs::BinOut::u8	
+melder/abcio.cpp	binputi16	equivale	melder/src/abcio.rs::BinOut::i16	
+melder/abcio.cpp	binputinteger16BE	equivale	melder/src/abcio.rs::BinOut::integer16	
+melder/abcio.cpp	binputi32	equivale	melder/src/abcio.rs::BinOut::i32	
+melder/abcio.cpp	binputinteger32BE	equivale	melder/src/abcio.rs::BinOut::integer32	
+melder/abcio.cpp	binputr64	equivale	melder/src/abcio.rs::BinOut::r64	
+melder/abcio.cpp	binputc128	equivale	melder/src/abcio.rs::BinOut::complex	
+melder/abcio.cpp	binputw8	equivale	melder/src/abcio.rs::BinOut::w8	
+melder/abcio.cpp	binputw16	equivale	melder/src/abcio.rs::BinOut::w16	
+melder/abcio.cpp	binputw32	equivale	melder/src/abcio.rs::BinOut::w32	
+melder/abcio.cpp	binpututf16	equivale	melder/src/abcio.rs::BinOut::text	
+melder/abcio.cpp	binputr32	equivale	melder/src/abcio.rs::BinOut::r32	
+melder/abcio.cpp	binputi16LE	traducida	melder/src/abcio.rs::BinOut::i16le	
+melder/abcio.cpp	binputu16	traducida	melder/src/abcio.rs::BinOut::u16	
+melder/abcio.cpp	binputu16LE	traducida	melder/src/abcio.rs::BinOut::u16le	
+melder/abcio.cpp	binpute16	traducida	melder/src/abcio.rs::BinOut::i16	
+melder/abcio.cpp	binputi24	traducida	melder/src/abcio.rs::BinOut::i24	
+melder/abcio.cpp	binputi24LE	traducida	melder/src/abcio.rs::BinOut::i24le	
+melder/abcio.cpp	binputi32LE	traducida	melder/src/abcio.rs::BinOut::i32le	
+melder/abcio.cpp	binputu32	traducida	melder/src/abcio.rs::BinOut::u32	
+melder/abcio.cpp	binputu32LE	traducida	melder/src/abcio.rs::BinOut::u32le	
+melder/abcio.cpp	binputr32LE	traducida	melder/src/abcio.rs::BinOut::r32le	
+melder/abcio.cpp	binputr64LE	traducida	melder/src/abcio.rs::BinOut::r64le	
+melder/abcio.cpp	binputr80	traducida	melder/src/abcio.rs::BinOut::r80	
+melder/abcio.cpp	binputc64	traducida	melder/src/abcio.rs::BinOut::c64	
+melder/abcio.cpp	binputs8	traducida	melder/src/abcio.rs::BinOut::s8	
+melder/abcio.cpp	binputs16	traducida	melder/src/abcio.rs::BinOut::s16	
+melder/abcio.cpp	binputs32	traducida	melder/src/abcio.rs::BinOut::s32	
+melder/melder_files.cpp	Melder_rememberShellDirectory	equivale	interprete/src/lib.rs::Praat::new	campo shellDirectory, fijado al arrancar
+melder/melder_files.cpp	Melder_getShellDirectory	equivale	interprete/src/lib.rs::Praat::new	campo shellDirectory, fijado al arrancar
+melder/melder_files.cpp	Melder_8bitFileRepresentationToStr32_inplace	plataforma		dentro de #if defined (UNIX)
+melder/melder_files.cpp	Melder_pathToFolder	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	Melder_pathToFile	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFile_peekPath	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFolder_peekPath	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFile_copy	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFolder_copy	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFile_equal	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFolder_equal	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFile_setToNull	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFile_isNull	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFolder_setToNull	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFolder_isNull	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFolder_isDesktop	equivale	interprete/src/lib.rs::Praat::relativePathToFile	La ruta es un String: sin structMelderFile
+melder/melder_files.cpp	MelderFile_peekPath8	equivale	interprete/src/anfitrion.rs::en_disco	
+melder/melder_files.cpp	MelderFolder_peekPath8	equivale	interprete/src/anfitrion.rs::en_disco	
+melder/melder_files.cpp	Melder_relativePathToFile	equivale	interprete/src/lib.rs::Praat::relativa	
+melder/melder_files.cpp	Melder_relativePathToFolder	equivale	interprete/src/lib.rs::Praat::relativePathToFolder	
+melder/melder_files.cpp	Melder_getHomeDir	equivale	interprete/src/lib.rs::directorio_personal	añadido HOMEDRIVE+HOMEPATH
+melder/melder_files.cpp	Melder_preferencesFolder	equivale	interprete/src/interprete.rs::carpeta_de_preferencias	usa APPDATA o PRAAT_PREFERENCIAS
+melder/melder_files.cpp	Melder_preferencesFolder7	equivale	interprete/src/interprete.rs::carpeta_de_preferencias	usa APPDATA o PRAAT_PREFERENCIAS
+melder/melder_files.cpp	Melder_getTempDir	equivale	interprete/src/interprete.rs::Interpreter_createFromEnvironment	En Windows no hace nada: temporaryDirectory$ queda como la personal
+melder/melder_files.cpp	Melder_fopen	equivale	interprete/src/anfitrion.rs::no_abre	Mensaje y pistas; apertura con std::fs
+melder/melder_files.cpp	Melder_fclose	equivale	interprete/src/anfitrion.rs::Anfitrion::escribe_bytes	std::fs cierra solo; no hay error al cerrar
+melder/melder_files.cpp	MelderFolder_exists	equivale	interprete/src/anfitrion.rs::Anfitrion::carpeta_existe	
+melder/melder_files.cpp	MelderFile_readable	equivale	interprete/src/anfitrion.rs::Anfitrion::archivo_legible	
+melder/melder_files.cpp	Melder_tryToWriteFile	equivale	interprete/src/anfitrion.rs::Anfitrion::prueba_a_escribir	
+melder/melder_files.cpp	Melder_tryToAppendFile	equivale	interprete/src/anfitrion.rs::Anfitrion::prueba_a_escribir	
+melder/melder_files.cpp	MelderFile_delete	equivale	interprete/src/anfitrion.rs::Anfitrion::borra_archivo	
+melder/melder_files.cpp	MelderFile_moveAndOrRename	equivale	interprete/src/anfitrion.rs::Anfitrion::mueve_archivo	corregido: pisaba el destino; prueba renombrar_no_pisa
+melder/melder_files.cpp	MelderFolder_messageName	equivale	interprete/src/lib.rs::Praat::relativePathToFile	se escribe “ruta” en cada mensaje
+melder/melder_files.cpp	Melder_getCurrentFolder	equivale	interprete/src/lib.rs::Praat::pon_carpeta	campo carpeta
+melder/melder_files.cpp	Melder_peekWorkingDirectory	equivale	interprete/src/lib.rs::Praat::pon_carpeta	campo carpeta
+melder/melder_files.cpp	Melder_setCurrentFolder	equivale	interprete/src/lib.rs::Praat::pon_carpeta	
+melder/melder_files.cpp	MelderFile_setDefaultDir	equivale	interprete/src/lib.rs::carpeta_de	con Praat::en_carpeta
+melder/melder_files.cpp	Melder_createDirectory	equivale	interprete/src/anfitrion.rs::Anfitrion::crea_carpeta	
+melder/melder_files.cpp	MelderFolder_create	equivale	interprete/src/anfitrion.rs::Anfitrion::crea_carpeta	
+melder/melder_files.cpp	Melder_createFolder	equivale	interprete/src/anfitrion.rs::Anfitrion::crea_carpeta	
+melder/melder_files.cpp	fread_multi	equivale	interprete/src/anfitrion.rs::Anfitrion::lee_archivo	std::fs::read
+melder/melder_files.cpp	Melder_fwrite32to8	equivale	interprete/src/anfitrion.rs::Anfitrion::escribe_texto	String ya es UTF-8
+melder/melder_files.cpp	MelderFile_writeText_i	equivale	melder/src/writefile.rs::TextOut::into_bytes	y Anfitrion::escribe_texto
+melder/melder_files.cpp	MelderFile_writeText_e	equivale	melder/src/writefile.rs::TextOut::into_bytes	y Anfitrion::escribe_texto
+melder/melder_files.cpp	MelderFile_appendText_e	equivale	interprete/src/anfitrion.rs::Anfitrion::anexa_texto	
+melder/melder_files.cpp	MelderFile_getParentFolder	equivale	interprete/src/lib.rs::carpeta_de	C:\x da C:\; los casos UNC no se han comparado
+melder/melder_files.cpp	MelderFile_name	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
+melder/melder_files.cpp	MelderFolder_name	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
+melder/melder_files.cpp	MelderFolder_getParentFolder	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
+melder/melder_files.cpp	MelderFolder_getSubfolder	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
+melder/melder_files.cpp	Melder_getDesktop	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
+melder/melder_files.cpp	Melder_setPreferencesFolder	pendiente		--pref-dir solo llega a editores; la carpeta vieja de Praat 5 no se lee
+melder/melder_files.cpp	Melder_preferencesFolder5	pendiente		--pref-dir solo llega a editores; la carpeta vieja de Praat 5 no se lee
+melder/melder_str32.cpp	Melder8_length	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
+melder/melder_str32.cpp	Melder16_length	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
+melder/melder_str32.cpp	str16cpy	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
+melder/melder_str32.cpp	str32cpy	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
+melder/melder_str32.cpp	str32cat	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
+melder/melder_str32.cpp	stp32cpy	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
+melder/melder_str32.cpp	str32ncpy	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
+melder/MelderString.cpp	MelderString16_free	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_free	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_expand_	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	_private_MelderString_expand	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString16_empty	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_empty	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_ncopy	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_nappend	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString16_appendCharacter	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_appendCharacter	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_get	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_truncate	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
+melder/MelderString.cpp	MelderString_allocationCount	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
+melder/MelderString.cpp	MelderString_deallocationCount	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
+melder/MelderString.cpp	MelderString_allocationSize	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
+melder/MelderString.cpp	MelderString_deallocationSize	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
+melder/melder_alloc.cpp	Melder_allocationCount	equivale	melder/src/alloc.rs::history	
+melder/melder_alloc.cpp	Melder_deallocationCount	equivale	melder/src/alloc.rs::history	
+melder/melder_alloc.cpp	Melder_allocationSize	equivale	melder/src/alloc.rs::history	
+melder/melder_alloc.cpp	Melder_reallocationsInSituCount	equivale	melder/src/alloc.rs::history	
+melder/melder_alloc.cpp	Melder_movingReallocationsCount	equivale	melder/src/alloc.rs::history	
+melder/melder_alloc.cpp	Melder_alloc_init	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
+melder/melder_alloc.cpp	_Melder_free	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
+melder/melder_alloc.cpp	Melder_realloc	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
+melder/melder_alloc.cpp	Melder_dup	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
+melder/melder_alloc.cpp	Melder_ndup	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
+melder/melder_alloc.cpp	_alloc_generic	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
+melder/melder_alloc.cpp	_free_generic	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
+melder/melder_alloc.cpp	_Melder_malloc	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
+melder/melder_alloc.cpp	_Melder_malloc_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
+melder/melder_alloc.cpp	_Melder_calloc	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
+melder/melder_alloc.cpp	_Melder_calloc_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
+melder/melder_alloc.cpp	Melder_dup_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
+melder/melder_alloc.cpp	Melder_realloc_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
+melder/melder_alloc.cpp	MelderArray_allocationCount	pendiente		no se cuentan aparte los vectores
+melder/melder_alloc.cpp	MelderArray_deallocationCount	pendiente		no se cuentan aparte los vectores
+melder/melder_alloc.cpp	MelderArray_cellAllocationCount	pendiente		no se cuentan aparte los vectores
+melder/melder_alloc.cpp	MelderArray_cellDeallocationCount	pendiente		no se cuentan aparte los vectores
+melder/NUM.cpp	NUMsum_longdouble	equivale	numeros/src/num.rs::sum_longdouble	matrices: por_partes
+melder/NUM.cpp	NUMsumOfSquaredDifferences_longdouble	equivale	numeros/src/num.rs::sumOfSquaredDifferences_longdouble	matrices: por_partes
+melder/NUM.cpp	NUMsum2_longdouble	equivale	numeros/src/num.rs::sum2_longdouble	matrices: por_partes
+melder/NUM.cpp	NUMsumAbs_longdouble	equivale	numeros/src/num.rs::sumAbs_longdouble	matrices: por_partes
+melder/NUM.cpp	NUMsumPower_longdouble	equivale	numeros/src/num.rs::sumPower_longdouble	matrices: por_partes
+melder/NUM.cpp	NUMmeanSumsq	equivale	numeros/src/num.rs::meanSumsq	y meanSumsq_MAT
+melder/NUM.cpp	NUMinnerMinusMean_longdouble	equivale	numeros/src/num.rs::NUMcorrelation	dentro de la correlación, su único uso
+melder/NUM.cpp	NUMmin	equivale	numeros/src/num.rs::NUMmin_e	
+melder/NUM.cpp	NUMmin_removeUndefined	equivale	numeros/src/num.rs::sin_indefinidos_e	y extremo_definido; mensajes comparados
+melder/NUM.cpp	NUMmax	equivale	numeros/src/num.rs::NUMmax_e	
+melder/NUM.cpp	NUMmax_removeUndefined	equivale	numeros/src/num.rs::sin_indefinidos_e	y extremo_definido; mensajes comparados
+melder/NUM.cpp	NUMextrema	equivale	numeros/src/num.rs::NUMextrema_e	y _u, _MAT, _INTVEC
+melder/MAT.cpp	mtm_MAT_out	equivale	numeros/src/mat.rs::mtm_MAT	
+melder/MAT.cpp	_mul_forceAllocation_MAT_out	equivale	numeros/src/mat.rs::mul_forceAllocation_MAT	
+melder/MAT.cpp	MATmul_rough_naiveReferenceImplementation	equivale	numeros/src/mat.rs::mul_MAT	en Praat es código muerto (if false)
+melder/MAT.cpp	_mul_fast_MAT_out	equivale	numeros/src/mat.rs::mul_fast_MAT	
+melder/MAT.cpp	outer_MAT_out	equivale	numeros/src/mat.rs::outer_MAT	
+melder/MAT.cpp	power_MAT_out	equivale	numeros/src/mat.rs::power_MAT	
+melder/VEC.cpp	_add_macfast_VEC_out	plataforma		#if defined (macintosh)
+melder/VEC.cpp	mul_VEC_out	equivale	numeros/src/vec.rs::mul_VEC_mv	y mul_VEC_vm
+melder/VEC.cpp	power_VEC_out	equivale	numeros/src/vec.rs::power_VEC	
+melder/VEC.cpp	power_VEC_inout	equivale	numeros/src/vec.rs::power_VEC	
+melder/VEC.cpp	to_INTVEC_out	equivale	numeros/src/vec.rs::to_INTVEC	
+melder/melder_sort.cpp	shuffle_VEC_inout	equivale	numeros/src/sort.rs::shuffle_inout	
+melder/melder_sort.cpp	shuffle_INTVEC_inout	equivale	numeros/src/sort.rs::shuffle_inout	
+melder/melder_sort.cpp	shuffle_STRVEC_inout	equivale	numeros/src/sort.rs::shuffle_inout	
+melder/melder_sort.cpp	sort_INTVEC_inout	equivale	numeros/src/sort.rs::sort_INTVEC	
+melder/melder_sort.cpp	sort_STRVEC_inout	equivale	numeros/src/sort.rs::sort_STRVEC	
+melder/melder_sort.cpp	sort_numberAware_STRVEC_inout	equivale	numeros/src/sort.rs::sort_numberAware_STRVEC	
+melder/STR.cpp	hex_STR8	equivale	numeros/src/str_.rs::hex_STR	
+melder/STR.cpp	unhex_STR8	equivale	numeros/src/str_.rs::unhex_STR	
+melder/melder_ftoa.cpp	Melder8_integer	equivale	melder/src/ftoa.rs::integer	
+melder/melder_ftoa.cpp	Melder8_bigInteger	equivale	melder/src/ftoa.rs::big_integer	
+melder/melder_ftoa.cpp	Melder8_boolean	equivale	melder/src/ftoa.rs::boolean	
+melder/melder_ftoa.cpp	Melder8_double	equivale	melder/src/ftoa.rs::double	
+melder/melder_ftoa.cpp	Melder8_single	equivale	melder/src/ftoa.rs::single	
+melder/melder_ftoa.cpp	Melder8_half	equivale	melder/src/ftoa.rs::half	
+melder/melder_ftoa.cpp	Melder8_fixed	equivale	melder/src/ftoa.rs::fixed	
+melder/melder_ftoa.cpp	Melder8_fixedExponent	equivale	melder/src/ftoa.rs::fixed_exponent	
+melder/melder_ftoa.cpp	Melder8_percent	equivale	melder/src/ftoa.rs::percent	
+melder/melder_ftoa.cpp	Melder8_graphicalPercent	equivale	melder/src/ftoa.rs::graphical_percent	
+melder/melder_ftoa.cpp	Melder_graphicalPercent	equivale	melder/src/ftoa.rs::graphical_percent	
+melder/melder_ftoa.cpp	common_Melder8_percent	equivale	melder/src/ftoa.rs::common_percent	
+melder/melder_ftoa.cpp	Melder8_hexadecimal	equivale	melder/src/ftoa.rs::hexadecimal	
+melder/melder_ftoa.cpp	Melder_hexadecimal	equivale	melder/src/ftoa.rs::hexadecimal	
+melder/melder_ftoa.cpp	Melder8_naturalLogarithm	equivale	melder/src/ftoa.rs::natural_logarithm	
+melder/melder_ftoa.cpp	commmon_Melder_graphicalFloat	equivale	melder/src/ftoa.rs::graphical_float	
+melder/melder_ftoa.cpp	Melder_graphicalSingle	equivale	melder/src/ftoa.rs::graphical_single	
+melder/melder_ftoa.cpp	Melder_graphicalDouble	equivale	melder/src/ftoa.rs::graphical_double	
+melder/melder_ftoa.cpp	Melder_graphicalNaturalLogarithm	equivale	melder/src/ftoa.rs::graphical_natural_logarithm	
+melder/melder_ftoa.cpp	Melder8_double_overtlyReal	equivale	melder/src/ftoa.rs::double_overtly_real	
+melder/melder_ftoa.cpp	Melder_double_overtlyReal	equivale	melder/src/ftoa.rs::double_overtly_real	
+melder/melder_ftoa.cpp	common_snprintf_double	equivale	melder/src/ftoa.rs::shortest	
+melder/melder_ftoa.cpp	common_snprintf_single	equivale	melder/src/ftoa.rs::single	
+melder/melder_ftoa.cpp	common_snprintf_half	equivale	melder/src/ftoa.rs::half	
+melder/melder_ftoa.cpp	Melder8_dcomplex	equivale	melder/src/ftoa.rs::dcomplex	
+melder/melder_ftoa.cpp	Melder_dcomplex	equivale	melder/src/ftoa.rs::dcomplex	
+melder/melder_ftoa.cpp	Melder8_scomplex	equivale	melder/src/ftoa.rs::scomplex	
+melder/melder_ftoa.cpp	Melder_scomplex	equivale	melder/src/ftoa.rs::scomplex	
+melder/melder_ftoa.cpp	Melder8_onoff	traducida	melder/src/ftoa.rs::onoff	sin llamador en Windows salvo aserciones
+melder/melder_ftoa.cpp	Melder_onoff	traducida	melder/src/ftoa.rs::onoff	sin llamador en Windows salvo aserciones
+melder/melder_ftoa.cpp	Melder8_kleenean	traducida	melder/src/ftoa.rs::kleenean	sin llamador en Windows salvo aserciones
+melder/melder_ftoa.cpp	Melder_kleenean	traducida	melder/src/ftoa.rs::kleenean	sin llamador en Windows salvo aserciones
+melder/melder_ftoa.cpp	Melder8_colour	traducida	melder/src/ftoa.rs::colour	sin llamador en Windows salvo aserciones
+melder/melder_ftoa.cpp	Melder8_pointer	pendiente		%p solo sale en trazas de depuración, que no están
+melder/melder_ftoa.cpp	Melder_pointer	pendiente		%p solo sale en trazas de depuración, que no están
+melder/melder_ftoa.cpp	Melder_character	equivale	melder/src/ftoa.rs::integer	char::to_string
+melder/melder_ftoa.cpp	Melder_VEC	equivale	interprete/src/ejecucion.rs::como_texto	
+melder/melder_ftoa.cpp	Melder_MAT	equivale	interprete/src/ejecucion.rs::como_texto	
+melder/melder_ftoa.cpp	Melder_STRVEC	equivale	interprete/src/ejecucion.rs::como_texto	
+melder/melder_ftoa.cpp	Melder_padLeft	equivale	numeros/src/str_.rs::padLeft_STR	
+melder/melder_ftoa.cpp	Melder_padRight	equivale	numeros/src/str_.rs::padRight_STR	
+melder/melder_ftoa.cpp	Melder_truncateLeft	equivale	numeros/src/str_.rs::truncateLeft_STR	
+melder/melder_ftoa.cpp	Melder_truncateRight	equivale	numeros/src/str_.rs::truncateRight_STR	
+melder/melder_ftoa.cpp	Melder_padOrTruncateLeft	equivale	numeros/src/str_.rs::padOrTruncateLeft_STR	
+melder/melder_ftoa.cpp	Melder_padOrTruncateRight	equivale	numeros/src/str_.rs::padOrTruncateRight_STR	
+sys/Formula.cpp	do_softmax_VEC	equivale	interprete/src/puente.rs::softmax_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_softmaxPerRow_MAT	equivale	interprete/src/ejecucion.rs::SOFTMAX_PER_ROW_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_sum	equivale	interprete/src/ejecucion.rs::SUM_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mean	equivale	interprete/src/ejecucion.rs::MEAN_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_stdev	equivale	interprete/src/ejecucion.rs::STDEV_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_center	equivale	interprete/src/ejecucion.rs::CENTER_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_randomImax	equivale	interprete/src/ejecucion.rs::RANDOM_IMAX_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_evaluate_nocheck	equivale	interprete/src/ejecucion.rs::EVALUATE_NOCHECK_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_evaluate_STR	equivale	interprete/src/ejecucion.rs::EVALUATE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_evaluate_nocheck_STR	equivale	interprete/src/ejecucion.rs::EVALUATE_NOCHECK_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	shared_do_writeInfo	equivale	interprete/src/ejecucion.rs::WRITE_INFO_	leídos los dos códigos
+sys/Formula.cpp	do_writeInfo	equivale	interprete/src/ejecucion.rs::WRITE_INFO_	leídos los dos códigos
+sys/Formula.cpp	do_writeInfoLine	equivale	interprete/src/ejecucion.rs::WRITE_INFO_LINE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_appendInfo	equivale	interprete/src/ejecucion.rs::APPEND_INFO_	leídos los dos códigos
+sys/Formula.cpp	do_appendInfoLine	equivale	interprete/src/ejecucion.rs::APPEND_INFO_LINE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	shared_do_writeFile	equivale	interprete/src/ejecucion.rs::WRITE_FILE_	leídos los dos códigos
+sys/Formula.cpp	do_writeFileLine	equivale	interprete/src/ejecucion.rs::WRITE_FILE_LINE_	leídos los dos códigos
+sys/Formula.cpp	do_appendFile	equivale	interprete/src/ejecucion.rs::APPEND_FILE_	leídos los dos códigos
+sys/Formula.cpp	do_appendFileLine	equivale	interprete/src/ejecucion.rs::APPEND_FILE_LINE_	leídos los dos códigos
+sys/Formula.cpp	do_pauseScript	equivale	interprete/src/pausa.rs::pauseScript	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_exitScript	equivale	interprete/src/ejecucion.rs::EXIT_SCRIPT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_runScriptWithForm	equivale	interprete/src/ejecucion.rs::RUN_SCRIPT_WITH_FORM_	leídos los dos códigos
+sys/Formula.cpp	do_runNotebook	equivale	interprete/src/ejecucion.rs::RUN_NOTEBOOK_	leídos los dos códigos
+sys/Formula.cpp	do_runSystem_STR	equivale	interprete/src/ejecucion.rs::RUN_SYSTEM_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_runSystem_nocheck	equivale	interprete/src/ejecucion.rs::RUN_SYSTEM_NOCHECK_	leídos los dos códigos
+sys/Formula.cpp	do_runSubprocess	equivale	interprete/src/ejecucion.rs::RUN_SUBPROCESS_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_runSubprocess_STR	equivale	interprete/src/ejecucion.rs::RUN_SUBPROCESS_STR_	leídos los dos códigos
+sys/Formula.cpp	do_min	equivale	interprete/src/ejecucion.rs::MIN_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_min_e	equivale	interprete/src/ejecucion.rs::MIN_E_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_min_removeUndefined	equivale	interprete/src/ejecucion.rs::MIN_IGNORE_UNDEFINED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_max	equivale	interprete/src/ejecucion.rs::MAX_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_max_e	equivale	interprete/src/ejecucion.rs::MAX_E_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_max_removeUndefined	equivale	interprete/src/ejecucion.rs::MAX_IGNORE_UNDEFINED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_imin	equivale	interprete/src/ejecucion.rs::IMIN_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_imin_e	equivale	interprete/src/ejecucion.rs::IMIN_E_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_imin_removeUndefined	equivale	interprete/src/ejecucion.rs::IMIN_IGNORE_UNDEFINED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_imax	equivale	interprete/src/ejecucion.rs::IMAX_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_imax_e	equivale	interprete/src/ejecucion.rs::IMAX_E_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_imax_removeUndefined	equivale	interprete/src/ejecucion.rs::IMAX_IGNORE_UNDEFINED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_quantile	equivale	interprete/src/ejecucion.rs::QUANTILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_norm	equivale	interprete/src/ejecucion.rs::NORM_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_to_VEC	equivale	interprete/src/puente.rs::to_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_from_to_VEC	equivale	interprete/src/puente.rs::from_to_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_from_to_by_VEC	equivale	interprete/src/puente.rs::from_to_by_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_from_to_count_VEC	equivale	interprete/src/puente.rs::from_to_count_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_between_by_VEC	equivale	interprete/src/puente.rs::between_by_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_between_count_VEC	equivale	interprete/src/puente.rs::between_count_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_sort_VEC	equivale	interprete/src/ejecucion.rs::SORT_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_sort_removeUndefined_VEC	equivale	interprete/src/puente.rs::sort_removeUndefined_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_sort_STRVEC	equivale	interprete/src/puente.rs::sort_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_sort_numberAware_STRVEC	equivale	interprete/src/puente.rs::sort_numberAware_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_shuffle_VEC	equivale	interprete/src/puente.rs::shuffle_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_shuffle_STRVEC	equivale	interprete/src/puente.rs::shuffle_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_peaks_MAT	equivale	interprete/src/puente.rs::peaks_MAT	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_size	equivale	interprete/src/ejecucion.rs::SIZE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_numberOfRows	equivale	interprete/src/ejecucion.rs::NUMBER_OF_ROWS_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_numberOfColumns	equivale	interprete/src/ejecucion.rs::NUMBER_OF_COLUMNS_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_combine_VEC	equivale	interprete/src/ejecucion.rs::COMBINE_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_blake3_VEC	equivale	interprete/src/puente.rs::blake3_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_random_initializeWithSeedUnsafelyButPredictably	equivale	interprete/src/ejecucion.rs::RANDOM__INITIALIZE_WITH_SEED_UNSAFELY_BUT_PREDICTABLY_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_random_initializeSafelyAndUnpredictably	equivale	interprete/src/ejecucion.rs::RANDOM__INITIALIZE_SAFELY_AND_UNPREDICTABLY_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_hash	equivale	interprete/src/ejecucion.rs::HASH_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_hex_STR	equivale	interprete/src/puente.rs::hex_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_unhex_STR	equivale	interprete/src/puente.rs::unhex_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_empty_STRVEC	equivale	interprete/src/ejecucion.rs::EMPTY_STRVEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_readLinesFromFile_STRVEC	equivale	interprete/src/lib.rs::readLinesFromFile_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_fileNames_STRVEC	equivale	interprete/src/puente.rs::fileNames_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_folderNames_STRVEC	equivale	interprete/src/puente.rs::folderNames_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_fileNames_caseInsensitive_STRVEC	equivale	interprete/src/puente.rs::fileNames_caseInsensitive_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_folderNames_caseInsensitive_STRVEC	equivale	interprete/src/puente.rs::folderNames_caseInsensitive_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_splitByWhitespace_STRVEC	equivale	interprete/src/puente.rs::splitByWhitespace_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_splitBy_STRVEC	equivale	interprete/src/puente.rs::splitBy_STRVEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_lowerCase_STR	equivale	interprete/src/puente.rs::lowerCase_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_lowerCamelCase_STR	equivale	interprete/src/puente.rs::lowerCamelCase_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_lowerSnakeCase_STR	equivale	interprete/src/puente.rs::lowerSnakeCase_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_upperCase_STR	equivale	interprete/src/puente.rs::upperCase_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_upperCamelCase_STR	equivale	interprete/src/puente.rs::upperCamelCase_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_upperSnakeCase_STR	equivale	interprete/src/puente.rs::upperSnakeCase_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_length	equivale	interprete/src/ejecucion.rs::LENGTH_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_number	equivale	interprete/src/formula.rs::number	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_fileReadable	equivale	interprete/src/ejecucion.rs::FILE_READABLE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_folderExists	equivale	interprete/src/ejecucion.rs::FOLDER_EXISTS_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_tryToWriteFile	equivale	interprete/src/ejecucion.rs::TRY_TO_WRITE_FILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_tryToAppendFile	equivale	interprete/src/ejecucion.rs::TRY_TO_APPEND_FILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_date_STR	equivale	numeros/src/time.rs::date_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_date_utc_STR	equivale	numeros/src/time.rs::date_utc_STR	leídos los dos códigos
+sys/Formula.cpp	do_date_iso_STR	equivale	numeros/src/time.rs::date_iso_STR	leídos los dos códigos
+sys/Formula.cpp	do_date_utc_iso_STR	equivale	numeros/src/time.rs::date_utc_iso_STR	leídos los dos códigos
+sys/Formula.cpp	do_date_VEC	equivale	numeros/src/time.rs::date_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_date_utc_VEC	equivale	numeros/src/time.rs::date_utc_VEC	leídos los dos códigos
+sys/Formula.cpp	do_info_STR	equivale	interprete/src/ejecucion.rs::INFO_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_left_STR	equivale	interprete/src/puente.rs::left_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_right_STR	equivale	interprete/src/puente.rs::right_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mid_STR	equivale	interprete/src/puente.rs::mid_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_padLeft_STR	equivale	interprete/src/puente.rs::padLeft_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_padRight_STR	equivale	interprete/src/puente.rs::padRight_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_truncateLeft_STR	equivale	interprete/src/puente.rs::truncateLeft_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_truncateRight_STR	equivale	interprete/src/puente.rs::truncateRight_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_padOrTruncateLeft_STR	equivale	interprete/src/puente.rs::padOrTruncateLeft_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_padOrTruncateRight_STR	equivale	interprete/src/puente.rs::padOrTruncateRight_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_unicodeToBackslashTrigraphs_STR	equivale	interprete/src/ejecucion.rs::UNICODE_TO_BACKSLASH_TRIGRAPHS_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_backslashTrigraphsToUnicode_STR	equivale	interprete/src/ejecucion.rs::BACKSLASH_TRIGRAPHS_TO_UNICODE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_environment_STR	equivale	interprete/src/ejecucion.rs::ENVIRONMENT_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_index_caseInsensitive	equivale	interprete/src/ejecucion.rs::INDEX_CASE_INSENSITIVE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_rindex	equivale	interprete/src/ejecucion.rs::RINDEX_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_rindex_caseInsensitive	equivale	interprete/src/ejecucion.rs::RINDEX_CASE_INSENSITIVE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_index_regex	equivale	interprete/src/puente.rs::index_regex	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_replace_STR	equivale	interprete/src/puente.rs::replace_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_replace_regex_STR	equivale	interprete/src/puente.rs::replace_regex_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_selected	equivale	interprete/src/ejecucion_objetos.rs::SELECTED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_selected_STR	equivale	interprete/src/ejecucion_objetos.rs::SELECTED_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_numberOfSelected	equivale	interprete/src/ejecucion_objetos.rs::NUMBER_OF_SELECTED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_selected_VEC	equivale	interprete/src/ejecucion_objetos.rs::SELECTED_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_selected_STRVEC	equivale	interprete/src/ejecucion_objetos.rs::SELECTED_STRVEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_selectObject	equivale	interprete/src/ejecucion_objetos.rs::SELECT_OBJECT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_plusObject	equivale	interprete/src/ejecucion_objetos.rs::PLUS_OBJECT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_minusObject	equivale	interprete/src/ejecucion_objetos.rs::MINUS_OBJECT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_removeObject	equivale	interprete/src/ejecucion_objetos.rs::REMOVE_OBJECT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_string_STR	equivale	interprete/src/ejecucion.rs::STRING_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_horizontal_STR	equivale	interprete/src/puente.rs::horizontal_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_vertical_STR	equivale	interprete/src/puente.rs::vertical_STR	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_numbers_VEC	equivale	interprete/src/ejecucion.rs::NUMBERS_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_sleep	equivale	interprete/src/ejecucion.rs::SLEEP_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_unicode	equivale	interprete/src/ejecucion.rs::UNICODE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_unicode_STR	equivale	interprete/src/ejecucion.rs::UNICODE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_fixed_STR	equivale	interprete/src/ejecucion.rs::FIXED_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_percent_STR	equivale	interprete/src/ejecucion.rs::PERCENT_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_graphicalPercent_STR	equivale	interprete/src/ejecucion.rs::GRAPHICAL_PERCENT_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_bigInteger_STR	equivale	interprete/src/ejecucion.rs::BIG_INTEGER_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_half_STR	equivale	interprete/src/ejecucion.rs::HALF_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_graphicalHalf_STR	equivale	interprete/src/ejecucion.rs::GRAPHICAL_HALF_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_single_STR	equivale	interprete/src/ejecucion.rs::SINGLE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_graphicalSingle_STR	equivale	interprete/src/ejecucion.rs::GRAPHICAL_SINGLE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_double_STR	equivale	interprete/src/ejecucion.rs::DOUBLE_STR_	leídos los dos códigos
+sys/Formula.cpp	do_graphicalDouble_STR	equivale	interprete/src/ejecucion.rs::GRAPHICAL_DOUBLE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_naturalLogarithm_STR	equivale	interprete/src/ejecucion.rs::NATURAL_LOGARITHM_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_graphicalNaturalLogarithm_STR	equivale	interprete/src/ejecucion.rs::GRAPHICAL_NATURAL_LOGARITHM_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_hexadecimal_STR	equivale	interprete/src/ejecucion.rs::HEXADECIMAL_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_deleteFile	equivale	interprete/src/ejecucion.rs::DELETE_FILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_moveAndOrRenameFile	equivale	interprete/src/ejecucion.rs::MOVE_AND_OR_RENAME_FILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_createFolder	equivale	interprete/src/ejecucion.rs::CREATE_FOLDER_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_createDirectory	equivale	interprete/src/ejecucion.rs::CREATE_DIRECTORY_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_setWorkingDirectory	equivale	interprete/src/ejecucion.rs::SET_WORKING_DIRECTORY_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_variableExists	equivale	interprete/src/ejecucion.rs::VARIABLE_EXISTS_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_readFile	equivale	interprete/src/ejecucion.rs::READ_FILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_readFile_STR	equivale	interprete/src/ejecucion.rs::READ_FILE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_readFile_VEC	equivale	interprete/src/ejecucion.rs::READ_FILE_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_readFile_MAT	equivale	interprete/src/ejecucion.rs::READ_FILE_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_row_VEC	equivale	interprete/src/ejecucion.rs::ROW_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_col_VEC	equivale	interprete/src/ejecucion.rs::COL_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_inner	equivale	interprete/src/ejecucion.rs::INNER_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_correlation	equivale	interprete/src/ejecucion.rs::CORRELATION_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_outer_MAT	equivale	interprete/src/puente.rs::outer_MAT	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mul_VEC	equivale	interprete/src/ejecucion.rs::MUL_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mul_MAT	equivale	interprete/src/ejecucion.rs::MUL_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mul_metal_MAT	equivale	interprete/src/ejecucion.rs::MUL_METAL_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mul_fast_MAT	equivale	interprete/src/puente.rs::mul_fast_MAT	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mul_tn_MAT	equivale	interprete/src/ejecucion.rs::MUL_TN_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mul_nt_MAT	equivale	interprete/src/ejecucion.rs::MUL_NT_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_mul_tt_MAT	equivale	interprete/src/ejecucion.rs::MUL_TT_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_transpose_MAT	equivale	interprete/src/ejecucion.rs::TRANSPOSE_MAT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_rowSums_VEC	equivale	interprete/src/puente.rs::rowSums_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_columnSums_VEC	equivale	interprete/src/puente.rs::columnSums_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_repeat_VEC	equivale	interprete/src/ejecucion.rs::REPEAT_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_rowInners_VEC	equivale	interprete/src/puente.rs::rowInners_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_solve_VEC	equivale	interprete/src/puente.rs::solve_VEC	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_solveWeaklyConstrained_VEC	equivale	interprete/src/ejecucion.rs::SOLVE_WEAKLYCONSTRAINED_VEC_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_solve_MAT	equivale	interprete/src/puente.rs::solve_MAT	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_askForTrust	equivale	interprete/src/ejecucion_objetos.rs::ASK_FOR_TRUST_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_beginPause	equivale	interprete/src/ejecucion_objetos.rs::BEGIN_PAUSE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_real	equivale	interprete/src/ejecucion_objetos.rs::REAL_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_positive	equivale	interprete/src/ejecucion_objetos.rs::POSITIVE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_integer	equivale	interprete/src/ejecucion_objetos.rs::INTEGER_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_natural	equivale	interprete/src/ejecucion_objetos.rs::NATURAL_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_word	equivale	interprete/src/ejecucion_objetos.rs::WORD_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_sentence	equivale	interprete/src/ejecucion_objetos.rs::SENTENCE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_text	equivale	interprete/src/ejecucion_objetos.rs::TEXT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_infile	equivale	interprete/src/ejecucion_objetos.rs::INFILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_outfile	equivale	interprete/src/ejecucion_objetos.rs::OUTFILE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_folder	equivale	interprete/src/ejecucion_objetos.rs::FOLDER_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_realvector	equivale	interprete/src/ejecucion_objetos.rs::REALVECTOR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_positivevector	equivale	interprete/src/ejecucion_objetos.rs::POSITIVEVECTOR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_integervector	equivale	interprete/src/ejecucion_objetos.rs::INTEGERVECTOR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_naturalvector	equivale	interprete/src/ejecucion_objetos.rs::NATURALVECTOR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_boolean	equivale	interprete/src/ejecucion_objetos.rs::BOOLEAN_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_choice	equivale	interprete/src/ejecucion_objetos.rs::CHOICE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_optionmenu	equivale	interprete/src/ejecucion_objetos.rs::OPTION_MENU_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_option	equivale	interprete/src/ejecucion_objetos.rs::OPTION_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_heading	equivale	interprete/src/ejecucion_objetos.rs::HEADING_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_comment	equivale	interprete/src/ejecucion_objetos.rs::COMMENT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_endPause	equivale	interprete/src/ejecucion_objetos.rs::END_PAUSE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_lowerCaseAppNameStr	equivale	interprete/src/ejecucion_objetos.rs::LOWER_CASE_APP_NAME_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_upperCaseAppNameStr	equivale	interprete/src/ejecucion_objetos.rs::UPPER_CASE_APP_NAME_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_clock	equivale	interprete/src/ejecucion_objetos.rs::CLOCK_	leídos los dos códigos
+sys/Formula.cpp	do_appVersion	equivale	interprete/src/ejecucion_objetos.rs::APP_VERSION_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_appVersionStr	equivale	interprete/src/ejecucion_objetos.rs::APP_VERSION_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_appYear	equivale	interprete/src/ejecucion_objetos.rs::APP_YEAR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_appMonth	equivale	interprete/src/ejecucion_objetos.rs::APP_MONTH_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_appMonthStr	equivale	interprete/src/ejecucion_objetos.rs::APP_MONTH_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_appDay	equivale	interprete/src/ejecucion_objetos.rs::APP_DAY_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_chooseReadFileStr	equivale	interprete/src/ejecucion_objetos.rs::CHOOSE_READ_FILE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_chooseWriteFileStr	equivale	interprete/src/ejecucion_objetos.rs::CHOOSE_WRITE_FILE_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_chooseFolder_STR	equivale	interprete/src/ejecucion_objetos.rs::CHOOSE_FOLDER_STR_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_chooseDirectory_STR	equivale	interprete/src/ejecucion_objetos.rs::CHOOSE_DIRECTORY_STR_	leídos los dos códigos
+sys/Formula.cpp	do_demoWindowTitle	equivale	interprete/src/ejecucion_objetos.rs::DEMO_WINDOW_TITLE_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoShow	equivale	interprete/src/ejecucion_objetos.rs::DEMO_SHOW_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoWaitForInput	equivale	interprete/src/ejecucion_objetos.rs::DEMO_WAIT_FOR_INPUT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoPeekInput	equivale	interprete/src/ejecucion_objetos.rs::DEMO_PEEK_INPUT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoInput	equivale	interprete/src/ejecucion_objetos.rs::DEMO_INPUT_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoClickedIn	equivale	interprete/src/ejecucion_objetos.rs::DEMO_CLICKED_IN_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoClicked	equivale	interprete/src/ejecucion_objetos.rs::DEMO_CLICKED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoX	equivale	interprete/src/anfitrion.rs::demo_x	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoY	equivale	interprete/src/anfitrion.rs::demo_y	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoKeyPressed	equivale	interprete/src/ejecucion_objetos.rs::DEMO_KEY_PRESSED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoKey	equivale	interprete/src/ejecucion_objetos.rs::DEMO_KEY_	leídos los dos códigos
+sys/Formula.cpp	do_demoShiftKeyPressed	equivale	interprete/src/ejecucion_objetos.rs::DEMO_SHIFT_KEY_PRESSED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoCommandKeyPressed	equivale	interprete/src/ejecucion_objetos.rs::DEMO_COMMAND_KEY_PRESSED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_demoOptionKeyPressed	equivale	interprete/src/ejecucion_objetos.rs::DEMO_OPTION_KEY_PRESSED_	comparada con Praat.exe (argumentos buenos, malos e indefinidos)
+sys/Formula.cpp	do_not	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_ne	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_le	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_lt	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_ge	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_gt	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_idiv	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_mod	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_minus	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_power	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_xmin	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_xmax	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_ymin	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_ymax	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_nx	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_ny	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_dx	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_dy	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_nrow	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_ncol	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_row_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_object_col_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_self0	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_selfStr0	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_toObject	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectCell0	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_matrix0	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_selfMatrix1	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_selfMatrix1_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectCell1	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_matrix1	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectCell1_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_matrix1_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_selfMatrix2	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_selfMatrix2_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectCell2	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_matrix2	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectCell2_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_matrix2_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectLocation0	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_function0	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_selfFunction1	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectLocation1	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_function1	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_selfFunction2	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_objectLocation2	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_function2	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_row_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_col_STR	equivale	interprete/src/ejecucion_objetos.rs::instruccion2	comparada con Praat.exe (2448 casos de operadores y acceso a objetos, sin diferencias)
+sys/Formula.cpp	do_indexedNumericVariable	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (casos de variables indexadas)
+sys/Formula.cpp	do_indexedStringVariable	equivale	interprete/src/ejecucion.rs::instruccion	comparada con Praat.exe (casos de variables indexadas)
+sys/Interpreter.cpp	Interpreter_numericExpression	equivale	interprete/src/ejecucion.rs::Interpreter_numericExpression	leídos los dos; corregido el pánico de evaluate$ anidado
+sys/Interpreter.cpp	Interpreter_stringExpression	equivale	interprete/src/ejecucion.rs::Interpreter_numericExpression	leídos los dos; corregido el pánico de evaluate$ anidado
+sys/Formula.cpp	Formula_compile	equivale	interprete/src/formula.rs::Formula_compile	leídos; Formula_run en ejecucion.rs
+sys/Formula.cpp	Formula_run	equivale	interprete/src/formula.rs::Formula_compile	leídos; Formula_run en ejecucion.rs
+sys/Collection.cpp	_CollectionOfDaata_v1_copy	equivale	objetos/src/thing.rs::v1_copy	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_equal	equivale	objetos/src/thing.rs::v1_equal	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_canWriteAsEncoding	equivale	objetos/src/thing.rs::v1_canWriteAsEncoding	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_writeText	equivale	objetos/src/thing.rs::v1_writeText	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_readText	equivale	objetos/src/thing.rs::v1_readText	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_writeBinary	equivale	objetos/src/thing.rs::v1_writeBinary	leídos los dos
+sys/Collection.cpp	_CollectionOfDaata_v1_readBinary	equivale	objetos/src/thing.rs::v1_readBinary	leídos los dos

@@ -4,10 +4,8 @@ use std::cell::RefCell;
 type Salida = Box<dyn FnMut(&str)>;
 thread_local! {
     static INFO: RefCell<Salida> = RefCell::new(Box::new(|t| print!("{t}")));
-    static AVISO: RefCell<Salida> = RefCell::new(Box::new(|t| eprintln!("{t}")));
 }
 /// Recibe trozos de texto, con sus saltos de línea.
 pub fn pon_salida_info(f: impl FnMut(&str) + 'static) { INFO.with(|x| *x.borrow_mut() = Box::new(f)) }
-pub fn pon_salida_avisos(f: impl FnMut(&str) + 'static) { AVISO.with(|x| *x.borrow_mut() = Box::new(f)) }
+pub use praat_melder::aviso::{pon_salida_avisos, Melder_warning};
 pub fn MelderInfo_writeLine(t: &str) { INFO.with(|x| (x.borrow_mut())(&format!("{t}\n"))) }
-pub fn Melder_warning(t: &str) { AVISO.with(|x| (x.borrow_mut())(t)) }

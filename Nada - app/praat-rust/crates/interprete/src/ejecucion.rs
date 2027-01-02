@@ -1354,8 +1354,10 @@ impl Praat {
 
     // Interpreter_…Expression.
     pub fn Interpreter_anyExpression(&mut self, me: &IntRef, e: &str) -> R<Resultado> { self.expresion(me, e, EXPRESSION_TYPE_UNKNOWN) }
-    pub fn Interpreter_numericExpression(&mut self, me: &IntRef, e: &str) -> R<f64> { if let Resultado::Numero(x) = self.expresion(me, e, EXPRESSION_TYPE_NUMERIC)? { Ok(x) } else { unreachable!() } }
-    pub fn Interpreter_stringExpression(&mut self, me: &IntRef, e: &str) -> R<String> { if let Resultado::Texto(x) = self.expresion(me, e, EXPRESSION_TYPE_STRING)? { Ok(x) } else { unreachable!() } }
+    // Un «evaluate» dentro de la fórmula cambia el programa y el tipo esperado (Praat no es reentrante):
+    // el resultado llega en otro campo y el que se pide queda sin poner.
+    pub fn Interpreter_numericExpression(&mut self, me: &IntRef, e: &str) -> R<f64> { Ok(if let Resultado::Numero(x) = self.expresion(me, e, EXPRESSION_TYPE_NUMERIC)? { x } else { f64::NAN }) }
+    pub fn Interpreter_stringExpression(&mut self, me: &IntRef, e: &str) -> R<String> { Ok(if let Resultado::Texto(x) = self.expresion(me, e, EXPRESSION_TYPE_STRING)? { x } else { String::new() }) }
     pub fn expresion(&mut self, me: &IntRef, e: &str, tipo: i32) -> R<Resultado> {
         self.Formula_compile(Some(me), None, e, tipo, false)?;
         self.Formula_run(0, 0)

@@ -75,11 +75,11 @@ pub trait Atributos {
     fn v_hasGetFunction2(&self) -> bool { let x = self.dato(); como_Sound(x).is_some() || (como_Matrix(x).is_some() && como_Vector(x).is_none()) }
     fn v_getFunction2(&self, x: f64, y: f64) -> R<f64> {
         if let Some(s) = como_Sound(self.dato()) {
-            let c = y.floor();
-            return if c < 0.0 || c > s.ny as f64 || y != c || c.is_nan() { Ok(0.0) } else { vector_interpolado(s, c as i64, x) };
+            let c = praat_numeros::Melder_ifloor(y)?;
+            return if c < 0 || c > s.ny || y != c as f64 { Ok(0.0) } else { vector_interpolado(s, c, x) };
         }
         let Some(m) = como_Matrix(self.dato()) else { return Ok(f64::NAN) };
-        Ok(matriz_interpolada(m, x, y))
+        matriz_interpolada(m, x, y)
     }
 }
 impl Atributos for dyn Data { fn dato(&self) -> &dyn Data { self } }
@@ -113,14 +113,14 @@ fn vector_interpolado(v: &Vector, irow: i64, x: f64) -> R<f64> {
     // Fundido (FMA) como en el Praat.exe de Windows: comprobado con pruebas/interpolacion.praat.
     Ok((1.0 - fase).mul_add(vector_columna(v, irow, i as i64)?, fase * vector_columna(v, irow, i as i64 + 1)?))
 }
-fn matriz_interpolada(m: &Matrix, x: f64, y: f64) -> f64 {
+fn matriz_interpolada(m: &Matrix, x: f64, y: f64) -> R<f64> {
     let (rrow, rcol) = ((y - m.y1) / m.dy + 1.0, (x - m.x1) / m.dx + 1.0);
-    let (r, c) = (rrow.floor() as i64, rcol.floor() as i64);
+    let (r, c) = (praat_numeros::Melder_ifloor(rrow)?, praat_numeros::Melder_ifloor(rcol)?);
     let (dr, dc) = (rrow - r as f64, rcol - c as f64);
     let z = |r: i64, c: i64| if r < 1 || r > m.ny || c < 1 || c > m.nx { 0.0 } else { m.z[(r as usize, c as usize)] };
     // Fundido, como arriba.
     let s = ((1.0 - dr) * (1.0 - dc)).mul_add(z(r, c), dr * (1.0 - dc) * z(r + 1, c));
-    (dr * dc).mul_add(z(r + 1, c + 1), ((1.0 - dr) * dc).mul_add(z(r, c + 1), s))
+    Ok((dr * dc).mul_add(z(r + 1, c + 1), ((1.0 - dr) * dc).mul_add(z(r, c + 1), s)))
 }
 pub fn RealTier_getValueAtTime(t: &RealTier, x: f64) -> f64 {
     let p = &t.points.at;

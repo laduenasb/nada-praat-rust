@@ -237,7 +237,11 @@ impl Praat {
         })().context(|| format!("{nombre}: formula not completed."))
     }
 }
-pub fn directorio_personal() -> String { std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default() }
+/// Melder_getHomeDir.
+pub fn directorio_personal() -> String {
+    let v = |n: &str| std::env::var(n).ok().filter(|x| !x.is_empty());
+    v("USERPROFILE").or_else(|| v("HOMEDRIVE").map(|d| d + &v("HOMEPATH").unwrap_or_default())).or_else(|| v("HOME")).unwrap_or_default()
+}
 /// Carpeta de un archivo, en forma canónica (resuelve «..» y «.» sin tocar el disco, como SetCurrentDirectory).
 pub fn carpeta_de(archivo: &str) -> String { normaliza(archivo.rfind('\\').map_or("", |i| &archivo[..i])) }
 /// La de un guion, para `en_carpeta`.

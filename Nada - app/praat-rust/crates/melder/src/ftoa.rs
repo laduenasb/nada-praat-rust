@@ -37,6 +37,14 @@ pub fn big_integer(value: i64) -> String {
     out
 }
 pub fn boolean(value: bool) -> &'static str { if value { "yes" } else { "no" } }
+pub fn onoff(value: bool) -> &'static str { if value { "on" } else { "off" } }
+/// Melder_kleenean: `None` es «no se sabe».
+pub fn kleenean(value: Option<bool>) -> &'static str { match value { Some(true) => "yes", Some(false) => "no", None => "unknown" } }
+/// Melder_colour: `{rojo,verde,azul}`.
+pub fn colour(red: f64, green: f64, blue: f64) -> String {
+    if is_undefined(red) || is_undefined(green) || is_undefined(blue) { return "{--undefined--,--undefined--,--undefined--}".into(); }
+    format!("{{{},{},{}}}", shortest(red), shortest(green), shortest(blue))
+}
 pub fn double(value: f64) -> String { if is_undefined(value) { UNDEFINED.into() } else { shortest(value) } }
 pub fn double_overtly_real(value: f64) -> String {
     let mut s = double(value);
@@ -181,6 +189,9 @@ mod tests {
         assert_eq!(big_integer(i64::MIN), "-9,223,372,036,854,775,808");
         assert_eq!(graphical_double(1e-7), "10^^-7^");
         assert_eq!(dcomplex((1.5, -2.0)), "1.5-2i");
+        assert_eq!((onoff(true), onoff(false), kleenean(None), kleenean(Some(false))), ("on", "off", "unknown", "no"));
+        assert_eq!(colour(0.25, 0.5, 0.875), "{0.25,0.5,0.875}");
+        assert_eq!(colour(0.0, f64::NAN, 0.0), "{--undefined--,--undefined--,--undefined--}");
         assert!(atof(".5").is_nan() && atof("12e").is_nan());
         assert_eq!((atof("50%"), atof("0xFF"), atof("-3.e2abc")), (0.5, 255.0, -300.0));
         assert_eq!((atoi(" -12abc"), atoi("x")), (-12, 0));

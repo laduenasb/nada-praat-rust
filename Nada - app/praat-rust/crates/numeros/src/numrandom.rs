@@ -151,7 +151,12 @@ pub fn NUMrandomGauss(mean: f64, standardDeviation: f64) -> f64 { canal(|e| e.ga
 pub fn NUMrandomPoisson(mean: f64) -> f64 {
     if isundef(mean) { return undefined }
     if mean < 8.0 {
-        let expMean = exp(-mean);
+        // En Praat, `previousMean` empieza en -1 con `expMean` a cero: una media de -1 pedida antes que
+        // ninguna otra no calcula exp (1) y cuenta hasta que el producto se anula.
+        static OTRA_MEDIA: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        use std::sync::atomic::Ordering::Relaxed;
+        if mean != -1.0 { OTRA_MEDIA.store(true, Relaxed) }
+        let expMean = if OTRA_MEDIA.load(Relaxed) { exp(-mean) } else { 0.0 };
         let (mut product, mut result) = (1.0, -1.0);
         loop {
             product *= NUMrandomFraction();

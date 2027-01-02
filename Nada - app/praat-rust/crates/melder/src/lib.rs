@@ -2,6 +2,8 @@
 //! Traducción de melder/ de Praat 7.0.04, 8909a1f7e79738ce815e0171ad3685bdfc9f5ef7. Ver COPYING.
 pub mod abcio;
 pub mod alloc;
+#[allow(non_snake_case)]
+pub mod aviso;
 pub mod error;
 pub mod ftoa;
 pub mod gzip;
