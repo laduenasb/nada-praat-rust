@@ -850,6 +850,28 @@ impl Praat {
         self.numberOfInstructions -= 1; // END_ no se interpreta
     }
 
+    /// Las instrucciones por la consola (Melder_casual), con «Debug: "no", 17».
+    fn Formula_print(&self, f: &[Instruccion]) {
+        for (i, x) in f.iter().enumerate().skip(1) {
+            let n = NOMBRES[x.symbol as usize];
+            let resto = match x.symbol {
+                NUMBER_ => format!(" {}", ftoa::double(x.number())),
+                GOTO_ | IFFALSE_ | IFTRUE_ | LABEL_ | INCREMENT_GREATER_GOTO_ => format!(" {}", x.label()),
+                NUMERIC_VARIABLE_ => { let v = x.variable(); let v = v.borrow(); format!(" {} {}", v.string, ftoa::double(v.numericValue)) }
+                STRING_VARIABLE_ => { let v = x.variable(); let v = v.borrow(); format!(" {} {}", v.string, v.stringValue) }
+                STRING_ | VARIABLE_NAME_ | INDEXED_NUMERIC_VARIABLE_ | INDEXED_STRING_VARIABLE_ | CALL_ => format!(" {}", x.string()),
+                MATRIX_ | MATRIX_STR_ | MATRIX1_ | MATRIX1_STR_ | MATRIX2_ | MATRIX2_STR_ | ROW_STR_ | COL_STR_ => match &x.content {
+                    Contenido::Objeto(o) => self.anfitrion.objetos().iter().find(|e| Rc::ptr_eq(&e.objeto, o))
+                        .map_or_else(String::new, |e| format!(" {} {}", o.borrow().class_info().name, e.nombre)),
+                    _ => String::new(),
+                },
+                _ => String::new(),
+            };
+            eprintln!("{i} {n}{resto}");
+            if x.symbol == END_ { break; }
+        }
+    }
+
     pub fn Formula_compile(&mut self, interpreter: Option<&crate::IntRef>, data: Option<Obj>, expression: &str, expressionType: i32, optimize: bool) -> R<()> {
         self.theInterpreter = Some(match interpreter {
             Some(i) => i.clone(),
@@ -865,13 +887,19 @@ impl Praat {
         let l = self.theLevel;
         self.theExpressionType[l] = expressionType;
         self.theOptimize = optimize;
+        let depura = crate::gsl_fdistinv::MELDER_DEBUG.get() == 17;
         self.Formula_lexan()?;
+        if depura { self.Formula_print(&self.lexan); }
         self.Formula_parseExpression()?;
+        if depura { self.Formula_print(&self.parse); }
         if self.theOptimize {
             self.Formula_optimizeFlow();
+            if depura { self.Formula_print(&self.parse); }
             self.Formula_evaluateConstants()?;
+            if depura { self.Formula_print(&self.parse); }
         }
         self.Formula_removeLabels();
+        if depura { self.Formula_print(&self.parse); }
         Ok(())
     }
 }

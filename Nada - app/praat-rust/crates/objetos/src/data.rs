@@ -64,7 +64,21 @@ pub fn read_from_file(path: &Path) -> R<Box<dyn Data>> {
     if h.iter().all(|b| (32..=126).contains(b)) { return text(&data); }
     throw(format!("File “{shown}” not recognized."))
 }
+/// v_writable: solo LongSound (fon/LongSound.h) dice que no.
+fn v_writable(me: &dyn Data) -> bool { me.class_info().name != "LongSound" }
+pub fn Data_canWriteText(me: &dyn Data) -> bool { v_writable(me) }
+pub fn Data_canWriteBinary(me: &dyn Data) -> bool { v_writable(me) }
+pub fn Data_canReadText(me: &dyn Data) -> bool { v_writable(me) }
+pub fn Data_canReadBinary(me: &dyn Data) -> bool { v_writable(me) }
+
+type Publica = fn(Box<dyn Data>) -> i32;
+thread_local! { static thePublish: std::cell::Cell<Option<Publica>> = const { std::cell::Cell::new(None) }; }
+/// Data_publish: entrega un objeto a quien lo haya pedido; 0 si no se publica.
+pub fn Data_publish(me: Box<dyn Data>) -> i32 { thePublish.get().map_or(0, |f| f(me)) }
+pub fn Data_setPublishProc(publish: Option<Publica>) { thePublish.set(publish) }
+
 pub fn write_to_text(me: &dyn Data, verbose: bool, encoding: OutputEncoding, crlf: bool) -> R<Vec<u8>> {
+    if !Data_canWriteText(me) { return throw(format!("Objects of class {} cannot be written to a text file.", me.class_info().name)) }
     let mut f = TextOut::new(verbose);
     f.write(&format!("File type = \"ooTextFile\"\nObject class = \"{}\"\n", me.class_info().name_and_version()));
     me.dyn_write_text(&mut f)?;
@@ -72,8 +86,44 @@ pub fn write_to_text(me: &dyn Data, verbose: bool, encoding: OutputEncoding, crl
     Ok(f.into_bytes(encoding, crlf))
 }
 pub fn write_to_binary(me: &dyn Data) -> R<Vec<u8>> {
+    if !Data_canWriteBinary(me) { return throw(format!("Objects of class {} cannot be written to a generic binary file.", me.class_info().name)) }
     let mut f = BinOut { data: b"ooBinaryFile".to_vec() };
     f.w8(&Some(me.class_info().name_and_version()));
     me.dyn_write_binary(&mut f)?;
     Ok(f.data)
+}
+
+// ---- sys/Simple.cpp
+pub fn SimpleInteger_create(number: i64) -> crate::clases::SimpleInteger { crate::clases::SimpleInteger { number, ..Default::default() } }
+pub fn SimpleDouble_create(number: f64) -> crate::clases::SimpleDouble { crate::clases::SimpleDouble { number, ..Default::default() } }
+/// `str32cmp`: el orden de los códigos de carácter.
+pub fn SimpleString_compare(me: &crate::clases::SimpleString, thee: &crate::clases::SimpleString) -> std::cmp::Ordering {
+    me.string.as_deref().unwrap_or("").cmp(thee.string.as_deref().unwrap_or(""))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn no_escribibles_y_publicacion() {
+        let l = crate::longsound::LongSound::default();
+        assert_eq!(write_to_text(&l, true, OutputEncoding::Utf8, false).unwrap_err().0, "Objects of class LongSound cannot be written to a text file.");
+        assert_eq!(write_to_binary(&l).unwrap_err().0, "Objects of class LongSound cannot be written to a generic binary file.");
+        assert!(!Data_canReadText(&l) && !Data_canReadBinary(&l));
+        assert_eq!(Data_publish(Box::new(crate::longsound::LongSound::default())), 0);
+        Data_setPublishProc(Some(|_| 1));
+        assert_eq!(Data_publish(Box::new(crate::longsound::LongSound::default())), 1);
+        Data_setPublishProc(None);
+    }
+}
+
+#[cfg(test)]
+mod tests_de_simples {
+    use super::*;
+    #[test]
+    fn simples() {
+        assert_eq!((SimpleInteger_create(3).number, SimpleDouble_create(0.5).number), (3, 0.5));
+        let t = |x: &str| crate::clases::SimpleString { string: Some(x.into()), ..Default::default() };
+        assert!(SimpleString_compare(&t("Z"), &t("a")).is_lt() && SimpleString_compare(&t("á"), &t("z")).is_gt() && SimpleString_compare(&t("a"), &t("a")).is_eq());
+    }
 }

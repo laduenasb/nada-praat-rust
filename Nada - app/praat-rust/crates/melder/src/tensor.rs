@@ -7,6 +7,11 @@ impl<T> Default for Mat<T> { fn default() -> Self { Self { nrow: 0, ncol: 0, cel
 impl<T: Clone + Default> Mat<T> {
     /// Como `newmatrixzero`: vacía si alguna dimensión es 0.
     pub fn zero(nrow: usize, ncol: usize) -> Self { Self { nrow, ncol, cells: vec![T::default(); nrow * ncol] } }
+    /// newMATzero: como `zero`, pero sin memoria da el error de Praat en vez de abortar.
+    pub fn try_zero(nrow: usize, ncol: usize) -> crate::R<Self> {
+        let cells = crate::alloc::newVECzero((nrow as i64).saturating_mul(ncol as i64))?;
+        Ok(Self { nrow, ncol, cells })
+    }
     pub fn row(&self, irow: usize) -> &[T] { &self.cells[(irow - 1) * self.ncol..irow * self.ncol] }
     pub fn row_mut(&mut self, irow: usize) -> &mut [T] { &mut self.cells[(irow - 1) * self.ncol..irow * self.ncol] }
 }

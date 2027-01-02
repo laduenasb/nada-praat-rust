@@ -146,11 +146,12 @@ impl Praat {
             LOWER_CASE_APP_NAME_STR_ | UPPER_CASE_APP_NAME_STR_ | CLOCK_ | APP_VERSION_ | APP_VERSION_STR_ | APP_YEAR_ | APP_MONTH_ | APP_MONTH_STR_ | APP_DAY_ => {
                 let n = self.narg();
                 req!(n == 0.0, "The function “{nombre}” requires 0 arguments, not {}.", crate::ejecucion::d(n));
+                use praat_melder::app;
                 match symbol {
-                    LOWER_CASE_APP_NAME_STR_ => self.pushString("praat"), UPPER_CASE_APP_NAME_STR_ => self.pushString("Praat"),
+                    LOWER_CASE_APP_NAME_STR_ => self.pushString(&app::Melder_lowerCaseAppName()), UPPER_CASE_APP_NAME_STR_ => self.pushString(&app::Melder_upperCaseAppName()),
                     CLOCK_ => { let x = self.reloj(); self.pushNumber(x) }
-                    APP_VERSION_ => self.pushNumber(crate::PRAAT_VERSION_NUM as f64), APP_VERSION_STR_ => self.pushString(crate::PRAAT_VERSION_STR),
-                    APP_YEAR_ => self.pushNumber(crate::PRAAT_YEAR), APP_MONTH_ => self.pushNumber(crate::PRAAT_MONTH), APP_MONTH_STR_ => self.pushString(crate::PRAAT_MONTH_STR), _ => self.pushNumber(crate::PRAAT_DAY),
+                    APP_VERSION_ => self.pushNumber(app::Melder_appVersion() as f64), APP_VERSION_STR_ => self.pushString(&app::Melder_appVersionSTR()),
+                    APP_YEAR_ => self.pushNumber(app::Melder_appYear() as f64), APP_MONTH_ => self.pushNumber(app::Melder_appMonth() as f64), APP_MONTH_STR_ => self.pushString(app::Melder_appMonthSTR()), _ => self.pushNumber(app::Melder_appDay() as f64),
                 }
             }
             BEGIN_PAUSE_ | END_PAUSE_ => self.pausa_con_ventana(symbol),

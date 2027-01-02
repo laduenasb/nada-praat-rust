@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! sys/Formula.cpp (Paul Boersma): Formula_run, la máquina de pila, y las operaciones y funciones que no dependen de objetos ni ventanas.
 use crate::{formula::*, puente as p, simbolos::*, IntRef, Melder_iround, Obj, Praat, MAT};
-use praat_melder::{ftoa, throw, Context, MelderError, R};
+use praat_melder::{alloc, ftoa, throw, Context, MelderError, R};
 use std::rc::Rc;
 
 #[macro_export]
@@ -437,7 +437,7 @@ impl Praat {
             EMPTY_STRVEC_ => {
                 req!(self.narg() == 1.0, "The function “empty$#” requires one argument, namely the number of elements.");
                 match self.pop() {
-                    Numero(n) => { let n = Melder_iround(n)?; self.pushStrvec(vec![String::new(); n.max(0) as usize]) }
+                    Numero(n) => { let n = Melder_iround(n)?; drop(alloc::newVECzero::<u64>(n)?); self.pushStrvec(alloc::newVECzero(n)?) }
                     x => throw(format!("The argument of the function “empty$#” should be a number (namely the number of elements), not {}.", x.whichText())),
                 }
             }
@@ -717,7 +717,7 @@ impl Praat {
             },
             REPEAT_VEC_ => {
                 let (n, x) = (self.pop(), self.pop());
-                if let (Vector(v), Numero(n)) = (&x, &n) { return self.pushVec(v.repeat(Melder_iround(*n)?.max(0) as usize)); }
+                if let (Vector(v), Numero(n)) = (&x, &n) { let veces = Melder_iround(*n)?; if veces.saturating_mul(v.len() as i64) < 0 { return Err(praat_melder::error::_private_Melder_assert("melder_tensor.h", 214, "givenSize >= 0")); } let mut r = alloc::newVECraw::<f64>(veces.saturating_mul(v.len() as i64))?; for (x, y) in r.iter_mut().zip(v.iter().cycle()) { *x = *y } return self.pushVec(r); }
                 throw(format!("The function “repeat#” requires a vector and a number, not {} and {}.", x.whichText(), n.whichText()))
             }
             ROW_INNERS_VEC_ => {
@@ -1106,12 +1106,12 @@ impl Praat {
             let Some(Texto(c)) = args.first() else { return throw(format!("The first argument to “{nombre}” should be a command name.")) };
             let a: Vec<String> = args[1..].iter().map(solo_texto).collect();
             self.Melder_checkTrust(&format!("run the subprocess command:\n“{c} {}”", a.join("˰")))?;
-            let r = self.anfitrion.subproceso(c, &a).context(|| format!("Command “{c}” returned error status."))?;
+            let r = if self.asincrono > 0 { self.anfitrion.lanza(c, Some(&a)).map(|()| String::new()) } else { self.anfitrion.subproceso(c, &a) }.context(|| format!("Command “{c}” returned error status."))?;
             return if symbol == RUN_SUBPROCESS_ { self.pushNumber(1.0) } else { self.pushString(r) };
         }
         let texto: String = args.iter().map(solo_texto).collect();
         self.Melder_checkTrust(&format!("run the system command:\n“{texto}”"))?;
-        let r = self.anfitrion.sistema(&texto, symbol == RUN_SYSTEM_STR_);
+        let r = if self.asincrono > 0 { self.anfitrion.lanza(&texto, None).map(|()| String::new()) } else { self.anfitrion.sistema(&texto, symbol == RUN_SYSTEM_STR_) };
         if symbol == RUN_SYSTEM_NOCHECK_ { return self.pushNumber(1.0); }
         let s = if symbol == RUN_SYSTEM_STR_ { "$" } else { "" };
         let r = r.context(|| format!("System command <<{texto}>> returned error status;\nif you want to ignore this, use `runSystem_nocheck{s}` instead of `runSystem{s}`."))?;
@@ -1160,7 +1160,7 @@ impl Praat {
         let n = match self.pop() { Numero(x) => x, x => return throw(format!("In the function “zero#”, the number of elements should be a number, not {}.", x.whichText())) };
         req!(def(n), "In the function “zero#”, the number of elements is undefined.");
         req!(n >= 0.0, "In the function “zero#”, the number of elements should not be negative.");
-        self.pushVec(vec![0.0; Melder_iround(n)? as usize])
+        self.pushVec(alloc::newVECzero(Melder_iround(n)?)?)
     }
     fn do_zero_MAT(&mut self) -> R<()> {
         req!(Melder_iround(self.narg())? == 2, "The function “zero##” requires two arguments.");
@@ -1169,7 +1169,7 @@ impl Praat {
         let r = lee("rows")?;
         for (x, que) in [(r, "rows"), (c, "columns")] { req!(def(x), "In the function “zero##”, the number of {que} is undefined."); }
         for (x, que) in [(r, "rows"), (c, "columns")] { req!(x >= 0.0, "In the function “zero##”, the number of {que} should not be negative."); }
-        self.pushMat(MAT::zero(Melder_iround(r)? as usize, Melder_iround(c)? as usize))
+        self.pushMat(MAT::try_zero(Melder_iround(r)? as usize, Melder_iround(c)? as usize)?)
     }
     fn do_linear_VEC(&mut self) -> R<()> {
         let narg = Melder_iround(self.narg())?;
@@ -1186,7 +1186,8 @@ impl Praat {
         req!(def(n), "Undefined number of steps in the function “linear#” (third argument).");
         let n = Melder_iround(n)?;
         req!(n > 0, "In the function “linear#”, the number of steps (third argument) should be positive, not {n}.");
-        let mut r: Vec<f64> = (1..=n).map(|i| if excludeEdges { a + (i as f64 - 0.5) * (b - a) / n as f64 } else { a + (i - 1) as f64 * (b - a) / (n - 1) as f64 }).collect();
+        let mut r = alloc::newVECraw::<f64>(n)?;
+        for (i, x) in (1..=n).zip(r.iter_mut()) { *x = if excludeEdges { a + (i as f64 - 0.5) * (b - a) / n as f64 } else { a + (i - 1) as f64 * (b - a) / (n - 1) as f64 }; }
         if !excludeEdges { r[n as usize - 1] = b; } // sin error de redondeo
         self.pushVec(r)
     }

@@ -341,7 +341,7 @@ impl Gradas for TextGrid { fn intervalTiers(&self) -> Vec<&dyn Data> { self.tier
 pub enum Forma { Texto, Corto, Binario }
 pub fn Data_guarda(me: &dyn Data, f: &str, forma: Forma) -> R<Vec<u8>> {
     match forma { Forma::Binario => write_to_binary(me), Forma::Texto | Forma::Corto => write_to_text(me, matches!(forma, Forma::Texto), codificacion(), cfg!(windows)) }
-        .context(|| format!("{}: not written to {} file “{f}”.", messageName(me), if matches!(forma, Forma::Binario) { "binary" } else { "text" }))
+        .context(|| format!("{}: not written to {} file “{f}”.", messageName(me), match forma { Forma::Binario => "binary", Forma::Texto => "text", Forma::Corto => "short text" }))
 }
 pub fn escribe(c: &mut Ctx, que: &str, hace: impl FnOnce(&mut Ctx, &str) -> R<Vec<u8>>) -> R<()> { escribe_en(c, &format!("save the selected {que}"), hace) }
 /// Escribe el archivo pedido, y solo ese, si el guion es de confianza.

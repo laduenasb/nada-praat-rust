@@ -13,8 +13,7 @@ const REGIONES: [&str; 25] = ["sHolland", "nHolland", "wUtrecht", "zeeland", "eU
     "groningen", "frisia", "nBrabant", "eLimburg", "netherlands", "sBrabant", "eFlanders", "wFlanders", "wLimburg", "nBelgium", "sBelgium", "reg_other", "reg_unknown"];
 
 fn columnas(n: &[&str]) -> Vec<String> { n.iter().map(|x| x.to_string()).collect() }
-/// MelderFolder_getSubfolder.
-fn dentro(a: &str, b: &str) -> String { if a.ends_with('\\') { format!("{a}{b}") } else { format!("{a}\\{b}") } }
+use praat_melder::files::MelderFolder_getSubfolder as dentro;
 fn hay(c: &Ctx, que: &str, a: &str) -> R<()> { if c.p.anfitrion.carpeta_existe(a) { Ok(()) } else { throw(format!("{que} folder “{a}” does not exist.")) } }
 fn casilla(t: &Option<Box<Table>>, fila: i64, col: i64) -> String { t.as_ref().map_or(String::new(), |t| Table_getStringValue_a(t, fila, col).to_string()) }
 fn fila(t: &mut Table, v: &[&str]) -> R<()> {
@@ -105,6 +104,33 @@ fn TIMITCorpus_import(c: &mut Ctx, carpeta: &str) -> R<TIMITCorpus> {
                 n += 1;
                 if let Ok((_, g)) = Sound_readWithAdjacentAnnotationFiles_timit(c, &dentro(&quien, f)) {
                     fila(&mut t, &[&n.to_string(), uso, r, h, &f[..f.rfind('.').unwrap_or(f.len())]])?; me.textGrids.at.push(g);
+                }
+            }
+        } }
+    }
+    me.recordings = Some(Box::new(t));
+    let f = dentro(&dentro(&raiz, "doc"), "spkrinfo.txt");
+    if !c.p.anfitrion.archivo_legible(&f) { return throw(format!("TIMIT file “{f}” does not exist.")) }
+    me.speakers = Some(Box::new(Table_readSpeakerInfoFromTIMITTextFile(c, &f)?));
+    Ok(me)
+}
+/// dwtools/Corpus_extensions.cpp. No la llama nadie (la orden usa `TIMITCorpus_import`): da un Corpus corriente,
+/// con la ruta del sonido desde la carpeta raíz en la quinta columna.
+pub fn Corpus_importFromTIMIT(c: &mut Ctx, carpeta: &str) -> R<Corpus> {
+    let mut me = Corpus::default();
+    let raiz = c.p.relativePathToFolder(carpeta)?; hay(c, "TIMIT", &raiz)?;
+    me.folderWithSoundFiles = Some(raiz.clone()); me.folderWithAnnotationFiles = Some(raiz.clone());
+    for x in ["train", "test", "doc"] { hay(c, "TIMIT", &dentro(&raiz, x))? }
+    let mut t = Table_createWithColumnNames(0, &columnas(&["use", "dr", "speaker", "sound", "file"]))?;
+    for uso in ["train", "test"] {
+        let u = dentro(&raiz, uso);
+        for r in &folderNames_STRVEC(&format!("{u}/dr*"))? { let region = dentro(&u, r); for h in &folderNames_STRVEC(&format!("{region}/*"))? {
+            let quien = dentro(&region, h);
+            for f in &fileNames_STRVEC(&format!("{quien}/*wav"))? {
+                let ruta = dentro(&quien, f);
+                if let Ok((_, g)) = Sound_readWithAdjacentAnnotationFiles_timit(c, &ruta) {
+                    let desde_raiz: String = ruta.chars().skip(raiz.chars().count() + 1).collect();
+                    fila(&mut t, &[uso, r, h, &f[..f.rfind('.').unwrap_or(f.len())], &desde_raiz])?; me.textGrids.at.push(g);
                 }
             }
         } }

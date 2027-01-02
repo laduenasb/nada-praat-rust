@@ -19,7 +19,7 @@ Los diálogos de archivo y carpeta se conectaron a GuiFileSelect. Sin interfaz d
 - Atributos y celdas de clases que praat-objetos no tiene.
 
 ## Sin traducir por no hacer falta
-- Formula_print (volcado para depurar), `asynchronous` (se acepta y se ejecuta en primer plano), las formas de UiForm, praat_executeCommandFromStandardInput (en el original no funciona en Windows).
+- «asynchronous» en el audio (las órdenes del sistema ya no se esperan), las formas de UiForm.
 - `unicode$` con valores fuera de Unicode (error «Pendiente»); Praat deja un carácter no válido.
 
 ## Traducido pero sin comparar con Praat.exe

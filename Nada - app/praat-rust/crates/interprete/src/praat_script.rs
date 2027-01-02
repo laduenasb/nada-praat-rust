@@ -96,7 +96,7 @@ impl Praat {
         } else if let Some((que, r)) = ["unix ", "unix_nocheck ", "system ", "system_nocheck "].iter().find_map(|p| Some((p.trim_end(), command.strip_prefix(p)?))) {
             efectos(que)?;
             self.confianza_de(i, &format!("run the system command:\n“{r}”"))?;
-            let hecho = a.sistema(r, false);
+            let hecho = if self.asincrono > 0 { a.lanza(r, None).map(|()| String::new()) } else { a.sistema(r, false) };
             if !que.ends_with("nocheck") {
                 hecho.context(|| if que == "unix" { format!("Unix command “{r}” returned error status;\nif you want to ignore this, use `unix_nocheck' instead of `unix'.") } else { format!("System command “{r}” returned error status;\nif you want to ignore this, use “system_nocheck” instead of “system”.") })?;
             }
@@ -108,7 +108,10 @@ impl Praat {
         } else if let Some(r) = command.strip_prefix("noprogress ") {
             return praat_melder::progreso::sin_progreso(|| self.praat_executeCommand(i, r));
         } else if let Some(r) = command.strip_prefix("asynchronous ") {
-            return self.praat_executeCommand(i, r);
+            self.asincrono += 1;
+            let hecho = self.praat_executeCommand(i, r);
+            self.asincrono -= 1;
+            return hecho;
         } else if let Some(r) = command.strip_prefix("nocheck ") {
             return Ok(self.praat_executeCommand(i, r).unwrap_or(false));
         } else if let Some(r) = command.strip_prefix("demo ") {
@@ -311,6 +314,33 @@ impl Praat {
             self.runDown(me, &t)
         })().context(|| format!("Script “{f}” not completed."))
     }
+    /// praat_executeScript_noGUI: complementos y mensajes de otros programas. No lee formulario y usa su propia pila.
+    pub fn praat_executeScript_noGUI(&mut self, fileName: &str, fullTrust: bool) -> R<()> {
+        let f = self.relativePathToFile(fileName)?;
+        (|| {
+            let t = self.lee_guion(&f)?;
+            let me = self.crea_interprete(Some(&f), None)?;
+            let trusted = fullTrust && t.iter().collect::<String>().contains("\n# --FULL-TRUST\n");
+            me.borrow_mut().script = Some(Rc::new(Script { ruta: f.clone(), confiado: Cell::new(trusted) }));
+            self.en_pila_nueva(me, &t)
+        })().context(|| format!("Script “{f}” not completed."))
+    }
+    /// praat_executeCommandFromStandardInput (`praat -`): una orden por línea. Acaba con el error
+    /// «Cannot read input.» cuando no hay más entrada, como el original.
+    pub fn praat_executeCommandFromStandardInput(&mut self, programName: &str) -> R<()> {
+        use std::io::Write;
+        let me = self.crea_interprete(None, None)?;
+        loop {
+            print!("{programName} > ");
+            let _ = std::io::stdout().flush();
+            let Some(command8) = lee_entrada(&mut std::io::stdin().lock()) else { return throw("Cannot read input.") };
+            let command32: String = praat_melder::readtext::decode(&command8)?.into_iter().collect();
+            if let Err(e) = self.praat_executeCommand(&me, &command32) {
+                let _ = std::io::stdout().flush();
+                eprintln!("Error: {}\n{programName}: Command “{}” not executed.\n", e.0, String::from_utf8_lossy(&command8));
+            }
+        }
+    }
     /// Guion sin archivo.
     pub fn praat_executeScriptFromText(&mut self, text: &str) -> R<()> {
         self.ejecuta_texto(text, None)
@@ -344,9 +374,34 @@ impl Praat {
         Ok(Rc::new(std::cell::RefCell::new(me)))
     }
 }
+/// `fgets (command8, 999, stdin)`: hasta 998 bytes, sin el fin de línea; `None` al acabarse la entrada.
+fn lee_entrada(f: &mut impl std::io::BufRead) -> Option<Vec<u8>> {
+    use std::io::{BufRead, Read};
+    let mut b = Vec::new();
+    if f.take(998).read_until(b'\n', &mut b).ok()? == 0 { return None }
+    if let Some(n) = b.iter().position(|c| *c == b'\n' || *c == 0) { b.truncate(n) }
+    Some(b)
+}
 /// Nombre de archivo (quizá entre comillas) y resto.
 fn separa(s: &str) -> (String, String) {
     let s = s.trim_start_matches([' ', '\t']);
     let (ruta, r) = match s.strip_prefix('"') { Some(s) => s.split_once('"').unwrap_or((s, "")), None => { let n = s.find(' ').unwrap_or(s.len()); (&s[..n], &s[n..]) } };
     (ruta.into(), r.strip_prefix(' ').unwrap_or(r).into())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn lineas_de_la_entrada_estandar() {
+        let largo = "x".repeat(1000);
+        let texto = format!("uno\r\n\n{largo}\nfin");
+        let mut f = std::io::Cursor::new(texto.into_bytes());
+        let mut lee = || super::lee_entrada(&mut f).map(|b| String::from_utf8(b).unwrap());
+        assert_eq!(lee().unwrap(), "uno\r");
+        assert_eq!(lee().unwrap(), "");
+        assert_eq!(lee().unwrap().len(), 998);
+        assert_eq!(lee().unwrap(), "xx");
+        assert_eq!(lee().unwrap(), "fin");
+        assert_eq!(lee(), None);
+    }
 }

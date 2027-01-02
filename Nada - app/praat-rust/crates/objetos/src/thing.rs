@@ -126,6 +126,18 @@ impl Daata {
 }
 data_class!(Daata, Daata_class);
 
+/// Thing_messageNameAndAddress: para las trazas de depuración.
+pub fn Thing_messageNameAndAddress(me: &dyn Data) -> String {
+    let (clase, donde) = (me.class_info().name, praat_melder::ftoa::pointer(me.as_any() as *const dyn Any as *const u8));
+    match &me.thing().name { Some(n) => format!("{clase}-{donde}-“{n}”"), None => format!("{clase}-{donde}") }
+}
+
+/// Thing_listReadableClasses: número y nombre de cada clase que se puede leer. Praat las recorre en el
+/// orden de su tabla de dispersión y las numera según se registran; aquí, en el orden de READABLE.
+pub fn Thing_listReadableClasses() -> String {
+    crate::clases::READABLE.iter().enumerate().map(|(i, c)| format!("{}\t{}\n", i + 1, c.name)).collect()
+}
+
 pub fn read_text(me: &mut dyn Data, t: &mut MelderReadText, fv: i32) -> R<()> {
     me.dyn_read_text(t, fv).context(|| format!("{} not read.", me.class_info().name))?;
     me.v_repair();
@@ -367,3 +379,19 @@ pub fn directory_being_read() -> std::path::PathBuf { DIRECTORY.with(|d| d.borro
 /// Paso sin traducir que no cambia los datos leídos de un archivo correcto; quien lee puede consultarlo con `take_notes`.
 pub fn note_pending(what: &str) { NOTES.with(|n| n.borrow_mut().push(what.into())); }
 pub fn take_notes() -> Vec<String> { NOTES.with(|n| std::mem::take(&mut *n.borrow_mut())) }
+
+#[cfg(test)]
+mod tests_de_nombres {
+    use super::*;
+    #[test]
+    fn nombre_con_direccion_y_lista_de_clases() {
+        let mut x = Daata::default();
+        let sin = Thing_messageNameAndAddress(&x);
+        assert!(sin.starts_with("Daata-") && sin.len() == "Daata-".len() + 16, "{sin}");
+        x.name = Some("n".into());
+        assert!(Thing_messageNameAndAddress(&x).ends_with("-“n”"));
+        let l = Thing_listReadableClasses();
+        assert_eq!(l.lines().count(), crate::clases::READABLE.len());
+        assert!(l.starts_with("1\t"));
+    }
+}

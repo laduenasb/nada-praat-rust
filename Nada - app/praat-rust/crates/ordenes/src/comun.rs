@@ -207,12 +207,12 @@ pub const UNITEXT_ALMOST_EQUAL_TO: &str = "≈";
 pub const UNITEXT_GREEK_SMALL_LETTER_ALPHA: &str = "α";
 /// Melder_assert cuando no se cumple: Praat da este texto y se cierra; aquí queda como un error.
 pub fn choca<T>(archivo: &str, linea: i32, que: &str) -> R<T> {
-    throw(format!("Crashing bug: Praat will crash. Please notify the authors (paul.boersma@uva.nl) with all of the following information (and please mention in your email precisely what you were doing when this crash occurred):\n\nAssertion failed in Praat 7.0.04 in file \"{archivo}\" at line {linea}:\n   {que}\n"))
+    Err(praat_melder::error::_private_Melder_assert(archivo, linea as u32, que))
 }
 /// El error de memoria de Melder_calloc, que en Rust sería una caída.
 pub fn hay_sitio(n: i64) -> R<()> {
     if n < 0 { return choca("melder_tensor.h", 692, "givenNcol >= 0") }
-    if n > 1 << 24 && Vec::<f64>::new().try_reserve_exact(n as usize).is_err() { return throw(format!("Out of memory: there is not enough room for {} more elements whose sizes are 8 bytes each.\nTensor of {n} cells not created.", ftoa::big_integer(n))) }
+    if n > 1 << 24 { drop(praat_melder::alloc::Melder_malloc(n.saturating_mul(8)).map_err(|_| praat_melder::MelderError(format!("Out of memory: there is not enough room for {} more elements whose sizes are 8 bytes each.\nTensor of {n} cells not created.", ftoa::big_integer(n))))?) }
     Ok(())
 }
 /// Una función que devuelve un objeto nulo sin error; al meterlo en la lista, praat_new dice «No object was put into the list.» (ver Ventana::ejecuta).

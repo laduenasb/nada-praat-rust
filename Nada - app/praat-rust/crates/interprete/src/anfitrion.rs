@@ -138,6 +138,20 @@ pub trait Anfitrion {
     fn sistema(&self, orden: &str, salida: bool) -> R<String> {
         ejecuta(if salida { "runSystem$" } else { "runSystem" }, &std::env::var("COMSPEC").unwrap_or("cmd.exe".into()), &format!("/c {orden}"), salida)
     }
+    /// runAny_STR con Melder_asynchronous: lanza sin esperar ni recoger la salida. Con `args`, un subproceso.
+    fn lanza(&self, orden: &str, args: Option<&[String]>) -> R<()> {
+        let (programa, args) = match args {
+            None => (std::env::var("COMSPEC").unwrap_or("cmd.exe".into()), format!("/c {orden}")),
+            Some(a) => (orden.into(), a.iter().map(|a| entrecomilla(a)).collect::<Vec<_>>().join(" ")),
+        };
+        let mut c = Command::new(&programa);
+        #[cfg(windows)]
+        { use std::os::windows::process::CommandExt; c.raw_arg(&args).creation_flags(0x0800_0000); }
+        #[cfg(not(windows))]
+        c.arg(&args);
+        c.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+        match c.spawn() { Ok(_) => Ok(()), Err(_) => throw(format!("cannot start subprocess <<{programa}>>.")) }
+    }
     fn subproceso(&self, orden: &str, args: &[String]) -> R<String> { ejecuta("runSubprocess$", orden, &args.iter().map(|a| entrecomilla(a)).collect::<Vec<_>>().join(" "), true) }
 }
 /// Melder_peek32toW_fileSystem: la ruta en la forma C de Unicode, con las tildes unidas a su letra (NormalizeString de Windows).
@@ -204,6 +218,13 @@ mod pruebas {
     use super::*;
     struct Mudo;
     impl Anfitrion for Mudo { fn escribe_info(&self, _: &str) {} fn aviso(&self, _: &str) {} }
+    #[test]
+    fn lanza_sin_esperar() {
+        let antes = std::time::Instant::now();
+        Mudo.lanza("ping -n 6 127.0.0.1", None).unwrap();
+        assert!(antes.elapsed().as_secs() < 3);
+        assert!(Mudo.lanza("nada-no-existe", Some(&[])).is_err());
+    }
     #[test]
     fn escribe_y_anexa() {
         let f = std::env::temp_dir().join(format!("nada-{}.txt", std::process::id()));

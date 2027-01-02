@@ -36,6 +36,8 @@ pub fn big_integer(value: i64) -> String {
     }
     out
 }
+/// Melder_pointer y Melder8_pointer: el `%p` de la biblioteca de C de Windows (UCRT), 16 cifras.
+pub fn pointer<T>(p: *const T) -> String { format!("{:016X}", p as usize) }
 pub fn boolean(value: bool) -> &'static str { if value { "yes" } else { "no" } }
 pub fn onoff(value: bool) -> &'static str { if value { "on" } else { "off" } }
 /// Melder_kleenean: `None` es «no se sabe».
@@ -196,4 +198,10 @@ mod tests {
         assert_eq!((atof("50%"), atof("0xFF"), atof("-3.e2abc")), (0.5, 255.0, -300.0));
         assert_eq!((atoi(" -12abc"), atoi("x")), (-12, 0));
     }
+}
+
+#[cfg(test)]
+mod tests_de_punteros {
+    #[test]
+    fn pointer_de_ucrt() { assert_eq!(super::pointer(0x1a2b as *const u8), "0000000000001A2B"); }
 }

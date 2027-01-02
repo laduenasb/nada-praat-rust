@@ -81,7 +81,12 @@ pub fn apunta(t: &mut Tabla) {
         "Does rounding occur in addition: yes".into(), format!("Quantization step (d): {}", d(f64::EPSILON)), format!("Quantization error (eps = d/2): {}", d(f64::EPSILON / 2.0)), format!("Underflow threshold (= radix ^ (expmin - 1)): {}", d(f64::MIN_POSITIVE)),
         format!("Safe minimum (such that its inverse does not overflow): {}", d(f64::MIN_POSITIVE)), format!("Overflow threshold (= (1 - eps) * radix ^ expmax): {}", d(f64::MAX)), "\nA long double is 16 bytes".into(), "A longdouble is 16 bytes".into()]));
     t.insert("INFO_NONE__reportTextProperties", |c| escribe(c, &["Text properties of this edition of Praat on this computer:\n", "Locale: C", "A \"char\" is 8 bits.", "A \"char\" is signed.", "A \"char16_t\" is 16 bits.", "A \"wchar_t\" is 16 bits.", "A \"wchar_t\" is unsigned.", "A \"char32_t\" is 32 bits."].map(String::from)));
-    t.insert("INFO_NONE__reportAppProperties", |c| escribe(c, &["Upper-case app name: Praat", "Lower-case app name: praat", "App version (as a number): 7004", "App version (as text): 7.0.04", "App year: 2026", "App month (as a number): 12", "App month (as text): December", "App day: 23", "App contact address: paul.boersma@uva.nl"].map(String::from)));
+    t.insert("INFO_NONE__reportAppProperties", |c| {
+        use praat_melder::app::*;
+        escribe(c, &[format!("Upper-case app name: {}", Melder_upperCaseAppName()), format!("Lower-case app name: {}", Melder_lowerCaseAppName()), format!("App version (as a number): {}", Melder_appVersion()),
+            format!("App version (as text): {}", Melder_appVersionSTR()), format!("App year: {}", Melder_appYear()), format!("App month (as a number): {}", Melder_appMonth()), format!("App month (as text): {}", Melder_appMonthSTR()),
+            format!("App day: {}", Melder_appDay()), format!("App contact address: {}", Melder_appContactAddress())])
+    });
     #[cfg(windows)]
     t.insert("INFO_NONE__reportSystemProperties", |c| {
         let mut l: Vec<String> = ["System properties of this edition of Praat on this computer:\n", "_WIN32 is \"1\".", "WINVER is \"0x603\".", "_WIN32_WINNT is \"0x603\".", "_WIN32_IE is \"0x0a00\".", "UNICODE is \"1\".", "_FILE_OFFSET_BITS is \"64\"."].map(String::from).into();

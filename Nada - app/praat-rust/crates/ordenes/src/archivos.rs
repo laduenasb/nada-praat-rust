@@ -27,7 +27,7 @@ fn reconoce(c: &mut Ctx, f: &str, data: &[u8]) -> R<Option<Box<dyn Data>>> {
     if data.contains(&0) && (cerca(b"TextFile") || cerca(b"Text2File")) { c.p.avisa_nulos(f, data) }
     if cerca(b"TextFile") || cerca(b"Text2File") { return texto(data); }
     if n > 22 && busca(&h[..n.min(100)], b"T\0e\0x\0t\0F\0i\0l\0e").is_some_and(|p| p + 15 < n && p < 80) { return texto(data); }
-    if n > 13 && (cerca(b"BinaryFile") || cerca(b"Binary2File")) { return read_from_binary(data).context(|| format!("Data not read from binary file “{f}”.")).map(Some); }
+    if n > 13 && (cerca(b"BinaryFile") || cerca(b"Binary2File")) { return read_from_binary(data).map_err(|e| if e.0 == "Not a Data binary file." { praat_melder::MelderError(format!("File “{f}” is not a Data binary file.")) } else { e }).context(|| format!("Data not read from binary file “{f}”.")).map(Some); }
     use crate::{etiquetas::*, otros_lectores::*};
     // pictureRecognizer (sys/praat_picture.cpp)
     if h.starts_with(b"PraatPicture") { return crate::dibujo::dibujo(c).GRAPHICS_Picture_readFromPraatPictureFile(data).map(|_| None); }

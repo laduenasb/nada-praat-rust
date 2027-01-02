@@ -113,7 +113,14 @@ fn main() {
     while args.first().is_some_and(|a| a.starts_with("--")) {
         match args.remove(0).as_str() { "--FULL-TRUST" => confia = true, "--run" | "--utf8" | "--no-pref-files" | "--no-plugins" => {} a => { eprintln!("Unrecognized command line option {a}"); std::process::exit(2); } }
     }
-    if args.is_empty() { eprintln!("Uso: praat-script [--FULL-TRUST] guion.praat [argumentos…]"); std::process::exit(2); }
+    // `praat -`: órdenes por la entrada estándar.
+    if args.first().is_some_and(|a| a == "-") {
+        let r = Praat::new(Rc::new(Consola::default())).praat_executeCommandFromStandardInput("Praat");
+        let _ = std::io::stdout().flush();
+        if let Err(e) = r { eprintln!("Error: {}\nPraat: command line session interrupted.\n", e.0); std::process::exit(255); }
+        return;
+    }
+    if args.is_empty() { eprintln!("Uso: praat-script [--FULL-TRUST] guion.praat [argumentos…] | praat-script -"); std::process::exit(2); }
     let guion = args.remove(0);
     // La recursión de runScript y evaluate gasta más pila que la del hilo principal de Windows.
     let r = std::thread::Builder::new().stack_size(256 << 20).spawn(move || {

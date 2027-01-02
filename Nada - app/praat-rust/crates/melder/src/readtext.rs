@@ -76,7 +76,7 @@ pub fn Melder_setInputEncoding(encoding: InputEncoding) {
 pub fn is_space(c: char) -> bool { tablas::SEPARATORS.contains(&(c as u32)) }
 fn to_char(x: u32) -> char { char::from_u32(x).unwrap_or('\u{fffd}') }
 
-pub struct MelderReadText { text: Vec<char>, pub position: usize }
+pub struct MelderReadText { text: Vec<char>, pub position: usize, previousPointerStep: usize }
 
 fn kill_returns(text: Vec<char>) -> Vec<char> {
     let mut out = Vec::with_capacity(text.len());
@@ -95,8 +95,9 @@ fn kill_returns(text: Vec<char>) -> Vec<char> {
 fn decode8(bytes: &[u8], encoding: InputEncoding) -> R<Vec<char>> {
     use InputEncoding::*;
     if matches!(encoding, Utf8 | Utf8ThenIsoLatin1 | Utf8ThenWindowsLatin1 | Utf8ThenMacRoman) {
-        if let Ok(text) = std::str::from_utf8(bytes) {
-            return Ok(text.chars().collect());
+        // Melder_str8IsValidUtf8 admite más que from_utf8 (formas largas, sustitutos).
+        if crate::textencoding::Melder_str8IsValidUtf8(bytes) {
+            return Ok(crate::textencoding::decodifica_utf8(bytes));
         }
     }
     match encoding {
@@ -153,16 +154,22 @@ impl MelderReadText {
             Err(_) => throw(format!("Cannot open file “{}”.", path.display())),
         }
     }
-    pub fn from_bytes(data: &[u8]) -> R<Self> { Ok(Self { text: decode(data)?, position: 0 }) }
-    pub fn from_text(text: &str) -> Self { Self { text: text.chars().collect(), position: 0 } }
+    pub fn from_bytes(data: &[u8]) -> R<Self> { Ok(Self { text: decode(data)?, position: 0, previousPointerStep: 0 }) }
+    pub fn from_text(text: &str) -> Self { Self { text: text.chars().collect(), position: 0, previousPointerStep: 0 } }
     /// '\0' al final, sin avanzar.
     pub fn get_char(&mut self) -> char {
         match self.text.get(self.position) {
-            Some(c) => { self.position += 1; *c }
-            None => '\0',
+            Some(c) => { self.position += 1; self.previousPointerStep = 1; *c }
+            None => { self.previousPointerStep = 0; '\0' }
         }
     }
+    /// MelderReadText_ungetChar: deshace el último get_char (una sola vez).
+    pub fn unget_char(&mut self) {
+        self.position -= self.previousPointerStep;
+        self.previousPointerStep = 0;
+    }
     pub fn read_line(&mut self) -> Option<String> {
+        self.previousPointerStep = 0;
         if self.position >= self.text.len() { return None; }
         let rest = &self.text[self.position..];
         let n = rest.iter().position(|c| *c == '\n');
@@ -181,6 +188,18 @@ impl MelderReadText {
 mod tests {
     use super::*;
     use InputEncoding::*;
+
+    #[test]
+    fn deshacer_un_caracter() {
+        let mut t = MelderReadText::from_text("ab");
+        t.unget_char();
+        assert_eq!((t.get_char(), t.get_char()), ('a', 'b'));
+        t.unget_char();
+        t.unget_char();
+        assert_eq!((t.get_char(), t.get_char()), ('b', '\0'));
+        t.unget_char();
+        assert_eq!(t.position, 2);
+    }
 
     #[test]
     fn nombres_y_numeros_de_codificacion() {

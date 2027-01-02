@@ -155,13 +155,13 @@ melder/melder_files.cpp	MelderFile_writeText_i	equivale	melder/src/writefile.rs:
 melder/melder_files.cpp	MelderFile_writeText_e	equivale	melder/src/writefile.rs::TextOut::into_bytes	y Anfitrion::escribe_texto
 melder/melder_files.cpp	MelderFile_appendText_e	equivale	interprete/src/anfitrion.rs::Anfitrion::anexa_texto	
 melder/melder_files.cpp	MelderFile_getParentFolder	equivale	interprete/src/lib.rs::carpeta_de	C:\x da C:\; los casos UNC no se han comparado
-melder/melder_files.cpp	MelderFile_name	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
-melder/melder_files.cpp	MelderFolder_name	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
-melder/melder_files.cpp	MelderFolder_getParentFolder	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
-melder/melder_files.cpp	MelderFolder_getSubfolder	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
-melder/melder_files.cpp	Melder_getDesktop	pendiente		Rust usa Path/rfind en cada llamador; no he comparado las reglas de Windows (raíz, UNC) sitio a sitio
-melder/melder_files.cpp	Melder_setPreferencesFolder	pendiente		--pref-dir solo llega a editores; la carpeta vieja de Praat 5 no se lee
-melder/melder_files.cpp	Melder_preferencesFolder5	pendiente		--pref-dir solo llega a editores; la carpeta vieja de Praat 5 no se lee
+melder/melder_files.cpp	MelderFile_name	traducida	melder/src/files.rs::MelderFile_name	reglas de Windows; usada en etiquetas.rs y corpus.rs
+melder/melder_files.cpp	MelderFolder_name	traducida	melder/src/files.rs::MelderFolder_name	reglas de Windows; usada en etiquetas.rs y corpus.rs
+melder/melder_files.cpp	MelderFolder_getParentFolder	traducida	melder/src/files.rs::MelderFolder_getParentFolder	reglas de Windows; usada en etiquetas.rs y corpus.rs
+melder/melder_files.cpp	MelderFolder_getSubfolder	traducida	melder/src/files.rs::MelderFolder_getSubfolder	reglas de Windows; usada en etiquetas.rs y corpus.rs
+melder/melder_files.cpp	Melder_getDesktop	traducida	melder/src/files.rs::Melder_getDesktop	reglas de Windows; usada en etiquetas.rs y corpus.rs
+melder/melder_files.cpp	Melder_setPreferencesFolder	traducida	melder/src/files.rs::Melder_setPreferencesFolder	--pref-dir (ventanas y editores) es de otro paquete: ha de llamarla
+melder/melder_files.cpp	Melder_preferencesFolder5	traducida	melder/src/files.rs::Melder_preferencesFolder5	la carpeta de Praat 5 solo la usa praat.cpp (complementos), de otro paquete
 melder/melder_str32.cpp	Melder8_length	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
 melder/melder_str32.cpp	Melder16_length	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
 melder/melder_str32.cpp	str16cpy	equivale	numeros/src/str32.rs::Melder_length	operaciones de cadenas C; en Rust son str/String (len, clone, push_str, take)
@@ -181,10 +181,10 @@ melder/MelderString.cpp	MelderString16_appendCharacter	equivale	melder/src/write
 melder/MelderString.cpp	MelderString_appendCharacter	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
 melder/MelderString.cpp	MelderString_get	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
 melder/MelderString.cpp	MelderString_truncate	equivale	melder/src/writefile.rs::TextOut	búfer que crece: String y Vec<u16> de la biblioteca estándar (push, clear, truncate)
-melder/MelderString.cpp	MelderString_allocationCount	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
-melder/MelderString.cpp	MelderString_deallocationCount	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
-melder/MelderString.cpp	MelderString_allocationSize	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
-melder/MelderString.cpp	MelderString_deallocationSize	pendiente		Rust no cuenta aparte las cadenas; solo el asignador global (alloc.rs)
+melder/MelderString.cpp	MelderString_allocationCount	pendiente		las cadenas del Rust son String: no hay punto único donde contarlas
+melder/MelderString.cpp	MelderString_deallocationCount	pendiente		las cadenas del Rust son String: no hay punto único donde contarlas
+melder/MelderString.cpp	MelderString_allocationSize	pendiente		las cadenas del Rust son String: no hay punto único donde contarlas
+melder/MelderString.cpp	MelderString_deallocationSize	pendiente		las cadenas del Rust son String: no hay punto único donde contarlas
 melder/melder_alloc.cpp	Melder_allocationCount	equivale	melder/src/alloc.rs::history	
 melder/melder_alloc.cpp	Melder_deallocationCount	equivale	melder/src/alloc.rs::history	
 melder/melder_alloc.cpp	Melder_allocationSize	equivale	melder/src/alloc.rs::history	
@@ -197,16 +197,16 @@ melder/melder_alloc.cpp	Melder_dup	equivale	melder/src/alloc.rs::MelderAlloc	asi
 melder/melder_alloc.cpp	Melder_ndup	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
 melder/melder_alloc.cpp	_alloc_generic	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
 melder/melder_alloc.cpp	_free_generic	equivale	melder/src/alloc.rs::MelderAlloc	asignador global de Rust
-melder/melder_alloc.cpp	_Melder_malloc	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
-melder/melder_alloc.cpp	_Melder_malloc_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
-melder/melder_alloc.cpp	_Melder_calloc	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
-melder/melder_alloc.cpp	_Melder_calloc_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
-melder/melder_alloc.cpp	Melder_dup_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
-melder/melder_alloc.cpp	Melder_realloc_f	pendiente		sin memoria Rust aborta: faltan los errores «Out of memory» y la reserva de emergencia
-melder/melder_alloc.cpp	MelderArray_allocationCount	pendiente		no se cuentan aparte los vectores
-melder/melder_alloc.cpp	MelderArray_deallocationCount	pendiente		no se cuentan aparte los vectores
-melder/melder_alloc.cpp	MelderArray_cellAllocationCount	pendiente		no se cuentan aparte los vectores
-melder/melder_alloc.cpp	MelderArray_cellDeallocationCount	pendiente		no se cuentan aparte los vectores
+melder/melder_alloc.cpp	_Melder_malloc	traducida	melder/src/alloc.rs::Melder_malloc	con try_reserve; conectada a zero#, zero##, linear#, repeat#, empty$# y Matrix_init; el resto de reservas del Rust siguen abortando
+melder/melder_alloc.cpp	_Melder_malloc_f	traducida	melder/src/alloc.rs::Melder_malloc_f	con la reserva de emergencia; solo prueba de Rust
+melder/melder_alloc.cpp	_Melder_calloc	traducida	melder/src/alloc.rs::Melder_calloc	con try_reserve; conectada a zero#, zero##, linear#, repeat#, empty$# y Matrix_init; el resto de reservas del Rust siguen abortando
+melder/melder_alloc.cpp	_Melder_calloc_f	traducida	melder/src/alloc.rs::Melder_calloc_f	con la reserva de emergencia; solo prueba de Rust
+melder/melder_alloc.cpp	Melder_dup_f	traducida	melder/src/alloc.rs::Melder_dup_f	con la reserva de emergencia; solo prueba de Rust
+melder/melder_alloc.cpp	Melder_realloc_f	traducida	melder/src/alloc.rs::Melder_realloc_f	con la reserva de emergencia; solo prueba de Rust
+melder/melder_alloc.cpp	MelderArray_allocationCount	pendiente		los vectores del Rust son Vec en todas partes: no hay punto único donde contarlos
+melder/melder_alloc.cpp	MelderArray_deallocationCount	pendiente		los vectores del Rust son Vec en todas partes: no hay punto único donde contarlos
+melder/melder_alloc.cpp	MelderArray_cellAllocationCount	pendiente		los vectores del Rust son Vec en todas partes: no hay punto único donde contarlos
+melder/melder_alloc.cpp	MelderArray_cellDeallocationCount	pendiente		los vectores del Rust son Vec en todas partes: no hay punto único donde contarlos
 melder/NUM.cpp	NUMsum_longdouble	equivale	numeros/src/num.rs::sum_longdouble	matrices: por_partes
 melder/NUM.cpp	NUMsumOfSquaredDifferences_longdouble	equivale	numeros/src/num.rs::sumOfSquaredDifferences_longdouble	matrices: por_partes
 melder/NUM.cpp	NUMsum2_longdouble	equivale	numeros/src/num.rs::sum2_longdouble	matrices: por_partes
@@ -271,8 +271,8 @@ melder/melder_ftoa.cpp	Melder_onoff	traducida	melder/src/ftoa.rs::onoff	sin llam
 melder/melder_ftoa.cpp	Melder8_kleenean	traducida	melder/src/ftoa.rs::kleenean	sin llamador en Windows salvo aserciones
 melder/melder_ftoa.cpp	Melder_kleenean	traducida	melder/src/ftoa.rs::kleenean	sin llamador en Windows salvo aserciones
 melder/melder_ftoa.cpp	Melder8_colour	traducida	melder/src/ftoa.rs::colour	sin llamador en Windows salvo aserciones
-melder/melder_ftoa.cpp	Melder8_pointer	pendiente		%p solo sale en trazas de depuración, que no están
-melder/melder_ftoa.cpp	Melder_pointer	pendiente		%p solo sale en trazas de depuración, que no están
+melder/melder_ftoa.cpp	Melder8_pointer	traducida	melder/src/ftoa.rs::pointer	%p de UCRT; ningún guion llega, prueba de Rust
+melder/melder_ftoa.cpp	Melder_pointer	traducida	melder/src/ftoa.rs::pointer	%p de UCRT; ningún guion llega, prueba de Rust
 melder/melder_ftoa.cpp	Melder_character	equivale	melder/src/ftoa.rs::integer	char::to_string
 melder/melder_ftoa.cpp	Melder_VEC	equivale	interprete/src/ejecucion.rs::como_texto	
 melder/melder_ftoa.cpp	Melder_MAT	equivale	interprete/src/ejecucion.rs::como_texto	
@@ -563,3 +563,310 @@ sys/Collection.cpp	_CollectionOfDaata_v1_writeText	equivale	objetos/src/thing.rs
 sys/Collection.cpp	_CollectionOfDaata_v1_readText	equivale	objetos/src/thing.rs::v1_readText	leídos los dos
 sys/Collection.cpp	_CollectionOfDaata_v1_writeBinary	equivale	objetos/src/thing.rs::v1_writeBinary	leídos los dos
 sys/Collection.cpp	_CollectionOfDaata_v1_readBinary	equivale	objetos/src/thing.rs::v1_readBinary	leídos los dos
+melder/melder_app.cpp	Melder_setAppName	traducida	melder/src/app.rs::Melder_setAppName	
+melder/melder_app.cpp	Melder_upperCaseAppName	traducida	melder/src/app.rs::Melder_upperCaseAppName	
+melder/melder_app.cpp	Melder_lowerCaseAppName	traducida	melder/src/app.rs::Melder_lowerCaseAppName	
+melder/melder_app.cpp	Melder_setAppVersion	traducida	melder/src/app.rs::Melder_setAppVersion	
+melder/melder_app.cpp	Melder_appVersionSTR	traducida	melder/src/app.rs::Melder_appVersionSTR	
+melder/melder_app.cpp	Melder_appVersion	traducida	melder/src/app.rs::Melder_appVersion	
+melder/melder_app.cpp	Melder_setAppDate	traducida	melder/src/app.rs::Melder_setAppDate	
+melder/melder_app.cpp	Melder_appYear	traducida	melder/src/app.rs::Melder_appYear	
+melder/melder_app.cpp	Melder_appMonth	traducida	melder/src/app.rs::Melder_appMonth	
+melder/melder_app.cpp	Melder_appMonthSTR	traducida	melder/src/app.rs::Melder_appMonthSTR	
+melder/melder_app.cpp	Melder_appDay	traducida	melder/src/app.rs::Melder_appDay	
+melder/melder_app.cpp	Melder_setAppContactAddress	traducida	melder/src/app.rs::Melder_setAppContactAddress	
+melder/melder_app.cpp	Melder_appContactAddress	traducida	melder/src/app.rs::Melder_appContactAddress	
+sys/Data.cpp	Data_canWriteAsEncoding	equivale	melder/src/writefile.rs::TextOut::into_bytes	into_bytes mira todo el texto, que fuera de las cadenas es ASCII
+sys/Data.cpp	Data_canWriteText	traducida	objetos/src/data.rs::Data_canWriteText	solo LongSound no se puede; prueba de Rust
+sys/Data.cpp	Data_canWriteBinary	traducida	objetos/src/data.rs::Data_canWriteBinary	solo LongSound no se puede; prueba de Rust
+sys/Data.cpp	Data_canReadText	traducida	objetos/src/data.rs::Data_canReadText	solo LongSound no se puede; prueba de Rust
+sys/Data.cpp	Data_canReadBinary	traducida	objetos/src/data.rs::Data_canReadBinary	solo LongSound no se puede; prueba de Rust
+sys/Data.cpp	Data_writeText	equivale	objetos/src/data.rs::write_to_text	
+sys/Data.cpp	Data_createTextFile	equivale	objetos/src/data.rs::write_to_text	
+sys/Data.cpp	Data_writeToShortTextFile	equivale	ordenes/src/guarda.rs::Data_guarda	corregido el mensaje «short text file»
+sys/Data.cpp	Data_writeBinary	equivale	objetos/src/data.rs::write_to_binary	añadido el mensaje de clase no escribible
+sys/Data.cpp	Data_writeToBinaryFile	equivale	objetos/src/data.rs::write_to_binary	añadido el mensaje de clase no escribible
+sys/Data.cpp	Data_readText	equivale	objetos/src/thing.rs::read_text	
+sys/Data.cpp	Data_readBinary	equivale	objetos/src/thing.rs::read_binary	
+sys/Data.cpp	Data_readFromTextFile	equivale	ordenes/src/archivos.rs::Data_readFromFile	
+sys/Data.cpp	Data_readFromBinaryFile	equivale	ordenes/src/archivos.rs::Data_readFromFile	corregido «File X is not a Data binary file.»
+sys/Data.cpp	defaultPublish	traducida	objetos/src/data.rs::Data_publish	los editores (otro paquete) no la usan aún
+sys/Data.cpp	Data_publish	traducida	objetos/src/data.rs::Data_publish	los editores (otro paquete) no la usan aún
+sys/Data.cpp	Data_setPublishProc	traducida	objetos/src/data.rs::Data_publish	los editores (otro paquete) no la usan aún
+sys/Data.cpp	Data_recognizeFileType	equivale	ordenes/src/archivos.rs::reconoce	la lista de reconocedores es fija, en el orden de registro
+sys/Thing.cpp	Thing_newFromClass	equivale	objetos/src/thing.rs::new_from_class_name	ClassInfo::create
+sys/Thing.cpp	Thing_recognizeClassesByName	equivale	objetos/src/clases.rs::READABLE	
+sys/Thing.cpp	Thing_listReadableClasses	traducida	objetos/src/thing.rs::Thing_listReadableClasses	en Praat no la llama nadie; el orden de salida no es el de su tabla de dispersión
+sys/Thing.cpp	Thing_recognizeClassByOtherName	equivale	objetos/src/clases.rs::ALIASES	
+sys/Thing.cpp	Thing_classFromClassName	equivale	objetos/src/data.rs::class_from_name	el corte a 100 letras y la versión, en thing.rs::new_from_class_name
+sys/Thing.cpp	Thing_newFromClassName	equivale	objetos/src/thing.rs::new_from_class_name	
+sys/Thing.cpp	_Thing_dummyObject	equivale	objetos/src/thing.rs::new_from_class_name	solo servía para pedir v_description; aquí describe() del objeto
+sys/Thing.cpp	_Thing_forget_nozero	equivale	objetos/src/thing.rs::ThingLifetime	Drop; total_things lleva theTotalNumberOfThings
+sys/Thing.cpp	_Thing_forget	equivale	objetos/src/thing.rs::ThingLifetime	Drop; total_things lleva theTotalNumberOfThings
+sys/Thing.cpp	Thing_isSubclass	equivale	objetos/src/thing.rs::ClassInfo::is_a	parent en vez de semanticParent
+sys/Thing.cpp	Thing_getName	equivale	objetos/src/thing.rs::Daata	campo name
+sys/Thing.cpp	Thing_messageName	equivale	ordenes/src/comun.rs::messageName	
+sys/Thing.cpp	Thing_messageNameAndAddress	traducida	objetos/src/thing.rs::Thing_messageNameAndAddress	solo trazas; prueba de Rust
+sys/Thing.cpp	Thing_swap	equivale	ordenes/src/fon/RealTier.rs	su único uso intercambia dos objetos de la misma clase (std::mem::swap)
+sys/Thing.cpp	Thing_share	pendiente		registro de objetos compartidos que nadie llama; Daata no tiene idOfExistingThing
+sys/Thing.cpp	Thing_infoWithIdAndFile	equivale	ordenes/src/a_mano/sistema.rs	orden Info: «Object id», «Associated file» y v1_info
+melder/MelderReadText.cpp	MelderReadText_getChar	equivale	melder/src/readtext.rs::MelderReadText::get_char	
+melder/MelderReadText.cpp	MelderReadText_ungetChar	traducida	melder/src/readtext.rs::MelderReadText::unget_char	prueba de Rust
+melder/MelderReadText.cpp	MelderReadText_readLine	equivale	melder/src/readtext.rs::MelderReadText::read_line	
+melder/MelderReadText.cpp	MelderReadText_getNumberOfLines	equivale	melder/src/readtext.rs::MelderReadText::number_of_lines	
+melder/MelderReadText.cpp	MelderReadText_getLineNumber	equivale	melder/src/readtext.rs::MelderReadText::line_number	
+melder/MelderReadText.cpp	MelderReadText_createFromFile	equivale	melder/src/readtext.rs::MelderReadText::from_file	
+melder/MelderReadText.cpp	MelderReadText_createFromText	equivale	melder/src/readtext.rs::MelderReadText::from_text	
+melder/MelderFile.cpp	MelderFile_open	traducida	melder/src/file.rs::MelderFile_open	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_readLine8	traducida	melder/src/file.rs::MelderFile_readLine8	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_create	traducida	melder/src/file.rs::MelderFile_create	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile__writeOneStringPart	traducida	melder/src/file.rs::MelderFile__writeOneStringPart	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_writeCharacter	traducida	melder/src/file.rs::MelderFile_writeCharacter	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_seek	traducida	melder/src/file.rs::MelderFile_seek	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_tell	traducida	melder/src/file.rs::MelderFile_tell	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_rewind	traducida	melder/src/file.rs::MelderFile_rewind	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	_MelderFile_close	traducida	melder/src/file.rs::_MelderFile_close	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_close	traducida	melder/src/file.rs::MelderFile_close	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/MelderFile.cpp	MelderFile_close_nothrow	traducida	melder/src/file.rs::MelderFile_close_nothrow	el resto del Rust lee y escribe en memoria; prueba de Rust
+melder/melder_files.cpp	MelderFile_length	traducida	melder/src/file.rs::MelderFile_length	prueba de Rust
+melder/melder_error.cpp	defaultErrorProc	traducida	melder/src/error.rs::defaultErrorProc	los binarios imprimen su propio error; prueba de Rust
+melder/melder_error.cpp	defaultCrashProc	traducida	melder/src/error.rs::defaultCrashProc	los binarios imprimen su propio error; prueba de Rust
+melder/melder_error.cpp	Melder_setErrorProc	traducida	melder/src/error.rs::Melder_setErrorProc	los binarios imprimen su propio error; prueba de Rust
+melder/melder_error.cpp	Melder_setCrashProc	traducida	melder/src/error.rs::Melder_setCrashProc	los binarios imprimen su propio error; prueba de Rust
+melder/melder_error.cpp	Melder_hasCrash	traducida	melder/src/error.rs::Melder_hasCrash	prueba de Rust; choca (ordenes) usa _private_Melder_assert
+melder/melder_error.cpp	_private_Melder_crash	traducida	melder/src/error.rs::_private_Melder_crash	prueba de Rust; choca (ordenes) usa _private_Melder_assert
+melder/melder_error.cpp	_private_Melder_assert	traducida	melder/src/error.rs::_private_Melder_assert	prueba de Rust; choca (ordenes) usa _private_Melder_assert
+melder/melder_error.cpp	_private_Melder_pre	traducida	melder/src/error.rs::_private_Melder_pre	prueba de Rust; choca (ordenes) usa _private_Melder_assert
+melder/melder_error.cpp	_private_Melder_post	traducida	melder/src/error.rs::_private_Melder_post	prueba de Rust; choca (ordenes) usa _private_Melder_assert
+melder/melder_error.cpp	crashMessage	traducida	melder/src/error.rs::crashMessage	
+melder/melder_error.cpp	_assert	traducida	melder/src/error.rs::_assert	
+melder/melder_error.cpp	Melder_hasError	equivale	melder/src/error.rs::MelderError	el búfer de error es el valor Err
+melder/melder_error.cpp	Melder_getError	equivale	melder/src/error.rs::MelderError	el búfer de error es el valor Err
+melder/melder_error.cpp	Melder_clearError	equivale	melder/src/error.rs::MelderError	descartar el Err; no vuelve a lanzar una caída (ningún guion llega)
+melder/melder_error.cpp	Melder_appendError_noLine	equivale	melder/src/error.rs::Context	
+melder/melder_error.cpp	Melder_flushError	traducida	melder/src/error.rs::Melder_flushError	
+melder/melder_error.cpp	MelderError__appendOneString	pendiente		Praat descarta los trozos que pasan de 2000 letras; el Rust conserva el mensaje entero a propósito (interprete/PENDIENTE.md, diferencia 7)
+melder/melder_textencoding.cpp	Melder_setOutputEncoding	equivale	ordenes/src/guarda.rs::fija_codificacion_texto	
+melder/melder_textencoding.cpp	Melder_getOutputEncoding	equivale	ordenes/src/guarda.rs::fija_codificacion_texto	
+melder/melder_textencoding.cpp	Melder_textEncoding_prefs	equivale	editores/src/preferencias.rs	las dos preferencias TextEncoding
+melder/melder_textencoding.cpp	Melder_isValidAscii	traducida	melder/src/textencoding.rs::Melder_isValidAscii	prueba de Rust
+melder/melder_textencoding.cpp	Melder_str8IsValidAscii	traducida	melder/src/textencoding.rs::Melder_str8IsValidAscii	prueba de Rust
+melder/melder_textencoding.cpp	Melder_isEncodable	traducida	melder/src/textencoding.rs::Melder_isEncodable	prueba de Rust
+melder/melder_textencoding.cpp	Melder_str8IsValidUtf8	traducida	melder/src/textencoding.rs::Melder_str8IsValidUtf8	prueba de Rust
+melder/melder_textencoding.cpp	Melder_length_utf8	traducida	melder/src/textencoding.rs::Melder_length_utf8	prueba de Rust
+melder/melder_textencoding.cpp	Melder_length_utf16	traducida	melder/src/textencoding.rs::Melder_length_utf16	prueba de Rust
+melder/melder_textencoding.cpp	MelderString_8to32	traducida	melder/src/textencoding.rs::MelderString_8to32	prueba de Rust
+melder/melder_textencoding.cpp	Melder_killReturns_inplace	traducida	melder/src/textencoding.rs::Melder_killReturns_inplace	el texto ya decodificado, en readtext.rs::kill_returns
+melder/melder_textencoding.cpp	Melder_killReturns_inplaceCHAR	traducida	melder/src/textencoding.rs::Melder_killReturns_inplace	el texto ya decodificado, en readtext.rs::kill_returns
+melder/melder_textencoding.cpp	Melder_8to32_inplace_e	equivale	melder/src/readtext.rs::decode8	corregido: la validez de UTF-8 es la de Praat, más laxa que la de Rust
+melder/melder_textencoding.cpp	Melder_8to32_e	equivale	melder/src/readtext.rs::decode8	corregido: la validez de UTF-8 es la de Praat, más laxa que la de Rust
+melder/melder_textencoding.cpp	Melder_peek8to32_u	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_peek16to32	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_16to32	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_32to8_inplace	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_peek32to8	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_32to8	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_32to8_fileSystem_inplace	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_peek32to8_fileSystem	equivale	melder/src/textencoding.rs::decodifica_utf8	las cadenas del Rust ya son UTF-8; String::from_utf16_lossy y as_bytes
+melder/melder_textencoding.cpp	Melder_peek32to16	traducida	melder/src/textencoding.rs::Melder_peek32to16	
+melder/melder_textencoding.cpp	Melder_32to16	traducida	melder/src/textencoding.rs::Melder_peek32to16	
+melder/melder_textencoding.cpp	Melder_32toW	traducida	melder/src/textencoding.rs::Melder_peek32to16	
+melder/melder_textencoding.cpp	Melder_peek32toW_fileSystem	equivale	interprete/src/anfitrion.rs	NormalizeString con la forma C
+melder/melder_textencoding.cpp	Melder_32toW_fileSystem	equivale	interprete/src/anfitrion.rs	NormalizeString con la forma C
+melder/melder_textencoding.cpp	Melder_peek32toCfstring	plataforma		#if defined (macintosh)
+melder/melder_textencoding.cpp	Melder_peek32toCfstring_fileSystem	plataforma		#if defined (macintosh)
+sys/praat_script.cpp	praat_executeCommandFromStandardInput	traducida	interprete/src/praat_script.rs::praat_executeCommandFromStandardInput	praat - ; salida y errores iguales que Praat.exe; conectada en ventanas/praat_arranque.rs y en praat-script -
+sys/praat_script.cpp	praat_executeScript_noGUI	traducida	interprete/src/praat_script.rs::praat_executeScript_noGUI	faltan sus llamadores (complementos y sendpraat, en ventanas); solo compila
+sys/praat_script.cpp	praat_executeScriptFromCommandLine	equivale	interprete/src/praat_script.rs::praat_executeScriptFromCommandLine	
+sys/praat_script.cpp	praat_executeScriptFromFileNameWithArguments	equivale	interprete/src/praat_script.rs::praat_executeScriptFromFileNameWithArguments	
+sys/praat_script.cpp	praat_runOldExecuteCommand	equivale	interprete/src/praat_script.rs::praat_runOldExecuteCommand	
+sys/praat_script.cpp	praatlib_executeScript	equivale	interprete/src/praat_script.rs::ejecuta_texto	
+sys/praat_script.cpp	praat_executeScriptFromText	equivale	interprete/src/praat_script.rs::ejecuta_texto	
+sys/praat_script.cpp	praat_runScriptWithForm	pendiente		con formulario hace falta que el anfitrión llame a editores::Interpreter_createForm; sin formulario funciona
+sys/praat_script.cpp	firstPassThroughScript	pendiente		con formulario hace falta que el anfitrión llame a editores::Interpreter_createForm; sin formulario funciona
+sys/praat_script.cpp	secondPassThroughScript	pendiente		con formulario hace falta que el anfitrión llame a editores::Interpreter_createForm; sin formulario funciona
+sys/ScriptEditor.cpp	common_args_ok	equivale	editores/src/sys/ScriptEditor.rs::args_ok	un solo args_ok con selección y confianza
+sys/ScriptEditor.cpp	args_ok_FULL_TRUST	equivale	editores/src/sys/ScriptEditor.rs::args_ok	un solo args_ok con selección y confianza
+sys/ScriptEditor.cpp	common_args_ok_selectionOnly	equivale	editores/src/sys/ScriptEditor.rs::args_ok	un solo args_ok con selección y confianza
+sys/ScriptEditor.cpp	args_ok_selectionOnly	equivale	editores/src/sys/ScriptEditor.rs::args_ok	un solo args_ok con selección y confianza
+sys/ScriptEditor.cpp	args_ok_selectionOnly_FULL_TRUST	equivale	editores/src/sys/ScriptEditor.rs::args_ok	un solo args_ok con selección y confianza
+sys/ScriptEditor.cpp	common_menu_cb_run	equivale	editores/src/sys/ScriptEditor.rs::corre	
+sys/ScriptEditor.cpp	common_menu_cb_runSelection	equivale	editores/src/sys/ScriptEditor.rs::corre	
+sys/ScriptEditor.cpp	ScriptEditor_debug_printAllOpenScriptEditors	pendiente		traza de depuración en editores (otro paquete)
+sys/NotebookEditor.cpp	menu_cb_AboutNotebookEditor	equivale	editores/src/sys/NotebookEditor.rs	orden «About NotebookEditor»
+sys/NotebookEditor.cpp	NotebookEditor_init	equivale	editores/src/sys/NotebookEditor.rs::NotebookEditor_createFromText	
+sys/NotebookEditor.cpp	NotebookEditor_debug_printAllOpenNotebookEditors	pendiente		traza de depuración en editores (otro paquete)
+sys/Script.cpp	Script_createFromFile	equivale	interprete/src/interprete.rs::Script	
+sys/Script.cpp	Script_rememberDuringThisAppSession_move	equivale	editores/src/sys/ScriptEditor.rs::Script_recuerda	en el intérprete la confianza se recuerda solo mientras corre (interprete/PENDIENTE.md, diferencia 9)
+sys/Script.cpp	Script_find	equivale	editores/src/sys/ScriptEditor.rs::Script_recuerda	en el intérprete la confianza se recuerda solo mientras corre (interprete/PENDIENTE.md, diferencia 9)
+sys/Notebook.cpp	Notebook_createFromFile	pendiente		el registro de cuadernos y su confianza va en NotebookEditor (editores); no existe
+sys/Notebook.cpp	Notebook_rememberDuringThisAppSession_move	pendiente		el registro de cuadernos y su confianza va en NotebookEditor (editores); no existe
+sys/Notebook.cpp	Notebook_find	pendiente		el registro de cuadernos y su confianza va en NotebookEditor (editores); no existe
+sys/Interpreter.cpp	Interpreter_rememberNotebook	pendiente		igual que Notebook_*
+sys/Interpreter.cpp	Interpreter_rememberScript_override	equivale	interprete/src/praat_script.rs::praat_executeScript_noGUI	
+sys/Interpreter.cpp	InterpreterVariable_create	equivale	interprete/src/interprete.rs::InterpreterVariable::create	
+sys/Interpreter.cpp	kInterpreter_ReturnType_errorMessage	equivale	interprete/src/interprete.rs::ReturnType_errorMessage	
+sys/Interpreter.cpp	Interpreter_createFromEnvironment	equivale	interprete/src/praat_script.rs::crea_interprete	
+sys/Interpreter.cpp	Interpreters_undangleEnvironment	equivale	interprete/src/praat_script.rs::editor_activo	el editor muerto se descarta al preguntar (editor_vigente)
+sys/Interpreter.cpp	Melder_scriptTextIsNotebookText	equivale	interprete/src/praat_script.rs::praat_runNotebook	
+sys/Interpreter.cpp	Melder_includeIncludeFiles	equivale	interprete/src/interprete.rs::Melder_includeIncludeFiles	
+sys/Interpreter.cpp	parameterMatchesLabel	traducida	interprete/src/interprete.rs::parameterMatchesLabel	en Praat no la llama nadie; prueba de Rust
+sys/Interpreter.cpp	tidyUpParameterNames	equivale	interprete/src/interprete.rs::prepara_nombres	
+sys/Interpreter.cpp	convertBooleansAndChoicesToNumbersAndRelativeToAbsolutePaths	equivale	interprete/src/interprete.rs::convertBooleansAndChoicesToNumbersAndRelativeToAbsolutePaths	
+sys/Interpreter.cpp	Interpreter_getArgumentsFromArgs	equivale	interprete/src/interprete.rs::reparte_argumentos	
+sys/Interpreter.cpp	Interpreter_getArgumentsFromCommandLine	equivale	interprete/src/interprete.rs::reparte_argumentos	
+sys/Interpreter.cpp	Interpreter_addNumericVariable	equivale	interprete/src/interprete.rs::parameterToVariable	
+sys/Interpreter.cpp	Interpreter_addStringVariable	equivale	interprete/src/interprete.rs::parameterToVariable	
+sys/Interpreter.cpp	Interpreter_addNumericVectorVariable	equivale	interprete/src/interprete.rs::parameterToVariable	
+sys/Interpreter.cpp	Interpreter_hasVariable	equivale	interprete/src/interprete.rs::hasVariable	
+sys/Interpreter.cpp	Interpreter_lookUpVariable	equivale	interprete/src/interprete.rs::lookUpVariable	
+sys/Interpreter.cpp	lookupLabel	equivale	interprete/src/interprete.rs::recorre	en Praat no la llama nadie; goto busca igual
+sys/Interpreter.cpp	parameterToVariable	equivale	interprete/src/interprete.rs::parameterToVariable	
+sys/Interpreter.cpp	NumericVectorVariable_move	equivale	interprete/src/interprete.rs::guarda	los Rc sustituyen a la propiedad
+sys/Interpreter.cpp	StringArrayVariable_move	equivale	interprete/src/interprete.rs::guarda	los Rc sustituyen a la propiedad
+sys/Interpreter.cpp	NumericMatrixVariable_move	equivale	interprete/src/interprete.rs::guarda	los Rc sustituyen a la propiedad
+sys/Interpreter.cpp	NumericVectorVariable_add	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	NumericVectorVariable_subtract	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	NumericVectorVariable_multiply	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	NumericVectorVariable_divide	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	NumericMatrixVariable_add	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	NumericMatrixVariable_subtract	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	NumericMatrixVariable_multiply	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	NumericMatrixVariable_divide	equivale	interprete/src/interprete.rs::asigna_tensor	33 casos comparados con Praat.exe; con tamaños distintos, ver PENDIENTE diferencia 4
+sys/Interpreter.cpp	Interpreter_do_procedureCall	equivale	interprete/src/interprete.rs::do_procedureCall	
+sys/Interpreter.cpp	Interpreter_do_oldProcedureCall	equivale	interprete/src/interprete.rs::do_oldProcedureCall	
+sys/Interpreter.cpp	assignToNumericVectorElement	equivale	interprete/src/interprete.rs::asigna	comparadas con Praat.exe (casos buenos, malos e indefinidos)
+sys/Interpreter.cpp	assignToNumericMatrixElement	equivale	interprete/src/interprete.rs::asigna	comparadas con Praat.exe (casos buenos, malos e indefinidos)
+sys/Interpreter.cpp	assignToStringArrayElement	equivale	interprete/src/interprete.rs::asigna	comparadas con Praat.exe (casos buenos, malos e indefinidos)
+sys/Interpreter.cpp	private_Interpreter_initialize	equivale	interprete/src/interprete.rs::inicializa	
+sys/Interpreter.cpp	Interpreter_voidExpression	equivale	interprete/src/interprete.rs::expresion	
+sys/Interpreter.cpp	Interpreter_numericVectorExpression	equivale	interprete/src/interprete.rs::expresion	
+sys/Interpreter.cpp	Interpreter_numericMatrixExpression	equivale	interprete/src/interprete.rs::expresion	
+sys/Interpreter.cpp	Interpreter_stringArrayExpression	equivale	interprete/src/interprete.rs::expresion	
+sys/Interpreter.cpp	InterpreterStack_create	equivale	interprete/src/interprete.rs::runDown_con	la pila es el vector interpretes
+sys/Interpreter.cpp	structInterpreterStack::emptyAll	equivale	interprete/src/interprete.rs::runDown_con	la pila es el vector interpretes
+sys/Interpreter.cpp	structInterpreterStack::resumeNextLevelInSecondPass	equivale	interprete/src/pausa.rs::sigue_el_siguiente	
+sys/Formula.cpp	Formula_hasLanguageName	equivale	interprete/src/formula.rs::Formula_hasLanguageName	tabla en vez de búsqueda binaria
+sys/Formula.cpp	fit	equivale	interprete/src/formula.rs::fit	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	fitArguments	equivale	interprete/src/formula.rs::fitArguments	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parsePowerFactor	equivale	interprete/src/formula.rs::parsePowerFactor	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parsePowerFactors	equivale	interprete/src/formula.rs::parsePowerFactors	
+sys/Formula.cpp	parseFactor	equivale	interprete/src/formula.rs::parseFactor	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parseTerm	equivale	interprete/src/formula.rs::parseTerm	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parseNot	equivale	interprete/src/formula.rs::parseNot	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parseAnd	equivale	interprete/src/formula.rs::parseAnd	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parseOr	equivale	interprete/src/formula.rs::parseOr	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parseExpression	equivale	interprete/src/formula.rs::parseExpression	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	Formula_parseExpression	equivale	interprete/src/formula.rs::Formula_parseExpression	leídas enteras; 117 casos buenos y malos iguales a Praat.exe
+sys/Formula.cpp	parseMinus	equivale	interprete/src/formula.rs::parseFactor	
+sys/Formula.cpp	parseFactors	equivale	interprete/src/formula.rs::parseTerm	
+sys/Formula.cpp	parseTerms	equivale	interprete/src/formula.rs::parseSum	
+sys/Formula.cpp	Formula_print	traducida	interprete/src/formula.rs::Formula_print	con «Debug: \"no\", 17», 152 líneas iguales a Praat.exe
+sys/Formula.cpp	praat_findObjectById	equivale	interprete/src/lib.rs::praat_findObjectById	
+sys/Formula.cpp	praat_findObjectByName	equivale	interprete/src/lib.rs::praat_findObjectByName	
+sys/Formula.cpp	pushNumericVector	equivale	interprete/src/ejecucion.rs::mete	Rc en vez de poseído/referencia; pushVec y pushStrvec
+sys/Formula.cpp	pushNumericVectorReference	equivale	interprete/src/ejecucion.rs::mete	Rc en vez de poseído/referencia; pushVec y pushStrvec
+sys/Formula.cpp	pushStringVector	equivale	interprete/src/ejecucion.rs::mete	Rc en vez de poseído/referencia; pushVec y pushStrvec
+sys/Formula.cpp	pushStringVectorReference	equivale	interprete/src/ejecucion.rs::mete	Rc en vez de poseído/referencia; pushVec y pushStrvec
+sys/Formula.cpp	pushNumericMatrix	equivale	interprete/src/ejecucion.rs::pushMat	
+sys/Formula.cpp	pushNumericMatrixReference	equivale	interprete/src/ejecucion.rs::pushMat	
+sys/Formula.cpp	pushVariable	equivale	interprete/src/ejecucion.rs::mete	
+sys/Formula.cpp	moveNumericVector	equivale	interprete/src/ejecucion.rs::mete	
+sys/Formula.cpp	moveNumericMatrix	equivale	interprete/src/ejecucion.rs::mete	
+sys/Formula.cpp	do_sqr	equivale	interprete/src/ejecucion.rs::Formula_run	rama SQR_; comparado con Praat.exe
+sys/Formula.cpp	do_functionvec_n_n	equivale	interprete/src/ejecucion.rs::Formula_run	solo randomBernoulli#; comparado
+sys/Formula.cpp	do_function_VECll_l	equivale	interprete/src/ejecucion.rs::do_function_VECdd_d	solo randomInteger#; con un tercer argumento no numérico Praat.exe lee la unión como número y devuelve basura: el nuestro da error
+sys/Formula.cpp	do_function_MATll_l	equivale	interprete/src/ejecucion.rs::do_function_MATdd_d	comparado
+sys/Formula.cpp	do_function_dl_d	equivale	interprete/src/ejecucion.rs::do_function_dd_d	comparados casos buenos y de error
+sys/Formula.cpp	do_function_ld_d	equivale	interprete/src/ejecucion.rs::do_function_dd_d	comparados casos buenos y de error
+sys/Formula.cpp	do_function_ll_l	equivale	interprete/src/ejecucion.rs::do_function_dd_d	comparados casos buenos y de error
+sys/Formula.cpp	do_do_STR	equivale	interprete/src/ejecucion.rs::do_do	con texto=true; comparado
+sys/Formula.cpp	do_numericVectorElement	equivale	interprete/src/ejecucion.rs::indice	comparados
+sys/Formula.cpp	do_stringVectorElement	equivale	interprete/src/ejecucion.rs::indice	comparados
+sys/Formula.cpp	do_numericMatrixElement	equivale	interprete/src/ejecucion.rs::indice	comparados
+sys/Formula.cpp	do_stringMatchesCriterion	equivale	interprete/src/ejecucion.rs::Formula_run	ramas STARTS_WITH_ y ENDS_WITH_; comparado
+sys/Formula.cpp	Stackel_getRowNumber	equivale	interprete/src/ejecucion_objetos.rs::fila	
+sys/Formula.cpp	Stackel_getColumnNumber	equivale	interprete/src/ejecucion_objetos.rs::columna	
+sys/Formula.cpp	NUMerf	equivale	interprete/src/ejecucion.rs::Formula_run	rama ERF_
+sys/Formula.cpp	findLabel	equivale	interprete/src/formula.rs::findLabel	leídas enteras; listado de «Debug 17» igual a Praat.exe
+sys/Formula.cpp	Formula_optimizeFlow	equivale	interprete/src/formula.rs::Formula_optimizeFlow	leídas enteras; listado de «Debug 17» igual a Praat.exe
+sys/Formula.cpp	Formula_evaluateConstants	equivale	interprete/src/formula.rs::Formula_evaluateConstants	leídas enteras; listado de «Debug 17» igual a Praat.exe
+sys/Formula.cpp	Formula_removeLabels	equivale	interprete/src/formula.rs::Formula_removeLabels	leídas enteras; listado de «Debug 17» igual a Praat.exe
+melder/MelderThread.cpp	MelderThread_getNumberOfProcessors	traducida	melder/src/hilos.rs::MelderThread_getNumberOfProcessors	computeNumberOfThreads las usa; prueba de Rust
+melder/MelderThread.cpp	Melder_thisThread_getUniqueID	traducida	melder/src/hilos.rs::Melder_thisThread_getUniqueID	computeNumberOfThreads las usa; prueba de Rust
+melder/MelderThread.cpp	MelderThread_getUseMultithreading	traducida	melder/src/hilos.rs::MelderThread_getUseMultithreading	computeNumberOfThreads las usa; prueba de Rust
+melder/MelderThread.cpp	MelderThread_getMaximumNumberOfConcurrentThreads	traducida	melder/src/hilos.rs::MelderThread_getMaximumNumberOfConcurrentThreads	computeNumberOfThreads las usa; prueba de Rust
+melder/MelderThread.cpp	MelderThread_getMinimumNumberOfElementsPerThread	traducida	melder/src/hilos.rs::MelderThread_getMinimumNumberOfElementsPerThread	computeNumberOfThreads las usa; prueba de Rust
+melder/MelderThread.cpp	MelderThread_getTraceThreads	traducida	melder/src/hilos.rs::MelderThread_getTraceThreads	computeNumberOfThreads las usa; prueba de Rust
+melder/MelderThread.cpp	MelderThread_run	equivale	algoritmos/src/comun.rs::por_cuadros	leídas enteras
+melder/MelderThread.cpp	Melder_thisThread_setRange	equivale	melder/src/progreso.rs::en_cuadro	
+melder/MelderThread.cpp	Melder_thisThread_setCurrentElement	equivale	melder/src/progreso.rs::en_cuadro	
+melder/MelderThread.cpp	Melder_thisThread_estimateProgress	equivale	melder/src/progreso.rs::en_cuadro	
+melder/melder_quantity.cpp	MelderQuantity_getText	traducida	melder/src/quantity.rs::MelderQuantity_getText	sin llamador en el Rust; prueba de Rust
+melder/melder_quantity.cpp	MelderQuantity_getWithUnitText	traducida	melder/src/quantity.rs::MelderQuantity_getWithUnitText	sin llamador en el Rust; prueba de Rust
+melder/melder_quantity.cpp	MelderQuantity_getLongUnitText	traducida	melder/src/quantity.rs::MelderQuantity_getLongUnitText	sin llamador en el Rust; prueba de Rust
+melder/melder_quantity.cpp	MelderQuantity_getShortUnitText	traducida	melder/src/quantity.rs::MelderQuantity_getShortUnitText	sin llamador en el Rust; prueba de Rust
+melder/melder_search.cpp	str32str_word_optionallyCaseSensitive	equivale	numeros/src/search.rs::contiene_palabra	
+melder/melder_progress.cpp	defaultProgress	equivale	melder/src/progreso.rs::instala	sin ventana no hay función instalada
+melder/melder_progress.cpp	defaultMonitor	equivale	melder/src/progreso.rs::instala	sin ventana no hay función instalada
+melder/melder_progress.cpp	Melder_setProgressProc	equivale	melder/src/progreso.rs::instala	sin ventana no hay función instalada
+melder/melder_progress.cpp	Melder_setMonitorProc	equivale	melder/src/progreso.rs::instala	sin ventana no hay función instalada
+melder/melder_progress.cpp	Melder_progressOff	equivale	melder/src/progreso.rs::sin_progreso	
+melder/melder_progress.cpp	Melder_progressOn	equivale	melder/src/progreso.rs::sin_progreso	
+melder/melder_warning.cpp	Melder_warningOff	equivale	interprete/src/praat_script.rs::praat_executeCommand	contador sinAvisos
+melder/melder_warning.cpp	Melder_warningOn	equivale	interprete/src/praat_script.rs::praat_executeCommand	contador sinAvisos
+melder/melder_warning.cpp	Melder_setWarningProc	equivale	melder/src/aviso.rs::pon_salida_avisos	
+melder/melder_info.cpp	Melder_setInformationProc	equivale	interprete/src/lib.rs::bufer	Anfitrion::escribe_info y desvios
+melder/melder_info.cpp	Melder_divertInfo	equivale	interprete/src/lib.rs::bufer	Anfitrion::escribe_info y desvios
+melder/melder_info.cpp	Melder_informationReal	equivale	editores/src::FOR_REAL	
+melder/melder_help.cpp	defaultHelp	equivale	ordenes/src/manual.rs	
+melder/melder_help.cpp	defaultSearch	equivale	ordenes/src/manual.rs	
+melder/melder_help.cpp	Melder_search	equivale	ordenes/src/manual.rs	
+melder/melder_help.cpp	Melder_setHelpProc	equivale	ordenes/src/manual.rs	
+melder/melder_help.cpp	Melder_setSearchProc	equivale	ordenes/src/manual.rs	
+melder/melder_trust.cpp	Melder_setTrustProc	equivale	interprete/src/anfitrion.rs::Anfitrion	la confianza la decide el anfitrión
+melder/melder_sysenv.cpp	Melder_getenv	equivale	interprete/src/ejecucion.rs::Formula_run	ENVIRONMENT_STR_; Praat usa un búfer de 255 que no llena si el valor es más largo
+melder/melder_sysenv.cpp	runAny_STR	equivale	interprete/src/anfitrion.rs::ejecuta	leídas enteras; se añade Anfitrion::lanza para «asynchronous»
+melder/melder_sysenv.cpp	Melder_runSystem	equivale	interprete/src/anfitrion.rs::ejecuta	leídas enteras; se añade Anfitrion::lanza para «asynchronous»
+melder/melder_sysenv.cpp	Melder_runSubprocess	equivale	interprete/src/anfitrion.rs::ejecuta	leídas enteras; se añade Anfitrion::lanza para «asynchronous»
+melder/melder_atof.cpp	findEndOfNumericString	equivale	melder/src/ftoa.rs::end_of_numeric_string	
+melder/melder_atof.cpp	Melder_a8tof	equivale	melder/src/ftoa.rs::atof	
+melder/melder_atof.cpp	Melder_atoi	equivale	melder/src/ftoa.rs::atoi	
+melder/melder_colour.cpp	MelderColour_nameRGB	equivale	editores/src/sys/DemoEditor.rs::MelderColour_name	
+melder/melder_colour.cpp	MelderColour_namePrettyOrNull	pendiente	editores/src/sys/DemoEditor.rs::MelderColour_name	fallo en editores: da «pink» (Praat da {..}) y «gray» (Praat da «grey»)
+melder/melder_console.cpp	MelderConsole_init	equivale	ventanas/src/sys/praat_arranque.rs	AttachConsole; el resto lo hace la std de Rust
+melder/melder.cpp	Melder_init	pendiente		no hay arranque único: NUMmachar, GSL y NUMrandom se inician solos, pero nadie llama a Melder_alloc_init
+melder/melder_debug.cpp	Melder_tracingToFile	pendiente		el Rust no tiene traza (--trace)
+melder/melder_debug.cpp	Melder_setTracing	pendiente		el Rust no tiene traza (--trace)
+melder/melder_debug.cpp	theGtkLogHandler	plataforma		dentro de #if defined (linux)
+melder/melder_debug.cpp	theGlibLogHandler	plataforma		dentro de #if defined (linux)
+melder/melder_debug.cpp	theGlibGobjectLogHandler	plataforma		dentro de #if defined (linux)
+melder/NUMinterpol.cpp	improve_evaluate	equivale	numeros/src/numinterpol.rs::NUMimproveExtremum	
+melder/NUMinterpol.cpp	getNumberOfCandidates_n	equivale	numeros/src/numinterpol.rs::NUM_viterbi_multi	cierres; devuelve los lugares en vez de putResult
+melder/NUMinterpol.cpp	getLocalCost_n	equivale	numeros/src/numinterpol.rs::NUM_viterbi_multi	cierres; devuelve los lugares en vez de putResult
+melder/NUMinterpol.cpp	getTransitionCost_n	equivale	numeros/src/numinterpol.rs::NUM_viterbi_multi	cierres; devuelve los lugares en vez de putResult
+melder/NUMinterpol.cpp	putResult_n	equivale	numeros/src/numinterpol.rs::NUM_viterbi_multi	cierres; devuelve los lugares en vez de putResult
+melder/NUMlinprog.cpp	NUMlinprog_delete	equivale		lo libera Drop
+melder/NUMrandom.cpp	getTicksSince1969	equivale	numeros/src/numrandom.rs::inicializa	
+melder/NUMrandom.cpp	getTicksSinceBoot	equivale	numeros/src/numrandom.rs::inicializa	
+melder/regularExp.cpp	reg_error	pendiente	numeros/src/regular_exp.rs	el Rust no apunta «Internal error processing regular expression» (p. ej. límite de recursión: solo no encuentra)
+sys/DataEditor.cpp	Class_getDescription	equivale	editores/src/sys/DataEditor.rs::ClassEditor_showMembers_recursive	
+sys/DataEditor.cpp	menu_cb_help	equivale	editores/src/sys/DataEditor.rs::v_createMenuItems_help	
+sys/DataEditor.cpp	StructEditor_init	equivale	editores/src/sys/DataEditor.rs::DataSubEditor_init	
+sys/DataEditor.cpp	ClassEditor_init	equivale	editores/src/sys/DataEditor.rs::DataSubEditor_init	
+sys/DataEditor.cpp	StructEditor_create	equivale	editores/src/sys/DataEditor.rs::crea	
+sys/DataEditor.cpp	VectorEditor_create	equivale	editores/src/sys/DataEditor.rs::crea	
+sys/DataEditor.cpp	MatrixEditor_create	equivale	editores/src/sys/DataEditor.rs::crea	
+sys/DataEditor.cpp	ClassEditor_create	equivale	editores/src/sys/DataEditor.rs::crea	
+sys/DataGui.cpp	DataGui_openPraatPicture	equivale	editores/src/sys/DataGui.rs::DataGui_pinta	
+sys/DataGui.cpp	DataGui_closePraatPicture	equivale	editores/src/sys/DataGui.rs::DataGui_pinta	
+sys/Simple.cpp	SimpleInteger_create	traducida	crates/objetos/src/data.rs::SimpleInteger_create	sin llamador; prueba de Rust
+sys/Simple.cpp	SimpleDouble_create	traducida	crates/objetos/src/data.rs::SimpleDouble_create	sin llamador; prueba de Rust
+sys/Simple.cpp	SimpleString_compare	traducida	crates/objetos/src/data.rs::SimpleString_compare	sin llamador; prueba de Rust
+sys/Strings.cpp	Strings_minimumLength	equivale	ordenes/src/fon/info.rs	
+sys/Strings.cpp	Strings_maximumLength	equivale	ordenes/src/fon/info.rs	
+sys/Strings.cpp	Strings_totalLength	equivale	ordenes/src/fon/info.rs	
+sys/Strings.cpp	Strings_readFromRawTextFile	equivale	ordenes/src/lectores.rs	
+sys/StringsEditor.cpp	menu_cb_help	equivale	editores/src/sys/StringsEditor.rs	
+sys/praat_script.cpp	praat_executeCommand	equivale	interprete/src/praat_script.rs::praat_executeCommand	leídas enteras. Faltan dos mensajes con un editor dinámico anulado («Command “X” not available in <clase>.» y «Perhaps this is a <clase> command?»): Anfitrion no sabe la clase del editor
+melder/regularExp.cpp	match	equivale	numeros/src/regular_exp.rs::matches_1	leídas enteras

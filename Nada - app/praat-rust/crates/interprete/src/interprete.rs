@@ -6,8 +6,12 @@ use praat_melder::{ftoa, throw, MelderError, R};
 use praat_objetos::{clases::Matrix, thing::Data};
 use std::{cell::{Cell, RefCell}, collections::HashMap, rc::Rc};
 
-/// Melder_preferencesFolder; PRAAT_PREFERENCIAS la cambia, para las pruebas.
-pub fn carpeta_de_preferencias() -> String { std::env::var("PRAAT_PREFERENCIAS").ok().or_else(|| std::env::var("APPDATA").ok().map(|a| a + "\\Praat")).unwrap_or_default() }
+/// Melder_preferencesFolder (la fija Melder_setPreferencesFolder; si no, la de Praat 7);
+/// PRAAT_PREFERENCIAS la cambia, para las pruebas.
+pub fn carpeta_de_preferencias() -> String {
+    use praat_melder::files::{Melder_preferencesFolder, Melder_preferencesFolder7};
+    std::env::var("PRAAT_PREFERENCIAS").ok().or_else(|| Some(Melder_preferencesFolder()).filter(|p| !p.is_empty())).unwrap_or_else(|| Melder_preferencesFolder7().unwrap_or_default())
+}
 pub const MAX_CALL_DEPTH: usize = 50;
 const MAX_PARAMETER_LENGTH: usize = 99;
 const MAX_LABEL_LENGTH: usize = 99;
@@ -131,6 +135,12 @@ fn asignacion(s: &[char], p: usize) -> Option<(i32, usize)> {
     match at(s, p) { '=' => Some((0, 1)), '+' if igual => Some((1, 2)), '-' if igual => Some((2, 2)), '*' if igual => Some((3, 2)), '/' if igual => Some((4, 2)), _ => None }
 }
 fn opera(x: &mut f64, op: i32, y: f64) { match op { 0 => *x = y, 1 => *x += y, 2 => *x -= y, 3 => *x *= y, _ => *x /= y } }
+/// parameterMatchesLabel (en Praat no la llama nadie): el nombre coincide con el rótulo, o el rótulo
+/// sigue con un paréntesis, quizá tras un espacio («Pitch ceiling» y «Pitch ceiling (Hz)»).
+#[allow(dead_code)]
+fn parameterMatchesLabel(parameter: &str, label: &str) -> bool {
+    label.strip_prefix(parameter).is_some_and(|r| r.is_empty() || r.starts_with('(') || r.starts_with(" ("))
+}
 fn booleano(s: &str) -> Option<&'static str> { match s { "1" | "yes" | "on" | "Yes" | "On" | "YES" | "ON" => Some("1"), "0" | "no" | "off" | "No" | "Off" | "NO" | "OFF" => Some("0"), _ => None } }
 
 impl Interpreter {
@@ -1073,4 +1083,14 @@ fn dentro(i: i64, n: usize, que: &str, cual: &str, de: &str) -> R<()> {
     let may: String = may.next().map(|k| k.to_ascii_uppercase()).into_iter().chain(may).collect();
     req!(i <= n as i64, "{que} cannot be greater than the number of {de} (here {n}). {may} is {i}.");
     Ok(())
+}
+
+#[cfg(test)]
+mod tests_de_rotulos {
+    use super::parameterMatchesLabel as m;
+    #[test]
+    fn rotulos() {
+        assert!(m("Pitch ceiling", "Pitch ceiling") && m("Pitch ceiling", "Pitch ceiling (Hz)") && m("a", "a(s)") && m("", ""));
+        assert!(!m("Pitch ceiling", "Pitch ceilings") && !m("Pitch ceiling (Hz)", "Pitch ceiling") && !m("a", "a b"));
+    }
 }

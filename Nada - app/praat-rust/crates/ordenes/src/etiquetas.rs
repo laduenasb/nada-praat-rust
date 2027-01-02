@@ -382,7 +382,7 @@ fn sin_wav(f: &str) -> R<&str> {
 }
 pub fn sonido(c: &Ctx, f: &str) -> R<Sound> { let d = c.h.lee_archivo(f).context(|| format!("Sound not read from sound file “{f}”."))?; crate::audio::Sound_readFromSoundFile(c.p, f, &d) }
 fn nombra(x: &mut TextGrid, n: &[&str]) { for (g, n) in x.tiers.as_mut().unwrap().items.iter_mut().zip(n) { g.thing_mut().name = Some(n.to_string()) } }
-fn base(f: &str) -> &str { f.rsplit('\\').next().unwrap_or(f) }
+use praat_melder::files::{MelderFile_name as base, MelderFile_getParentFolder, MelderFolder_getParentFolder as sube};
 fn Sound_readWithAdjacentAnnotationFiles_buckeye(c: &Ctx, f: &str) -> R<(Sound, TextGrid)> {
     (|| {
         let q = sin_wav(f)?;
@@ -422,22 +422,17 @@ fn largo_y_wav(f: &str, n: usize) -> R<&str> {
     if !nombre.ends_with(".wav") { return throw(format!("Sound file name should end in “.wav”, but it is “{nombre}”.")) }
     Ok(&nombre[..nombre.len() - 4])
 }
-/// MelderFile_getParentFolder y MelderFolder_getParentFolder en Windows: un camino relativo no tiene madre.
-fn sube(f: &str) -> &str {
-    let raiz = if let Some(i) = f.find(':') { i + 1 } else if let Some(r) = f.strip_prefix("\\\\") { r.find('\\').map_or(0, |i| i + 2) } else { 0 };
-    match f.rfind('\\') { Some(i) if raiz > 0 && i >= raiz => if i == raiz { if i + 1 == f.len() { "" } else { &f[..=i] } } else { &f[..i] }, _ => "" }
-}
 pub fn TextGrid_Sound_readFromCorpusGesprokenNederlands(c: &mut Ctx, f: &str, conSonido: bool) -> R<(Option<Sound>, TextGrid)> {
     (|| {
         let mut sound = if conSonido { Some(sonido(c, f)?) } else { None };
         let nombre = largo_y_wav(f, 12)?;
-        let region = sube(f); let r = base(region);
+        let region = &*MelderFile_getParentFolder(f); let r = base(region);
         if r != "vl" && r != "nl" { return throw(format!("Folder name should be “vl” or “nl”, not “{r}”.")) }
-        let comp = sube(region); let cn = base(comp);
+        let comp = &*sube(region); let cn = base(comp);
         if !(cn.chars().count() == 6 && cn.starts_with("comp-")) { return throw(format!("Folder name should be “comp-” plus another letter, not “{cn}”.")) }
-        let wav = sube(comp); if base(wav) != "wav" { return throw(format!("Folder name should be “wav”, not “{}”.", base(wav))) }
-        let audio = sube(wav); if base(audio) != "audio" { return throw(format!("Folder name should be “audio”, not “{}”.", base(audio))) }
-        let datos = sube(audio); if base(datos) != "data" { return throw(format!("Folder name should be “data”, not “{}”.", base(datos))) }
+        let wav = &*sube(comp); if base(wav) != "wav" { return throw(format!("Folder name should be “wav”, not “{}”.", base(wav))) }
+        let audio = &*sube(wav); if base(audio) != "audio" { return throw(format!("Folder name should be “audio”, not “{}”.", base(audio))) }
+        let datos = &*sube(audio); if base(datos) != "data" { return throw(format!("Folder name should be “data”, not “{}”.", base(datos))) }
         let de = |q: &str| [datos, "annot", "text", q, cn, r, &format!("{nombre}.{q}.gz")].join(std::path::MAIN_SEPARATOR_STR);
         let mut v = vec![rejilla_de(c, &de("ort"), "ort")?, rejilla_de(c, &de("awd"), "awd")?];
         if c.h.lee_archivo(&de("fon")).is_ok() { v.push(rejilla_de(c, &de("fon"), "fon")?) }
@@ -453,7 +448,7 @@ fn TextGrid_Sound_readFromKielCorpus(c: &mut Ctx, f: &str) -> R<(Option<Sound>, 
     (|| {
         let mut sound = sonido(c, f)?;
         let nombre = largo_y_wav(f, 10)?;
-        let ort = rejilla_de(c, &format!("{}{}{nombre}.s1h", sube(f), std::path::MAIN_SEPARATOR), "ort")?;
+        let ort = rejilla_de(c, &format!("{}{}{nombre}.s1h", MelderFile_getParentFolder(f), std::path::MAIN_SEPARATOR), "ort")?;
         let mut me = TextGrids_merge(&[&ort], true)?;
         sin_guiones(&mut me);
         sound.name = Some(nombre.into()); me.name = Some(nombre.into());

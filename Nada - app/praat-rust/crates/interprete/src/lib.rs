@@ -32,10 +32,6 @@ pub type IntRef = Rc<RefCell<Interpreter>>;
 pub type MAT = praat_melder::tensor::Mat<f64>;
 pub const PRAAT_VERSION_NUM: i64 = 7004;
 pub const PRAAT_VERSION_STR: &str = "7.0.04";
-pub const PRAAT_YEAR: f64 = 2026.0;
-pub const PRAAT_MONTH: f64 = 12.0;
-pub const PRAAT_MONTH_STR: &str = "December";
-pub const PRAAT_DAY: f64 = 23.0;
 
 /// Redondeo al entero más próximo, con el error del original si no cabe.
 pub fn Melder_iround(x: f64) -> R<i64> {
@@ -75,6 +71,8 @@ pub struct Praat {
     inicio: Instant,
     ultimo: Instant,
     pub sinAvisos: u32,
+    /// Melder_asynchronous: las órdenes del sistema no se esperan.
+    pub asincrono: u32,
     avisados: Vec<(&'static str, u32)>,
 }
 
@@ -86,7 +84,7 @@ impl Praat {
             theInterpreter: None, theLocalInterpreter: None, theSource: None, theExpression: vec![], theLevel: 1, theExpressionType: [0; 21], theOptimize: false,
             lexan: vec![], parse: vec![], ilexan: 0, iparse: 0, ilabel: 0, numberOfInstructions: 0, programPointer: 0, pila: vec![],
             nombres: (1..=simbolos::highestInputSymbol).rev().map(|i| (simbolos::NOMBRES[i as usize], i)).collect(),
-            anfitrion, interpretes: vec![], reanudados: vec![], shellDirectory: carpeta.clone(), carpeta, info: String::new(), desvios: vec![], actual: None, inicio: ahora, ultimo: ahora, sinAvisos: 0, avisados: vec![],
+            anfitrion, interpretes: vec![], reanudados: vec![], shellDirectory: carpeta.clone(), carpeta, info: String::new(), desvios: vec![], actual: None, inicio: ahora, ultimo: ahora, sinAvisos: 0, asincrono: 0, avisados: vec![],
         }
     }
     /// theInterpreter: el de la fórmula en curso. En una orden de ventana, el intérprete local de las fórmulas.
