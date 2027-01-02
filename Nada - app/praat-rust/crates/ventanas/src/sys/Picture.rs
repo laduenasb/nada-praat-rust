@@ -156,4 +156,16 @@ pub fn Picture_writeToPngFile(me: Picture, file: &Path, resolution: i32) {
     Graphics_play(me.graphics, g);
     Graphics_destroy(g)
 }
-pub fn Picture_print(me: Picture) { if let Err(e) = Printer_print(|g| Graphics_play(me.graphics, g)) { Melder_flushError(&e, "Picture not printed.") } }
+pub fn Picture_print(me: Picture) {
+    let resultado = Printer_printPicture(|g| Graphics_play(me.graphics, g), &|printer| {
+        let (_, gris, fuente) = AJUSTES_POSTSCRIPT.get();
+        let mut bytes = None;
+        programa().con_dibujo(&mut |p| {
+            bytes = Some(p.graphics.Graphics_create_postscriptprinter(
+                printer.resolution, printer.paperWidth, printer.paperHeight, gris == 1, fuente,
+            ));
+        });
+        bytes.unwrap_or_else(|| throw("Picture not available."))
+    });
+    if let Err(e) = resultado { Melder_flushError(&e, "Picture not printed.") }
+}

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Praat 7.0.04, sys/Printer.cpp. Copyright (C) 1998-2017,2021,2023,2025,2026 Paul Boersma.
-//! Falta el PostScript directo (Graphics_create_postscriptprinter): con una impresora PostScript, C++ lo usaría por omisión; aquí se imprime siempre con GDI.
 use crate::*;
 use std::cell::{Cell, RefCell};
 use std::mem::{size_of, zeroed};
@@ -23,6 +22,38 @@ unsafe extern "system" fn AbortFunc(_hdc: HDC, _nCode: i32) -> i32 {
     while PeekMessageW(&mut msg, null_mut(), 0, 0, PM_REMOVE) != 0 { TranslateMessage(&msg); DispatchMessageW(&msg); }
     1
 }
+// Printer_postScript_printf: el controlador recibe una longitud de 16 bits
+// seguida de los bytes de la línea, con fin de línea de Windows.
+fn Printer_postScript_printf(dc: HDC, texto: &[u8]) -> R<()> {
+    let mut bloque = Vec::with_capacity(3002);
+    for linea in texto.split_inclusive(|&b| b == b'\n') {
+        for parte in linea.chunks(2998) {
+            bloque.clear();
+            bloque.extend_from_slice(&[0, 0]);
+            if let Some(cuerpo) = parte.strip_suffix(b"\n") {
+                bloque.extend_from_slice(cuerpo);
+                bloque.extend_from_slice(b"\r\n");
+            } else {
+                bloque.extend_from_slice(parte);
+            }
+            let longitud = (bloque.len() - 2) as u16;
+            bloque[..2].copy_from_slice(&longitud.to_le_bytes());
+            if unsafe { Escape(dc, POSTSCRIPT_PASSTHROUGH as i32, bloque.len() as i32, bloque.as_ptr(), null_mut()) } <= 0 {
+                return throw("Cannot send PostScript to printer.");
+            }
+        }
+    }
+    Ok(())
+}
+
+fn initPostScriptPage(dc: HDC) -> R<()> {
+    Printer_postScript_printf(dc, b"/PraatPictureSaveObject save def\ninitmatrix initclip\n")
+}
+
+fn exitPostScriptPage(dc: HDC) -> R<()> {
+    Printer_postScript_printf(dc, b"PraatPictureSaveObject restore\n")
+}
+
 pub fn Printer_nextPage() { unsafe { EndPage(theWinDC.get()); StartPage(theWinDC.get()); SetBkMode(theWinDC.get(), TRANSPARENT as _); SetTextAlign(theWinDC.get(), TA_LEFT | TA_BASELINE | TA_NOUPDATECP); } }
 /// En Windows no hace nada.
 pub fn Printer_pageSetup() {}
@@ -46,6 +77,14 @@ pub fn papel_de(d: &DEVMODEW) -> (i32, i32, i32) {
 }
 /// Pregunta la impresora, salvo si manda un guion, y dibuja una página.
 pub fn Printer_print(draw: impl FnOnce(GraphicsScreen)) -> R<()> {
+    imprime(draw, None)
+}
+
+pub(crate) fn Printer_printPicture(draw: impl FnOnce(GraphicsScreen), render: &dyn Fn(Printer) -> R<Vec<u8>>) -> R<()> {
+    imprime(draw, Some(render))
+}
+
+fn imprime(draw: impl FnOnce(GraphicsScreen), render: Option<&dyn Fn(Printer) -> R<Vec<u8>>>) -> R<()> {
     unsafe {
         let mut p = theWinPrint.with(|t| *t.borrow()).unwrap_or(zeroed());
         let falla = |s: &str| throw(format!("{s}\nNot printed."));
@@ -68,7 +107,19 @@ pub fn Printer_print(draw: impl FnOnce(GraphicsScreen)) -> R<()> {
         let dc = p.hDC;
         theWinDC.set(dc);
         let (resolution, paperWidth, paperHeight) = papel_de(&**(p.hDevMode as *const *const DEVMODEW));
-        thePrinter.set(Printer { allowDirectPostScript: thePrinter.get().allowDirectPostScript, resolution, paperWidth, paperHeight });
+        let printer = Printer { allowDirectPostScript: AJUSTES_POSTSCRIPT.get().0, resolution, paperWidth, paperHeight };
+        thePrinter.set(printer);
+        let codigo = POSTSCRIPT_PASSTHROUGH.to_ne_bytes();
+        let directo = render.filter(|_| printer.allowDirectPostScript &&
+            Escape(dc, QUERYESCSUPPORT as i32, codigo.len() as i32, codigo.as_ptr(), null_mut()) > 0);
+        let pagina = match directo.map(|f| f(printer)).transpose() {
+            Ok(pagina) => pagina,
+            Err(e) => {
+                DeleteDC(dc);
+                theWinDC.set(null_mut());
+                return Err(e);
+            }
+        };
         let ventana = topShell().d_xmShell.window;
         EnableWindow(ventana, 0);
         SetAbortProc(dc, Some(AbortFunc));
@@ -76,15 +127,23 @@ pub fn Printer_print(draw: impl FnOnce(GraphicsScreen)) -> R<()> {
         let info = DOCINFOW { cbSize: size_of::<DOCINFOW>() as i32, lpszDocName: nombre.as_ptr(), lpszOutput: std::ptr::null(), lpszDatatype: std::ptr::null(), fwType: 0 };
         StartDocW(dc, &info);
         StartPage(dc);
-        let g = Graphics_create_screenPrinter(dc, resolution, paperWidth, paperHeight);
-        draw(g);
-        Graphics_destroy(g);
-        // En C++ este error deja apagada la ventana de objetos.
-        if EndPage(dc) < 0 { return falla("Cannot print page."); }
-        EndDoc(dc);
+        let resultado = if let Some(datos) = pagina {
+            initPostScriptPage(dc)
+                .and_then(|_| Printer_postScript_printf(dc, &datos))
+                .and_then(|_| exitPostScriptPage(dc))
+        } else {
+            let g = Graphics_create_screenPrinter(dc, resolution, paperWidth, paperHeight);
+            draw(g);
+            Graphics_destroy(g);
+            Ok(())
+        };
+        let resultado = resultado.and_then(|_| {
+            if EndPage(dc) < 0 { falla("Cannot print page.") } else { Ok(()) }
+        });
+        if resultado.is_ok() { EndDoc(dc); } else { AbortDoc(dc); }
         EnableWindow(ventana, 1);
         DeleteDC(dc);
         theWinDC.set(null_mut());
-        Ok(())
+        resultado
     }
 }

@@ -319,6 +319,36 @@ impl Graphics{
     self.postscript_con(dpi,bounds,true,includeFonts,useSilipaPS,estrategia,fotocopia)
  }
  pub fn postscript(&self,dpi:i32,bounds:Rect,eps:bool)->Res<Vec<u8>>{self.postscript_con(dpi,bounds,eps,true,false,0,false)}
+ /// GraphicsPostscript.cpp, Graphics_create_postscriptprinter e initPage.
+ /// Genera una página vertical a escala normal, con el papel medido en puntos del dispositivo.
+ /// La apertura y la expulsión de la página corresponden a quien recibe los bytes.
+ pub fn Graphics_create_postscriptprinter(
+    &self, dpi: i32, width: i32, height: i32, fotocopia: bool, estrategia: i32,
+ ) -> Res<Vec<u8>> {
+    let mut target = Graphics::Graphics_create(dpi)?;
+    if width <= dpi || height <= dpi {
+        return throw("Printer paper is too small for the margins");
+    }
+    let paper_width = f64::from(width) / target.dpi;
+    let paper_height = f64::from(height) / target.dpi;
+    let margin = i64::from(dpi / 2);
+    target.Graphics_resetWsViewport([
+        margin, ((paper_width - 0.5) * target.dpi) as i64,
+        margin, ((paper_height - 0.5) * target.dpi) as i64,
+    ]);
+    target.Graphics_setWsWindow(0., paper_width - 1., 13. - paper_height, 12.)?;
+
+    let mut ps = EPS_PROLOG_AND_SETUP.to_owned();
+    let line_width = percent_g(target.dpi / 192., 6);
+    let scale = percent_g(72. / target.dpi, 6);
+    writeln!(ps, "{line_width} setlinewidth 2 setlinejoin\n{scale} dup scale").unwrap();
+    let mut options = TextoEps::new(true, false, estrategia, true);
+    options.fotocopia = fotocopia;
+    let mut device = Device::PostScript(ps, options);
+    self.replay(&mut target, &mut device)?;
+    let Device::PostScript(ps, _) = device else { unreachable!() };
+    Ok(ps.into_bytes())
+ }
  fn postscript_con(&self,dpi:i32,[a,b,c,d]:Rect,eps:bool,includeFonts:bool,useSilipaPS:bool,estrategia:i32,fotocopia:bool)->Res<Vec<u8>>{
     let mut target = Graphics::Graphics_create(dpi)?;
     target.Graphics_resetWsViewport([0, (7.5 * target.dpi) as i64, 0, 11 * i64::from(dpi)]);
