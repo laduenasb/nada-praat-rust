@@ -76,6 +76,7 @@ fn tipo_de_registro(t: Tipo) -> Option<praat_ordenes::registro::Tipo> {
 /// Los campos de un formulario ya hecho, para leer los argumentos como praat-ordenes. Se hace una vez por orden.
 fn funcion_de(me: UiForm, titulo: &str) -> &'static Funcion {
     let campos = me.fields.iter().filter_map(|f| Some(Campo {
+        etiqueta: f.labelText.clone().unwrap_or_default(),
         tipo: tipo_de_registro(f.tipo)?, variable: f.variableName.clone(), nombre: f.name.clone(), omision: f.stringDefaultValue.clone(), opciones: if f.tipo == Tipo::LIST { f.strings.clone() } else { f.options.clone() },
         opciones_de: None, enumeracion: None, resta: f.subtract, fuera_de_lista: false, texto: false,
     })).collect();
