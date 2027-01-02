@@ -7,6 +7,133 @@ use crate::comun::{kMelder_string, Melder_stringMatchesCriterion, MelderInfo_wri
 use praat_objetos::{clases::*, enums::*};
 fn fim(x: &dyn Data) -> &FileInMemory { x.as_any().downcast_ref().expect("FileInMemory") }
 fn texto(x: &dyn Data) -> &str { fim(x).string.as_deref().unwrap_or("") }
+
+pub fn FileInMemory_fopen<'a>(me: &'a mut FileInMemory, mode: &str) -> &'a mut FileInMemory {
+    assert!(mode.starts_with('r'));
+    me.isOpen = 1;
+    FileInMemory_rewind(me);
+    me
+}
+
+pub fn FileInMemorySet_fopen<'a>(me: &'a mut FileInMemorySet, path: &str, mode: &str) -> Option<&'a mut FileInMemory> {
+    let i = me.items.binary_search_by(|x| texto(&**x).cmp(path)).ok()?;
+    let file = me.items[i].as_any_mut().downcast_mut::<FileInMemory>()?;
+    Some(FileInMemory_fopen(file, mode))
+}
+
+pub fn FileInMemory_rewind(me: &mut FileInMemory) {
+    assert_ne!(me.isOpen, 0);
+    me.d_position = 0;
+    me.d_errno = 0;
+    me.d_eof = 0;
+    me.ungetChar = -1;
+}
+
+pub fn FileInMemory_fclose(me: &mut FileInMemory) -> i32 {
+    FileInMemory_rewind(me);
+    me.isOpen = 0;
+    0
+}
+
+pub fn FileInMemory_feof(me: &FileInMemory) -> i32 {
+    assert_ne!(me.isOpen, 0);
+    me.d_eof.into()
+}
+
+pub fn FileInMemory_ferror(_: &FileInMemory) -> i32 { 0 }
+
+pub fn FileInMemory_fseek(me: &mut FileInMemory, offset: i64, origin: i32) -> R<i32> {
+    assert_ne!(me.isOpen, 0);
+    me.d_errno = 0;
+    let base: i64 = match origin {
+        0 => 0,
+        1 => me.d_position,
+        2 => me.d_numberOfBytes,
+        _ => return throw(format!("FileInMemory_fseek: undefined behaviour (origin {origin}).")),
+    };
+    let Some(new_position) = base.checked_add(offset) else { return Ok(-1) };
+    if new_position < 0 { return Ok(-1); }
+    me.d_position = new_position;
+    me.ungetChar = -1;
+    me.d_eof = 0;
+    Ok(0)
+}
+
+pub fn FileInMemory_ftell(me: &FileInMemory) -> i64 {
+    assert_ne!(me.isOpen, 0);
+    me.d_position
+}
+
+pub fn FileInMemory_fread(buffer: &mut [u8], size: usize, count: usize, me: &mut FileInMemory) -> usize {
+    assert_ne!(me.isOpen, 0);
+    let requested = size.saturating_mul(count);
+    if requested == 0 { return 0; }
+    let left = me.d_numberOfBytes.saturating_sub(me.d_position).max(0) as usize;
+    if requested > left || requested > i64::MAX as usize { me.d_eof = 1; }
+    let n = requested.min(left);
+    if n == 0 { return 0; }
+    let start = me.d_position;
+    if me.ungetChar >= 0 {
+        buffer[0] = me.ungetChar as u8;
+        me.ungetChar = -1;
+    } else {
+        buffer[0] = me.d_data[start as usize];
+    }
+    if n > 1 {
+        buffer[1..n].copy_from_slice(&me.d_data[(start + 1) as usize..(start + n as i64) as usize]);
+    }
+    me.d_position += n as i64;
+    n / size
+}
+
+pub fn FileInMemory_fgetc(me: &mut FileInMemory) -> i32 {
+    let mut byte = [0];
+    FileInMemory_fread(&mut byte, 1, 1, me);
+    if me.d_eof != 0 { -1 } else { byte[0].into() }
+}
+
+pub fn FileInMemory_fgets<'a>(buffer: &'a mut [u8], me: &mut FileInMemory) -> Option<&'a mut [u8]> {
+    assert_ne!(me.isOpen, 0);
+    if buffer.is_empty() { return None; }
+    if buffer.len() == 1 { buffer[0] = 0; return Some(buffer); }
+    if me.d_eof != 0 { return None; }
+    if me.d_position >= me.d_numberOfBytes {
+        me.d_eof = 1;
+        me.d_errno = 0;
+        return None;
+    }
+    let limit = (buffer.len() - 1).min((me.d_numberOfBytes - me.d_position) as usize);
+    let mut n = 0;
+    while n < limit {
+        buffer[n] = FileInMemory_fgetc(me) as u8;
+        n += 1;
+        if buffer[n - 1] == b'\n' { break; }
+    }
+    buffer[n] = 0;
+    if buffer[n - 1] != b'\n' { me.d_eof = 1; }
+    Some(buffer)
+}
+
+pub fn FileInMemory_ungetc(character: i32, me: &mut FileInMemory) -> i32 {
+    assert_ne!(me.isOpen, 0);
+    if character != -1 {
+        me.d_position -= 1;
+        me.ungetChar = character;
+    }
+    character
+}
+
+pub fn FileInMemorySet_getTotalNumberOfBytes(me: &FileInMemorySet) -> i64 {
+    me.items.iter().map(|x| fim(&**x).d_numberOfBytes).sum()
+}
+
+pub fn FileInMemorySet_findNumberOfMatches_path(me: &FileInMemorySet, which: kMelder_string, criterion: &str) -> R<i64> {
+    let mut count = 0;
+    for x in &me.items {
+        if Melder_stringMatchesCriterion(texto(&**x), which, criterion, true)? { count += 1; }
+    }
+    Ok(count)
+}
 /// addItem_move de SortedSetOfString: en orden y sin repetir.
 pub fn FileInMemorySet_addItem(me: &mut FileInMemorySet, x: FileInMemory) {
     let q = x.string.clone().unwrap_or_default();
